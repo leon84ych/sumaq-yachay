@@ -15,6 +15,7 @@ describe('SettingsPanelComponent', () => {
   let clearAllTables: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
+    localStorage.clear();
     TestBed.resetTestingModule();
     clearAllTables = vi.fn().mockResolvedValue(undefined);
 
@@ -33,6 +34,44 @@ describe('SettingsPanelComponent', () => {
         { provide: LocalDBService, useValue: { clearAllTables } },
       ],
     }).compileComponents();
+  });
+
+  it('rejects an invalid Web App URL without changing or clearing local data', async () => {
+    localStorage.setItem('sumaq_yachay_web_app_url', 'https://script.google.com/macros/s/old/exec');
+    const fixture = TestBed.createComponent(SettingsPanelComponent);
+
+    fixture.componentInstance.apiUrlInput.set('https://example.com/exec');
+    await fixture.componentInstance.saveApiConfig();
+
+    expect(fixture.componentInstance.apiUrlStatus()).toBe('error');
+    expect(clearAllTables).not.toHaveBeenCalled();
+    expect(localStorage.getItem('sumaq_yachay_web_app_url')).toBe('https://script.google.com/macros/s/old/exec');
+  });
+
+  it('does not clear local tables for the same Web App URL', async () => {
+    const url = 'https://script.google.com/macros/s/same/exec';
+    localStorage.setItem('sumaq_yachay_web_app_url', url);
+    const fixture = TestBed.createComponent(SettingsPanelComponent);
+
+    fixture.componentInstance.apiUrlInput.set(url + '/');
+    await fixture.componentInstance.saveApiConfig();
+
+    expect(clearAllTables).not.toHaveBeenCalled();
+    expect(fixture.componentInstance.apiUrlStatus()).toBe('success');
+  });
+
+  it('clears local tables when changing from an existing Web App URL', async () => {
+    localStorage.setItem('sumaq_yachay_web_app_url', 'https://script.google.com/macros/s/old/exec');
+    vi.spyOn(window, 'setTimeout').mockImplementation(() => 1);
+    vi.spyOn(Router.prototype, 'navigateByUrl').mockResolvedValue(true);
+    const fixture = TestBed.createComponent(SettingsPanelComponent);
+
+    fixture.componentInstance.apiUrlInput.set('https://script.google.com/macros/s/new/exec');
+    await fixture.componentInstance.saveApiConfig();
+
+    expect(clearAllTables).toHaveBeenCalledOnce();
+    expect(localStorage.getItem('sumaq_yachay_web_app_url')).toBe('https://script.google.com/macros/s/new/exec');
+    expect(fixture.componentInstance.apiUrlStatus()).toBe('success');
   });
 
   it('does not clear local tables when the warning is cancelled', async () => {

@@ -1,7 +1,7 @@
 import { inject, Injectable, signal } from "@angular/core";
 import { TranslocoService } from "@jsverse/transloco";
 import { PermissionService } from "../../services/permission/permission.service";
-import { DEFAULT_GAS_TIMEOUT_MS, DEFAULT_WEB_APP_URL, TOKEN_KEY, WEB_APP_URL_KEY } from "./gas-constants.constants";
+import { DEFAULT_GAS_TIMEOUT_MS, PREVIOUS_DEFAULT_WEB_APP_URL, TOKEN_KEY, WEB_APP_URL_KEY } from "./gas-constants.constants";
 
 
 /**
@@ -26,13 +26,21 @@ export class GASAPI {
 
     protected loadStoredUrl(): string {
         try {
-            return localStorage.getItem(WEB_APP_URL_KEY) || DEFAULT_WEB_APP_URL;
+            return localStorage.getItem(WEB_APP_URL_KEY) || PREVIOUS_DEFAULT_WEB_APP_URL;
         } catch {
-            return DEFAULT_WEB_APP_URL;
+            return PREVIOUS_DEFAULT_WEB_APP_URL;
         }
     }
 
     protected getWebAppUrl(): string {
+        try {
+            const savedUrl = localStorage.getItem(WEB_APP_URL_KEY)?.trim();
+            if (savedUrl) {
+                return savedUrl.replace(/\/+$/, '');
+            }
+        } catch {
+            // Use the in-memory signal when localStorage is unavailable.
+        }
         return this.urlSignal();
     }
 

@@ -32,6 +32,9 @@ export class SettingsPanelComponent {
     readonly localSampleDataEnabled = this.configService.localSampleDataEnabled;
     readonly isClearing = signal(false);
     readonly clearStatus = signal<string | null>(null);
+    readonly isSavingApiUrl = signal(false);
+    readonly apiUrlStatus = signal<'success' | 'error' | null>(null);
+    readonly apiUrlMessage = signal<string | null>(null);
 
     readonly theme = signal<Theme>(this.loadInitialTheme());
     readonly fontScaleIndex = signal(this.loadInitialFontScaleIndex());
@@ -72,9 +75,57 @@ export class SettingsPanelComponent {
         return this.translocoService.getActiveLang();
     }
 
-    saveApiConfig(): void {
-        this.configService.setWebAppUrl(this.apiUrlInput());
-        this.showSettings.set(false);
+    async saveApiConfig(): Promise<void> {
+        if (this.isSavingApiUrl()) {
+            return;
+        }
+
+        this.apiUrlStatus.set(null);
+        this.apiUrlMessage.set(null);
+
+        const normalized = this.configService.normalizeWebAppUrl(this.apiUrlInput());
+        if (normalized === null) {
+            this.apiUrlStatus.set('error');
+            this.apiUrlMessage.set('NAV.SETTINGS.API_URL_INVALID');
+            return;
+        }
+
+        const previousUrl = this.configService.getStoredWebAppUrl();
+        const normalizedPrevious = previousUrl
+            ? this.configService.normalizeWebAppUrl(previousUrl)
+            : null;
+        const changedEndpoint = normalizedPrevious !== null
+            && normalized !== normalizedPrevious
+            && normalizedPrevious !== '';
+
+        this.isSavingApiUrl.set(true);
+        try {
+            if (changedEndpoint) {
+                await this.localDBService.clearAllTables();
+                this.permissionService.setRole(
+                    this.localSampleDataEnabled() ? 'admin' : 'guest',
+                );
+            }
+
+            this.configService.setWebAppUrl(normalized);
+            this.apiUrlInput.set(normalized);
+            this.apiUrlStatus.set('success');
+            this.apiUrlMessage.set(
+                changedEndpoint
+                    ? 'NAV.SETTINGS.API_URL_CHANGED_RELOADED'
+                    : 'NAV.SETTINGS.API_URL_SAVED',
+            );
+
+            if (changedEndpoint) {
+                await this.router.navigateByUrl('/catalog', { replaceUrl: true });
+                window.setTimeout(() => window.location.reload(), 250);
+            }
+        } catch {
+            this.apiUrlStatus.set('error');
+            this.apiUrlMessage.set('NAV.SETTINGS.API_URL_SAVE_ERROR');
+        } finally {
+            this.isSavingApiUrl.set(false);
+        }
     }
 
     setLocalSampleDataEnabled(enabled: boolean): void {

@@ -1,5 +1,5 @@
 import {  Injectable } from "@angular/core";
-import { BookPostPayload, GASResponseRaw, CloneBookItemPayload, CloneBookPayload, DeleteBookItemPayload, GASPaginatedResponseRaw, BookInfoRaw } from "./gas-model.model";
+import { BookPostPayload, GASResponseRaw, CloneBookPayload, CloneCatalogPayload, DeleteBookPayload, GASPaginatedResponseRaw, BookInfoRaw } from "./gas-model.model";
 import { TOKEN_KEY } from "./gas-constants.constants";
 import { GASAPI } from "./gas-api.service";
 
@@ -133,23 +133,23 @@ export class GASBookAPI<TRaw, TRowValues> extends GASAPI {
     }
 
     async cloneBook(sheetUrl: string): Promise<GASResponseRaw<unknown>> {
-        const payload: CloneBookPayload = { action: 'CLONE_BOOK', SheetId: sheetUrl };
+        const payload: CloneCatalogPayload = { action: 'CLONE_CATALOG', SheetId: sheetUrl };
         return this.postBookPayload<unknown>(payload);
     }
 
     async cloneBookItem(sheetUrl: string): Promise<GASResponseRaw<TRaw>> {
-        const payload: CloneBookItemPayload = { action: 'CLONE_BOOK', SheetId: sheetUrl };
+        const payload: CloneBookPayload = { action: 'CLONE_BOOK', SheetId: sheetUrl };
         return this.postBookPayload<TRaw>(payload);
     }
 
     async deleteBookItem(row: number, id: string): Promise<GASResponseRaw<string>> {
-        const payload: DeleteBookItemPayload = { action: 'DELETE_BOOK', row, id };
+        const payload: DeleteBookPayload = { action: 'DELETE_BOOK', row, id };
         return this.postBookPayload<string>(payload);
     }
 
 
     private async postBookPayload<T>(
-        payload: BookPostPayload | CloneBookPayload | CloneBookItemPayload | DeleteBookItemPayload,
+        payload: BookPostPayload | CloneCatalogPayload | CloneBookPayload | DeleteBookPayload,
     ): Promise<GASResponseRaw<T>> {
 
         const webAppUrl = this.getWebAppUrl();
