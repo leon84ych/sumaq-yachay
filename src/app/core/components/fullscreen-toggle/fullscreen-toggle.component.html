@@ -1,0 +1,36 @@
+<button
+  type="button"
+  class="fullscreen-toggle"
+  [disabled]="!fullscreen.isSupported()"
+  [attr.aria-label]="
+    (fullscreen.isSupported()
+      ? fullscreen.isFullscreen()
+        ? 'NAV.FULLSCREEN.EXIT'
+        : 'NAV.FULLSCREEN.ENTER'
+      : 'NAV.FULLSCREEN.UNSUPPORTED') | transloco
+  "
+  [attr.title]="
+    (fullscreen.isSupported()
+      ? fullscreen.isFullscreen()
+        ? 'NAV.FULLSCREEN.EXIT'
+        : 'NAV.FULLSCREEN.ENTER'
+      : 'NAV.FULLSCREEN.UNSUPPORTED') | transloco
+  "
+  [attr.aria-pressed]="fullscreen.isFullscreen()"
+  (click)="toggleFullscreen()"
+>
+  @if (fullscreen.isFullscreen()) {
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3m8 0v-3a2 2 0 0 1 2-2h3" />
+    </svg>
+  } @else {
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3" />
+    </svg>
+  }
+</button>
+<span class="visually-hidden" role="status" aria-live="polite">
+  @if (fullscreen.requestFailed()) {
+    {{ 'NAV.FULLSCREEN.ERROR' | transloco }}
+  }
+</span>

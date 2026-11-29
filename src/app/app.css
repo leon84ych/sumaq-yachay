@@ -1,8 +1,14 @@
 ﻿.app-layout {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background-color: var(--background);
+}
+
+:root:fullscreen {
+  min-height: 100%;
+  background: var(--background);
 }
 
 .app-navbar {

@@ -9,6 +9,7 @@ import { SyncComponent } from './core/components/sync/sync.component';
 import { LoginComponent } from './features/authentication/components/login/login.component';
 import { DomainWriteSyncService, PassageWriteSyncService } from './features/domain/shared/domain-repository/domain-write-sync.service';
 import { AllDomainWriteSyncService } from './features/domain/shared/domain-repository/all-domain-write-sync.service';
+import { FullscreenToggleComponent } from './core/components/fullscreen-toggle/fullscreen-toggle.component';
 
 @Component({
   selector: 'app-root',
@@ -23,6 +24,7 @@ import { AllDomainWriteSyncService } from './features/domain/shared/domain-repos
       GlobalMessageComponent,
     SyncComponent,
     SettingsPanelComponent,
+    FullscreenToggleComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

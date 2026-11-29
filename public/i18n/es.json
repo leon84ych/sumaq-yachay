@@ -36,6 +36,12 @@
     "BOOK": "Catálogo",
     "LEARN": "Aprender",
     "QUIZ": "Cuestionario",
+    "FULLSCREEN": {
+      "ENTER": "Entrar en pantalla completa",
+      "EXIT": "Salir de pantalla completa",
+      "UNSUPPORTED": "Este navegador no admite pantalla completa",
+      "ERROR": "No se pudo cambiar el modo de pantalla completa. Inténtalo de nuevo."
+    },
     "MESSAGE": {
       "SAVED": "Los cambios se guardaron correctamente.",
       "UPDATED": "Los cambios se actualizaron correctamente."

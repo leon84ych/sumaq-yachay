@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "Sumaq Yachay",
+  "short_name": "Sumaq Yachay",
+  "description": "A personal library for learning and knowledge management.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f7f9f8",
+  "theme_color": "#1f5563",
+  "icons": [
+    {
+      "src": "icons/sumaq-yachay-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/sumaq-yachay-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/sumaq-yachay-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/sumaq-yachay.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
