@@ -65,6 +65,12 @@
     "BOOK": "Catalog",
     "LEARN": "Learn",
     "QUIZ": "Quiz",
+    "FULLSCREEN": {
+      "ENTER": "Enter fullscreen",
+      "EXIT": "Exit fullscreen",
+      "UNSUPPORTED": "Fullscreen is not supported by this browser",
+      "ERROR": "Could not change fullscreen mode. Try again."
+    },
     "MESSAGE": {
       "SAVED": "Changes saved successfully.",
       "UPDATED": "Changes updated successfully."
