@@ -161,6 +161,28 @@
   background: var(--secondary);
 }
 
+.btn-save:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.settings-url-status {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.settings-url-status.success {
+  background: rgba(46, 125, 50, 0.18);
+  color: #d8f3dc;
+}
+
+.settings-url-status.error {
+  background: rgba(159, 41, 41, 0.25);
+  color: #ffd8d8;
+}
+
 .btn-save:hover,
 .btn-delete-data:hover:not(:disabled) {
   filter: brightness(1.1);

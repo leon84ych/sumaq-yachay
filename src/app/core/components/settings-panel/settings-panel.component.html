@@ -35,9 +35,19 @@
           class="url-input"
         />
 
-        <button type="button" class="btn-save" (click)="saveApiConfig()">
-          {{ 'NAV.SETTINGS.SAVE' | transloco }}
+        <button type="button" class="btn-save" [disabled]="isSavingApiUrl()" (click)="saveApiConfig()">
+          {{ (isSavingApiUrl() ? 'NAV.SETTINGS.SAVING' : 'NAV.SETTINGS.SAVE') | transloco }}
         </button>
+        @if (apiUrlMessage(); as message) {
+          <p
+            class="settings-url-status"
+            [class.success]="apiUrlStatus() === 'success'"
+            [class.error]="apiUrlStatus() === 'error'"
+            role="status"
+          >
+            {{ message | transloco }}
+          </p>
+        }
 
         <div class="local-first-row">
           <div>

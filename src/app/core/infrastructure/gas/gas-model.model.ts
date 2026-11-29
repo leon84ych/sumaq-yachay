@@ -44,16 +44,17 @@ export interface BookPostPayload {
 /**
  * Payload structure for cloning a whole book from a public sheet in GAS
  */
+export interface CloneCatalogPayload {
+  action: 'CLONE_CATALOG';
+  SheetId: string;
+}
+
 export interface CloneBookPayload {
   action: 'CLONE_BOOK';
   SheetId: string;
 }
 
-export interface CloneBookItemPayload {
-  action: 'CLONE_BOOK';
-  SheetId: string;
-}
-export interface DeleteBookItemPayload {
+export interface DeleteBookPayload {
   action: 'DELETE_BOOK';
   row: number;
   id: string;
