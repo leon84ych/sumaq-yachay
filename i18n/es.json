@@ -230,6 +230,11 @@
     }
   },
   "DOMAINS": {
+    "FORM": {
+      "EXPAND": "Ampliar formulario a pantalla completa",
+      "RESTORE": "Restaurar tamaño del formulario"
+    },
+    "PAGE": "Página",
     "SYNC": {
       "SYNC_OFFLINE": "La entrada {{id}} del libro {{bookId}} está guardada localmente y pendiente de sincronización. Conéctate e inicia sesión para reintentar.",
       "SYNC_ACCOUNT": "La entrada {{id}} del libro {{bookId}} está pendiente. Inicia sesión como {{ownerEmail}} para sincronizarla.",
@@ -541,7 +546,6 @@
       "ETYMOLOGY": "Etimología",
       "SYNONYMS": "Sinónimos",
       "CONTEXT_SENTENCE": "Frase de contexto",
-      "SOURCE": "Fuente",
       "PAGE": "Página",
       "TAGS": "Etiquetas",
       "SEARCH": "Buscar términos del glosario...",
