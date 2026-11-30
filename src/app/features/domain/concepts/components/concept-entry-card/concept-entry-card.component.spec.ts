@@ -32,7 +32,6 @@ const record: ConceptRecord = {
   tags: ['#one'],
   syncStatus: 'synced',
   contributor: 'admin@example.com',
-  feed: 5,
 };
 
 describe('ConceptEntryCardComponent', () => {

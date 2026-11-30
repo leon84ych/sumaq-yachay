@@ -23,7 +23,6 @@ const passage = (id: string, overrides: Partial<PassageRecord> = {}): PassageRec
   tags: ['#memory'],
   syncStatus: 'synced',
   contributor: 'admin@example.com',
-  feed: 5,
   ...overrides,
 });
 
@@ -113,6 +112,10 @@ describe('PassagesComponent', () => {
 
   it('creates a passage with bookRow, itemRow 0 and normalized tags, then resets the form', async () => {
     await create([]);
+    fixture.componentRef.setInput('isAddingEntry', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#passage-book')).toBeNull();
+    expect(fixture.nativeElement.querySelector('#passage-author')).toBeNull();
     const saved = passage('gas-1', { itemRow: 0, tags: ['#memory'] });
     dataService.saveLocally.mockResolvedValue(saved);
 
@@ -132,7 +135,6 @@ describe('PassagesComponent', () => {
         book: 'Book One',
         author: 'Author One',
         tags: ['#memory'],
-        feed: 5,
         syncStatus: 'pending',
       }), false,
     );
@@ -140,8 +142,8 @@ describe('PassagesComponent', () => {
     expect(component.newTitle()).toBe('');
   });
 
-  it('updates the original record keeping itemRow, feed and contributor when editing', async () => {
-    const original = passage('p1', { itemRow: 15, feed: 3 });
+  it('updates the original record keeping itemRow and contributor when editing', async () => {
+    const original = passage('p1', { itemRow: 15 });
     await create([original]);
     const updated = { ...original, title: 'Edited' };
     dataService.saveLocally.mockResolvedValue(updated);
@@ -155,7 +157,6 @@ describe('PassagesComponent', () => {
         id: 'p1',
         bookRow: 7,
         itemRow: 15,
-        feed: 3,
         contributor: 'admin@example.com',
         title: 'Edited',
       }), true,

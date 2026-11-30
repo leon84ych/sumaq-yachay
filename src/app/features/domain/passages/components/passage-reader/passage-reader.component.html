@@ -138,7 +138,7 @@
           <strong>{{ passage().author }}</strong>
           <span>{{ passage().book }}</span>
           @if (passage().page) {
-            <span>p. {{ passage().page }}</span>
+            <span>{{ 'DOMAINS.PAGE' | transloco }} {{ passage().page }}</span>
           }
           <span>
             {{

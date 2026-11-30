@@ -25,7 +25,6 @@ describe('PlaceGASMapper', () => {
       description: 'A city.',
       source: 'Atlas',
       tags: '#setting|#history',
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'synced',
     };
@@ -55,7 +54,6 @@ describe('PlaceGASMapper', () => {
       description: 'A city.',
       source: 'Atlas',
       tags: ['#setting', '#history'],
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     };
@@ -73,7 +71,6 @@ describe('PlaceGASMapper', () => {
       description: 'A city.',
       source: 'Atlas',
       tags: '#setting|#history',
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     });

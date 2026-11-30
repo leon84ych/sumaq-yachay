@@ -24,7 +24,6 @@ import { PassageEntryCardComponent } from '../components/passage-entry-card/pass
 import { PassageFormComponent } from '../components/passage-form/passage-form.component';
 import { PassageReaderComponent } from '../components/passage-reader/passage-reader.component';
 import {
-  PASSAGE_DEFAULT_FEED,
   PASSAGE_TEXT_MAX_LENGTH,
   PassageRecord,
 } from '../model/passages-model';
@@ -60,8 +59,6 @@ export class PassagesComponent implements OnInit {
   readonly selectedPassage = signal<PassageRecord | null>(null);
   readonly newTitle = signal('');
   readonly newPassageText = signal('');
-  readonly newBook = signal('');
-  readonly newAuthor = signal('');
   readonly newPage = signal('');
   readonly newTags = signal<string[]>([]);
   readonly editingId = signal<string | null>(null);
@@ -96,8 +93,6 @@ export class PassagesComponent implements OnInit {
     () =>
       !this.newTitle().trim() ||
       !this.newPassageText().trim() ||
-      !this.newBook().trim() ||
-      !this.newAuthor().trim() ||
       this.invalidTagsDetected().length > 0,
   );
 
@@ -149,8 +144,8 @@ export class PassagesComponent implements OnInit {
       this.bookName.set(book?.name ?? '');
       this.bookAuthor.set(book?.author ?? '');
       this.bookRow.set(book?.row ?? null);
-      this.newBook.set(this.bookName());
-      this.newAuthor.set(this.bookAuthor());
+
+
 
       await this.refreshAllowedTags();
       const bookId = this.bookId();
@@ -221,9 +216,9 @@ export class PassagesComponent implements OnInit {
     this.editingOriginal.set(row);
     this.newTitle.set(row.title);
     this.newPassageText.set(row.passageText);
-    this.newBook.set(row.book);
-    this.newAuthor.set(row.author);
-    this.newPage.set(row.page);
+
+
+    this.newPage.set(row.page ?? '');
     this.newTags.set(row.tags);
     void this.refreshAllowedTags();
   }
@@ -234,8 +229,8 @@ export class PassagesComponent implements OnInit {
     this.editingOriginal.set(null);
     this.newTitle.set('');
     this.newPassageText.set('');
-    this.newBook.set(this.bookName());
-    this.newAuthor.set(this.bookAuthor());
+
+
     this.newPage.set('');
     this.newTags.set([]);
     this.closeEntry.emit();
@@ -274,11 +269,10 @@ export class PassagesComponent implements OnInit {
       itemRow: original?.itemRow ?? 0,
       title: this.newTitle().trim(),
       passageText: this.newPassageText().trim().slice(0, this.passageTextMaxLength),
-      book: this.newBook().trim(),
-      author: this.newAuthor().trim(),
+      book: this.bookName().trim(),
+      author: this.bookAuthor().trim(),
       page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
-      feed: original?.feed ?? PASSAGE_DEFAULT_FEED,
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',
     };

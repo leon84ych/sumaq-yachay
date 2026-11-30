@@ -3,7 +3,6 @@ import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapp
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
 import {
-  CHARACTER_DEFAULT_FEED,
   CharacterRaw,
   CharacterRawValues,
   CharacterRecord,
@@ -18,6 +17,8 @@ export class CharacterGASMapper implements GASMapperInterface<
   toRecord(raw: CharacterRaw): CharacterRecord {
     return {
       id: String(raw.id),
+      book: raw.book ?? '',
+      author: raw.author ?? '',
       bookId: raw.bookId ?? '',
       bookRow: Number(raw.bookRow ?? 0),
       itemRow: Number(raw.itemRow ?? 0),
@@ -29,7 +30,6 @@ export class CharacterGASMapper implements GASMapperInterface<
       color: raw.color,
       source: raw.source,
       tags: mapTagsToArray(raw.tags),
-      feed: Number(raw.feed ?? CHARACTER_DEFAULT_FEED),
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
     };
@@ -38,6 +38,8 @@ export class CharacterGASMapper implements GASMapperInterface<
   toRaw(record: CharacterRecord): CharacterRaw {
     return {
       id: record.id,
+      book: record.book,
+      author: record.author,
       bookId: record.bookId,
       bookRow: record.bookRow,
       itemRow: record.itemRow,
@@ -49,7 +51,6 @@ export class CharacterGASMapper implements GASMapperInterface<
       color: record.color,
       source: record.source,
       tags: mapTagsToString(record.tags),
-      feed: record.feed,
       contributor: record.contributor,
       syncStatus: record.syncStatus,
     };
@@ -67,7 +68,6 @@ export class CharacterGASMapper implements GASMapperInterface<
       record.color ?? '',
       record.source ?? '',
       mapTagsToString(record.tags),
-      record.feed,
       record.contributor,
       record.syncStatus,
     ];

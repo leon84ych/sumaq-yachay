@@ -26,7 +26,6 @@ import { RelationEntryCardComponent } from '../components/relation-entry-card/re
 import { RelationEntryFormComponent } from '../components/relation-entry-form/relation-entry-form.component';
 import {
   RELATION_DEFAULT_COLOR,
-  RELATION_DEFAULT_FEED,
   RelationRecord,
   getRelationTypeSuggestions,
 } from '../model/relations-model';
@@ -91,8 +90,6 @@ export class RelationsComponent implements OnInit {
   );
   readonly isRelationTypeInvalid = computed(() => !this.newRelationType().trim());
   readonly isDescriptionInvalid = computed(() => !this.newDescription().trim());
-  readonly isBookInvalid = computed(() => !this.bookName().trim());
-  readonly isAuthorInvalid = computed(() => !this.bookAuthor().trim());
 
   readonly isFormInvalid = computed(() => {
     return (
@@ -102,8 +99,6 @@ export class RelationsComponent implements OnInit {
       this.isRelationTypeInvalid() ||
       this.isDescriptionInvalid() ||
       this.newDescription().length > 1000 ||
-      this.isBookInvalid() ||
-      this.isAuthorInvalid() ||
       this.invalidTagsDetected().length > 0
     );
   });
@@ -220,7 +215,7 @@ export class RelationsComponent implements OnInit {
     this.newDirected.set(record.directed);
     this.newDescription.set(record.description);
     this.newColor.set(record.color);
-    this.newPage.set(record.page);
+    this.newPage.set(record.page ?? '');
     this.newTags.set(record.tags);
     void this.refreshAllowedTags();
   }
@@ -277,7 +272,6 @@ export class RelationsComponent implements OnInit {
       author: this.bookAuthor().trim(),
       page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
-      feed: original?.feed ?? RELATION_DEFAULT_FEED,
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',
     };

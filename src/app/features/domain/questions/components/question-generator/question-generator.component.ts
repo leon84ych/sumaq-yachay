@@ -90,7 +90,6 @@ export class QuestionGeneratorComponent {
           page: this.page() || undefined,
           aiGenerated: true,
           tags: normalizeTagsFromArray(this.tags()),
-          feed: 5,
           contributor: 'browser-ai',
           syncStatus: 'pending',
       };

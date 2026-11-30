@@ -125,43 +125,7 @@
       />
     </div>
     <div class="form-group">
-      <label for="association-book">
-        {{ 'DOMAINS.ASSOCIATIONS.BOOK' | transloco }}
-        <span class="required" aria-hidden="true">*</span>
-      </label>
-      <input
-        id="association-book"
-        type="text"
-        [value]="form().bookName()"
-        readonly
-        [attr.aria-invalid]="form().submitted() && form().isBookInvalid() ? 'true' : null"
-      />
-      @if (form().submitted() && form().isBookInvalid()) {
-        <span class="field-error" role="alert">{{
-          'DOMAINS.ASSOCIATIONS.BOOK_REQUIRED' | transloco
-        }}</span>
-      }
-    </div>
-    <div class="form-group">
-      <label for="association-author">
-        {{ 'DOMAINS.ASSOCIATIONS.AUTHOR' | transloco }}
-        <span class="required" aria-hidden="true">*</span>
-      </label>
-      <input
-        id="association-author"
-        type="text"
-        [value]="form().bookAuthor()"
-        readonly
-        [attr.aria-invalid]="form().submitted() && form().isAuthorInvalid() ? 'true' : null"
-      />
-      @if (form().submitted() && form().isAuthorInvalid()) {
-        <span class="field-error" role="alert">{{
-          'DOMAINS.ASSOCIATIONS.AUTHOR_REQUIRED' | transloco
-        }}</span>
-      }
-    </div>
-    <div class="form-group">
-      <label for="association-page">{{ 'DOMAINS.ASSOCIATIONS.PAGE' | transloco }}</label>
+      <label for="association-page">{{ 'DOMAINS.PAGE' | transloco }}</label>
       <input
         id="association-page"
         type="text"

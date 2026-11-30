@@ -31,7 +31,6 @@ describe('AssociationGASMapper', () => {
       author: 'Author One',
       page: '18-20',
       tags: '#causality|#theory',
-      feed: 4,
       contributor: 'reader@example.com',
       syncStatus: 'synced',
     };
@@ -40,9 +39,12 @@ describe('AssociationGASMapper', () => {
       bookRow: 8,
       itemRow: 24,
       directed: true,
+      page: '18-20',
       tags: ['#causality', '#theory'],
       syncStatus: 'synced',
     });
+    expect(mapper.toRecord({ ...raw, page: 42 }).page).toBe('42');
+    expect(mapper.toRecord({ ...raw, page: undefined }).page).toBe('');
   });
 
   it('serializes every business and transport field to GAS', () => {
@@ -61,7 +63,6 @@ describe('AssociationGASMapper', () => {
       author: 'Author One',
       page: '18-20',
       tags: ['#causality', '#theory'],
-      feed: 4,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     };

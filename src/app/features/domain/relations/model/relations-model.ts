@@ -1,6 +1,7 @@
+import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
-export interface RelationRaw {
+export interface RelationRaw extends DomainContextRaw {
   id: string;
   bookId: string;
   bookRow: number;
@@ -11,11 +12,8 @@ export interface RelationRaw {
   directed: boolean | string;
   description: string;
   color: string;
-  book: string;
-  author: string;
-  page: string;
+  page?: string | number;
   tags: string;
-  feed: number;
   contributor: string;
   syncStatus: string;
 }
@@ -27,10 +25,6 @@ export interface RelationRecord extends Feed {
   directed: boolean;
   description: string;
   color: string;
-  book: string;
-  author: string;
-  page: string;
-  feed: number;
 }
 
 export type RelationRawValues = [
@@ -46,13 +40,11 @@ export type RelationRawValues = [
   string,
   string,
   string,
-  number,
   string,
   string,
 ];
 
 export const RELATION_DEFAULT_COLOR = '#D4A373';
-export const RELATION_DEFAULT_FEED = 5;
 
 export function getRelationTypeSuggestions(
   relations: readonly Pick<RelationRecord, 'relationType'>[],

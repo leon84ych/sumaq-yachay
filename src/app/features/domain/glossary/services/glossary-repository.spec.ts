@@ -52,7 +52,6 @@ const record: GlossaryRecord = {
   language: 'Ancient Greek',
   definition: 'A principle of reason.',
   tags: ['#reason'],
-  feed: 5,
   contributor: '',
   syncStatus: 'pending',
 };
@@ -66,6 +65,8 @@ describe('GlossaryRepository', () => {
     deleteDomainItem: vi.fn(),
   };
   const books = {
+    get: async (): Promise<{ name: string; author: string } | undefined> =>
+      ({ name: record.book ?? '', author: record.author ?? '' }),
     where: () => ({ equals: () => ({ first: async () => ({ id: 'book-1', row: 8 }) }) }),
   };
   let repository: GlossaryRepository;
@@ -137,14 +138,24 @@ describe('GlossaryRepository', () => {
   it('keeps sample data create, update, and delete operations local', async () => {
     localSampleDataEnabled = true;
 
-    const created = await repository.addDomainItem({ ...record, id: 'sample-term' });
+    vi.spyOn(books, 'get').mockResolvedValueOnce({ name: 'Catalog book', author: 'Catalog author' });
+    const created = await repository.addDomainItem({
+      ...record, id: 'sample-term', book: 'Old book', author: 'Old author',
+    });
     expect(created.syncStatus).toBe('pending');
+    expect(created).toMatchObject({ book: 'Catalog book', author: 'Catalog author' });
     expect(gasRepository.addDomainItem).not.toHaveBeenCalled();
 
+    vi.spyOn(books, 'get').mockResolvedValueOnce({ name: 'Updated book', author: '' });
     const updated = await repository.updateDomainItem({ ...created, definition: 'Edited locally.' });
     expect(updated.definition).toBe('Edited locally.');
     expect(updated.syncStatus).toBe('pending');
+    expect(updated).toMatchObject({ book: 'Updated book', author: '' });
     expect(gasRepository.updateDomainItem).not.toHaveBeenCalled();
+
+    vi.spyOn(books, 'get').mockResolvedValueOnce(undefined);
+    const withoutBook = await repository.updateDomainItem(updated);
+    expect(withoutBook).toMatchObject({ book: '', author: '' });
 
     await repository.deleteDomainItem(updated);
     expect(glossary.rows.has(storageKey('book-1', 'sample-term'))).toBe(false);

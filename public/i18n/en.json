@@ -259,6 +259,11 @@
     }
   },
   "DOMAINS": {
+    "FORM": {
+      "EXPAND": "Expand form to full screen",
+      "RESTORE": "Restore form size"
+    },
+    "PAGE": "Page",
     "SYNC": {
       "SYNC_OFFLINE": "Entry {{id}} in book {{bookId}} is saved locally and pending synchronization. Connect and sign in to retry.",
       "SYNC_ACCOUNT": "Entry {{id}} in book {{bookId}} is pending. Sign in as {{ownerEmail}} to synchronize.",
@@ -569,7 +574,6 @@
       "ETYMOLOGY": "Etymology",
       "SYNONYMS": "Synonyms",
       "CONTEXT_SENTENCE": "Context sentence",
-      "SOURCE": "Source",
       "PAGE": "Page",
       "TAGS": "Tags",
       "SEARCH": "Search glossary terms...",

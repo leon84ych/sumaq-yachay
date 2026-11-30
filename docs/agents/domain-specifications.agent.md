@@ -74,12 +74,24 @@ export interface Domain extends Record<string, unknown> {
   id: string;
   bookId: string;
   bookRow: number;
+  book?: string;
+  author?: string;
   tags: string[];
   contributor: string;
   syncStatus: SyncStatus;
   itemRow: number;
+  page?: string;
 }
 ```
+
+`page` is an optional book page or range shared by domain records. Keep page values as text,
+and use the shared `DOMAINS.PAGE` translation for page labels and displays.
+`book` and `author` come from the owning catalog record, not entry forms. Local saves and
+create/update requests populate them automatically; missing catalog values are empty. Fields are
+optional when reading legacy records. New domain sheets include both columns, and the GAS backend
+appends missing columns to existing sheets when writing without moving existing data.
+The obsolete numeric `feed` field is not part of domain records, write payloads, or new sheet
+headers. Existing sheets may retain that column; do not delete or shift existing sheet data.
 
 The row fields have different meanings and must not be conflated:
 
@@ -263,8 +275,7 @@ identity and location from `rows`. For the QUOTES example, the row object is sha
   "page": "15",
   "tags": "#leon",
   "syncStatus": "pending",
-  "contributor": "leon84ych@gmail.com",
-  "feed": 5
+  "contributor": "leon84ych@gmail.com"
 }
 ```
 

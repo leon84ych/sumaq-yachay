@@ -23,7 +23,7 @@ describe('Index pending deletion card', () => {
     });
     const fixture = TestBed.createComponent(IndexEntryCardComponent);
     fixture.componentRef.setInput('row', { id: 'item', bookId: 'book', bookRow: 7, itemRow: 8,
-      chapter: 'Chapter', theme: 'Theme', subtheme: '', tags: [], contributor: '', feed: 0, syncStatus: 'pending' });
+      chapter: 'Chapter', theme: 'Theme', subtheme: '', tags: [], contributor: '', syncStatus: 'pending' });
     fixture.componentRef.setInput('pendingDeletion', true);
     fixture.componentRef.setInput('canRetry', true);
     fixture.detectChanges();

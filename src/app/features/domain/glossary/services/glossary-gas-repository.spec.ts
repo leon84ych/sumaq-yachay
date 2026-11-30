@@ -1,3 +1,4 @@
+import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
@@ -16,10 +17,8 @@ const record: GlossaryRecord = {
   etymology: 'Greek',
   synonyms: 'reason',
   contextSentence: 'The logos guides the argument.',
-  source: 'Metaphysics',
   page: '42',
   tags: ['#reason', '#language'],
-  feed: 3,
   contributor: 'reader@example.com',
   syncStatus: 'pending',
 };
@@ -35,7 +34,7 @@ describe('GlossaryGASRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }] });
+    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: record.book ?? '', author: record.author ?? '' }) } } } }] });
     repository = TestBed.inject(GlossaryGASRepository);
   });
 
@@ -59,6 +58,8 @@ describe('GlossaryGASRepository', () => {
 
     expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'GLOSARY', {
       id: 'term-1',
+      book: '',
+      author: '',
       bookId: 'book-1',
       bookRow: 8,
       itemRow: 19,
@@ -69,10 +70,8 @@ describe('GlossaryGASRepository', () => {
       etymology: 'Greek',
       synonyms: 'reason',
       contextSentence: 'The logos guides the argument.',
-      source: 'Metaphysics',
       page: '42',
       tags: '#reason|#language',
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     });

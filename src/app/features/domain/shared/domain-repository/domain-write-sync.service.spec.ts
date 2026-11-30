@@ -25,7 +25,7 @@ describe('DomainWriteSyncService', () => {
   let timeoutMs: number;
   const record: IndexRecord = {
     id: 'temporary', bookId: 'book', bookRow: 7, itemRow: 0, chapter: 'Chapter', theme: 'Theme',
-    subtheme: '', tags: ['#tag'], contributor: 'reader', feed: 0, syncStatus: 'pending',
+    subtheme: '', tags: ['#tag'], contributor: 'reader', syncStatus: 'pending',
   };
 
   function configure(): void {

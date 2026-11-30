@@ -1,6 +1,7 @@
+import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
-export interface BookEventRaw {
+export interface BookEventRaw extends DomainContextRaw {
   id: string;
   bookId: string;
   bookRow: number;
@@ -15,11 +16,8 @@ export interface BookEventRaw {
   event: string;
   description: string;
   color: string;
-  book: string;
-  author: string;
-  page: string;
+  page?: string | number;
   tags: string;
-  feed: number;
   contributor: string;
   syncStatus: string;
 }
@@ -35,10 +33,6 @@ export interface EventRecord extends Feed {
   event: string;
   description: string;
   color: string;
-  book: string;
-  author: string;
-  page: string;
-  feed: number;
 }
 
 export type BookEventRawValues = [
@@ -55,10 +49,8 @@ export type BookEventRawValues = [
   string,
   string,
   string,
-  number,
   string,
   string,
 ];
 
 export const BOOK_EVENT_DEFAULT_COLOR = '#D4A373';
-export const BOOK_EVENT_DEFAULT_FEED = 5;

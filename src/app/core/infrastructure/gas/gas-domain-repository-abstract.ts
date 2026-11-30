@@ -1,9 +1,10 @@
 import { DomainRepositoryInterface } from "../domain-repository-intreface";
-import { Injectable } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 import { GASDomainAPI, PAGE_SIZE } from "./gas-domain-api.service";
 import { GASPaginatedResponseRaw } from "./gas-model.model";
 import { GASMapperInterface } from "./gas-mapper-interface";
 import { Domain } from "../../../features/domain/shared/model/domain-shared-model";
+import { LocalDBService } from "../../../shared/local-db/local-db.service";
 
 
 @Injectable({
@@ -18,6 +19,7 @@ export abstract class GASDomainRepositoryAbstract<
     abstract api: GASDomainAPI<TRaw, TRowValues>;
     abstract domain: string;
     abstract mapper: GASMapperInterface<TRecord, TRaw, TRowValues>;
+    private readonly books = inject(LocalDBService).indexedDB.books;
 
     /**
      * Retrieves the domain items in a paginated manner until the total number of items is reached.
@@ -47,7 +49,9 @@ export abstract class GASDomainRepositoryAbstract<
     }
 
     async addDomainItem(record: TRecord, signal?: AbortSignal): Promise<TRecord> {
-        const rowData = this.mapper.toRaw(record) as Record<string, unknown>;
+        const owner = await this.books.get(record.bookId);
+        const context = { book: owner?.name ?? '', author: owner?.author ?? '' };
+        const rowData = { ...this.mapper.toRaw(record), ...context } as Record<string, unknown>;
         const createdRowId = await this.api.addDomainItem(
             record.bookRow,
             record.bookId,
@@ -56,21 +60,23 @@ export abstract class GASDomainRepositoryAbstract<
             ...(signal ? [signal] : []),
         );
         const rawRecord = {
-            ...this.mapper.toRaw(record),
+            ...rowData,
             id: createdRowId,
             syncStatus: 'synced',
         } as TRaw;
 
-        return this.mapper.toRecord(rawRecord);
+        return { ...this.mapper.toRecord(rawRecord), ...context };
     }
 
     async updateDomainItem(record: TRecord, signal?: AbortSignal): Promise<TRecord> {
-        const rowData = this.mapper.toRaw(record) as unknown as Record<string, unknown>;
+        const owner = await this.books.get(record.bookId);
+        const context = { book: owner?.name ?? '', author: owner?.author ?? '' };
+        const rowData = { ...this.mapper.toRaw(record), ...context } as Record<string, unknown>;
         await this.api.updateDomainItem(record.bookRow, record.bookId, this.domain, record.id, rowData, ...(signal ? [signal] : []));
-        return this.mapper.toRecord({
-            ...this.mapper.toRaw(record),
+        return { ...this.mapper.toRecord({
+            ...rowData,
             syncStatus: 'synced',
-        });
+        } as TRaw), ...context };
     }
 
     deleteDomainItem(record: TRecord, signal?: AbortSignal): Promise<void> {

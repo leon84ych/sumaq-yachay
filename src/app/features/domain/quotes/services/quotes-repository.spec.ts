@@ -55,7 +55,6 @@ const record: QuoteRecord = {
   tags: ['#one'],
   syncStatus: 'pending',
   contributor: '',
-  feed: 5,
 };
 
 describe('QuoteRepository', () => {
@@ -67,6 +66,7 @@ describe('QuoteRepository', () => {
     deleteDomainItem: vi.fn(),
   };
   const books = {
+    get: async () => ({ name: record.book ?? '', author: record.author ?? '' }),
     where: () => ({ equals: () => ({ first: async () => ({ id: 'book-1', row: 7 }) }) }),
   };
   let repository: QuoteRepository;

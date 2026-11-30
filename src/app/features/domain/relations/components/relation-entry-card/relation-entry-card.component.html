@@ -2,8 +2,8 @@
   domain="RELATIONS"
   [title]="title()"
   [accentColor]="row().color || 'var(--border)'"
-  [bookName]="bookName() || row().book"
-  [bookAuthor]="bookAuthor() || row().author"
+  [bookName]="bookName() || row().book || ''"
+  [bookAuthor]="bookAuthor() || row().author || ''"
   [showContext]="true"
   [status]="row().syncStatus"
 >
@@ -19,7 +19,7 @@
     <p>{{ row().description }}</p>
     @if (row().page) {
       <p class="relation-entry-card__page">
-        <strong>{{ 'DOMAINS.RELATIONS.PAGE' | transloco }}:</strong> {{ row().page }}
+        <strong>{{ 'DOMAINS.PAGE' | transloco }}</strong> {{ row().page }}
       </p>
     }
     @if (row().tags.length > 0) {

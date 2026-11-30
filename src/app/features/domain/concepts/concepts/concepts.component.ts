@@ -24,7 +24,6 @@ import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { ConceptEntryCardComponent } from '../components/concept-entry-card/concept-entry-card.component';
 import { ConceptEntryFormComponent } from '../components/concept-entry-form/concept-entry-form.component';
 import {
-  CONCEPT_DEFAULT_FEED,
   CONCEPT_NODE_CATEGORIES,
   ConceptRecord,
   isConceptNodeCategory,
@@ -232,7 +231,6 @@ export class ConceptsComponent implements OnInit {
       category: selectedCategory === 'other' ? this.customCategory().trim() : selectedCategory,
       source: this.newSource().trim() || this.bookName().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
-      feed: original?.feed ?? CONCEPT_DEFAULT_FEED,
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',
     };

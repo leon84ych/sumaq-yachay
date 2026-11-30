@@ -1,9 +1,10 @@
+import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
 /**
  * Raw representation of a concept as returned by the GAS backend
  */
-export interface ConceptRaw {
+export interface ConceptRaw extends DomainContextRaw {
   id: string;
   bookId: string;
   bookRow: number;
@@ -15,7 +16,6 @@ export interface ConceptRaw {
   tags: string;
   syncStatus: string;
   contributor: string;
-  feed: number;
 }
 
 /**
@@ -26,7 +26,6 @@ export interface ConceptRecord extends Feed {
   definition: string;
   category: string;
   source: string;
-  feed: number;
 }
 
 export type ConceptRawValues = [
@@ -37,12 +36,9 @@ export type ConceptRawValues = [
   string, //category
   string, //source
   string, //tags
-  number, //feed
   string, //contributor
   string, //syncStatus
 ];
-
-export const CONCEPT_DEFAULT_FEED = 5;
 
 export const CONCEPT_NODE_CATEGORIES = [
   'theory-model',

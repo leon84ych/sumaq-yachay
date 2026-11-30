@@ -27,7 +27,6 @@ import { BookEventEntryCardComponent } from '../components/book-event-entry-card
 import { BookEventEntryFormComponent } from '../components/book-event-entry-form/book-event-entry-form.component';
 import {
   BOOK_EVENT_DEFAULT_COLOR,
-  BOOK_EVENT_DEFAULT_FEED,
   EventRecord,
 } from '../model/event-model';
 import { BookEventDataService } from '../services/book-events.service';
@@ -274,7 +273,7 @@ export class BookEventsComponent implements OnInit {
     this.newEvent.set(record.event);
     this.newDescription.set(record.description);
     this.newColor.set(record.color);
-    this.newPage.set(record.page);
+    this.newPage.set(record.page ?? '');
     this.newTags.set(record.tags);
   }
 
@@ -337,7 +336,6 @@ export class BookEventsComponent implements OnInit {
       author: this.bookAuthor().trim(),
       page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
-      feed: original?.feed ?? BOOK_EVENT_DEFAULT_FEED,
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',
     };

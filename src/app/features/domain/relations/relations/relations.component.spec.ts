@@ -19,7 +19,6 @@ const character = (id: string, name: string): CharacterRecord => ({
   name,
   role: 'supporting',
   tags: [],
-  feed: 5,
   contributor: '',
   syncStatus: 'synced',
 });
@@ -39,7 +38,6 @@ const relation = (id: string, overrides: Partial<RelationRecord> = {}): Relation
   author: 'Author One',
   page: '22',
   tags: ['#family'],
-  feed: 5,
   contributor: 'reader@example.com',
   syncStatus: 'synced',
   ...overrides,

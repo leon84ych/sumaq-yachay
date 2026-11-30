@@ -20,7 +20,6 @@ const localRecord: IndexRecord = {
   subtheme: '',
   tags: ['#local'],
   contributor: 'reader',
-  feed: 0,
   syncStatus: 'synced',
 };
 

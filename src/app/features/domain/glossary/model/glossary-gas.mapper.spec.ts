@@ -23,7 +23,6 @@ describe('GlossaryGASMapper', () => {
       partOfSpeech: 'Noun',
       page: 42,
       tags: '#reason|#language',
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'synced',
     };
@@ -40,6 +39,28 @@ describe('GlossaryGASMapper', () => {
     });
   });
 
+  it('ignores legacy source columns without sending them back', () => {
+    const raw = {
+      id: 'term-1',
+      bookId: 'book-1',
+      bookRow: 8,
+      itemRow: 19,
+      term: 'Logos',
+      language: 'Ancient Greek',
+      definition: 'A principle of reason.',
+      source: 'Legacy source',
+      page: '42',
+      tags: '',
+      contributor: '',
+      syncStatus: 'synced',
+    };
+
+    const record = mapper.toRecord(raw);
+    expect(record).not.toHaveProperty('source');
+    expect(mapper.toRaw(record)).not.toHaveProperty('source');
+    expect(record.page).toBe('42');
+  });
+
   it('serializes every business and transport field to the GAS raw shape', () => {
     const record: GlossaryRecord = {
       id: 'term-1',
@@ -53,10 +74,8 @@ describe('GlossaryGASMapper', () => {
       etymology: 'Greek',
       synonyms: 'reason',
       contextSentence: 'The logos guides the argument.',
-      source: 'Metaphysics',
       page: '42',
       tags: ['#reason', '#language'],
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     };
@@ -73,10 +92,8 @@ describe('GlossaryGASMapper', () => {
       etymology: 'Greek',
       synonyms: 'reason',
       contextSentence: 'The logos guides the argument.',
-      source: 'Metaphysics',
       page: '42',
       tags: '#reason|#language',
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     });
@@ -92,14 +109,13 @@ describe('GlossaryGASMapper', () => {
       language: 'Ancient Greek',
       definition: 'A principle of reason.',
       tags: [],
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     };
 
     expect(mapper.toRowValues(record)).toEqual([
       'term-1', 19, 'Logos', 'Ancient Greek', 'A principle of reason.',
-      '', '', '', '', '', '', '', 3, 'reader@example.com', 'pending',
+      '', '', '', '', '', '', 'reader@example.com', 'pending',
     ]);
   });
 });

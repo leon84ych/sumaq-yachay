@@ -29,7 +29,6 @@ describe('QuestionGASMapper', () => {
       difficulty: 'easy',
       aiGenerated: 'true',
       tags: '#physics|#energy',
-      feed: 5,
       contributor: 'reader@example.com',
       syncStatus: 'synced',
     };
@@ -63,7 +62,6 @@ describe('QuestionGASMapper', () => {
       difficulty: 'easy',
       aiGenerated: true,
       tags: ['#physics', '#energy'],
-      feed: 5,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     };

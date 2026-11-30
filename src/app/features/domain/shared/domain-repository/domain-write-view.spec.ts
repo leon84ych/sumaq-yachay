@@ -20,7 +20,6 @@ describe('DomainWriteView', () => {
       category: '',
       source: '',
       tags: [],
-      feed: 5,
       contributor: '',
       syncStatus: 'pending',
     };
@@ -58,7 +57,6 @@ describe('DomainWriteView', () => {
       category: '',
       source: '',
       tags: [],
-      feed: 5,
       contributor: '',
       syncStatus: 'pending',
     };
@@ -117,7 +115,6 @@ describe('DomainWriteView', () => {
       category: '',
       source: '',
       tags: [],
-      feed: 5,
       contributor: '',
       syncStatus: 'synced',
     };

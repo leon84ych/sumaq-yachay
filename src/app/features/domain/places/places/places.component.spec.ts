@@ -21,7 +21,6 @@ const place = (id: string, overrides: Partial<PlaceRecord> = {}): PlaceRecord =>
   coordinates: '53.3498, -6.2603',
   color: '#26734d',
   tags: ['#setting'],
-  feed: 5,
   contributor: 'reader@example.com',
   syncStatus: 'synced',
   ...overrides,

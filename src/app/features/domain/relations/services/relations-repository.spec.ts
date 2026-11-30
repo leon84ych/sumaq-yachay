@@ -57,7 +57,6 @@ const record: RelationRecord = {
   author: 'Author One',
   page: '',
   tags: ['#family'],
-  feed: 5,
   contributor: '',
   syncStatus: 'pending',
 };
@@ -71,6 +70,7 @@ describe('RelationRepository', () => {
     deleteDomainItem: vi.fn(),
   };
   const books = {
+    get: async () => ({ name: record.book ?? '', author: record.author ?? '' }),
     where: () => ({ equals: () => ({ first: async () => ({ id: 'book-1', row: 8 }) }) }),
   };
   let repository: RelationRepository;

@@ -89,7 +89,6 @@ function createQuestion(type: QuestionPracticeItem['type']): QuestionPracticeIte
     answer: 'Reference answer',
     type,
     sourceDomain: 'CONCEPTS',
-    feed: 5,
     contributor: 'author',
     syncStatus: 'synced',
     tags: [],

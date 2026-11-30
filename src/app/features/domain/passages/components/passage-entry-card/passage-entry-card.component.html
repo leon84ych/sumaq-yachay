@@ -27,7 +27,7 @@
   <p class="passage-preview">{{ row().passageText }}</p>
 
   @if (showContext() && row().page) {
-    <p class="passage-meta">p. {{ row().page }}</p>
+    <p class="passage-meta">{{ 'DOMAINS.PAGE' | transloco }} {{ row().page }}</p>
   }
 
   @if (row().tags.length > 0 || showReadAction()) {
@@ -59,7 +59,7 @@
       bookAuthor: contextualBookAuthor(),
       title: row().title,
       body: row().passageText,
-      note: row().page,
+      note: row().page ? ('DOMAINS.PAGE' | transloco) + ' ' + row().page : '',
       tags: splitTags(row().tags),
       accentColor: row()['color'],
     }"

@@ -13,16 +13,18 @@ export class IndexGASMapper implements GASMapperInterface<IndexRecord, IndexRaw,
 
 
     toRecord(raw: IndexRaw): IndexRecord {
+        const { feed: _legacyFeed, ...fields } = raw as IndexRaw & { feed?: unknown };
         return {
-            ...raw,
+            ...fields,
             tags: mapTagsToArray(raw.tags),
             syncStatus: parseSyncStatus(raw.syncStatus),
         };
     }
 
     toRaw(record: IndexRecord): IndexRaw {
+        const { feed: _legacyFeed, ...fields } = record;
         return {
-            ...record,
+            ...fields,
             tags: mapTagsToString(record.tags),
             syncStatus: record.syncStatus,
         };
@@ -37,7 +39,6 @@ export class IndexGASMapper implements GASMapperInterface<IndexRecord, IndexRaw,
             item.theme,
             item.subtheme,
             mapTagsToString(item.tags),
-            item.feed,
             item.contributor,
             item.syncStatus,
         ];

@@ -26,7 +26,6 @@ import { PlaceEntryFormComponent } from '../components/place-entry-form/place-en
 import { PlacesMapComponent } from '../components/places-map/places-map.component';
 import {
   PLACE_DEFAULT_COLOR,
-  PLACE_DEFAULT_FEED,
   PLACE_NATURES,
   PLACE_TYPES,
   PlaceNature,
@@ -237,7 +236,6 @@ export class PlacesComponent implements OnInit {
       description: this.newDescription().trim() || undefined,
       source: this.newSource().trim() || undefined,
       tags: normalizeTagsFromArray(this.newTags()),
-      feed: original?.feed ?? PLACE_DEFAULT_FEED,
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',
     };

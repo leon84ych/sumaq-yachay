@@ -56,13 +56,6 @@
   font-style: italic;
 }
 
-.glossary-entry-card__source-info {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
 .glossary-entry-card__page {
   flex: 0 0 auto;
   border-radius: var(--radius-sm);

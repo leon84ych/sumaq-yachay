@@ -49,10 +49,12 @@ export class MapPickerComponent implements AfterViewInit, OnDestroy {
   // Evento que emite las coordenadas seleccionadas al hacer clic
   readonly coordinatesChange = output<string>();
 
-  private mapElement = viewChild.required<ElementRef>('mapContainer');
+  private mapElement = viewChild.required<ElementRef<HTMLElement>>('mapContainer');
   private map?: L.Map;
   private currentMarker?: L.Marker;
   private groupMarkers: L.LayerGroup = L.layerGroup();
+  private resizeObserver?: ResizeObserver;
+  private invalidateTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
     // Reacciona si cambian las coordenadas iniciales externamente
@@ -98,8 +100,13 @@ export class MapPickerComponent implements AfterViewInit, OnDestroy {
       this.renderAllMarkers(this.markers());
     }
 
+    if (typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(() => this.map?.invalidateSize({ pan: false }));
+      this.resizeObserver.observe(this.mapElement().nativeElement);
+    }
+
     // Solución al problema común de renderizado gris en contenedores ocultos/modales
-    setTimeout(() => {
+    this.invalidateTimer = setTimeout(() => {
       this.map?.invalidateSize();
     }, 150);
   }
@@ -110,7 +117,10 @@ export class MapPickerComponent implements AfterViewInit, OnDestroy {
     if (this.currentMarker) {
       this.currentMarker.setLatLng([lat, lng]);
     } else {
-      this.currentMarker = L.marker([lat, lng], { draggable: this.interactive() }).addTo(this.map);
+      this.currentMarker = L.marker([lat, lng], {
+        draggable: this.interactive(),
+        icon: this.createPinIcon(),
+      }).addTo(this.map);
       
       if (this.interactive()) {
         this.currentMarker.on('dragend', (event) => {
@@ -140,16 +150,13 @@ export class MapPickerComponent implements AfterViewInit, OnDestroy {
     }
 
     for (const item of validItems) {
-      const marker = L.circleMarker([item.lat, item.lng], {
-        radius: 9,
-        color: 'var(--surface)',
-        weight: 2,
-        fillColor: item.color || 'var(--primary)',
-        fillOpacity: 1,
+      const marker = L.marker([item.lat, item.lng], {
+        icon: this.createPinIcon(item.color),
+        title: item.title,
       });
       const label = document.createElement('span');
       label.textContent = item.title;
-      marker.bindTooltip(label, { permanent: true, direction: 'top', offset: [0, -8] });
+      marker.bindTooltip(label, { permanent: true, direction: 'top' });
       this.groupMarkers.addLayer(marker);
     }
 
@@ -164,7 +171,28 @@ export class MapPickerComponent implements AfterViewInit, OnDestroy {
     );
   }
 
+  private createPinIcon(color?: string): L.DivIcon {
+    const pin = document.createElement('span');
+    pin.style.color = color || 'var(--primary)';
+    pin.innerHTML = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="40"
+        viewBox="0 0 30 40" aria-hidden="true">
+        <path d="M15 1C7.3 1 1 7.3 1 15c0 10 14 24 14 24s14-14 14-24C29 7.3 22.7 1 15 1z"
+          fill="currentColor" stroke="white" stroke-width="2"/>
+        <circle cx="15" cy="15" r="5" fill="white"/>
+      </svg>`;
+    return L.divIcon({
+      className: 'map-pin',
+      html: pin,
+      iconSize: [30, 40],
+      iconAnchor: [15, 40],
+      tooltipAnchor: [0, -40],
+    });
+  }
+
   ngOnDestroy(): void {
+    this.resizeObserver?.disconnect();
+    clearTimeout(this.invalidateTimer);
     this.map?.remove();
   }
 }

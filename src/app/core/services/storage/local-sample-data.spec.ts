@@ -196,6 +196,7 @@ describe('LocalSampleData fixtures', () => {
       normalizeSampleDomainRow({
         tags: ['#first', '#second'],
         synonyms: ['first term', 'alternate term'],
+        feed: 5,
       }),
     ).toEqual({
       tags: ['#first', '#second'],

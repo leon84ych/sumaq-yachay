@@ -24,7 +24,6 @@ import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { CharacterEntryCardComponent } from '../components/character-entry-card/character-entry-card.component';
 import { CharacterEntryFormComponent } from '../components/character-entry-form/character-entry-form.component';
 import {
-  CHARACTER_DEFAULT_FEED,
   CHARACTER_NATURES,
   CHARACTER_ROLES,
   CharacterNature,
@@ -233,7 +232,6 @@ export class CharactersComponent implements OnInit {
       color: this.newColor(),
       source: this.source() || undefined,
       tags: normalizeTagsFromArray(this.newTags()),
-      feed: original?.feed ?? CHARACTER_DEFAULT_FEED,
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',
     };

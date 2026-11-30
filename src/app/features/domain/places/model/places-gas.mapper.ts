@@ -4,7 +4,6 @@ import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-m
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
 import {
   PLACE_DEFAULT_COLOR,
-  PLACE_DEFAULT_FEED,
   PlaceRaw,
   PlaceRawValues,
   PlaceRecord,
@@ -15,6 +14,8 @@ export class PlaceGASMapper implements GASMapperInterface<PlaceRecord, PlaceRaw,
   toRecord(raw: PlaceRaw): PlaceRecord {
     return {
       id: String(raw.id),
+      book: raw.book ?? '',
+      author: raw.author ?? '',
       bookId: raw.bookId ?? '',
       bookRow: Number(raw.bookRow ?? 0),
       itemRow: Number(raw.itemRow ?? 0),
@@ -26,7 +27,6 @@ export class PlaceGASMapper implements GASMapperInterface<PlaceRecord, PlaceRaw,
       description: raw.description,
       source: raw.source,
       tags: mapTagsToArray(raw.tags),
-      feed: Number(raw.feed ?? PLACE_DEFAULT_FEED),
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
     };
@@ -35,6 +35,8 @@ export class PlaceGASMapper implements GASMapperInterface<PlaceRecord, PlaceRaw,
   toRaw(record: PlaceRecord): PlaceRaw {
     return {
       id: record.id,
+      book: record.book,
+      author: record.author,
       bookId: record.bookId,
       bookRow: record.bookRow,
       itemRow: record.itemRow,
@@ -46,7 +48,6 @@ export class PlaceGASMapper implements GASMapperInterface<PlaceRecord, PlaceRaw,
       description: record.description,
       source: record.source,
       tags: mapTagsToString(record.tags),
-      feed: record.feed,
       contributor: record.contributor,
       syncStatus: record.syncStatus,
     };
@@ -64,7 +65,6 @@ export class PlaceGASMapper implements GASMapperInterface<PlaceRecord, PlaceRaw,
       record.description ?? '',
       record.source ?? '',
       mapTagsToString(record.tags),
-      record.feed,
       record.contributor,
       record.syncStatus,
     ];

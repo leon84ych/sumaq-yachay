@@ -4,7 +4,6 @@ import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-m
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
 import {
   BOOK_EVENT_DEFAULT_COLOR,
-  BOOK_EVENT_DEFAULT_FEED,
   BookEventRaw,
   BookEventRawValues,
   EventRecord,
@@ -40,9 +39,8 @@ export class BookEventGASMapper implements GASMapperInterface<
       color: raw.color ?? BOOK_EVENT_DEFAULT_COLOR,
       book: raw.book ?? '',
       author: raw.author ?? '',
-      page: raw.page ?? '',
+      page: String(raw.page ?? ''),
       tags: mapTagsToArray(raw.tags),
-      feed: Number(raw.feed ?? BOOK_EVENT_DEFAULT_FEED),
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
     };
@@ -68,7 +66,6 @@ export class BookEventGASMapper implements GASMapperInterface<
       author: record.author,
       page: record.page,
       tags: mapTagsToString(record.tags),
-      feed: record.feed,
       contributor: record.contributor,
       syncStatus: record.syncStatus,
     };
@@ -88,8 +85,7 @@ export class BookEventGASMapper implements GASMapperInterface<
       record.event,
       record.description,
       record.color,
-      record.book,
-      record.feed,
+      record.book ?? '',
       record.contributor,
       record.syncStatus,
     ];

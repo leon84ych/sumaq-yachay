@@ -17,7 +17,6 @@ const raw: QuoteRaw = {
   tags: '#one|#two',
   syncStatus: 'synced',
   contributor: 'admin@example.com',
-  feed: 3,
 };
 
 describe('QuoteGASMapper', () => {
@@ -37,7 +36,6 @@ describe('QuoteGASMapper', () => {
       tags: ['#one', '#two'],
       syncStatus: 'synced',
       contributor: 'admin@example.com',
-      feed: 3,
     });
   });
 
@@ -82,7 +80,6 @@ describe('QuoteGASMapper', () => {
       'An author',
       '42',
       '#one|#two',
-      3,
       'admin@example.com',
       'synced',
     ]);

@@ -21,7 +21,6 @@ const concept = (id: string, term: string): ConceptRecord => ({
   category: 'other',
   source: '',
   tags: [],
-  feed: 5,
   contributor: '',
   syncStatus: 'synced',
 });
@@ -44,7 +43,6 @@ const association = (
   author: 'Author One',
   page: '18',
   tags: ['#causality'],
-  feed: 5,
   contributor: 'reader@example.com',
   syncStatus: 'synced',
   ...overrides,

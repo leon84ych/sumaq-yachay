@@ -117,7 +117,6 @@ export class LocalDBService {
             bookId: book.id,
             bookRow: book.row,
             itemRow: index + 2,
-            feed: row['feed'] ?? 5,
             ...(domain === 'QUESTIONS' ? { options: row['options'] ?? [], aiGenerated: row['aiGenerated'] ?? false } : {}),
           }));
           const existing = await table.bulkGet(records.map((record) => [book.id, record.id]));

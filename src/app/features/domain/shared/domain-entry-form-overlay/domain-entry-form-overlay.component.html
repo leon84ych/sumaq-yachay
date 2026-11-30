@@ -1,20 +1,42 @@
 <dialog
   #dialog
   class="domain-entry-form-overlay"
+  [class.domain-entry-form-overlay--expanded]="isExpanded()"
   [attr.aria-label]="ariaLabel()"
   tabindex="-1"
   (cancel)="requestClose($event)"
   (click)="closeOnBackdrop($event)"
 >
-  <button
-    type="button"
-    class="overlay-close"
-    [attr.aria-label]="'COMMON.CLOSE' | transloco"
-    (click)="requestClose()"
-  >
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="m6 6 12 12M18 6 6 18" />
-    </svg>
-  </button>
+  <div class="overlay-actions">
+    <button
+      type="button"
+      class="overlay-button overlay-expand"
+      [attr.aria-label]="(isExpanded() ? 'DOMAINS.FORM.RESTORE' : 'DOMAINS.FORM.EXPAND') | transloco"
+      [attr.title]="(isExpanded() ? 'DOMAINS.FORM.RESTORE' : 'DOMAINS.FORM.EXPAND') | transloco"
+      [attr.aria-pressed]="isExpanded()"
+      (click)="toggleExpanded()"
+    >
+      @if (isExpanded()) {
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3m8 0v-3a2 2 0 0 1 2-2h3" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3" />
+        </svg>
+      }
+    </button>
+    <button
+      type="button"
+      class="overlay-button overlay-close"
+      [attr.aria-label]="'COMMON.CLOSE' | transloco"
+      [attr.title]="'COMMON.CLOSE' | transloco"
+      (click)="requestClose()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </div>
   <ng-content />
 </dialog>

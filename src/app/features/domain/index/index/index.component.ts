@@ -118,7 +118,6 @@ export class IndexComponent implements OnInit {
         if (this.bookId() === bookId) this.rows.set(records);
       }));
     }
-
   }
 
   /**
@@ -224,7 +223,7 @@ export class IndexComponent implements OnInit {
       const indexEntry: IndexRecord = {
         id: resolvedId ?? createDomainId(this.bookId(), 'INDEX'),
         bookRow: book.row,
-        feed: original?.feed ?? 0,
+
         bookId: this.bookId(),
         contributor: original?.contributor ?? '',
         itemRow: original?.itemRow ?? 0,

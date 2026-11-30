@@ -37,13 +37,17 @@
       <span id="book-event-secondary-label">{{
         'DOMAINS.BOOK_EVENTS.SECONDARY_CHARACTERS' | transloco
       }}</span>
-      <div role="group" aria-labelledby="book-event-secondary-label">
+      <div class="secondary-character-list" role="group" aria-labelledby="book-event-secondary-label">
         @for (character of form().characters(); track character.id) {
-          <label>
+          <label
+            class="secondary-character-option"
+            [class.is-selected]="form().newSecondaryCharacterIds().includes(character.id)"
+          >
             <input
+              #characterCheckbox
               type="checkbox"
               [checked]="form().newSecondaryCharacterIds().includes(character.id)"
-              (change)="form().toggleSecondaryCharacter(character.id, $any($event.target).checked)"
+              (change)="form().toggleSecondaryCharacter(character.id, characterCheckbox.checked)"
             />
             <span>{{ character.name }}</span>
           </label>
@@ -169,18 +173,10 @@
       />
     </div>
 
-    <div class="form-group">
-      <label for="book-event-book">{{ 'DOMAINS.BOOK_EVENTS.BOOK' | transloco }}</label>
-      <input id="book-event-book" type="text" [value]="form().bookName()" readonly />
-    </div>
+
 
     <div class="form-group">
-      <label for="book-event-author">{{ 'DOMAINS.BOOK_EVENTS.AUTHOR' | transloco }}</label>
-      <input id="book-event-author" type="text" [value]="form().bookAuthor()" readonly />
-    </div>
-
-    <div class="form-group">
-      <label for="book-event-page">{{ 'DOMAINS.BOOK_EVENTS.PAGE' | transloco }}</label>
+      <label for="book-event-page">{{ 'DOMAINS.PAGE' | transloco }}</label>
       <input
         id="book-event-page"
         type="text"

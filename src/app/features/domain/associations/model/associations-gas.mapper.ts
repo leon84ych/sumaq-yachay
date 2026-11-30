@@ -24,9 +24,8 @@ export class AssociationGASMapper implements GASMapperInterface<
       color: raw.color ?? '#735D78',
       book: raw.book ?? '',
       author: raw.author ?? '',
-      page: raw.page ?? '',
+      page: String(raw.page ?? ''),
       tags: mapTagsToArray(raw.tags),
-      feed: Number(raw.feed ?? 5),
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
     };
@@ -48,7 +47,6 @@ export class AssociationGASMapper implements GASMapperInterface<
       author: record.author,
       page: record.page,
       tags: mapTagsToString(record.tags),
-      feed: record.feed,
       contributor: record.contributor,
       syncStatus: record.syncStatus,
     };
@@ -64,11 +62,10 @@ export class AssociationGASMapper implements GASMapperInterface<
       record.directed,
       record.description,
       record.color,
-      record.book,
-      record.author,
-      record.page,
+      record.book ?? '',
+      record.author ?? '',
+      record.page ?? '',
       mapTagsToString(record.tags),
-      record.feed,
       record.contributor,
       record.syncStatus,
     ];

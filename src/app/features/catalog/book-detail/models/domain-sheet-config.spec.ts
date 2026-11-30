@@ -31,9 +31,16 @@ describe('domain sheet configuration', () => {
       'subtheme',
       'tags',
       'syncStatus',
+      'book',
+      'author',
     ]);
     expect(DOMAIN_DEFINITIONS.QUOTES.headers).toContain('tags');
     expect(DOMAIN_DEFINITIONS.CONCEPTS.headers).toContain('source');
+    for (const definition of Object.values(DOMAIN_DEFINITIONS)) {
+      expect(definition.headers).not.toContain('feed');
+      expect(definition.headers).toContain('book');
+      expect(definition.headers).toContain('author');
+    }
     expect(DOMAIN_DEFINITIONS.BOOK_EVENTS.headers).toEqual([
       'id',
       'mainCharacterId',
@@ -50,7 +57,6 @@ describe('domain sheet configuration', () => {
       'author',
       'page',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
     ]);
@@ -66,7 +72,6 @@ describe('domain sheet configuration', () => {
       'author',
       'page',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
     ]);
@@ -82,7 +87,6 @@ describe('domain sheet configuration', () => {
       'author',
       'page',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
     ]);
@@ -97,7 +101,6 @@ describe('domain sheet configuration', () => {
       'author',
       'page',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
     ]);
@@ -111,9 +114,10 @@ describe('domain sheet configuration', () => {
       'color',
       'source',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
+      'book',
+      'author',
     ]);
     expect(DOMAIN_DEFINITIONS.GLOSARY.headers).toEqual([
       'id',
@@ -124,12 +128,12 @@ describe('domain sheet configuration', () => {
       'etymology',
       'synonyms',
       'contextSentence',
-      'source',
       'page',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
+      'book',
+      'author',
     ]);
     expect(DOMAIN_DEFINITIONS.QUESTIONS.headers).toEqual([
       'id',
@@ -146,9 +150,10 @@ describe('domain sheet configuration', () => {
       'difficulty',
       'aiGenerated',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
+      'book',
+      'author',
     ]);
   });
 

@@ -22,7 +22,6 @@ const entry = (id: string, overrides: Partial<GlossaryRecord> = {}): GlossaryRec
   definition: `Definition ${id}`,
   partOfSpeech: 'Noun',
   tags: ['#memory'],
-  feed: 5,
   contributor: 'reader@example.com',
   syncStatus: 'synced',
   ...overrides,
@@ -138,20 +137,21 @@ describe('GlossaryComponent', () => {
         term: 'Logos',
         language: 'Ancient Greek',
         definition: 'A principle of reason.',
-        source: 'Book One',
         tags: ['#memory'],
         syncStatus: 'pending',
       }),
     );
+    expect(dataService.addDomainItem.mock.calls[0][0]).not.toHaveProperty('source');
     expect(component.rows()).toEqual([saved]);
     expect(component.newTerm()).toBe('');
     expect(component.newLanguage()).toBe('');
   });
 
   it('displays the entry language on the glossary card', async () => {
-    await create([entry('g1', { language: 'Ancient Greek' })]);
+    await create([entry('g1', { language: 'Ancient Greek', page: '18-20' })]);
 
     expect(fixture.nativeElement.textContent).toContain('Ancient Greek');
+    expect(fixture.nativeElement.textContent).toContain('18-20');
   });
 
   it('offers shared languages and accepts a new glossary language', async () => {

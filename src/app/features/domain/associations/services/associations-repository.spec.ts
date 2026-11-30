@@ -57,7 +57,6 @@ const record: AssociationRecord = {
   author: 'Author One',
   page: '',
   tags: ['#causality'],
-  feed: 5,
   contributor: '',
   syncStatus: 'pending',
 };
@@ -71,6 +70,7 @@ describe('AssociationRepository', () => {
     deleteDomainItem: vi.fn(),
   };
   const books = {
+    get: async () => ({ name: record.book ?? '', author: record.author ?? '' }),
     where: () => ({ equals: () => ({ first: async () => ({ id: 'book-1', row: 8 }) }) }),
   };
   let repository: AssociationRepository;

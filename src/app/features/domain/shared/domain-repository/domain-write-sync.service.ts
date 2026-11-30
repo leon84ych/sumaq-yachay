@@ -68,6 +68,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
 
   async save(record: T, isEdit: boolean): Promise<T> {
     const sampleMode = this.config.isLocalSampleDataEnabled();
+    const book = await this.database.books.get(record.bookId);
     const indexes = this.table;
     const queue = this.database.pendingDomainWrites;
     const metadata = this.database.metadata;
@@ -76,7 +77,8 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
       const id = alias?.targetId ?? record.id;
       const stored = isEdit ? await indexes.get([record.bookId, id]) : undefined;
       const pending: T = this.preserveFeedState({
-        ...record, id, itemRow: record.itemRow || stored?.itemRow || 0, syncStatus: 'pending',
+        ...record, book: book?.name ?? '', author: book?.author ?? '',
+        id, itemRow: record.itemRow || stored?.itemRow || 0, syncStatus: 'pending',
       }, stored);
       const key: [string, string, string] = [this.domain, pending.bookId, pending.id];
       const existing = await queue.get(key);

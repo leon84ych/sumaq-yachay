@@ -17,7 +17,6 @@ const raw: PassageRaw = {
   tags: '#one|#two',
   syncStatus: 'synced',
   contributor: 'admin@example.com',
-  feed: 3,
 };
 
 describe('PassageGASMapper', () => {
@@ -35,7 +34,6 @@ describe('PassageGASMapper', () => {
       tags: ['#one', '#two'],
       syncStatus: 'synced',
       contributor: 'admin@example.com',
-      feed: 3,
     });
   });
 
@@ -45,7 +43,6 @@ describe('PassageGASMapper', () => {
       syncStatus: 'unknown',
       tags: '',
       page: 0,
-      feed: undefined as unknown as number,
       title: undefined as unknown as string,
     });
 
@@ -53,7 +50,6 @@ describe('PassageGASMapper', () => {
     expect(record.tags).toEqual([]);
     expect(record.page).toBe('');
     expect(record.title).toBe('');
-    expect(record.feed).toBe(5);
   });
 
   it('serializes tags and preserves identity and row metadata in toRaw', () => {
@@ -68,6 +64,13 @@ describe('PassageGASMapper', () => {
     expect(mapper.toRecord(mapper.toRaw(record))).toEqual(record);
   });
 
+  it('serializes an omitted page as an empty sheet cell', () => {
+    const record = { ...mapper.toRecord(raw), page: undefined };
+
+    expect(mapper.toRaw(record).page).toBeUndefined();
+    expect(mapper.toRowValues(record)[6]).toBe('');
+  });
+
   it('builds row values in the declared column order', () => {
     expect(mapper.toRowValues(mapper.toRecord(raw))).toEqual([
       'passage-1',
@@ -78,7 +81,6 @@ describe('PassageGASMapper', () => {
       'An author',
       '42',
       '#one|#two',
-      3,
       'admin@example.com',
       'synced',
     ]);

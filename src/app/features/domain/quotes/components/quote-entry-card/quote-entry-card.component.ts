@@ -34,8 +34,8 @@ export class QuoteEntryCardComponent {
   readonly deleteRequested = output<string>();
   readonly editRequested = output<QuoteRecord>();
   readonly isFlipped = signal(false);
-  readonly contextualBookName = computed(() => this.bookName() || this.row().book);
-  readonly contextualBookAuthor = computed(() => this.bookAuthor() || this.row().author);
+  readonly contextualBookName = computed(() => this.bookName() || this.row().book || '');
+  readonly contextualBookAuthor = computed(() => this.bookAuthor() || this.row().author || '');
   readonly role = this.permissionService.role;
   readonly permissions = this.permissionService;
 

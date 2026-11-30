@@ -23,7 +23,6 @@ const quote = (id: string, overrides: Partial<QuoteRecord> = {}): QuoteRecord =>
   tags: ['#memory'],
   syncStatus: 'synced',
   contributor: 'admin@example.com',
-  feed: 5,
   ...overrides,
 });
 
@@ -120,6 +119,10 @@ describe('QuotesComponent', () => {
 
   it('creates a quote with bookRow, itemRow 0 and normalized tags, then resets the form', async () => {
     await create([]);
+    fixture.componentRef.setInput('isAddingEntry', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#quote-book')).toBeNull();
+    expect(fixture.nativeElement.querySelector('#quote-author')).toBeNull();
     const saved = quote('gas-1', { itemRow: 0, tags: ['#memory'] });
     dataService.addDomainItem.mockResolvedValue(saved);
 
@@ -145,7 +148,7 @@ describe('QuotesComponent', () => {
   });
 
   it('updates the original record keeping itemRow and contributor when editing', async () => {
-    const original = quote('q1', { itemRow: 15 });
+    const original = quote('q1', { itemRow: 15, book: 'Old book', author: 'Old author' });
     await create([original]);
     const updated = { ...original, quote: 'Edited' };
     dataService.updateDomainItem.mockResolvedValue(updated);
@@ -162,6 +165,8 @@ describe('QuotesComponent', () => {
         itemRow: 15,
         contributor: 'admin@example.com',
         quote: 'Edited',
+        book: 'Book One',
+        author: 'Author One',
       }),
     );
     expect(component.rows()).toEqual([updated]);

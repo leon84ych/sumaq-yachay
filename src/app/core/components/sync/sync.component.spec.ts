@@ -50,9 +50,9 @@ describe('SyncComponent', () => {
 
   it('counts pending and failed records across tables and updates after sync', async () => {
     await database.quotes.bulkPut([
-      { id: 'pending', bookId: 'book-1', bookRow: 1, itemRow: 1, quote: 'q', analysis: '', book: '', author: '', page: '', tags: [], contributor: '', syncStatus: 'pending', feed: 0 },
-      { id: 'failed', bookId: 'book-1', bookRow: 1, itemRow: 2, quote: 'q', analysis: '', book: '', author: '', page: '', tags: [], contributor: '', syncStatus: 'error', feed: 0 },
-      { id: 'synced', bookId: 'book-1', bookRow: 1, itemRow: 3, quote: 'q', analysis: '', book: '', author: '', page: '', tags: [], contributor: '', syncStatus: 'synced', feed: 0 },
+      { id: 'pending', bookId: 'book-1', bookRow: 1, itemRow: 1, quote: 'q', analysis: '', book: '', author: '', page: '', tags: [], contributor: '', syncStatus: 'pending' },
+      { id: 'failed', bookId: 'book-1', bookRow: 1, itemRow: 2, quote: 'q', analysis: '', book: '', author: '', page: '', tags: [], contributor: '', syncStatus: 'error' },
+      { id: 'synced', bookId: 'book-1', bookRow: 1, itemRow: 3, quote: 'q', analysis: '', book: '', author: '', page: '', tags: [], contributor: '', syncStatus: 'synced' },
     ]);
     const fixture = TestBed.createComponent(SyncComponent);
     fixture.detectChanges();

@@ -100,7 +100,7 @@ export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
 
   async addDomainItem(record: TRecord): Promise<TRecord> {
     const table = this.localTable;
-    const pendingRecord: TRecord = { ...record, syncStatus: 'pending' };
+    const pendingRecord: TRecord = { ...await this.withBookContext(record), syncStatus: 'pending' };
 
     if (this.configService.isLocalSampleDataEnabled()) {
       await table.put(pendingRecord);
@@ -126,7 +126,7 @@ export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
 
   async updateDomainItem(record: TRecord): Promise<TRecord> {
     const table = this.localTable;
-    const pendingRecord: TRecord = { ...record, syncStatus: 'pending' };
+    const pendingRecord: TRecord = { ...await this.withBookContext(record), syncStatus: 'pending' };
 
     if (this.configService.isLocalSampleDataEnabled()) {
       await table.put(pendingRecord);
@@ -150,5 +150,10 @@ export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
       await this.writeGateway.deleteDomainItem(record);
     }
     await this.localTable.delete([record.bookId, record.id]);
+  }
+
+  private async withBookContext(record: TRecord): Promise<TRecord> {
+    const book = await this.localDBService.indexedDB.books.get(record.bookId);
+    return { ...record, book: book?.name ?? '', author: book?.author ?? '' };
   }
 }

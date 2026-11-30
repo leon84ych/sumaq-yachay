@@ -34,7 +34,7 @@ describe('LocalDBService', () => {
     const service = new LocalDBService();
     const db = new IndexedDB(databaseName);
     Object.defineProperty(service, 'indexedDB', { value: db });
-    await db.characters.put({ id: 'book-001-sample-character-01', bookId: 'book-001', bookRow: 1, itemRow: 2, name: 'Edited', role: 'protagonist', nature: 'fictitious', description: '', archetype: '', source: '', color: '', tags: [], feed: 1, contributor: '', syncStatus: 'pending' });
+    await db.characters.put({ id: 'book-001-sample-character-01', bookId: 'book-001', bookRow: 1, itemRow: 2, name: 'Edited', role: 'protagonist', nature: 'fictitious', description: '', archetype: '', source: '', color: '', tags: [], contributor: '', syncStatus: 'pending' });
     await Promise.all([service.seedLocalSampleData(), service.seedLocalSampleData()]);
     expect(await db.books.get('book-001')).toBeDefined();
     expect(await db.characters.get(['book-001', 'book-001-sample-character-01'])).toMatchObject({ name: 'Edited', syncStatus: 'pending' });

@@ -32,7 +32,7 @@ describe('PassageWriteSyncService', () => {
   const record: PassageRecord = {
     id: 'temporary', bookId: 'book', bookRow: 7, itemRow: 0, title: 'Title',
     passageText: 'Text', book: 'Book', author: 'Author', page: '', tags: [],
-    contributor: '', feed: 5, syncStatus: 'pending', interval: 8,
+    contributor: '', syncStatus: 'pending', interval: 8,
   };
 
   beforeEach(() => {

@@ -34,18 +34,11 @@
         {{ row().contextSentence }}
       </blockquote>
     }
-    @if (row().source || row().page) {
-      <p class="glossary-entry-card__source-info">
-        @if (row().source) {
-          <span>
-            <strong>{{ 'DOMAINS.GLOSSARY.SOURCE' | transloco }}:</strong> {{ row().source }}
-          </span>
-        }
-        @if (row().page) {
-          <span class="glossary-entry-card__page"
-            >{{ 'DOMAINS.GLOSSARY.PAGE' | transloco }} {{ row().page }}</span
-          >
-        }
+    @if (row().page) {
+      <p>
+        <span class="glossary-entry-card__page"
+          >{{ 'DOMAINS.PAGE' | transloco }} {{ row().page }}</span
+        >
       </p>
     }
     @if (row().tags.length > 0) {

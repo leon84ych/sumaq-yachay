@@ -45,6 +45,12 @@ The selector uses the application's predefined domain types and their standard f
 4. For tag-using domains, define the needed tags in **Index** first; other domain forms validate tags against that taxonomy.
 5. Save and review the entry's synchronization indicator. Creating the domain alone does not populate it with learning entries or questions.
 
+Book and author are filled from the selected catalog book rather than entered in the form. If
+either value is missing from the catalog, it is saved empty.
+
+On desktop, use the expand button beside the close button to fill the screen with the form; use
+it again to restore the previous size. On narrow screens, forms already fill the screen.
+
 ### Entry synchronization
 
 New and edited entries are saved on this device first. The form closes while synchronization runs in the background. If the connection or request fails, the entry remains pending and a message identifies the book and entry. Pending updates and creates that were not sent retry automatically when the app is online and you are signed in with the account that saved them; use the retry control to retry an item manually.

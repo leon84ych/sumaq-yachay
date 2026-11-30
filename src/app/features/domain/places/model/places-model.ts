@@ -1,3 +1,4 @@
+import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
 export const PLACE_TYPES = ['city', 'country', 'building', 'region', 'institution'] as const;
@@ -6,7 +7,7 @@ export const PLACE_NATURES = ['real', 'fictional', 'inspired'] as const;
 export type PlaceType = (typeof PLACE_TYPES)[number];
 export type PlaceNature = (typeof PLACE_NATURES)[number];
 
-export interface PlaceRaw {
+export interface PlaceRaw extends DomainContextRaw {
   id: string;
   bookId: string;
   bookRow: number;
@@ -19,7 +20,6 @@ export interface PlaceRaw {
   description?: string;
   source?: string;
   tags: string;
-  feed: number;
   contributor: string;
   syncStatus: string;
 }
@@ -32,7 +32,6 @@ export interface PlaceRecord extends Feed {
   color: string;
   description?: string;
   source?: string;
-  feed: number;
 }
 
 export type PlaceRawValues = [
@@ -46,10 +45,8 @@ export type PlaceRawValues = [
   string,
   string,
   string,
-  number,
   string,
   string,
 ];
 
-export const PLACE_DEFAULT_FEED = 5;
 export const PLACE_DEFAULT_COLOR = '#3b82f6';

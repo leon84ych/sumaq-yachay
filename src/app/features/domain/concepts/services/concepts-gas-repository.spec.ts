@@ -1,3 +1,4 @@
+import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { TranslocoService } from '@jsverse/transloco';
@@ -18,7 +19,6 @@ const record: ConceptRecord = {
   tags: ['#one', '#two'],
   syncStatus: 'pending',
   contributor: 'admin@example.com',
-  feed: 5,
 };
 
 describe('ConceptGASRepository', () => {
@@ -33,7 +33,7 @@ describe('ConceptGASRepository', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     TestBed.configureTestingModule({
-      providers: [{ provide: GASDomainAPI, useValue: api }],
+      providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: record.book ?? '', author: record.author ?? '' }) } } } }],
     });
     repository = TestBed.inject(ConceptGASRepository);
   });
@@ -54,6 +54,8 @@ describe('ConceptGASRepository', () => {
 
     expect(api.addDomainItem).toHaveBeenCalledWith(7, 'book-1', 'CONCEPTS', {
       id: 'concept-1',
+      book: '',
+      author: '',
       bookId: 'book-1',
       bookRow: 7,
       itemRow: 15,
@@ -64,7 +66,6 @@ describe('ConceptGASRepository', () => {
       tags: '#one|#two',
       syncStatus: 'pending',
       contributor: 'admin@example.com',
-      feed: 5,
     });
     expect(created).toMatchObject({ id: 'gas-id', syncStatus: 'synced', tags: ['#one', '#two'] });
   });
@@ -87,7 +88,6 @@ describe('ConceptGASRepository', () => {
       tags: '#one|#two',
       syncStatus: 'pending',
       contributor: 'admin@example.com',
-      feed: 5,
     });
     expect(updated.syncStatus).toBe('synced');
   });
@@ -140,7 +140,6 @@ describe('ConceptGASRepository request bodies', () => {
       tags: '#one|#two',
       syncStatus: 'pending',
       contributor: 'admin@example.com',
-      feed: 5,
     });
   });
 

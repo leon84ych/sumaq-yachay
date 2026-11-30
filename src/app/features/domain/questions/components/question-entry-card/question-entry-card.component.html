@@ -14,7 +14,7 @@
   <p class="question-source">
     {{ row().sourceTerm || row().sourceDomain }}
     @if (row().page) {
-      <span> · {{ row().page }}</span>
+      <span> · {{ 'DOMAINS.PAGE' | transloco }} {{ row().page }}</span>
     }
   </p>
   @if (row().tags.length > 0) {

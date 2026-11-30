@@ -23,7 +23,7 @@ import {
 } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { QuoteEntryCardComponent } from '../components/quote-entry-card/quote-entry-card.component';
 import { QuoteEntryFormComponent } from '../components/quote-entry-form/quote-entry-form.component';
-import { QUOTE_DEFAULT_FEED, QuoteRecord } from '../model/quotes-model';
+import { QuoteRecord } from '../model/quotes-model';
 import { QuoteDataService } from '../services/quotes.service';
 
 @Component({
@@ -48,8 +48,6 @@ export class QuotesComponent implements OnInit {
 
   readonly newQuote = signal('');
   readonly newAnalysis = signal('');
-  readonly newBook = signal('');
-  readonly newAuthor = signal('');
   readonly newPage = signal('');
   readonly newTags = signal<string[]>([]);
   readonly editingId = signal<string | null>(null);
@@ -76,8 +74,6 @@ export class QuotesComponent implements OnInit {
   readonly isFormInvalid = computed<boolean>(
     () =>
       !this.newQuote().trim() ||
-      !this.newBook().trim() ||
-      !this.newAuthor().trim() ||
       this.invalidTagsDetected().length > 0,
   );
 
@@ -129,8 +125,8 @@ export class QuotesComponent implements OnInit {
       this.bookName.set(book?.name ?? '');
       this.bookAuthor.set(book?.author ?? '');
       this.bookRow.set(book?.row ?? null);
-      this.newBook.set(this.bookName());
-      this.newAuthor.set(this.bookAuthor());
+
+
 
       await this.refreshAllowedTags();
       this.sync.observe();
@@ -175,9 +171,9 @@ export class QuotesComponent implements OnInit {
     this.editingId.set(row.id);
     this.newQuote.set(row.quote);
     this.newAnalysis.set(row.analysis);
-    this.newBook.set(row.book);
-    this.newAuthor.set(row.author);
-    this.newPage.set(row.page);
+
+
+    this.newPage.set(row.page ?? '');
     this.newTags.set(row.tags);
     void this.refreshAllowedTags();
   }
@@ -188,8 +184,8 @@ export class QuotesComponent implements OnInit {
     this.editingId.set(null);
     this.newQuote.set('');
     this.newAnalysis.set('');
-    this.newBook.set(this.bookName());
-    this.newAuthor.set(this.bookAuthor());
+
+
     this.newPage.set('');
     this.newTags.set([]);
     this.closeEntry.emit();
@@ -224,11 +220,10 @@ export class QuotesComponent implements OnInit {
       itemRow: original?.itemRow ?? 0,
       quote: this.newQuote().trim(),
       analysis: this.newAnalysis().trim(),
-      book: this.newBook().trim(),
-      author: this.newAuthor().trim(),
+      book: this.bookName().trim(),
+      author: this.bookAuthor().trim(),
       page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
-      feed: original?.feed ?? QUOTE_DEFAULT_FEED,
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',
     };

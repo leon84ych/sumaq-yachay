@@ -3,7 +3,6 @@ import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapp
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
 import {
-  GLOSSARY_DEFAULT_FEED,
   GlossaryRaw,
   GlossaryRawValues,
   GlossaryRecord,
@@ -18,6 +17,8 @@ export class GlossaryGASMapper implements GASMapperInterface<
   toRecord(raw: GlossaryRaw): GlossaryRecord {
     return {
       id: String(raw.id),
+      book: raw.book ?? '',
+      author: raw.author ?? '',
       bookId: raw.bookId ?? '',
       bookRow: Number(raw.bookRow ?? 0),
       itemRow: Number(raw.itemRow ?? 0),
@@ -28,13 +29,11 @@ export class GlossaryGASMapper implements GASMapperInterface<
       etymology: raw.etymology,
       synonyms: raw.synonyms,
       contextSentence: raw.contextSentence,
-      source: raw.source,
       page:
         raw.page === undefined || raw.page === null || raw.page === ''
           ? undefined
           : String(raw.page),
       tags: mapTagsToArray(raw.tags),
-      feed: Number(raw.feed ?? GLOSSARY_DEFAULT_FEED),
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
     };
@@ -43,6 +42,8 @@ export class GlossaryGASMapper implements GASMapperInterface<
   toRaw(record: GlossaryRecord): GlossaryRaw {
     return {
       id: record.id,
+      book: record.book,
+      author: record.author,
       bookId: record.bookId,
       bookRow: record.bookRow,
       itemRow: record.itemRow,
@@ -53,10 +54,8 @@ export class GlossaryGASMapper implements GASMapperInterface<
       etymology: record.etymology,
       synonyms: record.synonyms,
       contextSentence: record.contextSentence,
-      source: record.source,
       page: record.page,
       tags: mapTagsToString(record.tags),
-      feed: record.feed,
       contributor: record.contributor,
       syncStatus: record.syncStatus,
     };
@@ -73,10 +72,8 @@ export class GlossaryGASMapper implements GASMapperInterface<
       record.etymology ?? '',
       record.synonyms ?? '',
       record.contextSentence ?? '',
-      record.source ?? '',
       record.page ?? '',
       mapTagsToString(record.tags),
-      record.feed,
       record.contributor,
       record.syncStatus,
     ];

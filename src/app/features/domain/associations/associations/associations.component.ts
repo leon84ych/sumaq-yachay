@@ -26,7 +26,6 @@ import { AssociationEntryCardComponent } from '../components/association-entry-c
 import { AssociationEntryFormComponent } from '../components/association-entry-form/association-entry-form.component';
 import {
   ASSOCIATION_DEFAULT_COLOR,
-  ASSOCIATION_DEFAULT_FEED,
   AssociationRecord,
   getAssociationTypeSuggestions,
 } from '../model/associations-model';
@@ -95,8 +94,6 @@ export class AssociationsComponent implements OnInit {
   );
   readonly isRelationTypeInvalid = computed(() => !this.newRelationType().trim());
   readonly isDescriptionInvalid = computed(() => !this.newDescription().trim());
-  readonly isBookInvalid = computed(() => !this.bookName().trim());
-  readonly isAuthorInvalid = computed(() => !this.bookAuthor().trim());
 
   readonly isFormInvalid = computed(() => {
     return (
@@ -106,8 +103,6 @@ export class AssociationsComponent implements OnInit {
       this.isRelationTypeInvalid() ||
       this.isDescriptionInvalid() ||
       this.newDescription().length > 1000 ||
-      this.isBookInvalid() ||
-      this.isAuthorInvalid() ||
       this.invalidTagsDetected().length > 0
     );
   });
@@ -220,7 +215,7 @@ export class AssociationsComponent implements OnInit {
     this.newDirected.set(record.directed);
     this.newDescription.set(record.description);
     this.newColor.set(record.color);
-    this.newPage.set(record.page);
+    this.newPage.set(record.page ?? '');
     this.newTags.set(record.tags);
     void this.refreshAllowedTags();
   }
@@ -277,7 +272,6 @@ export class AssociationsComponent implements OnInit {
       author: this.bookAuthor().trim(),
       page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
-      feed: original?.feed ?? ASSOCIATION_DEFAULT_FEED,
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',
     };

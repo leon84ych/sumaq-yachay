@@ -45,6 +45,13 @@ El selector utiliza los tipos de dominio predefinidos de la aplicación y sus ca
 4. Para los dominios que usan etiquetas, define primero las necesarias en **Índice**; los demás formularios las validan contra esa taxonomía.
 5. Guarda y revisa el indicador de sincronización de la entrada. Crear el dominio no lo llena automáticamente de contenido ni genera preguntas.
 
+El libro y el autor se toman del libro seleccionado en el catálogo, sin introducirlos en el
+formulario. Si falta alguno de esos valores en el catálogo, se guarda vacío.
+
+En escritorio, utiliza el botón de ampliar junto al de cerrar para mostrar el formulario a pantalla
+completa; púlsalo de nuevo para restaurar su tamaño. En pantallas estrechas, los formularios ya ocupan
+toda la pantalla.
+
 ### Sincronización de entradas
 
 Las entradas nuevas y editadas se guardan primero en este dispositivo. El formulario se cierra mientras la sincronización continúa en segundo plano. Si falla la conexión o la solicitud, la entrada queda pendiente y un mensaje identifica el libro y la entrada. Las actualizaciones pendientes y las creaciones que no se enviaron se reintentan automáticamente cuando la aplicación está conectada y has iniciado sesión con la cuenta que las guardó; utiliza el control de reintento para reintentar una entrada manualmente.

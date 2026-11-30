@@ -24,7 +24,6 @@ import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { QuestionEntryCardComponent } from '../components/question-entry-card/question-entry-card.component';
 import { QuestionEntryFormComponent } from '../components/question-entry-form/question-entry-form.component';
 import {
-  QUESTION_DEFAULT_FEED,
   QUESTION_DIFFICULTIES,
   QUESTION_TYPES,
   QuestionDifficulty,
@@ -279,7 +278,6 @@ export class QuestionsComponent implements OnInit {
       difficulty: this.newDifficulty() || undefined,
       aiGenerated: original?.aiGenerated ?? false,
       tags: normalizeTagsFromArray(this.newTags()),
-      feed: original?.feed ?? QUESTION_DEFAULT_FEED,
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',
     };

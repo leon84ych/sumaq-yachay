@@ -1,3 +1,4 @@
+import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
@@ -19,7 +20,6 @@ const relation: RelationRecord = {
   author: 'Author One',
   page: '42',
   tags: ['#family', '#history'],
-  feed: 5,
   contributor: 'reader@example.com',
   syncStatus: 'pending',
 };
@@ -35,7 +35,7 @@ describe('RelationGASRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }] });
+    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: relation.book ?? '', author: relation.author ?? '' }) } } } }] });
     repository = TestBed.inject(RelationGASRepository);
   });
 
@@ -69,7 +69,6 @@ describe('RelationGASRepository', () => {
       author: 'Author One',
       page: '42',
       tags: '#family|#history',
-      feed: 5,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     });

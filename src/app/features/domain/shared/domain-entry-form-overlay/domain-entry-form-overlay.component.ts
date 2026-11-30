@@ -5,6 +5,7 @@ import {
   ElementRef,
   inject,
   OnDestroy,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { input, output } from '@angular/core';
@@ -20,6 +21,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 export class DomainEntryFormOverlayComponent implements OnDestroy {
   readonly ariaLabel = input.required<string>();
   readonly closeRequested = output<void>();
+  readonly isExpanded = signal(false);
 
   @ViewChild('dialog') private dialog?: ElementRef<HTMLDialogElement>;
 
@@ -41,6 +43,10 @@ export class DomainEntryFormOverlayComponent implements OnDestroy {
         )
         ?.focus({ preventScroll: true });
     });
+  }
+
+  toggleExpanded(): void {
+    this.isExpanded.update((expanded) => !expanded);
   }
 
   requestClose(event?: Event): void {

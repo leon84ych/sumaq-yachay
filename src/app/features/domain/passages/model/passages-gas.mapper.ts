@@ -3,7 +3,6 @@ import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapp
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
 import {
-  PASSAGE_DEFAULT_FEED,
   PassageRaw,
   PassageRawValues,
   PassageRecord,
@@ -30,7 +29,6 @@ export class PassageGASMapper
       tags: mapTagsToArray(raw.tags),
       syncStatus: parseSyncStatus(raw.syncStatus),
       contributor: raw.contributor ?? '',
-      feed: Number(raw.feed ?? PASSAGE_DEFAULT_FEED),
     };
   }
 
@@ -48,7 +46,6 @@ export class PassageGASMapper
       tags: mapTagsToString(record.tags),
       syncStatus: record.syncStatus,
       contributor: record.contributor,
-      feed: record.feed,
     };
   }
 
@@ -58,11 +55,10 @@ export class PassageGASMapper
       record.itemRow,
       record.title,
       record.passageText,
-      record.book,
-      record.author,
-      record.page,
+      record.book ?? '',
+      record.author ?? '',
+      record.page ?? '',
       mapTagsToString(record.tags),
-      record.feed,
       record.contributor,
       record.syncStatus,
     ];

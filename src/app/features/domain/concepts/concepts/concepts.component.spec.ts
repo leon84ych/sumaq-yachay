@@ -23,7 +23,6 @@ const concept = (id: string, overrides: Partial<ConceptRecord> = {}): ConceptRec
   tags: ['#memory'],
   syncStatus: 'synced',
   contributor: 'admin@example.com',
-  feed: 5,
   ...overrides,
 });
 
@@ -143,7 +142,6 @@ describe('ConceptsComponent', () => {
         category: 'Custom',
         source: 'Book One',
         tags: ['#memory'],
-        feed: 5,
         syncStatus: 'pending',
       }),
     );
@@ -208,8 +206,8 @@ describe('ConceptsComponent', () => {
     expect(component.editingId()).toBeNull();
   });
 
-  it('updates the original record keeping itemRow, contributor and feed when editing', async () => {
-    const original = concept('c1', { itemRow: 15, category: 'Custom', feed: 3 });
+  it('updates the original record keeping itemRow and contributor when editing', async () => {
+    const original = concept('c1', { itemRow: 15, category: 'Custom' });
     await create([original]);
     const updated = { ...original, term: 'Edited' };
     dataService.updateDomainItem.mockResolvedValue(updated);
@@ -228,7 +226,6 @@ describe('ConceptsComponent', () => {
         itemRow: 15,
         contributor: 'admin@example.com',
         category: 'Custom',
-        feed: 3,
         term: 'Edited',
       }),
     );

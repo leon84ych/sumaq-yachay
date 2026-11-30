@@ -1,6 +1,7 @@
+import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
-export interface AssociationRaw {
+export interface AssociationRaw extends DomainContextRaw {
   id: string;
   bookId: string;
   bookRow: number;
@@ -11,11 +12,8 @@ export interface AssociationRaw {
   directed: boolean | string;
   description: string;
   color: string;
-  book: string;
-  author: string;
-  page: string;
+  page?: string | number;
   tags: string;
-  feed: number;
   contributor: string;
   syncStatus: string;
 }
@@ -27,10 +25,6 @@ export interface AssociationRecord extends Feed {
   directed: boolean;
   description: string;
   color: string;
-  book: string;
-  author: string;
-  page: string;
-  feed: number;
 }
 
 export type AssociationRawValues = [
@@ -46,13 +40,11 @@ export type AssociationRawValues = [
   string,
   string,
   string,
-  number,
   string,
   string,
 ];
 
 export const ASSOCIATION_DEFAULT_COLOR = '#735D78';
-export const ASSOCIATION_DEFAULT_FEED = 5;
 
 export function getAssociationTypeSuggestions(
   associations: readonly Pick<AssociationRecord, 'relationType'>[],

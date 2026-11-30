@@ -1,3 +1,4 @@
+import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
@@ -17,7 +18,6 @@ const place: PlaceRecord = {
   description: 'A city.',
   source: 'Atlas',
   tags: ['#setting', '#history'],
-  feed: 3,
   contributor: 'reader@example.com',
   syncStatus: 'pending',
 };
@@ -33,7 +33,7 @@ describe('PlaceGASRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }] });
+    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: place.book ?? '', author: place.author ?? '' }) } } } }] });
     repository = TestBed.inject(PlaceGASRepository);
   });
 
@@ -54,6 +54,8 @@ describe('PlaceGASRepository', () => {
 
     expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'PLACES', {
       id: 'place-1',
+      book: '',
+      author: '',
       bookId: 'book-1',
       bookRow: 8,
       itemRow: 21,
@@ -65,7 +67,6 @@ describe('PlaceGASRepository', () => {
       description: 'A city.',
       source: 'Atlas',
       tags: '#setting|#history',
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     });

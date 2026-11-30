@@ -66,7 +66,7 @@ The configured sheet columns are defined in `catalog-detail/models/domain-sheet-
 
 ```text
 id, question, answer, type, options, sourceDomain, sourceRowId, sourceTerm,
-bookRow, bookName, page, difficulty, aiGenerated, tags, feed, contributor, syncStatus
+bookRow, bookName, page, difficulty, aiGenerated, tags, contributor, syncStatus
 ```
 
 These names and the four current question type values are the contract. In particular, origins use `sourceDomain` and `sourceRowId`; do not substitute `sourceRef` or a different type vocabulary without an explicit sheet migration.

@@ -21,7 +21,6 @@ describe('CharacterGASMapper', () => {
       role: 'protagonist',
       nature: 'fictitious',
       tags: '#one|#two',
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'synced',
     };
@@ -45,7 +44,6 @@ describe('CharacterGASMapper', () => {
       name: 'A character',
       role: 'protagonist',
       tags: ['#one', '#two'],
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     };

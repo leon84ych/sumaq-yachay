@@ -27,7 +27,6 @@ describe('RelationGASMapper', () => {
       author: 'Author One',
       page: '42',
       tags: '#family|#history',
-      feed: 5,
       contributor: 'reader@example.com',
       syncStatus: 'synced',
     };
@@ -39,6 +38,8 @@ describe('RelationGASMapper', () => {
       tags: ['#family', '#history'],
       syncStatus: 'synced',
     });
+    expect(mapper.toRecord({ ...raw, page: 42 }).page).toBe('42');
+    expect(mapper.toRecord({ ...raw, page: undefined }).page).toBe('');
   });
 
   it('serializes every business and transport field to GAS', () => {
@@ -57,7 +58,6 @@ describe('RelationGASMapper', () => {
       author: 'Author One',
       page: '42',
       tags: ['#family', '#history'],
-      feed: 5,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     };

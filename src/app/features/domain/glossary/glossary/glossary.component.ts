@@ -24,7 +24,6 @@ import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { GlossaryEntryCardComponent } from '../components/glossary-entry-card/glossary-entry-card.component';
 import { GlossaryEntryFormComponent } from '../components/glossary-entry-form/glossary-entry-form.component';
 import {
-  GLOSSARY_DEFAULT_FEED,
   GLOSSARY_PARTS_OF_SPEECH,
   GlossaryPartOfSpeech,
   GlossaryRecord,
@@ -57,7 +56,6 @@ export class GlossaryComponent implements OnInit {
   readonly newEtymology = signal('');
   readonly newSynonyms = signal('');
   readonly newContextSentence = signal('');
-  readonly newSource = signal('');
   readonly newPage = signal('');
   readonly newTags = signal<string[]>([]);
   readonly editingId = signal<string | null>(null);
@@ -69,7 +67,6 @@ export class GlossaryComponent implements OnInit {
     () => this.definitionMaxLength - this.newDefinition().length,
   );
 
-  readonly source = computed(() => this.newSource().trim() || this.bookName().trim());
   private readonly glossaryDataService = inject(GlossaryDataService);
   private readonly globalMessageService = inject(GlobalMessageService);
   private readonly transloco = inject(TranslocoService);
@@ -114,7 +111,6 @@ export class GlossaryComponent implements OnInit {
             row.etymology ?? '',
             row.synonyms ?? '',
             row.contextSentence ?? '',
-            row.source ?? '',
             row.page ?? '',
             row.contributor,
             ...row.tags,
@@ -185,7 +181,6 @@ export class GlossaryComponent implements OnInit {
     this.newEtymology.set(record.etymology ?? '');
     this.newSynonyms.set(record.synonyms ?? '');
     this.newContextSentence.set(record.contextSentence ?? '');
-    this.newSource.set(record.source ?? '');
     this.newPage.set(record.page ?? '');
     this.newTags.set(record.tags);
     void this.refreshAllowedTags();
@@ -202,7 +197,6 @@ export class GlossaryComponent implements OnInit {
     this.newEtymology.set('');
     this.newSynonyms.set('');
     this.newContextSentence.set('');
-    this.newSource.set('');
     this.newPage.set('');
     this.newTags.set([]);
     this.closeEntry.emit();
@@ -244,10 +238,8 @@ export class GlossaryComponent implements OnInit {
       etymology: this.newEtymology().trim() || undefined,
       synonyms: this.newSynonyms().trim() || undefined,
       contextSentence: this.newContextSentence().trim() || undefined,
-      source: this.source() || undefined,
       page: this.newPage().trim() || undefined,
       tags: normalizeTagsFromArray(this.newTags()),
-      feed: original?.feed ?? GLOSSARY_DEFAULT_FEED,
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',
     };

@@ -52,7 +52,6 @@ const record: PlaceRecord = {
   nature: 'real',
   color: '#26734d',
   tags: ['#setting'],
-  feed: 5,
   contributor: '',
   syncStatus: 'pending',
 };
@@ -66,6 +65,7 @@ describe('PlaceRepository', () => {
     deleteDomainItem: vi.fn(),
   };
   const books = {
+    get: async () => ({ name: record.book ?? '', author: record.author ?? '' }),
     where: () => ({ equals: () => ({ first: async () => ({ id: 'book-1', row: 8 }) }) }),
   };
   let repository: PlaceRepository;

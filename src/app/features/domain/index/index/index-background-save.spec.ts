@@ -25,7 +25,7 @@ import { IndexComponent } from './index.component';
 describe('Index background saves', () => {
   const record: IndexRecord = {
     id: 'existing', bookId: 'book', bookRow: 7, itemRow: 12, chapter: 'Chapter', theme: 'Theme',
-    subtheme: '', tags: ['#tag'], contributor: 'reader@example.com', feed: 3, syncStatus: 'synced',
+    subtheme: '', tags: ['#tag'], contributor: 'reader@example.com', syncStatus: 'synced',
   };
   const saveLocally = vi.fn();
   const showError = vi.fn();
@@ -76,7 +76,7 @@ describe('Index background saves', () => {
     component.newTheme.set('Edited');
     await component.addIndexEntry();
     expect(saveLocally).toHaveBeenCalledWith(expect.objectContaining({
-      id: 'existing', itemRow: 12, contributor: 'reader@example.com', feed: 3, theme: 'Edited',
+      id: 'existing', itemRow: 12, contributor: 'reader@example.com', theme: 'Edited',
     }), true);
   });
 

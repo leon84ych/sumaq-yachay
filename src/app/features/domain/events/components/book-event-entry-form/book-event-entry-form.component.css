@@ -4,6 +4,42 @@
   margin-bottom: 1rem;
 }
 
+.secondary-character-list {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.secondary-character-option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+}
+
+.secondary-character-option.is-selected {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+}
+
+.add-entry-form .form-group .secondary-character-option input[type='checkbox'] {
+  flex: 0 0 1rem;
+  width: 1rem;
+  height: 1rem;
+  min-height: 1rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--primary);
+}
+
+.secondary-character-option span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .form-actions {
   display: flex;
   justify-content: flex-end;

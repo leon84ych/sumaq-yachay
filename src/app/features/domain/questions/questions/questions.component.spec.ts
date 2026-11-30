@@ -26,7 +26,6 @@ const question = (id: string, overrides: Partial<QuestionRecord> = {}): Question
   difficulty: 'medium',
   aiGenerated: false,
   tags: ['#physics'],
-  feed: 5,
   contributor: 'reader@example.com',
   syncStatus: 'synced',
   ...overrides,

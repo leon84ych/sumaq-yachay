@@ -17,13 +17,13 @@ export interface DomainDefinition {
 
 export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
   INDEX: {
-    headers: ['id', 'chapter', 'theme', 'subtheme', 'tags', 'syncStatus'],
+    headers: ['id', 'chapter', 'theme', 'subtheme', 'tags', 'syncStatus', 'book', 'author'],
   },
   CONCEPTS: {
-    headers: ['id', 'term', 'definition', 'category', 'source', 'tags', 'syncStatus'],
+    headers: ['id', 'term', 'definition', 'category', 'source', 'tags', 'syncStatus', 'book', 'author'],
   },
   QUOTES: {
-    headers: ['id', 'quote', 'analysis', 'author', 'page', 'tags', 'syncStatus'],
+    headers: ['id', 'quote', 'analysis', 'author', 'page', 'tags', 'syncStatus', 'book'],
   },
   PASSAGES: {
     headers: [
@@ -34,7 +34,6 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'author',
       'page',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
     ],
@@ -50,9 +49,10 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'color',
       'source',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
+      'book',
+      'author',
     ],
   },
   PLACES: {
@@ -66,9 +66,10 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'description',
       'source',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
+      'book',
+      'author',
     ],
   },
   BOOK_EVENTS: {
@@ -88,7 +89,6 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'author',
       'page',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
     ],
@@ -106,7 +106,6 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'author',
       'page',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
     ],
@@ -124,7 +123,6 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'author',
       'page',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
     ],
@@ -139,12 +137,12 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'etymology',
       'synonyms',
       'contextSentence',
-      'source',
       'page',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
+      'book',
+      'author',
     ],
   },
   QUESTIONS: {
@@ -163,9 +161,10 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'difficulty',
       'aiGenerated',
       'tags',
-      'feed',
       'contributor',
       'syncStatus',
+      'book',
+      'author',
     ],
   },
 };

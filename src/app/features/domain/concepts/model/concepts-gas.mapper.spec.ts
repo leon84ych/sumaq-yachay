@@ -6,6 +6,8 @@ const mapper = new ConceptGASMapper();
 
 const raw: ConceptRaw = {
   id: 'concept-1',
+  book: 'Catalog book',
+  author: 'Catalog author',
   bookId: 'book-1',
   bookRow: 7,
   itemRow: 15,
@@ -16,13 +18,14 @@ const raw: ConceptRaw = {
   tags: '#one|#two',
   syncStatus: 'synced',
   contributor: 'admin@example.com',
-  feed: 3,
 };
 
 describe('ConceptGASMapper', () => {
   it('maps raw GAS values to a record keeping bookRow and itemRow distinct', () => {
     expect(mapper.toRecord(raw)).toEqual({
       id: 'concept-1',
+      book: 'Catalog book',
+      author: 'Catalog author',
       bookId: 'book-1',
       bookRow: 7,
       itemRow: 15,
@@ -33,7 +36,6 @@ describe('ConceptGASMapper', () => {
       tags: ['#one', '#two'],
       syncStatus: 'synced',
       contributor: 'admin@example.com',
-      feed: 3,
     });
   });
 
@@ -44,14 +46,12 @@ describe('ConceptGASMapper', () => {
       tags: '',
       category: undefined as unknown as string,
       source: undefined as unknown as string,
-      feed: undefined as unknown as number,
     });
 
     expect(record.syncStatus).toBe('pending');
     expect(record.tags).toEqual([]);
     expect(record.category).toBe('');
     expect(record.source).toBe('');
-    expect(record.feed).toBe(5);
   });
 
   it('serializes tags and preserves row metadata in toRaw', () => {
@@ -75,7 +75,6 @@ describe('ConceptGASMapper', () => {
       'principle-axiom',
       'Zaratustra',
       '#one|#two',
-      3,
       'admin@example.com',
       'synced',
     ]);

@@ -3,7 +3,6 @@ import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapp
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
 import {
-  CONCEPT_DEFAULT_FEED,
   ConceptRaw,
   ConceptRawValues,
   ConceptRecord,
@@ -20,6 +19,8 @@ export class ConceptGASMapper implements GASMapperInterface<
   toRecord(raw: ConceptRaw): ConceptRecord {
     return {
       id: String(raw.id),
+      book: raw.book ?? '',
+      author: raw.author ?? '',
       bookId: raw.bookId,
       bookRow: Number(raw.bookRow ?? 0),
       itemRow: Number(raw.itemRow ?? 0),
@@ -30,13 +31,14 @@ export class ConceptGASMapper implements GASMapperInterface<
       tags: mapTagsToArray(raw.tags),
       syncStatus: parseSyncStatus(raw.syncStatus),
       contributor: raw.contributor ?? '',
-      feed: Number(raw.feed ?? CONCEPT_DEFAULT_FEED),
     };
   }
 
   toRaw(record: ConceptRecord): ConceptRaw {
     return {
       id: record.id,
+      book: record.book,
+      author: record.author,
       bookId: record.bookId,
       bookRow: record.bookRow,
       itemRow: record.itemRow,
@@ -47,7 +49,6 @@ export class ConceptGASMapper implements GASMapperInterface<
       tags: mapTagsToString(record.tags),
       syncStatus: record.syncStatus,
       contributor: record.contributor,
-      feed: record.feed,
     };
   }
 
@@ -60,7 +61,6 @@ export class ConceptGASMapper implements GASMapperInterface<
       record.category,
       record.source,
       mapTagsToString(record.tags),
-      record.feed,
       record.contributor,
       record.syncStatus,
     ];

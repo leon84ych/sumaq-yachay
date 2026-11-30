@@ -34,8 +34,8 @@ export class PassageEntryCardComponent {
   readonly pendingDeletion = input(false);
   readonly readerMode = input<'external' | 'internal'>('external');
   readonly selectedPassage = signal<PassageRecord | null>(null);
-  readonly contextualBookName = computed(() => this.bookName() || this.row().book);
-  readonly contextualBookAuthor = computed(() => this.bookAuthor() || this.row().author);
+  readonly contextualBookName = computed(() => this.bookName() || this.row().book || '');
+  readonly contextualBookAuthor = computed(() => this.bookAuthor() || this.row().author || '');
   readonly readingMinutes = computed(() => {
     const wordCount = this.row().passageText.trim().split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.ceil(wordCount / 200));

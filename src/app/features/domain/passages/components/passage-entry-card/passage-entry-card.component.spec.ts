@@ -1,8 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+import en from '../../../../../../../public/i18n/en.json';
+import es from '../../../../../../../public/i18n/es.json';
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
 import { PassageRecord } from '../../model/passages-model';
+import { DomainEntryFooterComponent } from '../../../shared/domain-entry-footer/domain-entry-footer.component';
 import { PassageEntryCardComponent } from './passage-entry-card.component';
 
 const row: PassageRecord = {
@@ -18,7 +22,6 @@ const row: PassageRecord = {
   tags: ['#memory'],
   syncStatus: 'synced',
   contributor: 'admin@example.com',
-  feed: 5,
 };
 
 describe('PassageEntryCardComponent', () => {
@@ -29,8 +32,8 @@ describe('PassageEntryCardComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: {} },
-          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+          langs: { en, es },
+          translocoConfig: { availableLangs: ['en', 'es'], defaultLang: 'en', reRenderOnLangChange: true },
         }),
       ],
     });
@@ -47,6 +50,20 @@ describe('PassageEntryCardComponent', () => {
       'A short passage',
     );
     expect(fixture.nativeElement.querySelectorAll('.passage-tag')).toHaveLength(1);
+  });
+
+  it('shows the same localized page label in the card and exported note', () => {
+    fixture.componentRef.setInput('showContext', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.passage-meta').textContent.trim()).toBe('Page 12');
+    const footer = fixture.debugElement.query(By.directive(DomainEntryFooterComponent))
+      .componentInstance as DomainEntryFooterComponent;
+    expect(footer.exportData()?.note).toBe('Page 12');
+
+    TestBed.inject(TranslocoService).setActiveLang('es');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.passage-meta').textContent.trim()).toBe('Página 12');
+    expect(footer.exportData()?.note).toBe('Página 12');
   });
 
   it('emits the complete row for edit and read, and the id for delete', () => {

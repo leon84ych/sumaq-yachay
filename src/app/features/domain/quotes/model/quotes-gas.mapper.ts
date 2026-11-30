@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
-import { QUOTE_DEFAULT_FEED, QuoteRaw, QuoteRawValues, QuoteRecord } from './quotes-model';
+import { QuoteRaw, QuoteRawValues, QuoteRecord } from './quotes-model';
 
 @Injectable({
   providedIn: 'root',
@@ -23,7 +23,6 @@ export class QuoteGASMapper implements GASMapperInterface<QuoteRecord, QuoteRaw,
       tags: mapTagsToArray(raw.tags),
       syncStatus: parseSyncStatus(raw.syncStatus),
       contributor: raw.contributor ?? '',
-      feed: Number(raw.feed ?? QUOTE_DEFAULT_FEED),
     };
   }
 
@@ -41,7 +40,6 @@ export class QuoteGASMapper implements GASMapperInterface<QuoteRecord, QuoteRaw,
       tags: mapTagsToString(record.tags),
       syncStatus: record.syncStatus,
       contributor: record.contributor,
-      feed: record.feed,
     };
   }
 
@@ -51,11 +49,10 @@ export class QuoteGASMapper implements GASMapperInterface<QuoteRecord, QuoteRaw,
       record.itemRow,
       record.quote,
       record.analysis,
-      record.book,
-      record.author,
-      record.page,
+      record.book ?? '',
+      record.author ?? '',
+      record.page ?? '',
       mapTagsToString(record.tags),
-      record.feed,
       record.contributor,
       record.syncStatus,
     ];

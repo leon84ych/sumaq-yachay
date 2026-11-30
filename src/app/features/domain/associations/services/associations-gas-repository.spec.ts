@@ -1,3 +1,4 @@
+import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
@@ -19,7 +20,6 @@ const association: AssociationRecord = {
   author: 'Author One',
   page: '18-20',
   tags: ['#causality', '#theory'],
-  feed: 4,
   contributor: 'reader@example.com',
   syncStatus: 'pending',
 };
@@ -35,7 +35,7 @@ describe('AssociationGASRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }] });
+    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: association.book ?? '', author: association.author ?? '' }) } } } }] });
     repository = TestBed.inject(AssociationGASRepository);
   });
 
@@ -69,7 +69,6 @@ describe('AssociationGASRepository', () => {
       author: 'Author One',
       page: '18-20',
       tags: '#causality|#theory',
-      feed: 4,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     });

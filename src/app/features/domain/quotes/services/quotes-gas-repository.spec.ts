@@ -1,3 +1,4 @@
+import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
@@ -17,7 +18,6 @@ const record: QuoteRecord = {
   tags: ['#one', '#two'],
   syncStatus: 'pending',
   contributor: 'admin@example.com',
-  feed: 5,
 };
 
 describe('QuoteGASRepository', () => {
@@ -32,7 +32,7 @@ describe('QuoteGASRepository', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     TestBed.configureTestingModule({
-      providers: [{ provide: GASDomainAPI, useValue: api }],
+      providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: record.book ?? '', author: record.author ?? '' }) } } } }],
     });
     repository = TestBed.inject(QuoteGASRepository);
   });
@@ -64,7 +64,6 @@ describe('QuoteGASRepository', () => {
       tags: '#one|#two',
       syncStatus: 'pending',
       contributor: 'admin@example.com',
-      feed: 5,
     });
     expect(created).toMatchObject({ id: 'gas-id', syncStatus: 'synced', tags: ['#one', '#two'] });
   });

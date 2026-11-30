@@ -1,8 +1,8 @@
 <app-domain-entry-card
   domain="BOOK_EVENTS"
   [title]="row().event"
-  [bookName]="bookName() || row().book"
-  [bookAuthor]="bookAuthor() || row().author"
+  [bookName]="bookName() || row().book || ''"
+  [bookAuthor]="bookAuthor() || row().author || ''"
   [status]="row().syncStatus"
   [accentColor]="row().color"
   [showContext]="showContext()"
@@ -19,7 +19,7 @@
       <span>{{ row().dateTimeEnd | date: 'medium' }}</span>
     }
     @if (row().page) {
-      <span>{{ 'DOMAINS.BOOK_EVENTS.PAGE' | transloco }} {{ row().page }}</span>
+      <span>{{ 'DOMAINS.PAGE' | transloco }} {{ row().page }}</span>
     }
   </div>
 

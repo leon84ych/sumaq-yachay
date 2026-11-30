@@ -1,3 +1,4 @@
+import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
 import { Domain } from "../../shared/model/domain-shared-model";
 
 
@@ -5,7 +6,7 @@ import { Domain } from "../../shared/model/domain-shared-model";
 /**
  * Raw representation of an index entry as returned by the GAS backend
  */
-export interface IndexRaw {
+export interface IndexRaw extends DomainContextRaw {
   id: string;
   bookId: string;
   bookRow: number;
@@ -16,7 +17,6 @@ export interface IndexRaw {
   tags: string;
   syncStatus: string;
   contributor: string;
-  feed: number;
 }
 
 
@@ -27,7 +27,6 @@ export interface IndexRecord extends Domain {
   chapter: string;
   theme: string;
   subtheme: string;
-  feed: number;
 }
 
 
@@ -38,7 +37,6 @@ export type IndexRawValues = [
   string,   //theme
   string,   //subtheme
   string,   //tags
-  number,   //feed
   string,   //contributor
   string,   //syncStatus
 ];

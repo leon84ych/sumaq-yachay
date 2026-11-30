@@ -113,10 +113,17 @@ describe('AllDomainWriteSyncService', () => {
   });
 
   it.each(cases)('queues %s locally and syncs it after reconnecting', async (domain, table) => {
+    await database.books.put({
+      id: 'book', row: 3, name: 'Catalog book', author: 'Catalog author',
+      isbn: '', subject: '', topic: '', language: '', active: true,
+      page: 0, pages: 0, updatedAt: '', count: 0,
+    });
     const service = TestBed.inject(AllDomainWriteSyncService);
     await service.save(domain, record, false);
     expect(await database.table(table).get(['book', 'temporary'])).toMatchObject({
       syncStatus: 'pending',
+      book: 'Catalog book',
+      author: 'Catalog author',
     });
     expect(gateway.addDomainItem).not.toHaveBeenCalled();
     token.set('token');
@@ -183,7 +190,6 @@ describe('AllDomainWriteSyncService', () => {
       definition: 'Definition',
       category: '',
       source: '',
-      feed: 5,
     });
     await database.pendingDomainWrites.put({
       domain: 'CONCEPTS',

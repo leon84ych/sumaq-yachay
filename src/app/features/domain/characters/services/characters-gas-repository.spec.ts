@@ -1,3 +1,4 @@
+import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
@@ -17,7 +18,6 @@ const character: CharacterRecord = {
   color: '#3b82f6',
   source: 'A book',
   tags: ['#one', '#two'],
-  feed: 3,
   contributor: 'reader@example.com',
   syncStatus: 'pending',
 };
@@ -33,7 +33,7 @@ describe('CharacterGASRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }] });
+    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: character.book ?? '', author: character.author ?? '' }) } } } }] });
     repository = TestBed.inject(CharacterGASRepository);
   });
 
@@ -49,7 +49,6 @@ describe('CharacterGASRepository', () => {
             name: 'A character',
             role: 'protagonist',
             tags: '#one',
-            feed: 3,
             contributor: '',
             syncStatus: 'synced',
           } satisfies CharacterRaw,
@@ -70,6 +69,8 @@ describe('CharacterGASRepository', () => {
 
     expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'CHARACTER', {
       id: 'character-1',
+      book: '',
+      author: '',
       bookId: 'book-1',
       bookRow: 8,
       itemRow: 17,
@@ -81,7 +82,6 @@ describe('CharacterGASRepository', () => {
       color: '#3b82f6',
       source: 'A book',
       tags: '#one|#two',
-      feed: 3,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     });

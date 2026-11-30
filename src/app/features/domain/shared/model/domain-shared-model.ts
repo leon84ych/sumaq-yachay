@@ -37,10 +37,18 @@ export interface Domain extends Record<string, unknown> {
     id: string;             //unique identifier for the domain entry
     bookId: string;         //stores the book ID associated with this domain sheet
     bookRow: number;        //row number of this book in master index
+    book?: string;          //catalog book name
+    author?: string;        //catalog book author
     tags: string[];         //list of tags associated with this domain sheet
     contributor: string;    //stores the contributor of this domain sheet
     syncStatus: SyncStatus; //indicates the synchronization status of this domain sheet
     itemRow: number;           //row number of this entry in domain sheet
+    page?: string;          //page or page range in the book
+}
+
+export interface DomainContextRaw {
+    book?: string;
+    author?: string;
 }
 
 export interface Feed extends Domain {

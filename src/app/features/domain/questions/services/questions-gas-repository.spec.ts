@@ -1,3 +1,4 @@
+import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
@@ -22,7 +23,6 @@ const question: QuestionRecord = {
   difficulty: 'easy',
   aiGenerated: false,
   tags: ['#physics', '#energy'],
-  feed: 5,
   contributor: 'reader@example.com',
   syncStatus: 'pending',
 };
@@ -38,7 +38,7 @@ describe('QuestionGASRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }] });
+    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: question.book ?? '', author: question.author ?? '' }) } } } }] });
     repository = TestBed.inject(QuestionGASRepository);
   });
 
@@ -62,6 +62,8 @@ describe('QuestionGASRepository', () => {
 
     expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'QUESTIONS', {
       id: 'question-1',
+      book: '',
+      author: '',
       bookId: 'book-1',
       bookRow: 8,
       itemRow: 24,
@@ -77,7 +79,6 @@ describe('QuestionGASRepository', () => {
       difficulty: 'easy',
       aiGenerated: false,
       tags: '#physics|#energy',
-      feed: 5,
       contributor: 'reader@example.com',
       syncStatus: 'pending',
     });
