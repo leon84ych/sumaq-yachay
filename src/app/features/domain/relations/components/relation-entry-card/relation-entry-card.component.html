@@ -17,11 +17,6 @@
       }}</span>
     }
     <p>{{ row().description }}</p>
-    @if (row().page) {
-      <p class="relation-entry-card__page">
-        <strong>{{ 'DOMAINS.PAGE' | transloco }}</strong> {{ row().page }}
-      </p>
-    }
     @if (row().tags.length > 0) {
       <div
         class="relation-entry-card__tags"
@@ -46,6 +41,7 @@
   />
   <app-domain-entry-footer
     [contributor]="row().contributor"
+    [page]="row().page"
     [showDelete]="
       !pendingDeletion() &&
       showActions() &&

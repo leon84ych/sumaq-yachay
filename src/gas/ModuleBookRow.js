@@ -350,7 +350,10 @@ const ModuleRow = {
       throw new Error(`Sheet named "${sheetName}" does not exist in this book's spreadsheet.`);
     }
 
-    const headers = this._ensureBookContextHeaders(targetSheet, sheetName);
+    const rows = Array.isArray(rowData) ? rowData : [rowData];
+    const needsPage = sheetName.toUpperCase() !== "INDEX" &&
+      rows.some(row => row && row.page !== undefined);
+    const headers = this._ensureBookContextHeaders(targetSheet, sheetName, needsPage);
     const primaryKey = headers[0]; // Usually 'id'
 
     return {
@@ -367,10 +370,10 @@ const ModuleRow = {
   _rowValue: function (row, header) {
     if (row[header] !== undefined) return row[header];
     const key = String(header).trim().toLowerCase();
-    return key === "book" || key === "author" ? row[key] : undefined;
+    return key === "book" || key === "author" || key === "page" ? row[key] : undefined;
   },
 
-  _ensureBookContextHeaders: function (sheet, sheetName) {
+  _ensureBookContextHeaders: function (sheet, sheetName, needsPage = false) {
     const lock = LockService.getScriptLock();
     lock.waitLock(30000);
     try {
@@ -380,7 +383,8 @@ const ModuleRow = {
       }
       const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
       const existing = new Set(headers.map(header => String(header).trim().toLowerCase()));
-      const missing = ["book", "author"].filter(header => !existing.has(header));
+      const required = needsPage ? ["book", "author", "page"] : ["book", "author"];
+      const missing = required.filter(header => !existing.has(header));
       if (missing.length) {
         const requiredColumns = lastCol + missing.length;
         if (sheet.getMaxColumns() < requiredColumns) {

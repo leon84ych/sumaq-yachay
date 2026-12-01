@@ -2,6 +2,16 @@
 
 ## 1. Overview & Core Architecture Pattern
 
+Every domain entry form except INDEX supports an optional `page` text field,
+including page ranges such as `12-14`. The value is stored in the local record
+and synchronized with the domain sheet. New sheets include a `page` header;
+for existing sheets, GAS adds the missing column when a page-bearing entry is
+saved. Deploy the updated Apps Script before relying on this for older sheets.
+All domain raw models extend `DomainRaw` for shared identifiers, row numbers,
+book context, tags, contributor, and sync status. All except INDEX also extend
+`DomainPageRaw`, whose optional `page` accepts a string or a number from Sheets;
+the local record stores text.
+
 This architecture adopts a **Hexagonal Architecture (Ports and Adapters)** combined with the **Strangler Fig Pattern** for progressive, feature-by-feature migration.
 
 ### Core Objectives & Design Rationales

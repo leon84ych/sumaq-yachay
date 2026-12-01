@@ -1,21 +1,14 @@
-import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
+import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
 /**
  * Raw representation of a concept as returned by the GAS backend
  */
-export interface ConceptRaw extends DomainContextRaw {
-  id: string;
-  bookId: string;
-  bookRow: number;
-  itemRow: number;
+export interface ConceptRaw extends DomainPageRaw {
   term: string;
   definition: string;
   category: string;
   source: string;
-  tags: string;
-  syncStatus: string;
-  contributor: string;
 }
 
 /**
@@ -38,6 +31,7 @@ export type ConceptRawValues = [
   string, //tags
   string, //contributor
   string, //syncStatus
+  string, //page
 ];
 
 export const CONCEPT_NODE_CATEGORIES = [

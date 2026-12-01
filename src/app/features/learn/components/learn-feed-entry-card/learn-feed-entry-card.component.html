@@ -27,6 +27,7 @@
   }
   <app-domain-entry-footer
     [contributor]="entry().sourceRow['contributor']"
+    [page]="entry().sourceRow['page']"
     [exportData]="entry()"
     [reviewData]="{ domain: entry().domain, record: entry().sourceRow }"
   />

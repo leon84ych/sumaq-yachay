@@ -41,6 +41,9 @@ describe('domain sheet configuration', () => {
       expect(definition.headers).toContain('book');
       expect(definition.headers).toContain('author');
     }
+    for (const [domain, definition] of Object.entries(DOMAIN_DEFINITIONS)) {
+      expect(definition.headers.includes('page')).toBe(domain !== 'INDEX');
+    }
     expect(DOMAIN_DEFINITIONS.BOOK_EVENTS.headers).toEqual([
       'id',
       'mainCharacterId',
@@ -113,6 +116,7 @@ describe('domain sheet configuration', () => {
       'archetype',
       'color',
       'source',
+      'page',
       'tags',
       'contributor',
       'syncStatus',

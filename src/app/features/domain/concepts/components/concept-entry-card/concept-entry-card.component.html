@@ -52,6 +52,7 @@
   />
   <app-domain-entry-footer
     [contributor]="row().contributor"
+    [page]="row().page"
     [reviewData]="showFeedReview() ? { domain: 'CONCEPTS', record: row() } : null"
     [showDelete]="
       !pendingDeletion() && showActions() && permissions.validatePermission(role(), 'DELETE_ROW')

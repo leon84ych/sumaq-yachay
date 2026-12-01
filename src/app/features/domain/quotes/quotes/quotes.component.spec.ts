@@ -61,7 +61,7 @@ describe('QuotesComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: {} },
+          langs: { en: { NAV: { BRAND_NAME: 'Sumaq Yachay' }, DOMAINS: { QUOTE: { QUOTE: 'Quote', REFLECTION: 'Reflection' } } } },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
         }),
       ],
@@ -115,6 +115,16 @@ describe('QuotesComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('app-quote-entry-card')).toHaveLength(0);
     expect(fixture.nativeElement.querySelector('.domain-search')).not.toBeNull();
+  });
+
+  it('shows only the quote or reflection label in the card header', async () => {
+    await create([quote('q1', { analysis: 'Reflection text' })]);
+    const header: HTMLElement = fixture.nativeElement.querySelector('.quote-card-eyebrow');
+    expect(header.textContent?.trim()).toBe('Quote');
+
+    fixture.nativeElement.querySelector('.quote-card-inner').click();
+    fixture.detectChanges();
+    expect(header.textContent?.trim()).toBe('Reflection');
   });
 
   it('creates a quote with bookRow, itemRow 0 and normalized tags, then resets the form', async () => {

@@ -13,9 +13,6 @@
   <p class="question-answer">{{ row().answer }}</p>
   <p class="question-source">
     {{ row().sourceTerm || row().sourceDomain }}
-    @if (row().page) {
-      <span> · {{ 'DOMAINS.PAGE' | transloco }} {{ row().page }}</span>
-    }
   </p>
   @if (row().tags.length > 0) {
     <div class="question-tags" [attr.aria-label]="'DOMAINS.QUESTIONS.TAGS' | transloco">
@@ -37,6 +34,7 @@
   />
   <app-domain-entry-footer
     [contributor]="row().contributor"
+    [page]="row().page"
     [showDelete]="
       !pendingDeletion() &&
       showActions() &&

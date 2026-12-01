@@ -1,7 +1,7 @@
 import { AllDomainWriteSyncService } from '../../shared/domain-repository/all-domain-write-sync.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { StudySearchService } from '../../../../core/services/search/study-search.service';
@@ -27,6 +27,10 @@ const place = (id: string, overrides: Partial<PlaceRecord> = {}): PlaceRecord =>
 });
 
 describe('PlacesComponent', () => {
+  afterEach(() => {
+    Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
+    vi.restoreAllMocks();
+  });
   const dataService = {
     getBookRecord: vi.fn(),
     getRecords: vi.fn(),
@@ -114,6 +118,7 @@ describe('PlacesComponent', () => {
     component.newName.set('  Dublin  ');
     component.newCoordinates.set('53.3498, -6.2603');
     component.newTags.set(['Setting']);
+    component.newPage.set(' 12-14 ');
 
     await component.saveEntry();
 
@@ -125,20 +130,31 @@ describe('PlacesComponent', () => {
         itemRow: 0,
         name: 'Dublin',
         coordinates: '53.3498, -6.2603',
+        page: '12-14',
         tags: ['#setting'],
         syncStatus: 'pending',
       }),
     );
     expect(component.rows()).toEqual([saved]);
     expect(component.newName()).toBe('');
+    expect(component.newPage()).toBe('');
   });
 
   it('updates the original place while retaining row and contributor metadata', async () => {
-    const original = place('p1', { itemRow: 21 });
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { value: vi.fn(), configurable: true });
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const original = place('p1', { itemRow: 21, page: '42' });
     await create([original]);
     const updated = { ...original, name: 'Updated place' };
     dataService.updateDomainItem.mockResolvedValue(updated);
     component.editEntry(original);
+    expect(component.newPage()).toBe('42');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#place-page');
+    expect(input.value).toBe('42');
+    input.value = '43-44';
+    input.dispatchEvent(new Event('input'));
     component.newName.set('Updated place');
 
     await component.saveEntry();
@@ -151,6 +167,7 @@ describe('PlacesComponent', () => {
         itemRow: 21,
         contributor: 'reader@example.com',
         name: 'Updated place',
+        page: '43-44',
       }),
     );
     expect(component.rows()).toEqual([updated]);

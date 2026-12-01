@@ -100,8 +100,8 @@
       "description": "An analytical sample figure representing the subject whose cognitive faculties contribute to the structure of possible experience.",
       "archetype": "Knower",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "52",
       "tags": ["#analytical-sample", "#knowledge", "#subject"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -114,8 +114,8 @@
       "description": "An analytical sample figure representing the receptive cognitive capacity through which objects are given in intuition.",
       "archetype": "Receptive faculty",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "5",
       "tags": ["#analytical-sample", "#sensibility", "#intuition"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -128,8 +128,8 @@
       "description": "An analytical sample figure representing the cognitive faculty associated with concepts and categories.",
       "archetype": "Conceptual faculty",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "236",
       "tags": ["#analytical-sample", "#understanding", "#categories"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -142,8 +142,8 @@
       "description": "An analytical sample figure representing the faculty that seeks principles, systematic unity, and general explanations.",
       "archetype": "Systematic seeker",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "6",
       "tags": ["#analytical-sample", "#reason", "#principles"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -156,8 +156,8 @@
       "description": "An analytical sample figure representing cognition concerned with information received through experience.",
       "archetype": "Observer",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "128",
       "tags": ["#analytical-sample", "#empirical", "#experience"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -170,8 +170,8 @@
       "description": "An analytical sample figure representing reason's attempt to investigate questions that may exceed the boundaries of possible experience.",
       "archetype": "Speculative thinker",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "33",
       "tags": ["#analytical-sample", "#metaphysics", "#reason"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -184,8 +184,8 @@
       "description": "An analytical sample figure representing the investigation of reason's legitimate scope and limitations.",
       "archetype": "Examiner of reason",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "233",
       "tags": ["#analytical-sample", "#critique", "#limits"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -198,8 +198,8 @@
       "description": "An analytical sample figure representing an uncritical attempt to make theoretical claims beyond the established limits of possible experience.",
       "archetype": "Uncritical speculator",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "94",
       "tags": ["#analytical-sample", "#dogmatism", "#metaphysics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -212,8 +212,8 @@
       "description": "An analytical sample figure representing systematic doubt concerning the claims and certainty of human knowledge.",
       "archetype": "Questioner",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "210",
       "tags": ["#analytical-sample", "#skepticism", "#knowledge"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -226,8 +226,8 @@
       "description": "An analytical sample figure representing inquiry into the conditions that make certain forms of experience and knowledge possible.",
       "archetype": "Conditions-of-possibility investigator",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "178",
       "tags": ["#analytical-sample", "#transcendental", "#epistemology"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -240,6 +240,7 @@
       "definition": "Knowledge whose justification does not depend upon particular experiences.",
       "category": "Epistemology",
       "source": "Study context for Critique of Pure Reason",
+      "page": "174",
       "tags": ["#knowledge", "#epistemology", "#a-priori"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "Knowledge that depends upon experience.",
       "category": "Epistemology",
       "source": "Study context for Critique of Pure Reason",
+      "page": "63",
       "tags": ["#knowledge", "#experience", "#a-posteriori"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "A judgment that extends knowledge while being justifiable independently of particular experiences.",
       "category": "Epistemology",
       "source": "Study context for Critique of Pure Reason",
+      "page": "188",
       "tags": ["#judgment", "#knowledge", "#synthetic-a-priori"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "Kant's account according to which objects of experience are known as appearances under the conditions of human cognition rather than as things known independently of those conditions.",
       "category": "Metaphysics",
       "source": "Study context for Critique of Pure Reason",
+      "page": "31",
       "tags": ["#appearance", "#cognition", "#transcendental-idealism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "Forms of sensible intuition through which experienced objects are spatially and temporally represented.",
       "category": "Transcendental aesthetics",
       "source": "Study context for Critique of Pure Reason",
+      "page": "167",
       "tags": ["#intuition", "#sensibility", "#space-time"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Pure concepts of the understanding that contribute to the organization and intelligibility of possible experience.",
       "category": "Transcendental logic",
       "source": "Study context for Critique of Pure Reason",
+      "page": "130",
       "tags": ["#understanding", "#cognition", "#categories"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "An object as it appears within the conditions under which human beings can experience it.",
       "category": "Metaphysics",
       "source": "Study context for Critique of Pure Reason",
+      "page": "3",
       "tags": ["#appearance", "#experience", "#phenomenon"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "A limiting concept associated with considering things apart from the conditions of sensible human experience.",
       "category": "Metaphysics",
       "source": "Study context for Critique of Pure Reason",
+      "page": "134",
       "tags": ["#limits", "#metaphysics", "#noumenon"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "The tendency of reason to extend its principles beyond the domain in which they can legitimately provide theoretical knowledge.",
       "category": "Epistemology",
       "source": "Study context for Critique of Pure Reason",
+      "page": "232",
       "tags": ["#reason", "#limits", "#transcendental-illusion"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "A conflict in which reason generates opposing claims when it attempts to determine certain questions beyond possible experience.",
       "category": "Dialectic",
       "source": "Study context for Critique of Pure Reason",
+      "page": "11",
       "tags": ["#reason", "#contradiction", "#antinomy"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "A Latin expression meaning from what comes before.",
       "synonyms": ["prior to experience", "non-empirical"],
       "contextSentence": "An a priori claim does not derive its justification simply from observing particular cases.",
-      "page": 0,
+      "page": "73",
       "tags": ["#a-priori", "#knowledge"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -359,9 +368,8 @@
       "etymology": "A Latin expression meaning from what comes after.",
       "synonyms": ["empirical", "experience-based"],
       "contextSentence": "An a posteriori judgment relies upon information obtained through experience.",
-      "page": 0,
+      "page": "157",
       "tags": ["#a-posteriori", "#experience"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -374,9 +382,8 @@
       "etymology": "From Greek analytikos, associated with analysis or breaking apart.",
       "synonyms": ["explicative", "conceptual"],
       "contextSentence": "An analytic judgment clarifies what is already contained in a concept.",
-      "page": 0,
+      "page": "184",
       "tags": ["#analytic", "#judgment"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -389,9 +396,8 @@
       "etymology": "From Greek synthesis, meaning composition or putting together.",
       "synonyms": ["ampliative", "knowledge-extending"],
       "contextSentence": "A synthetic judgment extends cognition by connecting concepts in a way that adds information.",
-      "page": 0,
+      "page": "103",
       "tags": ["#synthetic", "#judgment"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -404,9 +410,8 @@
       "etymology": "Derived from Latin transcendere, meaning to go beyond, with a specialized philosophical usage.",
       "synonyms": ["conditions-of-possibility", "critical"],
       "contextSentence": "A transcendental inquiry asks what must be presupposed for a certain form of experience or knowledge to be possible.",
-      "page": 0,
+      "page": "228",
       "tags": ["#transcendental", "#epistemology"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -419,9 +424,8 @@
       "etymology": "From Latin intuitio, associated with looking at or contemplating.",
       "synonyms": ["immediate representation"],
       "contextSentence": "Intuition supplies sensible content that can be conceptually organized within experience.",
-      "page": 0,
+      "page": "9",
       "tags": ["#intuition", "#sensibility"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -434,9 +438,8 @@
       "etymology": "From Greek kategoria, associated with predication or classification.",
       "synonyms": ["pure concept", "conceptual form"],
       "contextSentence": "A category has epistemic significance through its relation to possible experience.",
-      "page": 0,
+      "page": "95",
       "tags": ["#category", "#understanding"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -449,9 +452,8 @@
       "etymology": "From Greek phainomenon, meaning that which appears.",
       "synonyms": ["appearance"],
       "contextSentence": "A phenomenon can be known within the conditions that make human experience possible.",
-      "page": 0,
+      "page": "216",
       "tags": ["#phenomenon", "#appearance"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -464,9 +466,8 @@
       "etymology": "From Greek noumenon, associated with what is thought or apprehended by intellect.",
       "synonyms": ["intelligible object"],
       "contextSentence": "The concept of noumenon marks a conceptual boundary rather than supplying ordinary empirical knowledge of another realm.",
-      "page": 0,
+      "page": "171",
       "tags": ["#noumenon", "#limits"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -479,9 +480,8 @@
       "etymology": "From Greek roots meaning against and law.",
       "synonyms": ["rational conflict", "contradiction"],
       "contextSentence": "An antinomy exposes difficulties that arise when speculative reasoning attempts to determine the world as a complete totality.",
-      "page": 0,
+      "page": "200",
       "tags": ["#antinomy", "#reason"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -494,9 +494,8 @@
       "passageText": "The investigator asked not merely what experience teaches, but what must already be in place for experience to become intelligible at all. The question therefore turned from objects alone toward the conditions of knowing them.",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": 0,
+      "page": "15",
       "tags": ["#sample", "#experience", "#transcendental"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Some judgments seemed to claim more than repeated observation could guarantee. Their necessity raised a new question: whether the mind contributes principles that experience alone cannot supply.",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": 0,
+      "page": "199",
       "tags": ["#sample", "#a-priori", "#knowledge"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "Every perceived object appeared somewhere and every event occurred within temporal relations. The inquiry therefore examined whether space and time belong simply to things or to the form through which experience is received.",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": 0,
+      "page": "35",
       "tags": ["#sample", "#space", "#time"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "A concept alone could not produce an experienced object, while sensible content without conceptual organization would not provide the same kind of ordered cognition. Knowledge required cooperation between different cognitive capacities.",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": 0,
+      "page": "79",
       "tags": ["#sample", "#concepts", "#intuition"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "Experience was not treated as a loose collection of impressions. The investigation searched for conceptual conditions through which perceptions could belong to an ordered and objectively intelligible experience.",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": 0,
+      "page": "196",
       "tags": ["#sample", "#categories", "#understanding"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Recognizing the human conditions of knowledge did not require abandoning objectivity. The critical question concerned the conditions under which an object could appear and become knowable within possible experience.",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": 0,
+      "page": "242",
       "tags": ["#sample", "#appearance", "#cognition"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Reason could formulate a question even when theoretical knowledge lacked the means to answer it. Recognizing this difference became a discipline of thought rather than a defeat.",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": 0,
+      "page": "225",
       "tags": ["#sample", "#reason", "#limits"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "When thought attempted to grasp the world as a completed whole, persuasive arguments appeared to pull in opposing directions. The contradiction suggested that the method of inquiry itself required examination.",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": 0,
+      "page": "71",
       "tags": ["#sample", "#antinomy", "#reason"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Reason placed its own claims under examination. Instead of asking only what could be asserted, it also asked what justified the authority to assert it as knowledge.",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": 0,
+      "page": "2",
       "tags": ["#sample", "#critique", "#epistemology"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "A boundary did not make knowledge worthless. By distinguishing legitimate cognition from unsupported speculation, the boundary clarified what human understanding could responsibly claim.",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": 0,
+      "page": "64",
       "tags": ["#sample", "#knowledge", "#limits"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#607D8B",
       "description": "An explicitly analytical sample environment representing the receptive faculty through which objects are given in intuition.",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "92",
       "tags": ["#analytical-sample", "#sensibility", "#intuition"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#526D82",
       "description": "An explicitly analytical sample environment representing concepts, categories, and the intellectual organization of experience.",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "167",
       "tags": ["#analytical-sample", "#understanding", "#categories"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#6A8E6B",
       "description": "An explicitly analytical sample environment representing the domain within which theoretical cognition can legitimately apply to experienced objects.",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "246",
       "tags": ["#analytical-sample", "#experience", "#knowledge"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#7393B3",
       "description": "An explicitly analytical sample space representing the investigation of sensibility and the forms of space and time.",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "182",
       "tags": ["#analytical-sample", "#aesthetic", "#space-time"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#556B78",
       "description": "An explicitly analytical sample space representing the investigation of understanding, concepts, principles, and categories.",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "234",
       "tags": ["#analytical-sample", "#analytic", "#understanding"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#765D69",
       "description": "An explicitly analytical sample space representing the examination of transcendental illusion and speculative reason.",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "59",
       "tags": ["#analytical-sample", "#dialectic", "#reason"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#4F7C7A",
       "description": "An explicitly analytical sample environment representing objects insofar as they are available under the conditions of human experience.",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "48",
       "tags": ["#analytical-sample", "#phenomena", "#appearance"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#4A4E69",
       "description": "An explicitly analytical sample environment representing the conceptual boundary encountered when considering things apart from sensible experience.",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "191",
       "tags": ["#analytical-sample", "#noumenon", "#limits"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#7A6855",
       "description": "An explicitly analytical sample setting representing critical examination of the legitimacy and limits of reason's claims.",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "216",
       "tags": ["#analytical-sample", "#reason", "#critique"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#5D6268",
       "description": "An explicitly analytical sample environment representing the limits beyond which theoretical reason cannot establish knowledge through possible experience.",
       "source": "Analytical sample context for Critique of Pure Reason",
+      "page": "104",
       "tags": ["#analytical-sample", "#knowledge", "#limits"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Before asking what we know, we may need to ask what makes knowing possible.",
       "analysis": "An original reflection on transcendental inquiry and the conditions of knowledge.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "188",
       "tags": ["#sample", "#knowledge", "#transcendental"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "Experience can provide information without explaining every condition that makes experience intelligible.",
       "analysis": "An original reflection on the distinction between empirical information and transcendental conditions.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "59",
       "tags": ["#sample", "#experience", "#cognition"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "A limit to knowledge is itself knowledge when the boundary has been critically established.",
       "analysis": "An original reflection on epistemic limits and critical philosophy.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "80",
       "tags": ["#sample", "#limits", "#knowledge"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "The mind does not merely collect experience; it participates in making experience intelligible.",
       "analysis": "An original reflection on the contribution of cognitive structures to experience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "101",
       "tags": ["#sample", "#mind", "#experience"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Reason becomes unreliable when the ability to ask a question is mistaken for the ability to know its answer.",
       "analysis": "An original reflection on speculative reason and the limits of theoretical knowledge.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "210",
       "tags": ["#sample", "#reason", "#limits"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "An appearance need not be an illusion merely because it depends on the conditions of appearing.",
       "analysis": "An original reflection on appearances and transcendental idealism.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "122",
       "tags": ["#sample", "#appearance", "#idealism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "Contradiction can reveal a defect in the question rather than a defect in reality.",
       "analysis": "An original reflection on antinomies and the self-critique of speculative reason.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "6",
       "tags": ["#sample", "#antinomy", "#reason"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "Concepts organize experience, but their usefulness does not grant unlimited authority beyond experience.",
       "analysis": "An original reflection on categories and the boundaries of their legitimate application.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "152",
       "tags": ["#sample", "#concepts", "#experience"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "Critical thinking tests not only conclusions but also the authority of the method that produced them.",
       "analysis": "An original reflection on critique as reason examining its own claims and procedures.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "83",
       "tags": ["#sample", "#critique", "#method"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "The strongest use of reason may sometimes be knowing where reason must stop claiming knowledge.",
       "analysis": "An original reflection on intellectual discipline and the limits of speculative knowledge.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "34",
       "tags": ["#sample", "#reason", "#epistemology"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "Critique of Pure Reason",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "95",
       "tags": ["#reason"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "Critique of Pure Reason",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "174",
       "tags": ["#knowledge", "#epistemology", "#a-priori"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "Critique of Pure Reason",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "52",
       "tags": ["#analytical-sample", "#knowledge", "#subject"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "Critique of Pure Reason",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "92",
       "tags": ["#analytical-sample", "#sensibility", "#intuition"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Before asking what we know, we may need to ask what makes knowing possible.",
       "bookRow": 10,
       "bookName": "Critique of Pure Reason",
-      "page": "0",
+      "page": "188",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#knowledge", "#transcendental"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "Conditions of Experience",
       "bookRow": 10,
       "bookName": "Critique of Pure Reason",
-      "page": "0",
+      "page": "15",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#experience", "#transcendental"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "Critique of Pure Reason",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "108",
       "tags": [
         "#reason",
         "#analytical-sample",
@@ -1002,7 +991,6 @@
         "#sensibility",
         "#intuition"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1017,6 +1005,7 @@
       "bookName": "Critique of Pure Reason",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "6",
       "tags": [
         "#analytical-sample",
         "#knowledge",
@@ -1025,7 +1014,6 @@
         "#intuition",
         "#reason"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1040,6 +1028,7 @@
       "bookName": "Critique of Pure Reason",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "67",
       "tags": [
         "#a-priori",
         "#knowledge",
@@ -1048,7 +1037,6 @@
         "#experience",
         "#reason"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1062,11 +1050,10 @@
       "sourceTerm": "a priori",
       "bookRow": 10,
       "bookName": "Critique of Pure Reason",
-      "page": "0",
+      "page": "73",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#a-priori", "#knowledge"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1085,7 +1072,7 @@
       "color": "#735D78",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "108",
       "tags": [
         "#reason",
         "#analytical-sample",
@@ -1096,7 +1083,6 @@
         "#sensibility",
         "#intuition"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1113,7 +1099,7 @@
       "color": "#A44A3F",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "143",
       "tags": [
         "#knowledge",
         "#analytical-sample",
@@ -1122,7 +1108,6 @@
         "#synthetic-a-priori",
         "#judgment"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1139,7 +1124,7 @@
       "color": "#B56576",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "129",
       "tags": [
         "#intuition",
         "#analytical-sample",
@@ -1149,7 +1134,6 @@
         "#sensibility",
         "#knowledge"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1166,7 +1150,7 @@
       "color": "#2F6690",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "71",
       "tags": [
         "#understanding",
         "#analytical-sample",
@@ -1178,7 +1162,6 @@
         "#aesthetic",
         "#space-time"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1195,7 +1178,7 @@
       "color": "#735D78",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "6",
       "tags": [
         "#analytical-sample",
         "#knowledge",
@@ -1204,7 +1187,6 @@
         "#intuition",
         "#reason"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1219,7 +1201,7 @@
       "color": "#A44A3F",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "47",
       "tags": [
         "#analytical-sample",
         "#understanding",
@@ -1228,7 +1210,6 @@
         "#principles",
         "#knowledge"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1243,7 +1224,7 @@
       "color": "#B56576",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "11",
       "tags": [
         "#analytical-sample",
         "#empirical",
@@ -1252,7 +1233,6 @@
         "#reason",
         "#intuition"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1267,7 +1247,7 @@
       "color": "#2F6690",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "178",
       "tags": [
         "#analytical-sample",
         "#critique",
@@ -1276,7 +1256,6 @@
         "#metaphysics",
         "#understanding"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1293,7 +1272,7 @@
       "color": "#735D78",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "67",
       "tags": [
         "#a-priori",
         "#knowledge",
@@ -1302,7 +1281,6 @@
         "#experience",
         "#reason"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1317,7 +1295,7 @@
       "color": "#2F6690",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "114",
       "tags": [
         "#synthetic-a-priori",
         "#judgment",
@@ -1326,7 +1304,6 @@
         "#appearance",
         "#cognition"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1341,7 +1318,7 @@
       "color": "#A44A3F",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "102",
       "tags": [
         "#space-time",
         "#intuition",
@@ -1350,7 +1327,6 @@
         "#understanding",
         "#cognition"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1365,7 +1341,7 @@
       "color": "#5C4D7D",
       "book": "Critique of Pure Reason",
       "author": "Immanuel Kant",
-      "page": "",
+      "page": "19",
       "tags": [
         "#phenomenon",
         "#appearance",
@@ -1375,7 +1351,6 @@
         "#metaphysics",
         "#understanding"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

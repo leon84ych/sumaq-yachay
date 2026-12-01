@@ -1,6 +1,6 @@
 import { AllDomainWriteSyncService } from '../../shared/domain-repository/all-domain-write-sync.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { GlobalLoadingService } from '../../../../core/services/loading/global-loading.service';
@@ -27,6 +27,10 @@ const concept = (id: string, overrides: Partial<ConceptRecord> = {}): ConceptRec
 });
 
 describe('ConceptsComponent', () => {
+  afterEach(() => {
+    Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
+    vi.restoreAllMocks();
+  });
   const dataService = {
     getBookRecord: vi.fn(),
     getRecords: vi.fn(),
@@ -128,6 +132,7 @@ describe('ConceptsComponent', () => {
     component.newCategory.set('other');
     component.customCategory.set(' Custom ');
     component.newTags.set(['Memory']);
+    component.newPage.set(' 12-14 ');
     await component.saveConcept();
 
     expect(dataService.updateDomainItem).not.toHaveBeenCalled();
@@ -141,12 +146,32 @@ describe('ConceptsComponent', () => {
         definition: 'A definition',
         category: 'Custom',
         source: 'Book One',
+        page: '12-14',
         tags: ['#memory'],
         syncStatus: 'pending',
       }),
     );
     expect(component.rows()).toEqual([saved]);
     expect(component.newTerm()).toBe('');
+    expect(component.newPage()).toBe('');
+  });
+
+  it('loads and retains the page when editing a concept', async () => {
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { value: vi.fn(), configurable: true });
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const original = concept('c1', { page: '12-14' });
+    await create([original]);
+    dataService.updateDomainItem.mockResolvedValue(original);
+    component.editEntry(original);
+    expect(component.newPage()).toBe('12-14');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#concept-page');
+    expect(input.value).toBe('12-14');
+    input.value = '15-16';
+    input.dispatchEvent(new Event('input'));
+    await component.saveConcept();
+    expect(dataService.updateDomainItem).toHaveBeenCalledWith(expect.objectContaining({ page: '15-16' }));
   });
 
   it('closes the form before background synchronization completes and shows its result', async () => {

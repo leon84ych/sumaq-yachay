@@ -64,15 +64,6 @@
   -webkit-line-clamp: 3;
 }
 
-.passage-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.6rem;
-  margin: 0;
-  color: var(--text-secondary, var(--text-muted));
-  font-size: var(--learn-content-font-size, 0.8rem);
-}
-
 .passage-tags {
   display: flex;
   flex: 1 1 auto;

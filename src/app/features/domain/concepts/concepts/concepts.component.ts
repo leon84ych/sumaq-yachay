@@ -56,6 +56,7 @@ export class ConceptsComponent implements OnInit {
   readonly newCategory = signal('');
   readonly customCategory = signal('');
   readonly newSource = signal('');
+  readonly newPage = signal('');
   readonly newTags = signal<string[]>([]);
   readonly editingId = signal<string | null>(null);
   readonly submitted = signal(false);
@@ -181,6 +182,7 @@ export class ConceptsComponent implements OnInit {
     this.newCategory.set(isBuiltInCategory ? category : category ? 'other' : '');
     this.customCategory.set(isBuiltInCategory ? '' : category);
     this.newSource.set(row.source);
+    this.newPage.set(row.page ?? '');
     this.newTags.set(row.tags);
     void this.refreshAllowedTags();
   }
@@ -194,6 +196,7 @@ export class ConceptsComponent implements OnInit {
     this.newCategory.set('');
     this.customCategory.set('');
     this.newSource.set(this.bookName());
+    this.newPage.set('');
     this.newTags.set([]);
     this.closeEntry.emit();
   }
@@ -230,6 +233,7 @@ export class ConceptsComponent implements OnInit {
       definition: this.newDefinition().trim(),
       category: selectedCategory === 'other' ? this.customCategory().trim() : selectedCategory,
       source: this.newSource().trim() || this.bookName().trim(),
+      page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',

@@ -20,7 +20,7 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
     headers: ['id', 'chapter', 'theme', 'subtheme', 'tags', 'syncStatus', 'book', 'author'],
   },
   CONCEPTS: {
-    headers: ['id', 'term', 'definition', 'category', 'source', 'tags', 'syncStatus', 'book', 'author'],
+    headers: ['id', 'term', 'definition', 'category', 'source', 'page', 'tags', 'syncStatus', 'book', 'author'],
   },
   QUOTES: {
     headers: ['id', 'quote', 'analysis', 'author', 'page', 'tags', 'syncStatus', 'book'],
@@ -48,6 +48,7 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'archetype',
       'color',
       'source',
+      'page',
       'tags',
       'contributor',
       'syncStatus',
@@ -65,6 +66,7 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'color',
       'description',
       'source',
+      'page',
       'tags',
       'contributor',
       'syncStatus',

@@ -65,6 +65,16 @@
   flex-wrap: wrap;
 }
 
+.sync-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
 /* Action Buttons */
 .btn {
   display: inline-flex;
@@ -93,15 +103,44 @@
   background-color: var(--primary-hover);
 }
 
-.btn-sync {
-  background-color: var(--secondary-light);
-  color: var(--secondary);
-  border: 1px solid var(--secondary);
+.btn-sync,
+.btn-add-source {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary);
+  cursor: pointer;
 }
 
-.btn-sync:hover:not(:disabled) {
-  background-color: var(--secondary);
-  color: #ffffff;
+.btn-sync:hover:not(:disabled),
+.btn-add-source:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.btn-sync:focus-visible,
+.btn-add-source:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.btn-sync:disabled,
+.btn-add-source:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn-add-source {
+  color: var(--success);
+}
+
+.btn-add-source:hover:not(:disabled) {
+  border-color: var(--success);
 }
 
 .btn-add-book {
@@ -221,11 +260,16 @@
 }
 
 /* Animation */
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes sync-bounce {
+  50% { transform: translateY(2px); }
 }
 
-.spinning {
-  animation: spin 1s linear infinite;
+.btn-sync--busy svg {
+  animation: sync-bounce 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sync--busy svg {
+    animation: none;
+  }
 }

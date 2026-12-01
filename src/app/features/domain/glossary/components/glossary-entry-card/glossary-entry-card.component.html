@@ -34,13 +34,6 @@
         {{ row().contextSentence }}
       </blockquote>
     }
-    @if (row().page) {
-      <p>
-        <span class="glossary-entry-card__page"
-          >{{ 'DOMAINS.PAGE' | transloco }} {{ row().page }}</span
-        >
-      </p>
-    }
     @if (row().tags.length > 0) {
       <div
         class="glossary-entry-card__tags"
@@ -65,6 +58,7 @@
   />
   <app-domain-entry-footer
     [contributor]="row().contributor"
+    [page]="row().page"
     [reviewData]="showFeedReview() ? { domain: 'GLOSARY', record: row() } : null"
     [showDelete]="
       !pendingDeletion() && showActions() && permissions.validatePermission(role(), 'DELETE_ROW')

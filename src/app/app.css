@@ -180,6 +180,35 @@
   gap: 1.25rem;
 }
 
+@media (max-width: 600px) {
+  .nav-container {
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
+
+  .nav-brand {
+    flex-shrink: 0;
+  }
+
+  .nav-right {
+    min-width: 0;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .nav-links {
+    gap: 0;
+  }
+
+  .nav-link {
+    width: 34px;
+    height: 34px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
 .app-main {
   flex: 1;
 }

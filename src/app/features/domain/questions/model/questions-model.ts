@@ -1,4 +1,4 @@
-import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
+import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
 import { Learnable } from '../../shared/model/domain-shared-model';
 
 export const QUESTION_TYPES = ['flashcard', 'multiple-choice', 'true-false', 'open'] as const;
@@ -13,11 +13,7 @@ export interface QuestionOption {
   isCorrect: boolean;
 }
 
-export interface QuestionRaw extends DomainContextRaw {
-  id: string;
-  bookId: string;
-  bookRow: number;
-  itemRow: number;
+export interface QuestionRaw extends DomainPageRaw {
   question: string;
   answer: string;
   type: QuestionType;
@@ -26,12 +22,8 @@ export interface QuestionRaw extends DomainContextRaw {
   sourceRowId?: string;
   sourceTerm?: string;
   bookName?: string;
-  page?: string | number;
   difficulty?: QuestionDifficulty;
   aiGenerated?: boolean | string;
-  tags: string;
-  contributor: string;
-  syncStatus: string;
 }
 
 export interface QuestionRecord extends Learnable {

@@ -29,6 +29,11 @@
     @if (hasContributor()) {
       <app-domain-contributor [contributor]="contributor()" />
     }
+    @if (pageText(); as page) {
+      <span class="domain-card-footer__page">
+        {{ (hasMultiplePages() ? 'DOMAINS.PAGE_SHORT_PLURAL' : 'DOMAINS.PAGE_SHORT') | transloco }} {{ page }}
+      </span>
+    }
     @if (reviewData()) {
       <div class="domain-card-footer__review-actions">
         <button

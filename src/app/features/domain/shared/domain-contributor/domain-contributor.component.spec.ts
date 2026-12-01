@@ -1,6 +1,6 @@
 import { Type, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { AssociationEntryCardComponent } from '../../associations/components/association-entry-card/association-entry-card.component';
@@ -99,10 +99,14 @@ describe('Contributor card footers', () => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: {} },
+          langs: {
+            en: { DOMAINS: { PAGE_SHORT: 'p.', PAGE_SHORT_PLURAL: 'pp.' } },
+            es: { DOMAINS: { PAGE_SHORT: 'pág.', PAGE_SHORT_PLURAL: 'pág.' } },
+          },
           translocoConfig: {
-            availableLangs: ['en'],
+            availableLangs: ['en', 'es'],
             defaultLang: 'en',
+            reRenderOnLangChange: true,
             missingHandler: { logMissingKey: false },
           },
         }),
@@ -140,6 +144,7 @@ describe('Contributor card footers', () => {
       chapter: 'Chapter',
       theme: 'Theme',
       subtheme: 'Subtheme',
+      page: '23',
       contributor: 'leon84ych@gmail.com',
       syncStatus: 'synced',
     });
@@ -175,6 +180,10 @@ describe('Contributor card footers', () => {
       const fixture = createCard(component, inputs);
       const footer: HTMLElement = fixture.nativeElement.querySelector('.domain-card-footer');
       expect(footer.querySelector('app-domain-contributor')?.textContent?.trim()).toBe('leon84ych');
+      expect(footer.querySelector('.domain-card-footer__page')?.textContent?.trim()).toBe('p. 23');
+      const cardWithoutFooter = fixture.nativeElement.cloneNode(true) as HTMLElement;
+      cardWithoutFooter.querySelector('.domain-card-footer')?.remove();
+      expect(cardWithoutFooter.textContent).not.toContain('23');
       expect(footer.querySelector('.domain-edit-button, .domain-delete-button')).toBeNull();
       expect(footer.textContent).not.toContain('@gmail.com');
       expect(footer.querySelector('.domain-card-footer__export') !== null).toBe(
@@ -185,6 +194,31 @@ describe('Contributor card footers', () => {
       expect(TestBed.inject(StudySearchService).query()).toBe('contributor:"leon84ych@gmail.com"');
     });
   }
+
+  it('localizes singular and multiple pages, reacts to language changes, and hides empty pages', () => {
+    const fixture = TestBed.createComponent(DomainEntryFooterComponent);
+    fixture.componentRef.setInput('page', ' 23 ');
+    fixture.detectChanges();
+    const pageText = () =>
+      fixture.nativeElement.querySelector('.domain-card-footer__page')?.textContent.trim();
+
+    expect(pageText()).toBe('p. 23');
+    fixture.componentRef.setInput('page', '23-25');
+    fixture.detectChanges();
+    expect(pageText()).toBe('pp. 23-25');
+    fixture.componentRef.setInput('page', '23, 25');
+    fixture.detectChanges();
+    expect(pageText()).toBe('pp. 23, 25');
+    TestBed.inject(TranslocoService).setActiveLang('es');
+    fixture.detectChanges();
+    expect(pageText()).toBe('pág. 23, 25');
+    fixture.componentRef.setInput('page', 23);
+    fixture.detectChanges();
+    expect(pageText()).toBe('pág. 23');
+    fixture.componentRef.setInput('page', '  ');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.domain-card-footer')).toBeNull();
+  });
 
   for (const { component, inputs } of cards) {
     it(`orders footer actions before attribution in ${component.name}`, () => {

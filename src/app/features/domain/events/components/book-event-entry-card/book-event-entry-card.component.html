@@ -18,9 +18,6 @@
     @if (row().dateTimeEnd) {
       <span>{{ row().dateTimeEnd | date: 'medium' }}</span>
     }
-    @if (row().page) {
-      <span>{{ 'DOMAINS.PAGE' | transloco }} {{ row().page }}</span>
-    }
   </div>
 
   <div class="book-event-entry-card__participants">
@@ -63,6 +60,7 @@
   />
   <app-domain-entry-footer
     [contributor]="row().contributor"
+    [page]="row().page"
     [showDelete]="
       !pendingDeletion() &&
       showActions() &&

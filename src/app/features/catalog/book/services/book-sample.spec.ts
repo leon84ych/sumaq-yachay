@@ -23,6 +23,39 @@ describe('sample book CRUD', () => {
     await Dexie.delete(databaseName);
   });
 
+  it('loads the catalog when sample mode is enabled after a database clear', async () => {
+    const database = new IndexedDB(databaseName);
+    const local = new LocalDBService();
+    Object.defineProperty(local, 'indexedDB', { value: database });
+    await local.seedLocalSampleData();
+    await local.clearAllTables();
+    const sampleMode = signal(false);
+    TestBed.configureTestingModule({
+      providers: [
+        BookService,
+        { provide: LocalDBService, useValue: local },
+        { provide: BookGASRepository, useValue: {} },
+        { provide: ConfigService, useValue: { localSampleDataEnabled: sampleMode, isLocalSampleDataEnabled: () => sampleMode() } },
+        { provide: GoogleAuthService, useValue: { idToken: () => null } },
+        { provide: GlobalLoadingService, useValue: { begin: () => 1, end: vi.fn() } },
+        { provide: PermissionService, useValue: { setRole: vi.fn() } },
+        { provide: StudySearchService, useValue: { query: signal('') } },
+      ],
+    });
+    const service = TestBed.inject(BookService);
+    TestBed.flushEffects();
+    await vi.waitFor(() => expect(service.isLoading()).toBe(false));
+    expect(service.items()).toEqual([]);
+
+    sampleMode.set(true);
+    TestBed.flushEffects();
+    await vi.waitFor(() => expect(service.items()).toHaveLength(20));
+    expect(await database.concepts.where('bookId').equals('book-001').count()).toBe(10);
+
+    TestBed.resetTestingModule();
+    database.close();
+  });
+
   it('persists changes locally without contacting GAS', async () => {
     const database = new IndexedDB(databaseName);
     const local = new LocalDBService();

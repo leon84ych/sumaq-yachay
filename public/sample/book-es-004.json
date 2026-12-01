@@ -100,8 +100,8 @@
       "description": "Personaje central cuya conversación con Ambrosio permite reconstruir experiencias familiares, políticas y personales marcadas por el desencanto.",
       "archetype": "Intelectual desencantado",
       "source": "Conversación en La Catedral",
+      "page": "144",
       "tags": ["#santiago-zavala", "#desencanto", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -114,8 +114,8 @@
       "description": "Personaje cuya conversación con Santiago conecta experiencias personales con relaciones de dependencia, poder y desigualdad social.",
       "archetype": "Testigo del poder",
       "source": "Conversación en La Catedral",
+      "page": "101",
       "tags": ["#ambrosio", "#poder", "#desigualdad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -128,8 +128,8 @@
       "description": "Padre de Santiago y figura importante para comprender las tensiones familiares, económicas y políticas que rodean al protagonista.",
       "archetype": "Patriarca influyente",
       "source": "Conversación en La Catedral",
+      "page": "9",
       "tags": ["#fermín-zavala", "#familia", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -142,8 +142,8 @@
       "description": "Figura vinculada con los mecanismos de poder político, represión, influencia y corrupción examinados por la novela.",
       "archetype": "Operador del poder",
       "source": "Conversación en La Catedral",
+      "page": "206",
       "tags": ["#cayo-bermúdez", "#autoritarismo", "#corrupción"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -156,8 +156,8 @@
       "description": "Personaje cuyas experiencias permiten observar relaciones de clase, dependencia y vulnerabilidad dentro del entramado social de la novela.",
       "archetype": "Trabajadora vulnerable",
       "source": "Conversación en La Catedral",
+      "page": "194",
       "tags": ["#amalia", "#clase-social", "#desigualdad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -170,8 +170,8 @@
       "description": "Personaje relacionado con los círculos de poder y con distintas conexiones personales que forman parte de la compleja reconstrucción narrativa.",
       "archetype": "Figura del entorno político",
       "source": "Conversación en La Catedral",
+      "page": "203",
       "tags": ["#hortensia", "#poder", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -184,8 +184,8 @@
       "description": "Personaje relacionado con el entorno periodístico y personal de Santiago durante su vida adulta.",
       "archetype": "Compañero periodista",
       "source": "Conversación en La Catedral",
+      "page": "75",
       "tags": ["#carlitos", "#periodismo", "#santiago"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -198,8 +198,8 @@
       "description": "Esposa de Santiago, vinculada con su vida cotidiana y con la dimensión personal de su desencanto.",
       "archetype": "Compañera cotidiana",
       "source": "Conversación en La Catedral",
+      "page": "80",
       "tags": ["#ana", "#santiago", "#vida-cotidiana"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -212,8 +212,8 @@
       "description": "Personaje asociado con la juventud de Santiago y con su acercamiento a discusiones políticas e ideológicas.",
       "archetype": "Compañera política",
       "source": "Conversación en La Catedral",
+      "page": "32",
       "tags": ["#aída", "#juventud", "#política"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -226,8 +226,8 @@
       "description": "Personaje relacionado con el ambiente juvenil y político que forma parte de las experiencias de Santiago.",
       "archetype": "Compañero político",
       "source": "Conversación en La Catedral",
+      "page": "90",
       "tags": ["#jacobo", "#política", "#juventud"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -240,6 +240,7 @@
       "definition": "Sistema o práctica política caracterizada por la concentración del poder y la reducción de los espacios efectivos de oposición.",
       "category": "Tema político",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "35",
       "tags": ["#poder", "#política", "#autoritarismo"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "Uso del poder, la influencia o los recursos institucionales en beneficio de intereses particulares.",
       "category": "Tema político",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "152",
       "tags": ["#poder", "#instituciones", "#corrupción"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "Pérdida de expectativas o ideales frente a una realidad percibida como degradada, limitada o contradictoria.",
       "category": "Tema",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "127",
       "tags": ["#identidad", "#sociedad", "#desencanto"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "Técnica narrativa que presenta acontecimientos de diferentes momentos sin seguir una progresión cronológica simple.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "239",
       "tags": ["#tiempo", "#estructura", "#fragmentación-temporal"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "Construcción de una narración mediante múltiples voces y perspectivas que interactúan y ofrecen interpretaciones diferentes.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "135",
       "tags": ["#voces", "#perspectiva", "#polifonía"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Distribución desigual de recursos, oportunidades, influencia y poder entre diferentes grupos sociales.",
       "category": "Tema social",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "70",
       "tags": ["#sociedad", "#clase", "#desigualdad-social"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "Proceso mediante el cual los personajes reconstruyen acontecimientos y relaciones pasadas desde las preocupaciones del presente.",
       "category": "Tema",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "128",
       "tags": ["#pasado", "#tiempo", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "Influencia ejercida mediante contactos, favores, lealtades y relaciones personales fuera de procedimientos institucionales transparentes.",
       "category": "Tema político",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "204",
       "tags": ["#corrupción", "#influencia", "#poder-informal"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "Conflicto entre la imagen que una persona tiene de sí misma y las condiciones familiares, sociales o políticas que influyen en su vida.",
       "category": "Tema",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "117",
       "tags": ["#identidad", "#desencanto", "#crisis-de-identidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "Problema relacionado con la participación individual en estructuras sociales y políticas que producen efectos sobre otras personas.",
       "category": "Tema ético",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "237",
       "tags": ["#ética", "#sociedad", "#responsabilidad-social"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "Derivado de autoridad, procedente del latín auctoritas.",
       "synonyms": ["autocracia", "despotismo"],
       "contextSentence": "El autoritarismo afecta tanto a las instituciones como a las decisiones cotidianas de quienes viven bajo su influencia.",
-      "page": 0,
+      "page": "242",
       "tags": ["#autoritarismo", "#política"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -359,9 +368,8 @@
       "etymology": "Del latín corruptio, relacionado con deterioro o alteración.",
       "synonyms": ["soborno", "venalidad"],
       "contextSentence": "La corrupción puede convertir las relaciones personales en instrumentos de acceso al poder.",
-      "page": 0,
+      "page": "130",
       "tags": ["#corrupción", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -374,9 +382,8 @@
       "etymology": "Del griego oligarkhia, formado por términos relacionados con pocos y gobierno.",
       "synonyms": ["élite gobernante", "minoría dominante"],
       "contextSentence": "Una oligarquía puede conservar influencia mediante redes económicas, familiares y políticas.",
-      "page": 0,
+      "page": "211",
       "tags": ["#oligarquía", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -389,9 +396,8 @@
       "etymology": "Del latín repressio, relacionado con contener o hacer retroceder.",
       "synonyms": ["coerción", "persecución"],
       "contextSentence": "La represión transforma el desacuerdo político en un riesgo personal.",
-      "page": 0,
+      "page": "180",
       "tags": ["#represión", "#autoritarismo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -404,9 +410,8 @@
       "etymology": "Formado por des- y encanto.",
       "synonyms": ["desilusión", "decepción"],
       "contextSentence": "El desencanto personal puede crecer cuando las expectativas políticas chocan repetidamente con la realidad.",
-      "page": 0,
+      "page": "188",
       "tags": ["#desencanto", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -419,9 +424,8 @@
       "etymology": "Derivado de cliente, del latín cliens, asociado históricamente con relaciones de dependencia y protección.",
       "synonyms": ["favoritismo político", "patronazgo"],
       "contextSentence": "El clientelismo sustituye reglas impersonales por obligaciones construidas mediante favores.",
-      "page": 0,
+      "page": "130",
       "tags": ["#clientelismo", "#política"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -434,9 +438,8 @@
       "etymology": "Del griego, a partir de elementos relacionados con múltiples y voz.",
       "synonyms": ["multiplicidad de voces", "pluralidad narrativa"],
       "contextSentence": "La polifonía permite reconstruir un acontecimiento desde experiencias y perspectivas diferentes.",
-      "page": 0,
+      "page": "238",
       "tags": ["#polifonía", "#narración"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -449,9 +452,8 @@
       "etymology": "Derivado del latín fragmentum, relacionado con una parte separada.",
       "synonyms": ["discontinuidad", "segmentación"],
       "contextSentence": "La fragmentación exige que el lector reconstruya relaciones temporales que no aparecen ordenadas de manera lineal.",
-      "page": 0,
+      "page": "240",
       "tags": ["#fragmentación", "#estructura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -464,9 +466,8 @@
       "etymology": "Del griego hierarkhia, término relacionado originalmente con autoridad sagrada.",
       "synonyms": ["gradación", "orden de autoridad"],
       "contextSentence": "La jerarquía social determina quién puede ejercer influencia y quién depende de decisiones ajenas.",
-      "page": 0,
+      "page": "9",
       "tags": ["#jerarquía", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -479,9 +480,8 @@
       "etymology": "Del latín complex, relacionado con estar unido o implicado.",
       "synonyms": ["connivencia", "colaboración"],
       "contextSentence": "La complicidad puede surgir tanto de una acción deliberada como de la aceptación silenciosa de ciertos abusos.",
-      "page": 0,
+      "page": "249",
       "tags": ["#complicidad", "#responsabilidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -494,9 +494,8 @@
       "passageText": "Dos hombres compartían una mesa mientras el pasado entraba y salía de la conversación. Cada respuesta abría un recuerdo diferente y lo que parecía una charla terminaba convirtiéndose en una investigación de sus propias vidas.",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": 0,
+      "page": "4",
       "tags": ["#muestra", "#conversación", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Las decisiones parecían tomarse lejos de quienes sufrían sus consecuencias. Un nombre pronunciado en una oficina podía modificar una vida sin necesidad de explicar quién había dado realmente la orden.",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": 0,
+      "page": "137",
       "tags": ["#muestra", "#poder", "#autoritarismo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "La casa ofrecía seguridad y al mismo tiempo imponía expectativas. Alejarse de ella significaba ganar independencia, pero también descubrir cuánto de la familia continuaba viajando dentro de uno.",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": 0,
+      "page": "178",
       "tags": ["#muestra", "#familia", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "Las mismas calles conducían a mundos sociales distintos. La distancia podía medirse en pocas cuadras y, sin embargo, significar diferencias enormes de dinero, influencia y oportunidad.",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": 0,
+      "page": "8",
       "tags": ["#muestra", "#lima", "#desigualdad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "Nada se presentaba abiertamente como una orden. Había recomendaciones, favores pendientes y nombres importantes, hasta que la diferencia entre ayuda y obligación resultaba imposible de distinguir.",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": 0,
+      "page": "21",
       "tags": ["#muestra", "#corrupción", "#influencia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Una voz comenzaba en el presente y otra parecía responder desde años atrás. Los diálogos se cruzaban hasta que comprender una frase exigía reconocer también el tiempo desde el cual había sido pronunciada.",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": 0,
+      "page": "1",
       "tags": ["#muestra", "#polifonía", "#tiempo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Había imaginado que rechazar ciertas ventajas bastaría para sentirse libre de ellas. Con los años descubrió que renunciar a un privilegio no borraba automáticamente las estructuras que lo habían producido.",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": 0,
+      "page": "33",
       "tags": ["#muestra", "#desencanto", "#privilegio"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "El país que cada uno recordaba no era exactamente el mismo. Para unos, determinados años significaban estabilidad; para otros, miedo, silencio y puertas que convenía no tocar.",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": 0,
+      "page": "22",
       "tags": ["#muestra", "#memoria", "#política"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Era sencillo señalar al hombre que firmaba una orden. Más difícil resultaba seguir la cadena de silencios, obediencias, beneficios y pequeñas decisiones que permitían que esa orden se volviera realidad.",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": 0,
+      "page": "15",
       "tags": ["#muestra", "#responsabilidad", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "La conversación avanzaba hacia atrás y hacia adelante. El presente formulaba preguntas y el pasado respondía con hechos incompletos, versiones contradictorias y consecuencias que todavía seguían abiertas.",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": 0,
+      "page": "172",
       "tags": ["#muestra", "#tiempo", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#7B858B",
       "description": "Ciudad principal del universo narrativo y espacio desde el cual se exploran las divisiones sociales, la política y la vida cotidiana peruana.",
       "source": "Conversación en La Catedral",
+      "page": "248",
       "tags": ["#lima", "#perú", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#B24C4C",
       "description": "Contexto nacional de los conflictos políticos, sociales y personales examinados por la novela.",
       "source": "Conversación en La Catedral",
+      "page": "209",
       "tags": ["#perú", "#política", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#8B6F5A",
       "description": "Establecimiento limeño asociado con la extensa conversación entre Santiago y Ambrosio que estructura la reconstrucción del pasado.",
       "source": "Conversación en La Catedral",
+      "page": "177",
       "tags": ["#la-catedral", "#conversación", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#8C3D3D",
       "description": "Universidad vinculada con la etapa juvenil y política de Santiago.",
       "source": "Conversación en La Catedral",
+      "page": "111",
       "tags": ["#san-marcos", "#universidad", "#santiago"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#668A85",
       "description": "Distrito limeño útil para contextualizar el entorno social y urbano asociado con sectores acomodados de la ciudad.",
       "source": "Contexto de estudio para Conversación en La Catedral",
+      "page": "231",
       "tags": ["#miraflores", "#lima", "#clase-social"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#64727B",
       "description": "Entrada analítica de muestra que representa el ambiente profesional relacionado con el trabajo periodístico de Santiago.",
       "source": "Contexto analítico de muestra para Conversación en La Catedral",
+      "page": "241",
       "tags": ["#muestra-analítica", "#periodismo", "#santiago"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#A27C5B",
       "description": "Entrada analítica de muestra para el espacio familiar asociado con Santiago, su padre y las tensiones entre privilegio, autoridad e independencia.",
       "source": "Contexto analítico de muestra para Conversación en La Catedral",
+      "page": "137",
       "tags": ["#muestra-analítica", "#familia-zavala", "#santiago"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#62646A",
       "description": "Entrada explícitamente analítica que representa las oficinas, contactos, círculos de influencia y redes informales vinculadas con el poder político.",
       "source": "Contexto analítico de muestra para Conversación en La Catedral",
+      "page": "121",
       "tags": ["#muestra-analítica", "#lima", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#987B62",
       "description": "Entrada explícitamente analítica que representa espacios urbanos vinculados con trabajadores, desigualdad y formas de vida alejadas del entorno privilegiado de Santiago.",
       "source": "Contexto analítico de muestra para Conversación en La Catedral",
+      "page": "51",
       "tags": ["#muestra-analítica", "#lima", "#desigualdad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#6F6580",
       "description": "Entrada analítica que representa la superposición de lugares y tiempos producida mientras los personajes reconstruyen acontecimientos mediante la conversación.",
       "source": "Contexto analítico de muestra para Conversación en La Catedral",
+      "page": "219",
       "tags": ["#muestra-analítica", "#memoria", "#tiempo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Una conversación puede convertirse en una investigación cuando cada recuerdo modifica la pregunta anterior.",
       "analysis": "Reflexión original sobre diálogo, memoria y reconstrucción del pasado.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "189",
       "tags": ["#muestra", "#conversación", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "La corrupción más resistente no siempre necesita órdenes explícitas; puede vivir de favores, silencios y expectativas.",
       "analysis": "Reflexión original sobre redes informales de poder y corrupción.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "95",
       "tags": ["#muestra", "#corrupción", "#poder"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "El privilegio continúa influyendo incluso cuando alguien intenta rechazarlo.",
       "analysis": "Reflexión original sobre clase social, identidad y herencia familiar.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "244",
       "tags": ["#muestra", "#privilegio", "#identidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Un régimen autoritario también gobierna mediante los límites que las personas aprenden a imponerse a sí mismas.",
       "analysis": "Reflexión original sobre autoritarismo, miedo y autocontrol social.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "24",
       "tags": ["#muestra", "#autoritarismo", "#sociedad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "La memoria reorganiza el pasado según las preguntas que el presente todavía no ha resuelto.",
       "analysis": "Reflexión original sobre memoria, temporalidad e interpretación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "52",
       "tags": ["#muestra", "#memoria", "#tiempo"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "Una ciudad puede contener mundos separados por pocas calles y por enormes distancias sociales.",
       "analysis": "Reflexión original sobre desigualdad y división urbana.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "58",
       "tags": ["#muestra", "#lima", "#desigualdad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "El desencanto comienza cuando las explicaciones heredadas dejan de coincidir con la experiencia.",
       "analysis": "Reflexión original sobre crisis personal, identidad y desilusión política.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "236",
       "tags": ["#muestra", "#desencanto", "#experiencia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "Varias voces pueden acercarnos a la verdad precisamente porque ninguna logra poseerla por completo.",
       "analysis": "Reflexión original sobre polifonía narrativa y multiplicidad de perspectivas.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "235",
       "tags": ["#muestra", "#polifonía", "#perspectiva"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "El poder se vuelve difícil de localizar cuando circula a través de relaciones personales y no solamente de instituciones.",
       "analysis": "Reflexión original sobre influencia, clientelismo y poder informal.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "236",
       "tags": ["#muestra", "#poder", "#influencia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "Comprender una sociedad exige mirar no solo a quienes mandan, sino también a quienes obedecen, resisten, callan o se benefician.",
       "analysis": "Reflexión original sobre responsabilidad social y funcionamiento de las estructuras de poder.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "85",
       "tags": ["#muestra", "#sociedad", "#responsabilidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "Conversación en La Catedral",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "153",
       "tags": ["#memoria"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "Conversación en La Catedral",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "35",
       "tags": ["#poder", "#política", "#autoritarismo"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "Conversación en La Catedral",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "144",
       "tags": ["#santiago-zavala", "#desencanto", "#memoria"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "Conversación en La Catedral",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "248",
       "tags": ["#lima", "#perú", "#sociedad"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Una conversación puede convertirse en una investigación cuando cada recuerdo modifica la pregunta anterior.",
       "bookRow": 14,
       "bookName": "Conversación en La Catedral",
-      "page": "0",
+      "page": "189",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#conversación", "#memoria"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "La conversación",
       "bookRow": 14,
       "bookName": "Conversación en La Catedral",
-      "page": "0",
+      "page": "4",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#conversación", "#memoria"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "Conversación en La Catedral",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "172",
       "tags": [
         "#memoria",
         "#santiago-zavala",
@@ -1003,7 +992,6 @@
         "#perú",
         "#sociedad"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1018,6 +1006,7 @@
       "bookName": "Conversación en La Catedral",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "132",
       "tags": [
         "#santiago-zavala",
         "#desencanto",
@@ -1026,7 +1015,6 @@
         "#poder",
         "#desigualdad"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1041,6 +1029,7 @@
       "bookName": "Conversación en La Catedral",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "217",
       "tags": [
         "#autoritarismo",
         "#poder",
@@ -1049,7 +1038,6 @@
         "#instituciones",
         "#memoria"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1063,11 +1051,10 @@
       "sourceTerm": "autoritarismo",
       "bookRow": 14,
       "bookName": "Conversación en La Catedral",
-      "page": "0",
+      "page": "242",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#autoritarismo", "#política"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1089,7 +1076,7 @@
       "color": "#6A994E",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "172",
       "tags": [
         "#memoria",
         "#santiago-zavala",
@@ -1101,7 +1088,6 @@
         "#perú",
         "#sociedad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1121,7 +1107,7 @@
       "color": "#B56576",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "168",
       "tags": [
         "#desencanto",
         "#fermín-zavala",
@@ -1132,7 +1118,6 @@
         "#perú",
         "#política"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1152,7 +1137,7 @@
       "color": "#A44A3F",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "94",
       "tags": [
         "#familia",
         "#amalia",
@@ -1165,7 +1150,6 @@
         "#conversación",
         "#memoria"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1185,7 +1169,7 @@
       "color": "#D17B49",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "73",
       "tags": [
         "#autoritarismo",
         "#carlitos",
@@ -1197,7 +1181,6 @@
         "#san-marcos",
         "#universidad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1214,7 +1197,7 @@
       "color": "#6A994E",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "132",
       "tags": [
         "#santiago-zavala",
         "#desencanto",
@@ -1223,7 +1206,6 @@
         "#poder",
         "#desigualdad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1238,7 +1220,7 @@
       "color": "#B56576",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "182",
       "tags": [
         "#fermín-zavala",
         "#familia",
@@ -1248,7 +1230,6 @@
         "#corrupción",
         "#desencanto"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1263,7 +1244,7 @@
       "color": "#A44A3F",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "62",
       "tags": [
         "#amalia",
         "#clase-social",
@@ -1273,7 +1254,6 @@
         "#sociedad",
         "#familia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1288,7 +1268,7 @@
       "color": "#D17B49",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "221",
       "tags": [
         "#carlitos",
         "#periodismo",
@@ -1297,7 +1277,6 @@
         "#vida-cotidiana",
         "#autoritarismo"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1314,7 +1293,7 @@
       "color": "#735D78",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "217",
       "tags": [
         "#autoritarismo",
         "#poder",
@@ -1323,7 +1302,6 @@
         "#instituciones",
         "#memoria"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1338,7 +1316,7 @@
       "color": "#2F6690",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "7",
       "tags": [
         "#desencanto",
         "#identidad",
@@ -1347,7 +1325,6 @@
         "#tiempo",
         "#estructura"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1362,7 +1339,7 @@
       "color": "#A44A3F",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "222",
       "tags": [
         "#polifonía",
         "#voces",
@@ -1372,7 +1349,6 @@
         "#clase",
         "#familia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1387,7 +1363,7 @@
       "color": "#5C4D7D",
       "book": "Conversación en La Catedral",
       "author": "Mario Vargas Llosa",
-      "page": "",
+      "page": "135",
       "tags": [
         "#memoria",
         "#pasado",
@@ -1397,7 +1373,6 @@
         "#influencia",
         "#autoritarismo"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

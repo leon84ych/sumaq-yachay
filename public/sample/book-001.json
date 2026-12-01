@@ -100,8 +100,8 @@
       "description": "A central figure whose movement through Dublin provides a major perspective on ordinary experience, memory, relationships, and identity.",
       "archetype": "Modern wanderer",
       "source": "Ulysses",
+      "page": "56",
       "tags": ["#bloom", "#identity", "#dublin"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -114,8 +114,8 @@
       "description": "A young intellectual preoccupied with art, philosophy, family, history, and his place in the world.",
       "archetype": "Young intellectual",
       "source": "Ulysses",
+      "page": "30",
       "tags": ["#stephen", "#art", "#identity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -128,8 +128,8 @@
       "description": "A central character whose interior perspective becomes especially significant in the novel's concluding episode.",
       "archetype": "Interior voice",
       "source": "Ulysses",
+      "page": "82",
       "tags": ["#molly", "#memory", "#consciousness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -142,8 +142,8 @@
       "description": "Stephen's energetic and provocative companion at the beginning of the novel.",
       "archetype": "Provocateur",
       "source": "Ulysses",
+      "page": "44",
       "tags": ["#mulligan", "#stephen", "#wit"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -156,8 +156,8 @@
       "description": "An English visitor whose presence contributes to early discussions of culture, identity, and Ireland.",
       "archetype": "Outsider",
       "source": "Ulysses",
+      "page": "80",
       "tags": ["#haines", "#ireland", "#identity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -170,8 +170,8 @@
       "description": "Stephen's father and a figure connected with family memory and the pressures of the past.",
       "archetype": "Father",
       "source": "Ulysses",
+      "page": "13",
       "tags": ["#family", "#stephen", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -184,8 +184,8 @@
       "description": "A character whose relationship with Molly contributes to Bloom's reflections on marriage and jealousy.",
       "archetype": "Rival",
       "source": "Ulysses",
+      "page": "93",
       "tags": ["#boylan", "#relationships", "#bloom"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -198,8 +198,8 @@
       "description": "The daughter of Leopold and Molly Bloom, often known as Milly, whose absence still figures in family thoughts and memories.",
       "archetype": "Absent family member",
       "source": "Ulysses",
+      "page": "51",
       "tags": ["#milly", "#family", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -212,8 +212,8 @@
       "description": "The deceased son of Leopold and Molly Bloom whose memory is important to Bloom's experience of loss.",
       "archetype": "Remembered child",
       "source": "Ulysses",
+      "page": "62",
       "tags": ["#rudy", "#loss", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -226,8 +226,8 @@
       "description": "A confrontational figure associated with arguments about nationalism, belonging, and identity.",
       "archetype": "Ideological opponent",
       "source": "Ulysses",
+      "page": "79",
       "tags": ["#citizen", "#nationalism", "#conflict"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -240,6 +240,7 @@
       "definition": "A narrative technique that represents the shifting flow of a character's thoughts, impressions, memories, and perceptions.",
       "category": "Narrative technique",
       "source": "Study context for Ulysses",
+      "page": "24",
       "tags": ["#modernism", "#narrative", "#stream-of-consciousness"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "A broad artistic movement associated with formal experimentation and new approaches to representing modern experience.",
       "category": "Literary movement",
       "source": "Study context for Ulysses",
+      "page": "17",
       "tags": ["#literature", "#experimentation", "#modernism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "The representation of private thought, memory, sensation, and emotional experience.",
       "category": "Narrative perspective",
       "source": "Study context for Ulysses",
+      "page": "26",
       "tags": ["#consciousness", "#psychology", "#interiority"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "An indirect reference to another text, historical subject, cultural tradition, or body of ideas.",
       "category": "Literary device",
       "source": "Study context for Ulysses",
+      "page": "56",
       "tags": ["#references", "#interpretation", "#allusion"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "An interpretive relationship in which an ordinary narrative can be considered alongside patterns or figures from mythology.",
       "category": "Literary structure",
       "source": "Study context for Ulysses",
+      "page": "90",
       "tags": ["#structure", "#odyssey", "#myth"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "The representation of city life through movement, encounters, observations, institutions, and everyday routines.",
       "category": "Theme",
       "source": "Study context for Ulysses",
+      "page": "29",
       "tags": ["#dublin", "#city", "#urban-experience"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "The evolving sense of self shaped by memory, family, culture, relationships, and social belonging.",
       "category": "Theme",
       "source": "Study context for Ulysses",
+      "page": "45",
       "tags": ["#self", "#belonging", "#identity"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "The recurrence of past experiences within present consciousness and interpretation.",
       "category": "Theme",
       "source": "Study context for Ulysses",
+      "page": "30",
       "tags": ["#past", "#consciousness", "#memory"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "The treatment of routine actions and commonplace experiences as subjects capable of sustaining serious literary attention.",
       "category": "Theme",
       "source": "Study context for Ulysses",
+      "page": "18",
       "tags": ["#daily-life", "#modernism", "#ordinary-life"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "The deliberate variation of narrative style, structure, voice, and language within a literary work.",
       "category": "Narrative technique",
       "source": "Study context for Ulysses",
+      "page": "95",
       "tags": ["#style", "#modernism", "#experimental-form"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "From Latin alludere, meaning to play with or refer to.",
       "synonyms": ["reference", "hint"],
       "contextSentence": "Recognizing an allusion can open an additional layer of interpretation.",
-      "page": 0,
+      "page": "29",
       "tags": ["#literary-device", "#reading"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -359,9 +368,8 @@
       "etymology": "Derived from Latin interior, meaning inner.",
       "synonyms": ["inner life", "subjectivity"],
       "contextSentence": "The reader studies interiority by following changing thoughts and perceptions.",
-      "page": 0,
+      "page": "82",
       "tags": ["#consciousness", "#narrative"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -374,9 +382,8 @@
       "etymology": "Derived from modern, ultimately from Latin modernus.",
       "synonyms": ["modernist movement"],
       "contextSentence": "Modernism encouraged writers to experiment with perspective, structure, and language.",
-      "page": 0,
+      "page": "46",
       "tags": ["#modernism", "#literature"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -389,9 +396,8 @@
       "etymology": "From Greek roots meaning alone and speech.",
       "synonyms": ["soliloquy", "speech"],
       "contextSentence": "A monologue can bring the reader unusually close to a character's private perspective.",
-      "page": 0,
+      "page": "58",
       "tags": ["#voice", "#narrative"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -404,9 +410,8 @@
       "etymology": "From French motif, associated with a recurring idea or pattern.",
       "synonyms": ["pattern", "recurring element"],
       "contextSentence": "A repeated image may function as a motif connecting otherwise distant scenes.",
-      "page": 0,
+      "page": "31",
       "tags": ["#theme", "#analysis"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -419,9 +424,8 @@
       "etymology": "From Greek paroidia, referring to a song composed alongside another.",
       "synonyms": ["imitation", "satire"],
       "contextSentence": "A change in style can operate as parody while also testing literary conventions.",
-      "page": 0,
+      "page": "79",
       "tags": ["#style", "#experimentation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -434,9 +438,8 @@
       "etymology": "From Greek rhetorike, the art of oratory.",
       "synonyms": ["oratory", "persuasion"],
       "contextSentence": "The reader can examine how rhetoric shapes public arguments and private judgments.",
-      "page": 0,
+      "page": "59",
       "tags": ["#language", "#communication"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -449,9 +452,8 @@
       "etymology": "Derived from symbol, ultimately from Greek symbolon.",
       "synonyms": ["figuration", "representation"],
       "contextSentence": "Symbolism can transform an ordinary detail into a focus for interpretation.",
-      "page": 0,
+      "page": "12",
       "tags": ["#symbols", "#analysis"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -464,9 +466,8 @@
       "etymology": "Derived from Latin fragmentum, meaning a broken piece.",
       "synonyms": ["discontinuity", "division"],
       "contextSentence": "Fragmentation asks the reader to connect impressions that are not arranged as a simple linear account.",
-      "page": 0,
+      "page": "92",
       "tags": ["#structure", "#modernism"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -479,9 +480,8 @@
       "etymology": "From Latin perceptio, meaning receiving or apprehending.",
       "synonyms": ["awareness", "apprehension"],
       "contextSentence": "The description of a street may change as perception moves between sensation and memory.",
-      "page": 0,
+      "page": "86",
       "tags": ["#perception", "#consciousness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -494,9 +494,8 @@
       "passageText": "Morning gathers around the walker in fragments: a door closing, a distant bell, a thought unfinished. The city is awake before the mind has decided what the day means.",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": 0,
+      "page": "64",
       "tags": ["#sample", "#memory", "#city"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Every crossing offers another story. Faces appear and disappear, carts pass, windows catch the light, and an ordinary errand becomes a map of accidental encounters.",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": 0,
+      "page": "12",
       "tags": ["#sample", "#dublin", "#movement"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "A thought arrives without invitation, carrying an old room inside it. For a moment the street vanishes behind memory, then returns with its noise and movement unchanged.",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": 0,
+      "page": "54",
       "tags": ["#sample", "#consciousness", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "There is no trumpet for the small decisions of the day. A meal, a conversation, a turn down another street: each becomes significant when attention stays long enough to notice.",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": 0,
+      "page": "2",
       "tags": ["#sample", "#ordinary-life", "#attention"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "Conversation changes shape as it passes from speaker to listener. A joke becomes an argument, an argument becomes a memory, and language leaves traces beyond anyone's intention.",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": 0,
+      "page": "59",
       "tags": ["#sample", "#language", "#communication"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Certain memories behave like familiar streets: the mind reaches them almost automatically, even after promising itself that today it would travel somewhere else.",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": 0,
+      "page": "46",
       "tags": ["#sample", "#memory", "#identity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Opinions rise rapidly in a crowded room. Each speaker arranges the world into certainty, while the quiet observer notices how certainty alters with every new voice.",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": 0,
+      "page": "29",
       "tags": ["#sample", "#rhetoric", "#perspective"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Hunger reduces philosophy to immediate questions, yet even a simple meal carries memories, preferences, habits, and the quiet awareness of other people nearby.",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": 0,
+      "page": "25",
       "tags": ["#sample", "#embodiment", "#everyday-life"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "A book changes when discussed aloud. One reader builds a theory, another finds a contradiction, and between them the text becomes larger than either interpretation.",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": 0,
+      "page": "29",
       "tags": ["#sample", "#literature", "#interpretation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "At night the mind ignores neat boundaries. Yesterday enters tomorrow, affection interrupts irritation, and one unfinished thought opens quietly into another.",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": 0,
+      "page": "39",
       "tags": ["#sample", "#interiority", "#consciousness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#355C7D",
       "description": "The Irish city that provides the principal urban setting for the novel.",
       "source": "Ulysses",
+      "page": "39",
       "tags": ["#dublin", "#city", "#ireland"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#2E8B57",
       "description": "The national setting whose history, culture, identity, and politics form an important context for the novel.",
       "source": "Ulysses",
+      "page": "3",
       "tags": ["#ireland", "#identity", "#history"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#708090",
       "description": "The coastal tower associated with the opening setting of the novel.",
       "source": "Ulysses",
+      "page": "42",
       "tags": ["#sandycove", "#tower", "#stephen"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#4F86C6",
       "description": "A coastal area of Dublin associated with important episodes of observation and reflection.",
       "source": "Ulysses",
+      "page": "90",
       "tags": ["#sandymount", "#dublin", "#coast"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#8B6F47",
       "description": "A Dublin cultural institution associated with literary and intellectual discussion in the novel.",
       "source": "Ulysses",
+      "page": "73",
       "tags": ["#library", "#literature", "#dublin"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#59656F",
       "description": "A Dublin cemetery connected with the novel's treatment of death, mourning, and memory.",
       "source": "Ulysses",
+      "page": "22",
       "tags": ["#glasnevin", "#mortality", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#A67C52",
       "description": "A Dublin street associated with the Bloom household in the novel.",
       "source": "Ulysses",
+      "page": "46",
       "tags": ["#eccles-street", "#bloom", "#home"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#6B8E8E",
       "description": "A central Dublin area that forms part of the novel's detailed urban geography.",
       "source": "Ulysses",
+      "page": "67",
       "tags": ["#westland-row", "#dublin", "#urban"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#247BA0",
       "description": "The coastal environment adjoining Dublin and recurring in the geographical imagination surrounding the novel.",
       "source": "Ulysses",
+      "page": "54",
       "tags": ["#dublin-bay", "#sea", "#landscape"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#7A5C58",
       "description": "A historic Dublin landmark useful as an analytical reference point for studying the city's political and institutional landscape.",
       "source": "Analytical sample context for Ulysses",
+      "page": "1",
       "tags": ["#analytical-sample", "#dublin", "#history"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "A city becomes immense when every passing thought is allowed to have a street of its own.",
       "analysis": "An original reflection on the relationship between urban movement and interior consciousness.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "79",
       "tags": ["#sample", "#city", "#consciousness"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "The ordinary day hides its complexity until attention slows down enough to discover it.",
       "analysis": "An original reflection on transforming everyday experience into a subject of serious literary attention.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "35",
       "tags": ["#sample", "#ordinary-life", "#attention"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "Memory rarely knocks before entering the present.",
       "analysis": "An original reflection on the sudden movement between present perception and remembered experience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "70",
       "tags": ["#sample", "#memory", "#time"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "To wander through a city is also to wander through versions of oneself.",
       "analysis": "An original reflection linking physical movement with questions of identity.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "51",
       "tags": ["#sample", "#identity", "#dublin"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Language can make a familiar street strange and a private thought unexpectedly public.",
       "analysis": "An original reflection on linguistic experimentation and shifting boundaries between interior and exterior experience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "23",
       "tags": ["#sample", "#language", "#modernism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "The past survives not as a map but as fragments carried into each new moment.",
       "analysis": "An original reflection on fragmented memory and its influence on present consciousness.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "4",
       "tags": ["#sample", "#memory", "#fragmentation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "A small journey can contain an epic when the mind refuses to remain in one place.",
       "analysis": "An original reflection on the contrast between limited physical movement and expansive mental experience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "88",
       "tags": ["#sample", "#journey", "#consciousness"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "Every conversation contains what was spoken, what was misunderstood, and what remained unspoken.",
       "analysis": "An original reflection on communication, interpretation, and interpersonal uncertainty.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "73",
       "tags": ["#sample", "#communication", "#interpretation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "The difficult page rewards the reader who treats confusion as an invitation rather than a defeat.",
       "analysis": "An original reflection on approaching experimental literature with patience and active interpretation.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "36",
       "tags": ["#sample", "#reading", "#interpretation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "Consciousness does not travel in straight lines, even when the body does.",
       "analysis": "An original reflection on nonlinear thought and the representation of interior experience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "22",
       "tags": ["#sample", "#consciousness", "#modernism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "Ulysses",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "59",
       "tags": ["#identity"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "Ulysses",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "24",
       "tags": ["#modernism", "#narrative", "#stream-of-consciousness"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "Ulysses",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "56",
       "tags": ["#bloom", "#identity", "#dublin"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "Ulysses",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "39",
       "tags": ["#dublin", "#city", "#ireland"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "A city becomes immense when every passing thought is allowed to have a street of its own.",
       "bookRow": 1,
       "bookName": "Ulysses",
-      "page": "0",
+      "page": "79",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#city", "#consciousness"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "Morning and Memory",
       "bookRow": 1,
       "bookName": "Ulysses",
-      "page": "0",
+      "page": "64",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#memory", "#city"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "Ulysses",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "80",
       "tags": [
         "#identity",
         "#bloom",
@@ -1002,7 +991,6 @@
         "#city",
         "#ireland"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1017,8 +1005,8 @@
       "bookName": "Ulysses",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "2",
       "tags": ["#bloom", "#identity", "#dublin", "#stephen", "#art"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1033,6 +1021,7 @@
       "bookName": "Ulysses",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "38",
       "tags": [
         "#stream-of-consciousness",
         "#modernism",
@@ -1041,7 +1030,6 @@
         "#experimentation",
         "#identity"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1055,11 +1043,10 @@
       "sourceTerm": "allusion",
       "bookRow": 1,
       "bookName": "Ulysses",
-      "page": "0",
+      "page": "29",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#literary-device", "#reading"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1078,7 +1065,7 @@
       "color": "#3A7D44",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "80",
       "tags": [
         "#identity",
         "#bloom",
@@ -1089,7 +1076,6 @@
         "#city",
         "#ireland"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1106,7 +1092,7 @@
       "color": "#C49A3A",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "32",
       "tags": [
         "#history",
         "#molly",
@@ -1117,7 +1103,6 @@
         "#ireland",
         "#identity"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1134,7 +1119,7 @@
       "color": "#5C4D7D",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "66",
       "tags": [
         "#perception",
         "#haines",
@@ -1147,7 +1132,6 @@
         "#tower",
         "#stephen"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1164,7 +1148,7 @@
       "color": "#6A994E",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "22",
       "tags": [
         "#everyday-life",
         "#boylan",
@@ -1177,7 +1161,6 @@
         "#dublin",
         "#coast"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1194,9 +1177,8 @@
       "color": "#3A7D44",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "2",
       "tags": ["#bloom", "#identity", "#dublin", "#stephen", "#art"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1211,9 +1193,8 @@
       "color": "#C49A3A",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "84",
       "tags": ["#molly", "#memory", "#consciousness", "#mulligan", "#stephen", "#wit", "#history"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1228,9 +1209,8 @@
       "color": "#5C4D7D",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "60",
       "tags": ["#haines", "#ireland", "#identity", "#family", "#stephen", "#memory", "#perception"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1245,7 +1225,7 @@
       "color": "#6A994E",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "67",
       "tags": [
         "#boylan",
         "#relationships",
@@ -1255,7 +1235,6 @@
         "#memory",
         "#everyday-life"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1272,7 +1251,7 @@
       "color": "#735D78",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "38",
       "tags": [
         "#stream-of-consciousness",
         "#modernism",
@@ -1281,7 +1260,6 @@
         "#experimentation",
         "#identity"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1296,7 +1274,7 @@
       "color": "#2F6690",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "5",
       "tags": [
         "#interiority",
         "#consciousness",
@@ -1306,7 +1284,6 @@
         "#interpretation",
         "#history"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1321,7 +1298,7 @@
       "color": "#A44A3F",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "7",
       "tags": [
         "#myth",
         "#structure",
@@ -1331,7 +1308,6 @@
         "#city",
         "#perception"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1346,7 +1322,7 @@
       "color": "#5C4D7D",
       "book": "Ulysses",
       "author": "James Joyce",
-      "page": "",
+      "page": "2",
       "tags": [
         "#identity",
         "#self",
@@ -1356,7 +1332,6 @@
         "#consciousness",
         "#everyday-life"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

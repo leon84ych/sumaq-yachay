@@ -1,11 +1,7 @@
-import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
+import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
-export interface BookEventRaw extends DomainContextRaw {
-  id: string;
-  bookId: string;
-  bookRow: number;
-  itemRow: number;
+export interface BookEventRaw extends DomainPageRaw {
   mainCharacterId: string;
   secondaryCharacterIds: string; // "id1|id2|id3"
   placeId?: string;
@@ -16,10 +12,6 @@ export interface BookEventRaw extends DomainContextRaw {
   event: string;
   description: string;
   color: string;
-  page?: string | number;
-  tags: string;
-  contributor: string;
-  syncStatus: string;
 }
 
 export interface EventRecord extends Feed {
@@ -45,6 +37,7 @@ export type BookEventRawValues = [
   string,
   string,
   number,
+  string,
   string,
   string,
   string,

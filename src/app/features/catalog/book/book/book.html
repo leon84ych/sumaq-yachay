@@ -20,34 +20,68 @@
           </button>
         }
 
-        <!-- Sync Remote Button (HTTP GET) -->
+
+        <div class="sync-action">
         <button
           type="button"
-          class="btn btn-sync"
-          [disabled]="!authService.idToken() || bookService.isLoading()"
+          class="btn-sync btn-download"
+          [disabled]="!authService.idToken() || bookService.isLoading() || !!bookService.catalogSyncMode()"
+          [class.btn-sync--busy]="bookService.catalogSyncMode() === 'download'"
           (click)="handleSync()"
+          [attr.aria-label]="'BOOK.HEADER.DOWNLOAD_SERVER' | transloco"
           [title]="'BOOK.HEADER.SYNC_WARNING' | transloco"
         >
-          <svg class="icon" [class.spinning]="bookService.isLoading()" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 16.6A4.5 4.5 0 0 0 17.5 8h-1.3A7 7 0 1 0 4 14.9" />
+            <path d="M12 12v9" />
+            <path d="m8 17 4 4 4-4" />
           </svg>
-          <span>{{ bookService.isLoading() ? ('BOOK.HEADER.SYNCING' | transloco) : ('BOOK.HEADER.SYNC_REMOTE' | transloco) }}</span>
         </button>
+        <span>{{ 'BOOK.HEADER.DOWNLOAD_SERVER' | transloco }}</span>
+        </div>
+        <div class="sync-action">
+        <button
+          type="button"
+          class="btn-sync btn-catalog-sync"
+          [disabled]="!authService.idToken() || configService.isLocalSampleDataEnabled() || bookService.isLoading() || !!bookService.catalogSyncMode()"
+          [class.btn-sync--busy]="bookService.catalogSyncMode() === 'merge'"
+          (click)="handleCatalogSync()"
+          [attr.aria-label]="'BOOK.HEADER.CATALOG_SYNC' | transloco"
+          [title]="'BOOK.HEADER.CATALOG_SYNC_WARNING' | transloco"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19.5 15.5a4.5 4.5 0 0 0-2-8.5h-1.3A7 7 0 0 0 3.8 14.5" />
+            <path d="M7.5 16a4.5 4.5 0 0 1 7.7-2.7l1 1" />
+            <path d="M16.2 11.8v2.6h-2.6" />
+            <path d="M16.5 17a4.5 4.5 0 0 1-7.7 2.7l-1-1" />
+            <path d="M7.8 21.2v-2.6h2.6" />
+          </svg>
+        </button>
+        <span>{{ 'BOOK.HEADER.CATALOG_SYNC' | transloco }}</span>
+        </div>
 
         <!-- Register New Source Button (HTTP POST) -->
         @if (permissionService.validatePermission(role(), 'CREATE_BOOK')) {
+          <div class="sync-action">
           <button
             type="button"
-            class="btn btn-primary"
+            class="btn-add-source"
             [disabled]="bookService.isLoading()"
             (click)="openCreateModal()"
+            [attr.aria-label]="'BOOK.HEADER.REGISTER_SOURCE' | transloco"
             [title]="'BOOK.HEADER.REGISTER_SOURCE' | transloco"
           >
-            <svg class="icon" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v16H7.5A2.5 2.5 0 0 0 5 20.5z" />
+              <path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19" />
+              <path d="M12 6v8M8 10h8" />
             </svg>
-            <span>{{ 'BOOK.HEADER.REGISTER_SOURCE' | transloco }}</span>
           </button>
+          <span>{{ 'BOOK.HEADER.REGISTER_SOURCE' | transloco }}</span>
+          </div>
         }
       </div>
     </div>

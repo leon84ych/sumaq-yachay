@@ -100,8 +100,8 @@
       "description": "Joven solitario e inseguro cuya relación con Alejandra constituye uno de los principales ejes emocionales y psicológicos de la novela.",
       "archetype": "Joven buscador",
       "source": "Sobre héroes y tumbas",
+      "page": "18",
       "tags": ["#martín", "#soledad", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -114,8 +114,8 @@
       "description": "Figura central y compleja cuya historia personal y familiar conecta amor, identidad, destrucción, memoria y decadencia.",
       "archetype": "Figura trágica",
       "source": "Sobre héroes y tumbas",
+      "page": "205",
       "tags": ["#alejandra", "#familia", "#misterio"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -128,8 +128,8 @@
       "description": "Padre de Alejandra y figura central del Informe sobre ciegos, dominado por una investigación obsesiva y una visión paranoica de la realidad.",
       "archetype": "Investigador paranoico",
       "source": "Sobre héroes y tumbas",
+      "page": "149",
       "tags": ["#fernando", "#obsesión", "#paranoia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -142,8 +142,8 @@
       "description": "Personaje reflexivo que aporta una perspectiva importante sobre Alejandra, su familia y las relaciones entre pasado, experiencia y memoria.",
       "archetype": "Observador reflexivo",
       "source": "Sobre héroes y tumbas",
+      "page": "116",
       "tags": ["#bruno", "#memoria", "#reflexión"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -156,8 +156,8 @@
       "description": "Figura vinculada con la historia familiar de los Vidal Olmos y con las complejas relaciones que rodean a Fernando y Alejandra.",
       "archetype": "Figura familiar",
       "source": "Sobre héroes y tumbas",
+      "page": "2",
       "tags": ["#georgina", "#familia", "#pasado"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -170,8 +170,8 @@
       "description": "Personaje perteneciente al entorno social y laboral con el que Martín entra en contacto durante su trayectoria.",
       "archetype": "Figura social",
       "source": "Sobre héroes y tumbas",
+      "page": "110",
       "tags": ["#molinarí", "#martín", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -184,8 +184,8 @@
       "description": "Personaje relacionado con el recorrido de Martín y con una dimensión más concreta y cotidiana de la experiencia humana.",
       "archetype": "Compañero de camino",
       "source": "Sobre héroes y tumbas",
+      "page": "145",
       "tags": ["#bucich", "#martín", "#viaje"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -198,8 +198,8 @@
       "description": "Figura analítica de muestra que representa una conciencia capaz de transformar coincidencias, temores y observaciones en las piezas de un sistema total de explicación.",
       "archetype": "Constructor de conspiraciones",
       "source": "Contexto analítico de muestra para Sobre héroes y tumbas",
+      "page": "53",
       "tags": ["#muestra-analítica", "#obsesión", "#paranoia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -212,8 +212,8 @@
       "description": "Figura analítica de muestra que representa a los personajes condicionados por historias familiares y nacionales anteriores a su propia existencia.",
       "archetype": "Heredero de la memoria",
       "source": "Contexto analítico de muestra para Sobre héroes y tumbas",
+      "page": "216",
       "tags": ["#muestra-analítica", "#historia", "#herencia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -226,8 +226,8 @@
       "description": "Figura analítica de muestra que representa la mirada aislada desde la cual los personajes intentan comprender una realidad emocional e históricamente compleja.",
       "archetype": "Conciencia aislada",
       "source": "Contexto analítico de muestra para Sobre héroes y tumbas",
+      "page": "68",
       "tags": ["#muestra-analítica", "#soledad", "#percepción"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -240,6 +240,7 @@
       "definition": "Experiencia de separación respecto de otras personas, de la sociedad o de una comprensión estable de uno mismo.",
       "category": "Tema existencial",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "47",
       "tags": ["#soledad", "#identidad", "#alienación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "Patrón de pensamiento caracterizado por una desconfianza extrema y por la interpretación amenazante de acontecimientos y relaciones.",
       "category": "Tema psicológico",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "130",
       "tags": ["#psicología", "#percepción", "#paranoia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "Concentración persistente de la atención sobre una idea, persona o interpretación hasta convertirla en el centro dominante de la experiencia.",
       "category": "Tema psicológico",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "55",
       "tags": ["#mente", "#percepción", "#obsesión"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "Relación entre el presente y los acontecimientos del pasado que continúan influyendo sobre la identidad individual y colectiva.",
       "category": "Tema histórico",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "179",
       "tags": ["#argentina", "#historia", "#memoria-histórica"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "Deterioro material, emocional o simbólico de una familia anteriormente asociada con una posición determinada dentro de la sociedad.",
       "category": "Tema",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "50",
       "tags": ["#familia", "#pasado", "#decadencia-familiar"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Problema histórico y cultural relacionado con las múltiples tradiciones, conflictos y memorias que participan en la construcción de una identidad nacional.",
       "category": "Tema histórico",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "58",
       "tags": ["#argentina", "#identidad", "#identidad-argentina"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "Tensión entre la necesidad de conexión afectiva y las fuerzas psicológicas capaces de transformar esa conexión en sufrimiento.",
       "category": "Tema psicológico",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "203",
       "tags": ["#amor", "#conflicto", "#amor-destrucción"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "Experiencia del mundo condicionada por la perspectiva, los recuerdos, las emociones y las interpretaciones particulares de una conciencia.",
       "category": "Concepto filosófico",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "47",
       "tags": ["#conciencia", "#percepción", "#subjetividad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "Movimiento narrativo o psicológico hacia espacios cada vez más oscuros o profundos como forma de exploración de una conciencia perturbada.",
       "category": "Concepto analítico",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "197",
       "tags": ["#simbolismo", "#psicología", "#descenso-simbólico"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "Problema relacionado con la manera en que personas, derrotas y conflictos históricos son transformados posteriormente en símbolos colectivos.",
       "category": "Concepto histórico",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "83",
       "tags": ["#historia", "#memoria", "#héroe-memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "Del griego paranoia, relacionado con alteración o desviación del pensamiento.",
       "synonyms": ["suspicacia extrema", "desconfianza"],
       "contextSentence": "La paranoia puede convertir coincidencias independientes en piezas aparentes de una misma conspiración.",
-      "page": 0,
+      "page": "202",
       "tags": ["#paranoia", "#psicología"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -359,9 +368,8 @@
       "etymology": "Del latín alienare, relacionado con separar o hacer ajeno.",
       "synonyms": ["extrañamiento", "aislamiento"],
       "contextSentence": "La alienación puede convertir una gran ciudad en un espacio profundamente solitario.",
-      "page": 0,
+      "page": "153",
       "tags": ["#alienación", "#soledad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -374,9 +382,8 @@
       "etymology": "Del latín obsessio, asociado históricamente con asedio.",
       "synonyms": ["fijación", "preocupación"],
       "contextSentence": "La obsesión transforma una pregunta limitada en un sistema capaz de absorber toda experiencia posterior.",
-      "page": 0,
+      "page": "136",
       "tags": ["#obsesión", "#mente"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -389,9 +396,8 @@
       "etymology": "Del latín medieval decadentia, relacionado con caer o declinar.",
       "synonyms": ["declive", "deterioro"],
       "contextSentence": "La decadencia familiar puede manifestarse tanto en pérdidas materiales como en relaciones deterioradas.",
-      "page": 0,
+      "page": "127",
       "tags": ["#decadencia", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -404,9 +410,8 @@
       "etymology": "Derivado de símbolo, procedente del griego symbolon.",
       "synonyms": ["representación", "figuración"],
       "contextSentence": "El simbolismo permite convertir un espacio físico en una representación de conflictos psicológicos.",
-      "page": 0,
+      "page": "119",
       "tags": ["#simbolismo", "#literatura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -419,9 +424,8 @@
       "etymology": "Del latín subterraneus, formado por elementos relacionados con debajo y tierra.",
       "synonyms": ["soterrado", "subsuelo"],
       "contextSentence": "El espacio subterráneo puede adquirir una dimensión simbólica de descenso hacia zonas ocultas de la conciencia.",
-      "page": 0,
+      "page": "136",
       "tags": ["#subterráneo", "#simbolismo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -434,9 +438,8 @@
       "etymology": "Relacionado con línea y con la idea de descendencia familiar.",
       "synonyms": ["estirpe", "genealogía"],
       "contextSentence": "El linaje conecta conflictos íntimos con una historia familiar anterior a los personajes actuales.",
-      "page": 0,
+      "page": "52",
       "tags": ["#linaje", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -449,9 +452,8 @@
       "etymology": "Formado a partir de elementos latinos relacionados con mirar hacia dentro.",
       "synonyms": ["autoanálisis", "reflexión"],
       "contextSentence": "La introspección puede revelar conflictos interiores sin proporcionar una solución inmediata para ellos.",
-      "page": 0,
+      "page": "135",
       "tags": ["#introspección", "#psicología"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -464,9 +466,8 @@
       "etymology": "Del latín fatalitas, relacionado con destino.",
       "synonyms": ["destino", "inevitabilidad"],
       "contextSentence": "La fatalidad transforma ciertos acontecimientos en señales de un desenlace que parece imposible evitar.",
-      "page": 0,
+      "page": "50",
       "tags": ["#fatalidad", "#destino"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -479,9 +480,8 @@
       "etymology": "Derivado de héroe, procedente del griego heros.",
       "synonyms": ["valor", "grandeza"],
       "contextSentence": "El heroísmo histórico depende también de la forma en que las generaciones posteriores recuerdan derrotas y sacrificios.",
-      "page": 0,
+      "page": "10",
       "tags": ["#heroísmo", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -494,9 +494,8 @@
       "passageText": "La ciudad continuaba alrededor de él con una seguridad que no encontraba dentro de sí mismo. Miles de personas cruzaban las calles mientras su propia existencia parecía depender de una pregunta que nadie más podía escuchar.",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "98",
       "tags": ["#muestra", "#ciudad", "#soledad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Cada encuentro parecía revelar algo y ocultar otra cosa. Cuanto más intentaba comprenderla, más evidente se volvía que una persona podía contener regiones enteras inaccesibles para quienes la amaban.",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "154",
       "tags": ["#muestra", "#alejandra", "#misterio"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "Los objetos parecían conservar una memoria más antigua que sus habitantes. Fotografías, muebles y habitaciones permitían imaginar generaciones que todavía condicionaban a quienes caminaban entre ellos.",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "117",
       "tags": ["#muestra", "#familia", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "Una coincidencia condujo a otra y después a una tercera. Muy pronto dejó de buscar explicaciones alternativas, porque cada nuevo detalle parecía incorporarse por sí solo al sistema que había construido.",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "14",
       "tags": ["#muestra", "#obsesión", "#paranoia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "Cada tramo hacia abajo reducía la presencia del mundo exterior. La oscuridad transformaba ruidos ordinarios en señales y convertía el espacio en una prolongación de una conciencia dominada por el miedo.",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "234",
       "tags": ["#muestra", "#descenso", "#simbolismo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Las generaciones posteriores recibían nombres, derrotas y gestos convertidos en símbolos. Entre el hombre que había vivido y el héroe recordado se extendía todo el trabajo silencioso de la memoria colectiva.",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "188",
       "tags": ["#muestra", "#héroes", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Nadie comienza completamente desde cero. A veces heredamos propiedades o apellidos; otras veces recibimos derrotas, silencios y preguntas que fueron formuladas mucho antes de nuestro nacimiento.",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "210",
       "tags": ["#muestra", "#herencia", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Amar a otra persona no eliminaba la distancia entre dos conciencias. En ocasiones solamente hacía esa distancia más visible porque aumentaba el deseo de atravesarla.",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "83",
       "tags": ["#muestra", "#amor", "#aislamiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "La ciudad existía afuera con sus avenidas y edificios, pero cada personaje parecía recorrer también otra ciudad formada por recuerdos, temores, pérdidas y encuentros imposibles de colocar en un mapa.",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "217",
       "tags": ["#muestra", "#buenos-aires", "#subjetividad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "Comprender el sufrimiento no significaba justificarlo. Tal vez aprender a vivir consistía menos en resolver definitivamente la oscuridad que en descubrir qué vínculos podían sobrevivir a su presencia.",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "49",
       "tags": ["#muestra", "#condición-humana", "#esperanza"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#586A78",
       "description": "Principal entorno urbano de la novela y espacio fundamental para sus exploraciones de soledad, identidad, historia y conflicto psicológico.",
       "source": "Sobre héroes y tumbas",
+      "page": "213",
       "tags": ["#buenos-aires", "#argentina", "#ciudad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#75AADB",
       "description": "Contexto nacional para las dimensiones históricas, sociales y culturales examinadas por la novela.",
       "source": "Sobre héroes y tumbas",
+      "page": "69",
       "tags": ["#argentina", "#historia", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#796859",
       "description": "Entrada analítica de muestra para el espacio familiar asociado con Alejandra, Fernando y la memoria de su linaje.",
       "source": "Contexto analítico de muestra para Sobre héroes y tumbas",
+      "page": "160",
       "tags": ["#muestra-analítica", "#vidal-olmos", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#61785D",
       "description": "Espacio público de Buenos Aires asociado con encuentros y con la geografía urbana de la novela.",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "198",
       "tags": ["#parque-lezama", "#buenos-aires", "#encuentro"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#6B8178",
       "description": "Amplia región del sur argentino relevante para el horizonte geográfico y simbólico de determinados desplazamientos de la novela.",
       "source": "Contexto de estudio para Sobre héroes y tumbas",
+      "page": "200",
       "tags": ["#patagonia", "#argentina", "#viaje"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#3F434A",
       "description": "Entrada analítica que representa los espacios subterráneos asociados con el descenso psicológico y la visión paranoica desarrollada en una sección central de la novela.",
       "source": "Contexto analítico de muestra para Sobre héroes y tumbas",
+      "page": "169",
       "tags": ["#muestra-analítica", "#subterráneo", "#paranoia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#45495A",
       "description": "Entrada analítica que representa la dimensión oscura y psicológica de la ciudad percibida por personajes atravesados por soledad, miedo y obsesión.",
       "source": "Contexto analítico de muestra para Sobre héroes y tumbas",
+      "page": "127",
       "tags": ["#muestra-analítica", "#buenos-aires", "#oscuridad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#8C7258",
       "description": "Entrada analítica que representa el territorio nacional como espacio de memoria, conflictos políticos y construcción de identidad.",
       "source": "Contexto analítico de muestra para Sobre héroes y tumbas",
+      "page": "177",
       "tags": ["#muestra-analítica", "#argentina", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#574F63",
       "description": "Entrada explícitamente analítica que representa la conciencia obsesiva como un territorio de interpretaciones, temores y conexiones potencialmente interminables.",
       "source": "Contexto analítico de muestra para Sobre héroes y tumbas",
+      "page": "211",
       "tags": ["#muestra-analítica", "#psicología", "#obsesión"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#756650",
       "description": "Entrada analítica que representa la superposición de historia, heroísmo, derrota, identidad y memoria colectiva.",
       "source": "Contexto analítico de muestra para Sobre héroes y tumbas",
+      "page": "203",
       "tags": ["#muestra-analítica", "#historia", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Una ciudad puede estar llena de personas y seguir siendo el escenario perfecto de una soledad absoluta.",
       "analysis": "Reflexión original sobre alienación y experiencia urbana.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "45",
       "tags": ["#muestra", "#soledad", "#ciudad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "Amar a alguien no garantiza comprender las regiones de su vida que permanecen cerradas para nosotros.",
       "analysis": "Reflexión original sobre amor, misterio e imposibilidad de conocer completamente al otro.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "180",
       "tags": ["#muestra", "#amor", "#comprensión"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "La paranoia convierte las coincidencias en argumentos y los argumentos en un mundo completo.",
       "analysis": "Reflexión original sobre pensamiento paranoico y construcción subjetiva de la realidad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "156",
       "tags": ["#muestra", "#paranoia", "#realidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Las familias también heredan silencios, derrotas y preguntas que nunca fueron resueltas.",
       "analysis": "Reflexión original sobre memoria familiar y herencia psicológica.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "221",
       "tags": ["#muestra", "#familia", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Descender hacia la oscuridad exterior puede convertirse en una forma de descender hacia la propia conciencia.",
       "analysis": "Reflexión original sobre el simbolismo del descenso y la exploración psicológica.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "187",
       "tags": ["#muestra", "#descenso", "#conciencia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "Un héroe histórico es también una construcción realizada por quienes necesitan recordar su pasado.",
       "analysis": "Reflexión original sobre heroísmo, historia y memoria colectiva.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "224",
       "tags": ["#muestra", "#heroísmo", "#historia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "El pasado de un país puede sobrevivir dentro de personas que nunca estuvieron presentes cuando ocurrió.",
       "analysis": "Reflexión original sobre memoria histórica, herencia e identidad nacional.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "134",
       "tags": ["#muestra", "#pasado", "#argentina"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "La obsesión deja de buscar la verdad cuando necesita que toda evidencia confirme el mismo temor.",
       "analysis": "Reflexión original sobre obsesión, paranoia e interpretación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "129",
       "tags": ["#muestra", "#obsesión", "#interpretación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "La identidad individual carga historias que comenzaron antes de que el individuo pudiera elegirlas.",
       "analysis": "Reflexión original sobre identidad, familia e historia.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "236",
       "tags": ["#muestra", "#identidad", "#herencia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "Reconocer la oscuridad humana no obliga a renunciar a la posibilidad de encontrar un vínculo dentro de ella.",
       "analysis": "Reflexión original sobre la condición humana, sufrimiento y posibilidad de conexión.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "164",
       "tags": ["#muestra", "#condición-humana", "#conexión"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "Sobre héroes y tumbas",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "71",
       "tags": ["#encuentro"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "Sobre héroes y tumbas",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "47",
       "tags": ["#soledad", "#identidad", "#alienación"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "Sobre héroes y tumbas",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "18",
       "tags": ["#martín", "#soledad", "#identidad"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "Sobre héroes y tumbas",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "213",
       "tags": ["#buenos-aires", "#argentina", "#ciudad"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Una ciudad puede estar llena de personas y seguir siendo el escenario perfecto de una soledad absoluta.",
       "bookRow": 18,
       "bookName": "Sobre héroes y tumbas",
-      "page": "0",
+      "page": "45",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#soledad", "#ciudad"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "La ciudad y el muchacho",
       "bookRow": 18,
       "bookName": "Sobre héroes y tumbas",
-      "page": "0",
+      "page": "98",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#ciudad", "#soledad"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "Sobre héroes y tumbas",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "151",
       "tags": [
         "#encuentro",
         "#martín",
@@ -1002,7 +991,6 @@
         "#argentina",
         "#ciudad"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1017,6 +1005,7 @@
       "bookName": "Sobre héroes y tumbas",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "81",
       "tags": [
         "#martín",
         "#soledad",
@@ -1026,7 +1015,6 @@
         "#misterio",
         "#encuentro"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1041,6 +1029,7 @@
       "bookName": "Sobre héroes y tumbas",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "35",
       "tags": [
         "#alienación",
         "#soledad",
@@ -1050,7 +1039,6 @@
         "#percepción",
         "#encuentro"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1064,11 +1052,10 @@
       "sourceTerm": "paranoia",
       "bookRow": 18,
       "bookName": "Sobre héroes y tumbas",
-      "page": "0",
+      "page": "202",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#paranoia", "#psicología"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1090,7 +1077,7 @@
       "color": "#6A994E",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "151",
       "tags": [
         "#encuentro",
         "#martín",
@@ -1101,7 +1088,6 @@
         "#argentina",
         "#ciudad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1121,7 +1107,7 @@
       "color": "#D17B49",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "32",
       "tags": [
         "#identidad",
         "#fernando",
@@ -1132,7 +1118,6 @@
         "#argentina",
         "#historia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1152,7 +1137,7 @@
       "color": "#3A7D44",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "220",
       "tags": [
         "#misterio",
         "#georgina",
@@ -1162,7 +1147,6 @@
         "#muestra-analítica",
         "#vidal-olmos"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1182,7 +1166,7 @@
       "color": "#735D78",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "74",
       "tags": [
         "#familia",
         "#bucich",
@@ -1195,7 +1179,6 @@
         "#buenos-aires",
         "#encuentro"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1212,7 +1195,7 @@
       "color": "#6A994E",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "81",
       "tags": [
         "#martín",
         "#soledad",
@@ -1222,7 +1205,6 @@
         "#misterio",
         "#encuentro"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1237,7 +1219,7 @@
       "color": "#D17B49",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "141",
       "tags": [
         "#fernando",
         "#obsesión",
@@ -1247,7 +1229,6 @@
         "#reflexión",
         "#identidad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1262,7 +1243,7 @@
       "color": "#3A7D44",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "218",
       "tags": [
         "#georgina",
         "#familia",
@@ -1272,7 +1253,6 @@
         "#sociedad",
         "#misterio"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1287,7 +1267,7 @@
       "color": "#735D78",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "76",
       "tags": [
         "#bucich",
         "#martín",
@@ -1297,7 +1277,6 @@
         "#paranoia",
         "#familia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1314,7 +1293,7 @@
       "color": "#735D78",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "35",
       "tags": [
         "#alienación",
         "#soledad",
@@ -1324,7 +1303,6 @@
         "#percepción",
         "#encuentro"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1339,7 +1317,7 @@
       "color": "#2F6690",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "73",
       "tags": [
         "#obsesión",
         "#mente",
@@ -1349,7 +1327,6 @@
         "#historia",
         "#identidad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1364,7 +1341,7 @@
       "color": "#A44A3F",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "144",
       "tags": [
         "#decadencia-familiar",
         "#familia",
@@ -1374,7 +1351,6 @@
         "#identidad",
         "#misterio"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1389,7 +1365,7 @@
       "color": "#5C4D7D",
       "book": "Sobre héroes y tumbas",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "217",
       "tags": [
         "#amor-destrucción",
         "#amor",
@@ -1399,7 +1375,6 @@
         "#percepción",
         "#familia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

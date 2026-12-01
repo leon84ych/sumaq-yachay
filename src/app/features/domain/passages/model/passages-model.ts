@@ -1,20 +1,12 @@
-import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
+import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
 /**
  * Raw representation of a passage as returned by the GAS backend
  */
-export interface PassageRaw extends DomainContextRaw {
-  id: string;
-  bookId: string;
-  bookRow: number;
-  itemRow: number;
+export interface PassageRaw extends DomainPageRaw {
   title: string;
   passageText: string;
-  page?: string | number;
-  tags: string;
-  syncStatus: string;
-  contributor: string;
 }
 
 /**

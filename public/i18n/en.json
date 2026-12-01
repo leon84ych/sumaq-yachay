@@ -121,10 +121,13 @@
       "TITLE": "Sumaq Yachay",
       "SUBTITLE": "Knowledge Base & Study Book",
       "SYNC_REMOTE": "Sync Remote (GET)",
+      "DOWNLOAD_SERVER": "Download from server",
+      "CATALOG_SYNC": "Sync from server",
+      "CATALOG_SYNC_WARNING": "No local records will be deleted. Matching catalog entries will be overwritten by server data, including unsynchronized changes. Continue?",
       "SYNC_WARNING": "All local data will be overwritten",
       "SYNC_LOCAL": "Sync Local",
       "SYNCING": "Syncing...",
-      "REGISTER_SOURCE": "Register Source",
+      "REGISTER_SOURCE": "Add Source",
       "ADD_BOOK": "Clone Master Book List"
     },
     "METRICS": {
@@ -222,6 +225,7 @@
     },
     "ERRORS": {
       "malformedBook": "Malformed book response received.",
+      "catalogSyncChanged": "Some catalog entries changed during synchronization and were kept locally. Sync again to update them.",
       "copyBookFailed": "The master book list could not be cloned. Check the URL and try again.",
       "copyBookUnavailable": "A master book list can only be cloned when the remote book is empty.",
       "cloneItemFailed": "The sheet could not be cloned. Check the URL and source permissions, then try again.",
@@ -274,6 +278,8 @@
       "RESTORE": "Restore form size"
     },
     "PAGE": "Page",
+    "PAGE_SHORT": "p.",
+    "PAGE_SHORT_PLURAL": "pp.",
     "SYNC": {
       "SYNC_OFFLINE": "Entry {{id}} in book {{bookId}} is saved locally and pending synchronization. Connect and sign in to retry.",
       "SYNC_ACCOUNT": "Entry {{id}} in book {{bookId}} is pending. Sign in as {{ownerEmail}} to synchronize.",

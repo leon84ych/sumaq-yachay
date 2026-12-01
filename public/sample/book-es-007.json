@@ -100,8 +100,8 @@
       "description": "Pintor y narrador cuya búsqueda de comprensión y certeza se transforma progresivamente en aislamiento, sospecha y obsesión.",
       "archetype": "Narrador obsesivo",
       "source": "El túnel",
+      "page": "175",
       "tags": ["#juan-pablo-castel", "#obsesión", "#aislamiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -114,8 +114,8 @@
       "description": "Mujer que atrae profundamente a Castel después de que él interpreta su reacción ante un detalle de una de sus pinturas como señal de una comprensión excepcional.",
       "archetype": "Figura enigmática",
       "source": "El túnel",
+      "page": "111",
       "tags": ["#maría-iribarne", "#comunicación", "#percepción"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -128,8 +128,8 @@
       "description": "Esposo de María y personaje cuya existencia incrementa las dudas, interpretaciones y conflictos de Castel.",
       "archetype": "Presencia perturbadora",
       "source": "El túnel",
+      "page": "127",
       "tags": ["#allende", "#maría-iribarne", "#celos"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -142,8 +142,8 @@
       "description": "Personaje relacionado con la estancia y con las sospechas que Castel desarrolla acerca de María y sus relaciones.",
       "archetype": "Rival percibido",
       "source": "El túnel",
+      "page": "12",
       "tags": ["#hunter", "#celos", "#sospecha"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -156,8 +156,8 @@
       "description": "Personaje del círculo social relacionado con María y con la estancia, observado desde la perspectiva crítica de Castel.",
       "archetype": "Figura social",
       "source": "El túnel",
+      "page": "198",
       "tags": ["#mimí", "#sociedad", "#castel"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -170,8 +170,8 @@
       "description": "Personaje secundario relacionado con los movimientos y averiguaciones de Castel dentro de su creciente obsesión.",
       "archetype": "Contacto circunstancial",
       "source": "El túnel",
+      "page": "46",
       "tags": ["#mapelli", "#castel", "#búsqueda"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -184,8 +184,8 @@
       "description": "Figura analítica de muestra que representa al público ante la obra de Castel y su dificultad para encontrar en otros la comprensión que desea.",
       "archetype": "Observador externo",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "94",
       "tags": ["#muestra-analítica", "#arte", "#comunicación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -198,8 +198,8 @@
       "description": "Figura analítica de muestra que representa el intento de Castel por organizar sus sospechas mediante razonamientos, hipótesis y deducciones.",
       "archetype": "Analista compulsivo",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "113",
       "tags": ["#muestra-analítica", "#razón", "#obsesión"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -212,8 +212,8 @@
       "description": "Figura analítica de muestra que representa la dimensión afectiva del protagonista dominada por miedo, deseo, frustración y celos.",
       "archetype": "Conciencia emocional",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "52",
       "tags": ["#muestra-analítica", "#emociones", "#celos"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -226,8 +226,8 @@
       "description": "Figura analítica de muestra que representa la tendencia a transformar acontecimientos ambiguos en evidencias que parecen confirmar sospechas previas.",
       "archetype": "Intérprete desconfiado",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "83",
       "tags": ["#muestra-analítica", "#percepción", "#desconfianza"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -240,6 +240,7 @@
       "definition": "Experiencia de separación profunda entre la conciencia individual y la posibilidad de ser plenamente comprendido por otros.",
       "category": "Tema filosófico",
       "source": "Contexto de estudio para El túnel",
+      "page": "120",
       "tags": ["#soledad", "#existencia", "#aislamiento-existencial"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "Concentración persistente y dominante de la atención sobre una persona, idea, problema o interpretación.",
       "category": "Tema psicológico",
       "source": "Contexto de estudio para El túnel",
+      "page": "225",
       "tags": ["#psicología", "#castel", "#obsesión"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "Experiencia de la realidad condicionada por percepciones, emociones, recuerdos, expectativas e interpretaciones individuales.",
       "category": "Concepto filosófico",
       "source": "Contexto de estudio para El túnel",
+      "page": "158",
       "tags": ["#percepción", "#conciencia", "#subjetividad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "Narrador cuya interpretación de acontecimientos debe ser evaluada críticamente porque está condicionada por perspectivas o limitaciones personales.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para El túnel",
+      "page": "195",
       "tags": ["#narración", "#perspectiva", "#narrador-no-fiable"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "Dificultad para transmitir experiencias, pensamientos o emociones de manera que otra persona pueda comprenderlos plenamente.",
       "category": "Tema existencial",
       "source": "Contexto de estudio para El túnel",
+      "page": "195",
       "tags": ["#comunicación", "#aislamiento", "#incomunicación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Estado emocional vinculado con inseguridad, sospecha y temor frente a los vínculos afectivos de otra persona.",
       "category": "Tema psicológico",
       "source": "Contexto de estudio para El túnel",
+      "page": "88",
       "tags": ["#desconfianza", "#obsesión", "#celos"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "Tendencia a favorecer interpretaciones que parecen apoyar una creencia previa y a restar importancia a posibles explicaciones alternativas.",
       "category": "Concepto analítico",
       "source": "Contexto de estudio para El túnel",
+      "page": "64",
       "tags": ["#percepción", "#interpretación", "#sesgo-de-confirmación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "Impulso por eliminar la ambigüedad mediante explicaciones definitivas acerca de otras personas o de una situación.",
       "category": "Tema psicológico",
       "source": "Contexto de estudio para El túnel",
+      "page": "143",
       "tags": ["#incertidumbre", "#control", "#certeza"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "Idea de la obra artística como posible medio para expresar una experiencia interior difícil de comunicar directamente.",
       "category": "Tema estético",
       "source": "Contexto de estudio para El túnel",
+      "page": "49",
       "tags": ["#arte", "#comprensión", "#arte-comunicación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "Metáfora analítica del aislamiento de una conciencia que avanza dentro de su propia perspectiva buscando un punto de contacto con otra persona.",
       "category": "Símbolo",
       "source": "Contexto de estudio para El túnel",
+      "page": "125",
       "tags": ["#aislamiento", "#existencia", "#túnel"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "Del latín obsessio, relacionado históricamente con asedio.",
       "synonyms": ["fijación", "preocupación"],
       "contextSentence": "La obsesión puede convertir cualquier detalle ambiguo en material para nuevas interpretaciones.",
-      "page": 0,
+      "page": "146",
       "tags": ["#obsesión", "#psicología"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -359,9 +368,8 @@
       "etymology": "Del latín alienare, relacionado con volver ajeno o separar.",
       "synonyms": ["extrañamiento", "aislamiento"],
       "contextSentence": "La alienación aumenta cuando la persona siente que nadie puede comprender completamente su experiencia.",
-      "page": 0,
+      "page": "161",
       "tags": ["#alienación", "#existencia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -374,9 +382,8 @@
       "etymology": "Formado a partir de elementos latinos relacionados con mirar hacia dentro.",
       "synonyms": ["autoanálisis", "reflexión"],
       "contextSentence": "La introspección puede revelar contradicciones sin garantizar que la persona las interprete correctamente.",
-      "page": 0,
+      "page": "192",
       "tags": ["#introspección", "#conciencia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -389,9 +396,8 @@
       "etymology": "Derivado de sujeto, procedente del latín subjectus.",
       "synonyms": ["perspectiva personal", "experiencia individual"],
       "contextSentence": "La subjetividad obliga al lector a distinguir entre lo ocurrido y la interpretación ofrecida por el narrador.",
-      "page": 0,
+      "page": "127",
       "tags": ["#subjetividad", "#percepción"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -404,9 +410,8 @@
       "etymology": "Del latín ambiguitas, relacionado con incertidumbre o doble sentido.",
       "synonyms": ["indeterminación", "equívoco"],
       "contextSentence": "La ambigüedad resulta intolerable para quien necesita convertir cada gesto en una explicación definitiva.",
-      "page": 0,
+      "page": "25",
       "tags": ["#ambigüedad", "#interpretación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -419,9 +424,8 @@
       "etymology": "Relacionado etimológicamente con celo, procedente del latín zelus y del griego zelos.",
       "synonyms": ["suspicacia", "recelo"],
       "contextSentence": "Los celos pueden convertir la falta de información en una fuente continua de sospechas.",
-      "page": 0,
+      "page": "56",
       "tags": ["#celos", "#desconfianza"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -434,9 +438,8 @@
       "etymology": "Formado por el prefijo in- y comunicación, derivado del latín communicare.",
       "synonyms": ["aislamiento", "desconexión"],
       "contextSentence": "La incomunicación persiste cuando cada explicación genera nuevas dudas en lugar de acercar a las personas.",
-      "page": 0,
+      "page": "77",
       "tags": ["#incomunicación", "#aislamiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -449,9 +452,8 @@
       "etymology": "Del latín perceptio, relacionado con captar o recibir.",
       "synonyms": ["apreciación", "interpretación"],
       "contextSentence": "La percepción de una situación puede modificarse profundamente cuando ya existe una sospecha previa.",
-      "page": 0,
+      "page": "91",
       "tags": ["#percepción", "#realidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -464,9 +466,8 @@
       "etymology": "Derivado de existencia, procedente del latín exsistere.",
       "synonyms": ["relativo a la existencia"],
       "contextSentence": "El conflicto existencial aparece cuando la necesidad de conexión se enfrenta a la imposibilidad de conocer plenamente a otra persona.",
-      "page": 0,
+      "page": "202",
       "tags": ["#existencial", "#filosofía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -479,9 +480,8 @@
       "etymology": "Llegó al español a través del inglés tunnel, con antecedentes en formas del francés.",
       "synonyms": ["pasadizo", "conducto"],
       "contextSentence": "El túnel funciona como metáfora de una conciencia que busca comunicarse desde su propio aislamiento.",
-      "page": 0,
+      "page": "208",
       "tags": ["#túnel", "#símbolo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -494,9 +494,8 @@
       "passageText": "Entre todos los visitantes, una persona se detuvo ante el detalle que él consideraba esencial. Aquella atención pareció demostrar una comprensión que durante años había creído imposible encontrar.",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "19",
       "tags": ["#muestra", "#arte", "#comprensión"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "La ciudad estaba llena de rostros, pero él buscaba uno solo. Cada posibilidad de encuentro adquiría una importancia desproporcionada porque había decidido que únicamente aquella persona podía comprenderlo.",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "97",
       "tags": ["#muestra", "#búsqueda", "#obsesión"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "Necesitaba una respuesta precisa, pero cada respuesta contenía una palabra susceptible de otra interpretación. La conversación se convirtió así en una máquina destinada a fabricar nuevas dudas.",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "235",
       "tags": ["#muestra", "#comunicación", "#incertidumbre"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "Ordenó los hechos hasta construir una explicación aparentemente impecable. Después buscó únicamente los detalles que parecían confirmarla y llamó contradicción a todo lo que exigía comenzar de nuevo.",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "158",
       "tags": ["#muestra", "#interpretación", "#desconfianza"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "La ausencia de una respuesta dejó un espacio que la imaginación ocupó inmediatamente. En pocas horas había construido varias historias y cada una parecía más convincente que la anterior.",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "60",
       "tags": ["#muestra", "#celos", "#imaginación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Lejos de la ciudad, esperaba encontrar claridad. En cambio, cada conversación, silencio y movimiento se transformó en una pieza adicional de un problema que parecía crecer mientras intentaba resolverlo.",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "134",
       "tags": ["#muestra", "#estancia", "#percepción"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Los hechos podían ser sencillos y sus explicaciones infinitas. Él desconfiaba de la sencillez porque una interpretación dolorosa le parecía, precisamente por ser dolorosa, más cercana a la verdad.",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "135",
       "tags": ["#muestra", "#realidad", "#subjetividad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Imaginó a cada persona avanzando por un corredor separado. De vez en cuando dos ventanas parecían coincidir, pero nadie podía saber cuánto duraría aquella coincidencia ni si ambos veían realmente lo mismo.",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "250",
       "tags": ["#muestra", "#aislamiento", "#túnel"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Ya no buscaba comprender lo ocurrido, sino encontrar una prueba definitiva de aquello que temía. La diferencia era pequeña en apariencia y enorme en sus consecuencias.",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "249",
       "tags": ["#muestra", "#certeza", "#obsesión"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "Todo lo ocurrido llegaba al lector atravesando una sola conciencia. Esa proximidad permitía comprender la lógica del narrador sin obligar a aceptar que su lógica fuera idéntica a la realidad.",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": 0,
+      "page": "147",
       "tags": ["#muestra", "#narrador", "#subjetividad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#647785",
       "description": "Ciudad principal asociada con la vida cotidiana, la actividad artística y los encuentros de Juan Pablo Castel.",
       "source": "El túnel",
+      "page": "24",
       "tags": ["#buenos-aires", "#argentina", "#castel"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#75AADB",
       "description": "Contexto nacional dentro del cual se desarrolla el mundo narrativo de la novela.",
       "source": "El túnel",
+      "page": "41",
       "tags": ["#argentina", "#contexto", "#literatura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#8B8178",
       "description": "Entrada analítica de muestra que representa el entorno de exhibición donde la pintura de Castel establece el vínculo inicial de reconocimiento con María.",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "83",
       "tags": ["#muestra-analítica", "#arte", "#pintura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#786B60",
       "description": "Entrada analítica de muestra que representa el espacio asociado con la práctica artística, la introspección y el aislamiento del protagonista.",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "88",
       "tags": ["#muestra-analítica", "#castel", "#arte"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#77865A",
       "description": "Entorno rural relacionado con María, Hunter y episodios decisivos para las sospechas e interpretaciones de Castel.",
       "source": "El túnel",
+      "page": "90",
       "tags": ["#estancia", "#maría-iribarne", "#hunter"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#657078",
       "description": "Entrada analítica que representa Buenos Aires filtrada por la mirada del protagonista, sus búsquedas y su creciente obsesión.",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "140",
       "tags": ["#muestra-analítica", "#buenos-aires", "#percepción"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#5E7180",
       "description": "Entrada analítica que representa el espacio simbólico de la obra artística mediante la cual Castel espera comunicar una experiencia interior.",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "32",
       "tags": ["#muestra-analítica", "#pintura", "#comunicación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#4B4F58",
       "description": "Entrada explícitamente analítica que representa el aislamiento subjetivo desde el cual el protagonista interpreta a los demás y a sí mismo.",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "150",
       "tags": ["#muestra-analítica", "#túnel", "#conciencia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#70677A",
       "description": "Entrada analítica que representa las zonas de información incompleta donde las interpretaciones de Castel sustituyen progresivamente a la evidencia disponible.",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "195",
       "tags": ["#muestra-analítica", "#incertidumbre", "#interpretación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#574F61",
       "description": "Entrada analítica que representa el espacio psicológico construido por recuerdos, razonamientos, sospechas, emociones y necesidad de certeza.",
       "source": "Contexto analítico de muestra para El túnel",
+      "page": "207",
       "tags": ["#muestra-analítica", "#castel", "#psicología"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "La necesidad de ser comprendido puede convertirse en otra forma de aislamiento cuando exige una comprensión perfecta.",
       "analysis": "Reflexión original sobre comunicación, conexión humana y aislamiento existencial.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "139",
       "tags": ["#muestra", "#comunicación", "#aislamiento"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "Una sospecha empieza a gobernarnos cuando cada nuevo detalle tiene que demostrar que siempre tuvimos razón.",
       "analysis": "Reflexión original sobre obsesión, percepción y sesgo de confirmación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "52",
       "tags": ["#muestra", "#sospecha", "#percepción"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "Conocer una versión coherente de alguien no significa conocer completamente a esa persona.",
       "analysis": "Reflexión original sobre subjetividad y límites del conocimiento interpersonal.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "105",
       "tags": ["#muestra", "#subjetividad", "#conocimiento"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Los celos convierten los vacíos de información en espacios donde la imaginación puede trabajar sin límites.",
       "analysis": "Reflexión original sobre celos, incertidumbre e imaginación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "162",
       "tags": ["#muestra", "#celos", "#incertidumbre"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "El arte puede abrir una ventana entre dos personas sin garantizar que ambas estén mirando el mismo paisaje.",
       "analysis": "Reflexión original sobre arte, comunicación e interpretación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "132",
       "tags": ["#muestra", "#arte", "#comunicación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "La razón deja de investigar cuando comienza a utilizar cada hecho únicamente para proteger una conclusión previa.",
       "analysis": "Reflexión original sobre razonamiento obsesivo y confirmación de sospechas.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "17",
       "tags": ["#muestra", "#razón", "#obsesión"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "La incertidumbre sobre otra persona no puede eliminarse convirtiendo cada silencio en una confesión.",
       "analysis": "Reflexión original sobre comunicación, ambigüedad e interpretación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "146",
       "tags": ["#muestra", "#incertidumbre", "#comunicación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "Una conciencia aislada puede construir explicaciones perfectas para una realidad que solo existe dentro de ella.",
       "analysis": "Reflexión original sobre aislamiento, subjetividad y percepción de la realidad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "202",
       "tags": ["#muestra", "#conciencia", "#realidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "El narrador puede mostrar con precisión lo que piensa sin demostrar que aquello que piensa sea verdadero.",
       "analysis": "Reflexión original sobre perspectiva narrativa y fiabilidad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "1",
       "tags": ["#muestra", "#narrador", "#perspectiva"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "El túnel más estrecho es aquel en el que una sola interpretación termina ocupando todo el horizonte.",
       "analysis": "Reflexión original sobre la metáfora del túnel, obsesión y aislamiento existencial.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "186",
       "tags": ["#muestra", "#túnel", "#aislamiento"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "El túnel",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "17",
       "tags": ["#aislamiento"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "El túnel",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "120",
       "tags": ["#soledad", "#existencia", "#aislamiento-existencial"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "El túnel",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "175",
       "tags": ["#juan-pablo-castel", "#obsesión", "#aislamiento"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "El túnel",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "24",
       "tags": ["#buenos-aires", "#argentina", "#castel"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "La necesidad de ser comprendido puede convertirse en otra forma de aislamiento cuando exige una comprensión perfecta.",
       "bookRow": 17,
       "bookName": "El túnel",
-      "page": "0",
+      "page": "139",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#comunicación", "#aislamiento"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "La ventana del cuadro",
       "bookRow": 17,
       "bookName": "El túnel",
-      "page": "0",
+      "page": "19",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#arte", "#comprensión"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "El túnel",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "204",
       "tags": [
         "#aislamiento",
         "#juan-pablo-castel",
@@ -1003,7 +992,6 @@
         "#argentina",
         "#castel"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1018,6 +1006,7 @@
       "bookName": "El túnel",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "138",
       "tags": [
         "#juan-pablo-castel",
         "#obsesión",
@@ -1026,7 +1015,6 @@
         "#comunicación",
         "#percepción"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1041,6 +1029,7 @@
       "bookName": "El túnel",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "146",
       "tags": [
         "#aislamiento-existencial",
         "#soledad",
@@ -1050,7 +1039,6 @@
         "#castel",
         "#aislamiento"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1064,11 +1052,10 @@
       "sourceTerm": "obsesión",
       "bookRow": 17,
       "bookName": "El túnel",
-      "page": "0",
+      "page": "146",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#obsesión", "#psicología"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1090,7 +1077,7 @@
       "color": "#5C4D7D",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "204",
       "tags": [
         "#aislamiento",
         "#juan-pablo-castel",
@@ -1102,7 +1089,6 @@
         "#argentina",
         "#castel"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1122,7 +1108,7 @@
       "color": "#A44A3F",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "233",
       "tags": [
         "#arte",
         "#allende",
@@ -1135,7 +1121,6 @@
         "#contexto",
         "#literatura"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1155,7 +1140,7 @@
       "color": "#C49A3A",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "76",
       "tags": [
         "#reconocimiento",
         "#mimí",
@@ -1168,7 +1153,6 @@
         "#arte",
         "#pintura"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1188,7 +1172,7 @@
       "color": "#735D78",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "168",
       "tags": [
         "#obsesión",
         "#muestra-analítica",
@@ -1199,7 +1183,6 @@
         "#interpretación",
         "#castel"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1216,7 +1199,7 @@
       "color": "#5C4D7D",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "138",
       "tags": [
         "#juan-pablo-castel",
         "#obsesión",
@@ -1225,7 +1208,6 @@
         "#comunicación",
         "#percepción"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1240,9 +1222,8 @@
       "color": "#A44A3F",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "123",
       "tags": ["#allende", "#maría-iribarne", "#celos", "#hunter", "#sospecha", "#arte"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1257,9 +1238,8 @@
       "color": "#C49A3A",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "73",
       "tags": ["#mimí", "#sociedad", "#castel", "#mapelli", "#búsqueda", "#reconocimiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1274,9 +1254,8 @@
       "color": "#735D78",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "55",
       "tags": ["#muestra-analítica", "#arte", "#comunicación", "#razón", "#obsesión"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1293,7 +1272,7 @@
       "color": "#735D78",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "146",
       "tags": [
         "#aislamiento-existencial",
         "#soledad",
@@ -1303,7 +1282,6 @@
         "#castel",
         "#aislamiento"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1318,7 +1296,7 @@
       "color": "#2F6690",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "170",
       "tags": [
         "#subjetividad",
         "#percepción",
@@ -1328,7 +1306,6 @@
         "#perspectiva",
         "#arte"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1343,7 +1320,7 @@
       "color": "#A44A3F",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "230",
       "tags": [
         "#incomunicación",
         "#comunicación",
@@ -1353,7 +1330,6 @@
         "#obsesión",
         "#reconocimiento"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1368,7 +1344,7 @@
       "color": "#5C4D7D",
       "book": "El túnel",
       "author": "Ernesto Sabato",
-      "page": "",
+      "page": "1",
       "tags": [
         "#sesgo-de-confirmación",
         "#percepción",
@@ -1378,7 +1354,6 @@
         "#control",
         "#obsesión"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

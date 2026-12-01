@@ -100,8 +100,8 @@
       "description": "A young German engineer whose visit to a Swiss sanatorium develops into an extended intellectual and personal education.",
       "archetype": "Searching student",
       "source": "The Magic Mountain",
+      "page": "46",
       "tags": ["#hans-castorp", "#education", "#time"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -114,8 +114,8 @@
       "description": "Hans Castorp's cousin, a sanatorium patient whose disciplined character and military aspirations contrast with Hans's increasing absorption in life on the mountain.",
       "archetype": "Disciplined soldier",
       "source": "The Magic Mountain",
+      "page": "195",
       "tags": ["#joachim", "#discipline", "#illness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -128,8 +128,8 @@
       "description": "An Italian humanist and intellectual who advocates reason, education, liberty, and progress while attempting to influence Hans.",
       "archetype": "Humanist mentor",
       "source": "The Magic Mountain",
+      "page": "119",
       "tags": ["#settembrini", "#humanism", "#reason"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -142,8 +142,8 @@
       "description": "An intellectual opponent of Settembrini whose arguments challenge liberal humanism through radical positions involving authority, religion, and revolution.",
       "archetype": "Ideological challenger",
       "source": "The Magic Mountain",
+      "page": "217",
       "tags": ["#naphta", "#ideology", "#authority"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -156,8 +156,8 @@
       "description": "A patient at the sanatorium who becomes the focus of Hans Castorp's fascination and romantic desire.",
       "archetype": "Elusive beloved",
       "source": "The Magic Mountain",
+      "page": "68",
       "tags": ["#clavdia", "#desire", "#hans-castorp"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -170,8 +170,8 @@
       "description": "The physician directing the sanatorium whose medical authority helps structure daily life among the patients.",
       "archetype": "Medical authority",
       "source": "The Magic Mountain",
+      "page": "246",
       "tags": ["#behrens", "#medicine", "#authority"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -184,8 +184,8 @@
       "description": "A physician at the sanatorium associated with psychological interpretations of illness and desire.",
       "archetype": "Psychological interpreter",
       "source": "The Magic Mountain",
+      "page": "75",
       "tags": ["#krokowski", "#psychology", "#illness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -198,8 +198,8 @@
       "description": "A charismatic personality whose presence contrasts intellectual argument with personal force and emotional vitality.",
       "archetype": "Charismatic personality",
       "source": "The Magic Mountain",
+      "page": "219",
       "tags": ["#peeperkorn", "#charisma", "#vitality"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -212,8 +212,8 @@
       "description": "A fellow sanatorium resident who contributes to the social environment and everyday routines of the patient community.",
       "archetype": "Sanatorium resident",
       "source": "The Magic Mountain",
+      "page": "91",
       "tags": ["#sanatorium", "#society", "#patients"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -226,8 +226,8 @@
       "description": "Hans Castorp's uncle, whose brief connection with the mountain world emphasizes the distance between ordinary life and the sanatorium environment.",
       "archetype": "Visitor from ordinary life",
       "source": "The Magic Mountain",
+      "page": "51",
       "tags": ["#tienappel", "#family", "#ordinary-life"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -240,6 +240,7 @@
       "definition": "The experience of time as altered by routine, memory, expectation, repetition, and consciousness.",
       "category": "Philosophical theme",
       "source": "Study context for The Magic Mountain",
+      "page": "240",
       "tags": ["#time", "#consciousness", "#subjective-time"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "A physical condition that also functions as a framework for examining identity, society, culture, and mortality.",
       "category": "Theme",
       "source": "Study context for The Magic Mountain",
+      "page": "81",
       "tags": ["#body", "#mortality", "#illness"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "A narrative pattern centered on the intellectual, psychological, ethical, or social development of a protagonist.",
       "category": "Literary form",
       "source": "Study context for The Magic Mountain",
+      "page": "249",
       "tags": ["#education", "#development", "#bildungsroman"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "An intellectual tradition emphasizing human dignity, reason, education, culture, and human capacities.",
       "category": "Philosophical concept",
       "source": "Study context for The Magic Mountain",
+      "page": "188",
       "tags": ["#reason", "#settembrini", "#humanism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "The confrontation between competing philosophical, political, religious, and cultural systems of thought.",
       "category": "Political concept",
       "source": "Study context for The Magic Mountain",
+      "page": "171",
       "tags": ["#politics", "#ideas", "#ideological-conflict"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Awareness of human vulnerability, illness, death, and the limits imposed upon individual existence.",
       "category": "Philosophical theme",
       "source": "Study context for The Magic Mountain",
+      "page": "249",
       "tags": ["#death", "#illness", "#mortality"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "Separation from ordinary social rhythms that creates a distinct environment with its own routines and values.",
       "category": "Theme",
       "source": "Study context for The Magic Mountain",
+      "page": "13",
       "tags": ["#sanatorium", "#society", "#isolation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "The cultural and political condition formed by competing ideas concerning progress, authority, science, religion, nationalism, and civilization.",
       "category": "Historical concept",
       "source": "Study context for The Magic Mountain",
+      "page": "186",
       "tags": ["#europe", "#politics", "#european-modernity"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "Development through sustained exposure to competing ideas rather than acceptance of a single philosophical position.",
       "category": "Theme",
       "source": "Study context for The Magic Mountain",
+      "page": "33",
       "tags": ["#education", "#philosophy", "#intellectual-education"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "An analytical concept describing existence removed from conventional schedules, responsibilities, and expectations.",
       "category": "Analytical concept",
       "source": "Study context for The Magic Mountain",
+      "page": "38",
       "tags": ["#time", "#isolation", "#suspended-life"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "From modern Latin sanatorium, associated with healing.",
       "synonyms": ["health institution", "treatment center"],
       "contextSentence": "The sanatorium develops its own rhythms, customs, and expectations apart from ordinary society.",
-      "page": 0,
+      "page": "174",
       "tags": ["#sanatorium", "#illness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -359,9 +368,8 @@
       "etymology": "Derived from Latin tuberculum, meaning a small swelling.",
       "synonyms": ["TB"],
       "contextSentence": "Tuberculosis provides an important medical context for the sanatorium environment.",
-      "page": 0,
+      "page": "36",
       "tags": ["#medicine", "#illness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -374,9 +382,8 @@
       "etymology": "Derived from Latin humanus, meaning human.",
       "synonyms": ["human-centered thought"],
       "contextSentence": "Humanism becomes one of the intellectual positions competing for the protagonist's attention.",
-      "page": 0,
+      "page": "242",
       "tags": ["#humanism", "#philosophy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -389,9 +396,8 @@
       "etymology": "From Latin mortalitas, associated with being mortal.",
       "synonyms": ["finitude", "impermanence"],
       "contextSentence": "Daily proximity to illness makes mortality difficult for the residents to treat as an abstract idea.",
-      "page": 0,
+      "page": "89",
       "tags": ["#mortality", "#death"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -404,9 +410,8 @@
       "etymology": "Derived from Latin temporalis, meaning related to time.",
       "synonyms": ["time experience", "temporal condition"],
       "contextSentence": "Repetition changes the characters' experience of temporality as days become increasingly difficult to distinguish.",
-      "page": 0,
+      "page": "83",
       "tags": ["#time", "#philosophy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -419,9 +424,8 @@
       "etymology": "From French idéologie, formed from Greek-derived elements relating to ideas and study.",
       "synonyms": ["worldview", "doctrine"],
       "contextSentence": "Ideology turns conversation into a contest over competing visions of society and human nature.",
-      "page": 0,
+      "page": "73",
       "tags": ["#ideology", "#politics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -434,9 +438,8 @@
       "etymology": "From Greek dialektike, associated with discussion and argument.",
       "synonyms": ["debate", "reasoned opposition"],
       "contextSentence": "The intellectual dialectic becomes part of the protagonist's education rather than offering an immediate final answer.",
-      "page": 0,
+      "page": "52",
       "tags": ["#debate", "#philosophy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -449,9 +452,8 @@
       "etymology": "Derived from Latin finitus, meaning limited or bounded.",
       "synonyms": ["limitation", "mortality"],
       "contextSentence": "Illness makes human finitude part of everyday observation rather than distant speculation.",
-      "page": 0,
+      "page": "133",
       "tags": ["#mortality", "#existence"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -464,9 +466,8 @@
       "etymology": "From Latin convalescere, meaning to grow strong.",
       "synonyms": ["recovery", "recuperation"],
       "contextSentence": "Convalescence can blur into a permanent way of life when recovery has no clearly defined endpoint.",
-      "page": 0,
+      "page": "138",
       "tags": ["#health", "#sanatorium"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -479,9 +480,8 @@
       "etymology": "From German Bildung, meaning education or formation, and Roman, meaning novel.",
       "synonyms": ["novel of formation", "coming-of-age novel"],
       "contextSentence": "The mountain can be interpreted as an unusual educational environment within a philosophical Bildungsroman.",
-      "page": 0,
+      "page": "250",
       "tags": ["#bildungsroman", "#education"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -494,9 +494,8 @@
       "passageText": "The journey upward seemed to subtract obligations with every turn. By the time the valley had disappeared, ordinary schedules already felt like customs belonging to another world.",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": 0,
+      "page": "39",
       "tags": ["#sample", "#mountain", "#time"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Meals and examinations divided the day with impressive precision, yet the repetition slowly weakened every distinction between yesterday and tomorrow.",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": 0,
+      "page": "16",
       "tags": ["#sample", "#time", "#routine"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "At first illness belonged entirely to other people. Soon the rituals of temperature, rest, examination, and observation made health itself seem like the condition requiring explanation.",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": 0,
+      "page": "138",
       "tags": ["#sample", "#illness", "#medicine"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "One speaker trusted reason to liberate humanity; another distrusted the very freedom being offered. Between them, the student discovered that an argument could educate even without producing agreement.",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": 0,
+      "page": "140",
       "tags": ["#sample", "#philosophy", "#ideology"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "Desire reorganized the room before a word was spoken. A door opening, a chair moving, or a familiar gesture acquired an importance no medical instrument could measure.",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": 0,
+      "page": "2",
       "tags": ["#sample", "#desire", "#perception"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Above the familiar paths, the white landscape erased scale and direction. Solitude reduced arguments to silence and left only the fragile fact of a living body moving through cold.",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": 0,
+      "page": "190",
       "tags": ["#sample", "#snow", "#mortality"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Letters carried news from below, but the events described in them seemed strangely hurried. The mountain had developed another scale for deciding what counted as urgent.",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": 0,
+      "page": "86",
       "tags": ["#sample", "#isolation", "#time"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Europe appeared at the table as an argument before it appeared as a crisis. Progress, faith, authority, liberty, and nation competed politely until their contradictions became impossible to ignore.",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": 0,
+      "page": "241",
       "tags": ["#sample", "#europe", "#politics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Waiting looked passive from outside, but years of waiting had altered attention itself. Small variations became events, and ideas had enough time to develop consequences.",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": 0,
+      "page": "221",
       "tags": ["#sample", "#education", "#time"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "The protected world could not remain outside history forever. Arguments once contained by dining rooms and walking paths now seemed connected to forces moving far beyond the mountain.",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": 0,
+      "page": "48",
       "tags": ["#sample", "#history", "#europe"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#52796F",
       "description": "The Swiss alpine resort town providing the geographical setting for the sanatorium world of the novel.",
       "source": "The Magic Mountain",
+      "page": "240",
       "tags": ["#davos", "#switzerland", "#mountains"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#C44536",
       "description": "The national setting containing the Alpine sanatorium environment in which most of Hans Castorp's experiences unfold.",
       "source": "The Magic Mountain",
+      "page": "246",
       "tags": ["#switzerland", "#alps", "#setting"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#6C7A89",
       "description": "The fictional sanatorium where Hans Castorp visits Joachim and becomes increasingly absorbed in its distinctive medical, social, and intellectual environment.",
       "source": "The Magic Mountain",
+      "page": "78",
       "tags": ["#berghof", "#sanatorium", "#illness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#457B9D",
       "description": "Hans Castorp's home city, associated with the ordinary professional world from which his mountain experience separates him.",
       "source": "The Magic Mountain",
+      "page": "53",
       "tags": ["#hamburg", "#hans-castorp", "#ordinary-life"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#A8DADC",
       "description": "The mountainous environment surrounding Davos and reinforcing the novel's separation between life above and ordinary society below.",
       "source": "Study context for The Magic Mountain",
+      "page": "26",
       "tags": ["#alps", "#mountain", "#isolation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#B08968",
       "description": "An analytical sample designation for the communal dining environment where recurring routines and social interactions structure sanatorium life.",
       "source": "Analytical sample context for The Magic Mountain",
+      "page": "114",
       "tags": ["#analytical-sample", "#berghof", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#89A8A6",
       "description": "An analytical sample designation for the spaces associated with prescribed rest, observation, and the unusual rhythms of sanatorium time.",
       "source": "Analytical sample context for The Magic Mountain",
+      "page": "17",
       "tags": ["#analytical-sample", "#rest", "#time"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#DCEAF0",
       "description": "An explicitly analytical sample entry representing the snowy mountain environment associated with solitude, danger, reflection, and mortality.",
       "source": "Analytical sample context for The Magic Mountain",
+      "page": "8",
       "tags": ["#analytical-sample", "#snow", "#mortality"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#C9A66B",
       "description": "An analytical sample designation for the domestic environment associated with Settembrini and the intellectual debates surrounding Hans Castorp.",
       "source": "Analytical sample context for The Magic Mountain",
+      "page": "142",
       "tags": ["#analytical-sample", "#settembrini", "#philosophy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#778DA9",
       "description": "An explicitly analytical sample entry representing the novel's contrast between the isolated mountain community and ordinary European life below.",
       "source": "Analytical sample context for The Magic Mountain",
+      "page": "242",
       "tags": ["#analytical-sample", "#isolation", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Time changes character when every day is designed to resemble the one before it.",
       "analysis": "An original reflection on repetition and subjective experiences of time.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "202",
       "tags": ["#sample", "#time", "#routine"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "Illness can become an identity when the rituals surrounding it occupy the whole horizon of life.",
       "analysis": "An original reflection on illness, institutional routine, and identity.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "142",
       "tags": ["#sample", "#illness", "#identity"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "An education becomes philosophical when the teachers disagree about what humanity should become.",
       "analysis": "An original reflection on Hans Castorp's exposure to competing intellectual traditions.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "148",
       "tags": ["#sample", "#education", "#philosophy"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Reason and faith become political when each begins prescribing the future for everyone else.",
       "analysis": "An original reflection on the intersection of philosophical ideas, ideology, and political authority.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "98",
       "tags": ["#sample", "#reason", "#ideology"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Distance from ordinary life can make ordinary life seem both trivial and precious.",
       "analysis": "An original reflection on isolation and the contrast between the mountain and the world below.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "215",
       "tags": ["#sample", "#isolation", "#ordinary-life"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "Mortality turns abstract questions into personal ones.",
       "analysis": "An original reflection on how proximity to illness transforms philosophical reflection.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "128",
       "tags": ["#sample", "#mortality", "#philosophy"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "A comfortable routine can become a form of captivity without ever appearing to close a door.",
       "analysis": "An original reflection on the seductive stability of the sanatorium environment.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "75",
       "tags": ["#sample", "#routine", "#isolation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "Competing ideas reveal their deepest differences when they begin arguing about human nature.",
       "analysis": "An original reflection on philosophical and political debate within the novel.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "25",
       "tags": ["#sample", "#ideas", "#human-nature"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "The mountain suspends history only until history becomes strong enough to climb it.",
       "analysis": "An original reflection on the apparent isolation of the sanatorium world from the political forces developing in Europe.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "11",
       "tags": ["#sample", "#history", "#europe"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "To learn from opposing ideas is harder than choosing the first one that offers certainty.",
       "analysis": "An original reflection on intellectual development through conflicting philosophical positions.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "54",
       "tags": ["#sample", "#education", "#ideas"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "The Magic Mountain",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "90",
       "tags": ["#time"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "The Magic Mountain",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "240",
       "tags": ["#time", "#consciousness", "#subjective-time"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "The Magic Mountain",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "46",
       "tags": ["#hans-castorp", "#education", "#time"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "The Magic Mountain",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "240",
       "tags": ["#davos", "#switzerland", "#mountains"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Time changes character when every day is designed to resemble the one before it.",
       "bookRow": 7,
       "bookName": "The Magic Mountain",
-      "page": "0",
+      "page": "202",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#time", "#routine"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "Arrival Above",
       "bookRow": 7,
       "bookName": "The Magic Mountain",
-      "page": "0",
+      "page": "39",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#mountain", "#time"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "The Magic Mountain",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "40",
       "tags": [
         "#time",
         "#hans-castorp",
@@ -1002,7 +991,6 @@
         "#switzerland",
         "#mountains"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1017,8 +1005,8 @@
       "bookName": "The Magic Mountain",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "176",
       "tags": ["#hans-castorp", "#education", "#time", "#joachim", "#discipline", "#illness"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1033,8 +1021,8 @@
       "bookName": "The Magic Mountain",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "175",
       "tags": ["#subjective-time", "#time", "#consciousness", "#illness", "#body", "#mortality"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1048,11 +1036,10 @@
       "sourceTerm": "sanatorium",
       "bookRow": 7,
       "bookName": "The Magic Mountain",
-      "page": "0",
+      "page": "174",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#sanatorium", "#illness"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1071,7 +1058,7 @@
       "color": "#C49A3A",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "40",
       "tags": [
         "#time",
         "#hans-castorp",
@@ -1082,7 +1069,6 @@
         "#switzerland",
         "#mountains"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1099,7 +1085,7 @@
       "color": "#B56576",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "231",
       "tags": [
         "#illness",
         "#settembrini",
@@ -1112,7 +1098,6 @@
         "#alps",
         "#setting"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1129,7 +1114,7 @@
       "color": "#6A994E",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "82",
       "tags": [
         "#transformation",
         "#clavdia",
@@ -1142,7 +1127,6 @@
         "#sanatorium",
         "#illness"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1159,7 +1143,7 @@
       "color": "#4F6D7A",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "111",
       "tags": [
         "#humanism",
         "#krokowski",
@@ -1172,7 +1156,6 @@
         "#hans-castorp",
         "#ordinary-life"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1189,9 +1172,8 @@
       "color": "#C49A3A",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "176",
       "tags": ["#hans-castorp", "#education", "#time", "#joachim", "#discipline", "#illness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1206,7 +1188,7 @@
       "color": "#B56576",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "6",
       "tags": [
         "#settembrini",
         "#humanism",
@@ -1216,7 +1198,6 @@
         "#authority",
         "#illness"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1231,7 +1212,7 @@
       "color": "#6A994E",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "76",
       "tags": [
         "#clavdia",
         "#desire",
@@ -1241,7 +1222,6 @@
         "#authority",
         "#transformation"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1256,7 +1236,7 @@
       "color": "#4F6D7A",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "159",
       "tags": [
         "#krokowski",
         "#psychology",
@@ -1266,7 +1246,6 @@
         "#vitality",
         "#humanism"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1283,9 +1262,8 @@
       "color": "#735D78",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "175",
       "tags": ["#subjective-time", "#time", "#consciousness", "#illness", "#body", "#mortality"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1300,7 +1278,7 @@
       "color": "#2F6690",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "135",
       "tags": [
         "#bildungsroman",
         "#education",
@@ -1310,7 +1288,6 @@
         "#settembrini",
         "#illness"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1325,7 +1302,7 @@
       "color": "#A44A3F",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "22",
       "tags": [
         "#ideological-conflict",
         "#politics",
@@ -1335,7 +1312,6 @@
         "#illness",
         "#transformation"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1350,7 +1326,7 @@
       "color": "#5C4D7D",
       "book": "The Magic Mountain",
       "author": "Thomas Mann",
-      "page": "",
+      "page": "216",
       "tags": [
         "#isolation",
         "#sanatorium",
@@ -1360,7 +1336,6 @@
         "#politics",
         "#humanism"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

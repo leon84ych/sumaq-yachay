@@ -15,6 +15,7 @@ const raw: ConceptRaw = {
   definition: 'The same life repeats infinitely.',
   category: 'principle-axiom',
   source: 'Zaratustra',
+  page: '12-14',
   tags: '#one|#two',
   syncStatus: 'synced',
   contributor: 'admin@example.com',
@@ -33,6 +34,7 @@ describe('ConceptGASMapper', () => {
       definition: 'The same life repeats infinitely.',
       category: 'principle-axiom',
       source: 'Zaratustra',
+      page: '12-14',
       tags: ['#one', '#two'],
       syncStatus: 'synced',
       contributor: 'admin@example.com',
@@ -77,6 +79,7 @@ describe('ConceptGASMapper', () => {
       '#one|#two',
       'admin@example.com',
       'synced',
+      '12-14',
     ]);
   });
 });

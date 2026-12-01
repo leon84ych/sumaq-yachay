@@ -58,6 +58,7 @@ export class CharactersComponent implements OnInit {
   readonly newDescription = signal('');
   readonly newArchetype = signal('');
   readonly newSource = signal('');
+  readonly newPage = signal('');
   readonly newColor = signal('#3b82f6');
   readonly newTags = signal<string[]>([]);
   readonly editingId = signal<string | null>(null);
@@ -180,6 +181,7 @@ export class CharactersComponent implements OnInit {
     this.newDescription.set(record.description ?? '');
     this.newArchetype.set(record.archetype ?? '');
     this.newSource.set(record.source ?? '');
+    this.newPage.set(record.page ?? '');
     this.newColor.set(record.color ?? '#3b82f6');
     this.newTags.set(record.tags);
     void this.refreshAllowedTags();
@@ -195,6 +197,7 @@ export class CharactersComponent implements OnInit {
     this.newDescription.set('');
     this.newArchetype.set('');
     this.newSource.set('');
+    this.newPage.set('');
     this.newColor.set('#3b82f6');
     this.newTags.set([]);
     this.closeEntry.emit();
@@ -231,6 +234,7 @@ export class CharactersComponent implements OnInit {
       archetype: this.newArchetype().trim() || undefined,
       color: this.newColor(),
       source: this.source() || undefined,
+      page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',

@@ -2,6 +2,13 @@
   display: contents;
 }
 
+.domain-card-footer__page {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .domain-card-footer__review,
 .domain-card-footer__export {
   display: inline-flex;

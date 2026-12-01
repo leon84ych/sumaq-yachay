@@ -28,6 +28,7 @@ export class ConceptGASMapper implements GASMapperInterface<
       definition: raw.definition ?? '',
       category: raw.category ?? '',
       source: raw.source ?? '',
+      page: String(raw.page ?? ''),
       tags: mapTagsToArray(raw.tags),
       syncStatus: parseSyncStatus(raw.syncStatus),
       contributor: raw.contributor ?? '',
@@ -46,6 +47,7 @@ export class ConceptGASMapper implements GASMapperInterface<
       definition: record.definition,
       category: record.category,
       source: record.source,
+      page: record.page ?? '',
       tags: mapTagsToString(record.tags),
       syncStatus: record.syncStatus,
       contributor: record.contributor,
@@ -63,6 +65,7 @@ export class ConceptGASMapper implements GASMapperInterface<
       mapTagsToString(record.tags),
       record.contributor,
       record.syncStatus,
+      record.page ?? '',
     ];
   }
 }

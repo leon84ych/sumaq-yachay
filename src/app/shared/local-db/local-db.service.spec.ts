@@ -63,4 +63,18 @@ describe('LocalDBService', () => {
     expect(await reopened.books.get('book-002')).toBeDefined();
     reopened.close();
   });
+
+  it('seeds sample data again after clearing the local database in the same session', async () => {
+    const service = new LocalDBService();
+    const db = new IndexedDB(databaseName);
+    Object.defineProperty(service, 'indexedDB', { value: db });
+    await service.seedLocalSampleData();
+    await service.clearAllTables();
+
+    await service.seedLocalSampleData();
+
+    expect(await db.books.count()).toBe(20);
+    expect(await db.characters.where('bookId').equals('book-001').count()).toBe(10);
+    db.close();
+  });
 });

@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { ConfigService } from '../../../core/services/config/config.service';
 import { QuestionAttemptService } from '../../domain/questions/services/question-attempt.service';
 import {
   QuestionPracticeFilters,
@@ -20,6 +21,7 @@ import { DomainEntryFooterComponent } from '../../domain/shared/domain-entry-foo
 })
 export class QuestionPracticeComponent {
   private readonly practiceService = inject(QuestionPracticeService);
+  private readonly configService = inject(ConfigService);
   private readonly attemptService = inject(QuestionAttemptService);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -53,6 +55,7 @@ export class QuestionPracticeComponent {
     });
     effect(() => {
       const query = this.searchQuery();
+      this.configService.localSampleDataEnabled();
       untracked(() => this.scheduleSearch(query));
     });
   }

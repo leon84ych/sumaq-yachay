@@ -100,8 +100,8 @@
       "description": "Joven protagonista cuya experiencia entre distintos espacios sociales y culturales constituye el centro de la exploración de identidad, memoria y pertenencia.",
       "archetype": "Joven entre dos mundos",
       "source": "Los ríos profundos",
+      "page": "145",
       "tags": ["#ernesto", "#identidad", "#mundo-andino"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -114,8 +114,8 @@
       "description": "Abogado itinerante y padre del protagonista, cuyos desplazamientos contribuyen a la formación y experiencia geográfica de Ernesto.",
       "archetype": "Padre viajero",
       "source": "Los ríos profundos",
+      "page": "137",
       "tags": ["#padre", "#viaje", "#ernesto"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -128,8 +128,8 @@
       "description": "Pariente vinculado con las primeras experiencias narradas y con relaciones de poder, propiedad y jerarquía social.",
       "archetype": "Patriarca poderoso",
       "source": "Los ríos profundos",
+      "page": "4",
       "tags": ["#el-viejo", "#poder", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -142,8 +142,8 @@
       "description": "Estudiante del internado relacionado con Ernesto y con el zumbayllu, objeto de gran importancia simbólica dentro de la novela.",
       "archetype": "Compañero de internado",
       "source": "Los ríos profundos",
+      "page": "74",
       "tags": ["#antero", "#zumbayllu", "#internado"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -156,8 +156,8 @@
       "description": "Entrada analítica alternativa asociada con las relaciones juveniles del internado y con los conflictos de amistad, aprendizaje y pertenencia.",
       "archetype": "Joven compañero",
       "source": "Contexto analítico de muestra para Los ríos profundos",
+      "page": "143",
       "tags": ["#muestra-analítica", "#juventud", "#amistad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -170,8 +170,8 @@
       "description": "Figura religiosa y de autoridad dentro del entorno educativo del internado.",
       "archetype": "Autoridad religiosa",
       "source": "Los ríos profundos",
+      "page": "235",
       "tags": ["#padre-linares", "#religión", "#autoridad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -184,8 +184,8 @@
       "description": "Figura vinculada con las chicheras y con una importante expresión de acción colectiva y resistencia social.",
       "archetype": "Líder popular",
       "source": "Los ríos profundos",
+      "page": "52",
       "tags": ["#doña-felipa", "#resistencia", "#chicheras"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -198,8 +198,8 @@
       "description": "Estudiante vinculado con el mundo del internado y con las diferencias sociales y culturales existentes entre los alumnos.",
       "archetype": "Compañero andino",
       "source": "Los ríos profundos",
+      "page": "101",
       "tags": ["#palacitos", "#internado", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -212,8 +212,8 @@
       "description": "Figura analítica de muestra que representa la experiencia de trasladarse entre comunidades, lenguas y sistemas de valores diferentes.",
       "archetype": "Mediador cultural",
       "source": "Contexto analítico de muestra para Los ríos profundos",
+      "page": "15",
       "tags": ["#muestra-analítica", "#migración", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -226,8 +226,8 @@
       "description": "Figura analítica de muestra que representa la memoria colectiva, la lengua y las tradiciones comunitarias que acompañan la experiencia individual de Ernesto.",
       "archetype": "Memoria colectiva",
       "source": "Contexto analítico de muestra para Los ríos profundos",
+      "page": "236",
       "tags": ["#muestra-analítica", "#comunidad", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -240,6 +240,7 @@
       "definition": "Proceso de transformación cultural producido mediante el contacto y la interacción entre tradiciones diferentes.",
       "category": "Concepto cultural",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "202",
       "tags": ["#cultura", "#identidad", "#transculturación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "Comprensión de la propia pertenencia construida mediante lengua, memoria, comunidad, experiencias y tradiciones culturales.",
       "category": "Tema",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "48",
       "tags": ["#identidad", "#cultura", "#identidad-cultural"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "Experiencia de habitar y comprender el mundo mediante más de una lengua y los marcos culturales relacionados con ellas.",
       "category": "Concepto lingüístico",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "22",
       "tags": ["#quechua", "#español", "#bilingüismo-cultural"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "Conjunto de formas culturales de comprender las relaciones entre comunidad, naturaleza, territorio, memoria y experiencia.",
       "category": "Concepto cultural",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "140",
       "tags": ["#andes", "#naturaleza", "#cosmovisión-andina"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "Distribución desigual de poder, recursos, reconocimiento y oportunidades entre diferentes grupos de una sociedad.",
       "category": "Tema social",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "142",
       "tags": ["#sociedad", "#poder", "#desigualdad-social"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Objeto de juego que adquiere una fuerte dimensión simbólica relacionada con sonido, comunicación, memoria y vínculos afectivos.",
       "category": "Símbolo",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "163",
       "tags": ["#comunicación", "#memoria", "#zumbayllu"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "Forma literaria de representar ríos, montañas, sonidos y paisajes como presencias estrechamente relacionadas con la experiencia humana.",
       "category": "Concepto literario",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "74",
       "tags": ["#naturaleza", "#paisaje", "#naturaleza-animada"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "Conjunto de relatos, sonidos, prácticas y conocimientos mediante los cuales una comunidad mantiene relaciones con su pasado.",
       "category": "Tema",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "212",
       "tags": ["#memoria", "#comunidad", "#memoria-comunitaria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "Organización desigual de personas y grupos según posiciones de autoridad, riqueza, prestigio o reconocimiento.",
       "category": "Tema social",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "200",
       "tags": ["#poder", "#desigualdad", "#jerarquía-social"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "Acción comunitaria mediante la cual un grupo responde a condiciones percibidas como injustas o abusivas.",
       "category": "Tema social",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "172",
       "tags": ["#comunidad", "#resistencia", "#resistencia-colectiva"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "Término de raíz quechua utilizado por Arguedas dentro de un contexto cultural y lingüístico andino.",
       "synonyms": ["trompo"],
       "contextSentence": "El zumbayllu convierte el sonido de un juguete en una experiencia cargada de memoria y comunicación.",
-      "page": 0,
+      "page": "177",
       "tags": ["#zumbayllu", "#quechua"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -359,9 +368,8 @@
       "etymology": "Término de origen indígena andino incorporado al español.",
       "synonyms": ["lengua quechua"],
       "contextSentence": "El quechua participa en la manera en que el protagonista recuerda, siente y comprende el mundo andino.",
-      "page": 0,
+      "page": "161",
       "tags": ["#quechua", "#lengua"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -374,9 +382,8 @@
       "etymology": "Derivado de chicha, término americano incorporado tempranamente al español.",
       "synonyms": ["vendedora de chicha"],
       "contextSentence": "Las chicheras aparecen asociadas con formas de organización y acción colectiva.",
-      "page": 0,
+      "page": "172",
       "tags": ["#chicheras", "#comunidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -389,9 +396,8 @@
       "etymology": "Del quechua ayllu.",
       "synonyms": ["comunidad", "grupo de parentesco"],
       "contextSentence": "La idea de ayllu ayuda a comprender formas comunitarias de pertenencia distintas del individualismo urbano.",
-      "page": 0,
+      "page": "229",
       "tags": ["#ayllu", "#comunidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -404,9 +410,8 @@
       "etymology": "Término de origen quechua incorporado al español andino.",
       "synonyms": ["wayno"],
       "contextSentence": "Un huayno puede conservar recuerdos y emociones mediante palabras, melodía y experiencia compartida.",
-      "page": 0,
+      "page": "189",
       "tags": ["#huayno", "#música"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -419,9 +424,8 @@
       "etymology": "Derivado del latín facienda, relacionado con aquello que debe hacerse.",
       "synonyms": ["finca", "propiedad rural"],
       "contextSentence": "La hacienda puede funcionar como espacio económico y también como estructura de jerarquía social.",
-      "page": 0,
+      "page": "132",
       "tags": ["#hacienda", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -434,9 +438,8 @@
       "etymology": "Término de uso andino incorporado al español regional.",
       "synonyms": ["señor", "persona urbana"],
       "contextSentence": "La categoría de misti puede adquirir significados sociales diferentes según la comunidad y la relación de poder en cuestión.",
-      "page": 0,
+      "page": "114",
       "tags": ["#misti", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -449,9 +452,8 @@
       "etymology": "Derivado de internar, relacionado con permanecer dentro de una institución.",
       "synonyms": ["colegio residencial", "residencia escolar"],
       "contextSentence": "El internado reúne estudiantes de distintas procedencias dentro de una estructura común de autoridad y disciplina.",
-      "page": 0,
+      "page": "33",
       "tags": ["#internado", "#educación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -464,9 +466,8 @@
       "etymology": "Compuesto a partir de cosmos y visión.",
       "synonyms": ["visión del mundo", "concepción del mundo"],
       "contextSentence": "Una cosmovisión influye en la manera de comprender la relación entre naturaleza, comunidad y experiencia.",
-      "page": 0,
+      "page": "183",
       "tags": ["#cosmovisión", "#cultura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -479,9 +480,8 @@
       "etymology": "Formado por trans-, cultura y el sufijo -ción.",
       "synonyms": ["transformación cultural", "intercambio cultural"],
       "contextSentence": "La transculturación permite analizar identidades formadas mediante la relación entre mundos culturales diferentes.",
-      "page": 0,
+      "page": "90",
       "tags": ["#transculturación", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -494,9 +494,8 @@
       "passageText": "El agua avanzaba entre las piedras con una voz que parecía anterior a los caminos. Ernesto escuchaba su movimiento como si el paisaje pudiera conservar recuerdos que las personas no sabían expresar.",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": 0,
+      "page": "239",
       "tags": ["#muestra", "#río", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Algunas emociones llegaban primero en una lengua y encontraban después una forma distinta en la otra. Traducir no era reemplazar palabras, sino trasladar una manera completa de sentir el mundo.",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": 0,
+      "page": "246",
       "tags": ["#muestra", "#quechua", "#lengua"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "Los muros reunían jóvenes de procedencias distintas, pero no eliminaban las diferencias que cada uno llevaba consigo. Las jerarquías del exterior encontraban nuevas maneras de aparecer dentro del colegio.",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": 0,
+      "page": "124",
       "tags": ["#muestra", "#internado", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "Cuando comenzó a girar, el pequeño objeto llenó el espacio con un sonido que parecía viajar mucho más lejos que él. El juego adquirió la fuerza de una llamada dirigida hacia personas y lugares ausentes.",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": 0,
+      "page": "100",
       "tags": ["#muestra", "#zumbayllu", "#comunicación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "El paisaje no permanecía al fondo como una decoración. Montañas, caminos, árboles y sonidos participaban en la experiencia con una presencia que modificaba el ánimo y la memoria.",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": 0,
+      "page": "185",
       "tags": ["#muestra", "#naturaleza", "#andes"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Las voces individuales comenzaron a reunirse hasta convertirse en una voluntad colectiva. Lo que parecía una queja aislada adquirió fuerza cuando cada persona descubrió que otras compartían la misma injusticia.",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": 0,
+      "page": "242",
       "tags": ["#muestra", "#resistencia", "#comunidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Los nombres de los lugares llevaban historias que no aparecían en ningún documento. Pronunciarlos correctamente era también reconocer que el territorio había sido vivido y recordado antes de la llegada del viajero.",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": 0,
+      "page": "77",
       "tags": ["#muestra", "#territorio", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Ernesto conocía más de una manera de nombrar el mundo y ninguna podía borrar completamente a la otra. Su identidad crecía precisamente en el espacio difícil donde ambas se encontraban.",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": 0,
+      "page": "114",
       "tags": ["#muestra", "#identidad", "#cultura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Las diferencias no estaban solamente en las palabras o en la ropa. Se revelaban en quién podía ordenar, quién debía obedecer y quién tenía que levantar la voz para que su necesidad fuera reconocida.",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": 0,
+      "page": "157",
       "tags": ["#muestra", "#desigualdad", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "Bajo los acontecimientos visibles corrían movimientos más antiguos: recuerdos, lenguas, agravios y afectos. Como los ríos entre las montañas, esas fuerzas podían permanecer ocultas sin dejar de transformar el paisaje.",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": 0,
+      "page": "63",
       "tags": ["#muestra", "#ríos", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#677F65",
       "description": "Ciudad andina que constituye uno de los principales escenarios de la experiencia de Ernesto y de los conflictos sociales de la novela.",
       "source": "Los ríos profundos",
+      "page": "51",
       "tags": ["#abancay", "#perú", "#andes"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#8C6F4F",
       "description": "Ciudad andina de gran importancia histórica y cultural presente en las primeras experiencias y observaciones del protagonista.",
       "source": "Los ríos profundos",
+      "page": "27",
       "tags": ["#cusco", "#andes", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#B65252",
       "description": "Contexto nacional de las experiencias culturales, lingüísticas y sociales representadas en la novela.",
       "source": "Los ríos profundos",
+      "page": "133",
       "tags": ["#perú", "#identidad", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#69747A",
       "description": "Espacio educativo central en la experiencia de Ernesto, asociado con disciplina, convivencia, jerarquía y formación.",
       "source": "Los ríos profundos",
+      "page": "234",
       "tags": ["#internado", "#abancay", "#ernesto"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#71835A",
       "description": "Amplio entorno geográfico y cultural fundamental para los paisajes, lenguas, comunidades y experiencias representadas en la novela.",
       "source": "Contexto de estudio para Los ríos profundos",
+      "page": "22",
       "tags": ["#andes", "#perú", "#naturaleza"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#3E8093",
       "description": "Entrada analítica que representa los cursos de agua como elementos naturales, sonoros y simbólicos vinculados con memoria, movimiento y profundidad.",
       "source": "Contexto analítico de muestra para Los ríos profundos",
+      "page": "195",
       "tags": ["#muestra-analítica", "#ríos", "#naturaleza"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#77895E",
       "description": "Entrada analítica que representa los espacios comunitarios asociados con lengua, memoria, reciprocidad y formas colectivas de pertenencia.",
       "source": "Contexto analítico de muestra para Los ríos profundos",
+      "page": "55",
       "tags": ["#muestra-analítica", "#comunidad", "#quechua"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#A57050",
       "description": "Entrada analítica que representa espacios sociales relacionados con las chicheras, la vida popular y la acción colectiva.",
       "source": "Contexto analítico de muestra para Los ríos profundos",
+      "page": "46",
       "tags": ["#muestra-analítica", "#chicheras", "#comunidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#88765B",
       "description": "Entrada analítica que representa los desplazamientos de Ernesto y la formación de su identidad mediante encuentros con distintos paisajes y comunidades.",
       "source": "Contexto analítico de muestra para Los ríos profundos",
+      "page": "12",
       "tags": ["#muestra-analítica", "#viaje", "#andes"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#5F7468",
       "description": "Entrada analítica que representa la conexión entre lugares, sonidos, lengua y recuerdos dentro de la experiencia del protagonista.",
       "source": "Contexto analítico de muestra para Los ríos profundos",
+      "page": "8",
       "tags": ["#muestra-analítica", "#memoria", "#paisaje"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Una lengua no solo nombra el mundo; también conserva maneras particulares de sentirlo.",
       "analysis": "Reflexión original sobre lengua, cultura y percepción.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "203",
       "tags": ["#muestra", "#lengua", "#cultura"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "El paisaje puede formar parte de una identidad con la misma fuerza que un recuerdo familiar.",
       "analysis": "Reflexión original sobre territorio, memoria e identidad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "208",
       "tags": ["#muestra", "#paisaje", "#identidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "Vivir entre dos mundos culturales no siempre significa elegir uno y abandonar el otro.",
       "analysis": "Reflexión original sobre identidad cultural y convivencia entre tradiciones.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "233",
       "tags": ["#muestra", "#identidad-cultural", "#transculturación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Un sonido pequeño puede recorrer una distancia enorme cuando lleva consigo un recuerdo.",
       "analysis": "Reflexión original sobre el valor simbólico del sonido, la memoria y la comunicación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "219",
       "tags": ["#muestra", "#zumbayllu", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "La comunidad adquiere fuerza cuando una injusticia deja de sentirse como un problema únicamente individual.",
       "analysis": "Reflexión original sobre acción colectiva, resistencia y solidaridad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "198",
       "tags": ["#muestra", "#comunidad", "#resistencia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "Los caminos educan cuando obligan a comparar las certezas de un lugar con las experiencias de otro.",
       "analysis": "Reflexión original sobre viaje, formación y aprendizaje cultural.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "199",
       "tags": ["#muestra", "#viaje", "#formación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "La desigualdad se vuelve visible en quién tiene derecho a hablar y quién necesita luchar para ser escuchado.",
       "analysis": "Reflexión original sobre jerarquías sociales, poder y reconocimiento.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "198",
       "tags": ["#muestra", "#desigualdad", "#poder"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "La memoria de una comunidad también vive en canciones, nombres, sonidos y maneras de recorrer el territorio.",
       "analysis": "Reflexión original sobre memoria colectiva y transmisión cultural.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "244",
       "tags": ["#muestra", "#memoria", "#comunidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "Un río puede separar lugares y al mismo tiempo convertirse en aquello que los mantiene dentro de una misma memoria.",
       "analysis": "Reflexión original sobre el simbolismo del río, el territorio y la continuidad cultural.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "62",
       "tags": ["#muestra", "#río", "#territorio"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "La identidad más profunda puede surgir precisamente donde distintas tradiciones se encuentran sin desaparecer.",
       "analysis": "Reflexión original sobre identidad, diversidad cultural y transculturación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "190",
       "tags": ["#muestra", "#identidad", "#cultura"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "Los ríos profundos",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "75",
       "tags": ["#identidad"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "Los ríos profundos",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "202",
       "tags": ["#cultura", "#identidad", "#transculturación"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "Los ríos profundos",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "145",
       "tags": ["#ernesto", "#identidad", "#mundo-andino"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "Los ríos profundos",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "51",
       "tags": ["#abancay", "#perú", "#andes"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Una lengua no solo nombra el mundo; también conserva maneras particulares de sentirlo.",
       "bookRow": 20,
       "bookName": "Los ríos profundos",
-      "page": "0",
+      "page": "203",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#lengua", "#cultura"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "El río",
       "bookRow": 20,
       "bookName": "Los ríos profundos",
-      "page": "0",
+      "page": "239",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#río", "#memoria"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "Los ríos profundos",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "26",
       "tags": [
         "#identidad",
         "#ernesto",
@@ -1002,7 +991,6 @@
         "#perú",
         "#andes"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1017,8 +1005,8 @@
       "bookName": "Los ríos profundos",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "236",
       "tags": ["#ernesto", "#identidad", "#mundo-andino", "#padre", "#viaje"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1033,8 +1021,8 @@
       "bookName": "Los ríos profundos",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "167",
       "tags": ["#transculturación", "#cultura", "#identidad", "#identidad-cultural"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1048,11 +1036,10 @@
       "sourceTerm": "zumbayllu",
       "bookRow": 20,
       "bookName": "Los ríos profundos",
-      "page": "0",
+      "page": "177",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#zumbayllu", "#quechua"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1074,7 +1061,7 @@
       "color": "#A44A3F",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "26",
       "tags": [
         "#identidad",
         "#ernesto",
@@ -1085,7 +1072,6 @@
         "#perú",
         "#andes"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1105,7 +1091,7 @@
       "color": "#5C4D7D",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "13",
       "tags": [
         "#formación",
         "#el-viejo",
@@ -1118,7 +1104,6 @@
         "#andes",
         "#historia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1138,7 +1123,7 @@
       "color": "#C49A3A",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "150",
       "tags": [
         "#internado",
         "#muestra-analítica",
@@ -1150,7 +1135,6 @@
         "#perú",
         "#identidad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1170,7 +1154,7 @@
       "color": "#735D78",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "189",
       "tags": [
         "#identidad-cultural",
         "#doña-felipa",
@@ -1183,7 +1167,6 @@
         "#abancay",
         "#ernesto"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1200,9 +1183,8 @@
       "color": "#A44A3F",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "236",
       "tags": ["#ernesto", "#identidad", "#mundo-andino", "#padre", "#viaje"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1217,7 +1199,7 @@
       "color": "#5C4D7D",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "49",
       "tags": [
         "#el-viejo",
         "#poder",
@@ -1227,7 +1209,6 @@
         "#internado",
         "#formación"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1242,7 +1223,7 @@
       "color": "#C49A3A",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "63",
       "tags": [
         "#muestra-analítica",
         "#juventud",
@@ -1252,7 +1233,6 @@
         "#autoridad",
         "#internado"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1267,7 +1247,7 @@
       "color": "#735D78",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "11",
       "tags": [
         "#doña-felipa",
         "#resistencia",
@@ -1277,7 +1257,6 @@
         "#identidad",
         "#identidad-cultural"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1294,9 +1273,8 @@
       "color": "#735D78",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "167",
       "tags": ["#transculturación", "#cultura", "#identidad", "#identidad-cultural"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1311,7 +1289,7 @@
       "color": "#2F6690",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "226",
       "tags": [
         "#bilingüismo-cultural",
         "#quechua",
@@ -1321,7 +1299,6 @@
         "#naturaleza",
         "#formación"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1336,7 +1313,7 @@
       "color": "#A44A3F",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "14",
       "tags": [
         "#desigualdad-social",
         "#sociedad",
@@ -1346,7 +1323,6 @@
         "#memoria",
         "#internado"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1361,7 +1337,7 @@
       "color": "#5C4D7D",
       "book": "Los ríos profundos",
       "author": "José María Arguedas",
-      "page": "",
+      "page": "225",
       "tags": [
         "#naturaleza-animada",
         "#naturaleza",
@@ -1371,7 +1347,6 @@
         "#comunidad",
         "#identidad-cultural"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

@@ -100,8 +100,8 @@
       "description": "A bank employee who becomes the subject of an opaque legal process and struggles to understand the accusation and the system pursuing him.",
       "archetype": "Accused individual",
       "source": "The Trial",
+      "page": "19",
       "tags": ["#josef-k", "#guilt", "#alienation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -114,8 +114,8 @@
       "description": "A fellow lodger in Josef K.'s boarding house who becomes connected with his reflections and behavior following his arrest.",
       "archetype": "Neighbor",
       "source": "The Trial",
+      "page": "94",
       "tags": ["#buerstner", "#boarding-house", "#josef-k"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -128,8 +128,8 @@
       "description": "A lawyer consulted in connection with Josef K.'s case, representing one route through the obscure structures surrounding the court.",
       "archetype": "Legal intermediary",
       "source": "The Trial",
+      "page": "33",
       "tags": ["#huld", "#law", "#bureaucracy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -142,8 +142,8 @@
       "description": "Huld's nurse and a character connected with Josef K.'s increasing involvement in the social world surrounding the court.",
       "archetype": "Ambiguous helper",
       "source": "The Trial",
+      "page": "1",
       "tags": ["#leni", "#huld", "#court"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -156,8 +156,8 @@
       "description": "A painter with connections to court officials who explains possible outcomes of the legal process to Josef K.",
       "archetype": "Institutional intermediary",
       "source": "The Trial",
+      "page": "63",
       "tags": ["#titorelli", "#court", "#justice"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -170,8 +170,8 @@
       "description": "Josef K.'s uncle, who becomes concerned about the case and helps connect him with legal assistance.",
       "archetype": "Concerned relative",
       "source": "The Trial",
+      "page": "51",
       "tags": ["#uncle-karl", "#family", "#law"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -184,8 +184,8 @@
       "description": "A clergyman encountered by Josef K. in the cathedral who discusses his case and presents a story concerning access to the law.",
       "archetype": "Interpreter of the law",
       "source": "The Trial",
+      "page": "33",
       "tags": ["#priest", "#law", "#interpretation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -198,8 +198,8 @@
       "description": "A businessman involved in a prolonged legal case whose circumstances illustrate dependence upon the court and its intermediaries.",
       "archetype": "Endless litigant",
       "source": "The Trial",
+      "page": "24",
       "tags": ["#block", "#trial", "#dependence"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -212,8 +212,8 @@
       "description": "An official associated with Josef K.'s arrest who embodies the impersonal authority confronting the protagonist.",
       "archetype": "Bureaucratic authority",
       "source": "The Trial",
+      "page": "33",
       "tags": ["#inspector", "#authority", "#arrest"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -226,8 +226,8 @@
       "description": "A court official encountered during Josef K.'s early engagement with the judicial process.",
       "archetype": "Judicial authority",
       "source": "The Trial",
+      "page": "13",
       "tags": ["#magistrate", "#court", "#authority"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -240,6 +240,7 @@
       "definition": "An administrative system organized through offices, procedures, officials, and institutional rules.",
       "category": "Theme",
       "source": "Study context for The Trial",
+      "page": "46",
       "tags": ["#authority", "#institution", "#bureaucracy"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "A condition of estrangement from other people, institutions, surroundings, or one's own sense of agency.",
       "category": "Theme",
       "source": "Study context for The Trial",
+      "page": "83",
       "tags": ["#isolation", "#existentialism", "#alienation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "A central problem involving accusation, responsibility, judgment, and uncertainty about wrongdoing.",
       "category": "Theme",
       "source": "Study context for The Trial",
+      "page": "17",
       "tags": ["#judgment", "#law", "#guilt"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "The collision between expectations of rational order and circumstances that resist coherent explanation.",
       "category": "Philosophical theme",
       "source": "Study context for The Trial",
+      "page": "12",
       "tags": ["#reason", "#existentialism", "#absurdity"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "Power exercised through institutions whose rules, sources, and decision-making processes remain difficult to understand.",
       "category": "Political theme",
       "source": "Study context for The Trial",
+      "page": "69",
       "tags": ["#power", "#bureaucracy", "#opaque-authority"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "The inability to determine clearly how a formal process operates or what actions would resolve it.",
       "category": "Institutional theme",
       "source": "Study context for The Trial",
+      "page": "20",
       "tags": ["#law", "#bureaucracy", "#procedural-uncertainty"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "The act of evaluating a person's actions or status according to standards that may themselves remain inaccessible or ambiguous.",
       "category": "Theme",
       "source": "Study context for The Trial",
+      "page": "54",
       "tags": ["#guilt", "#justice", "#judgment"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "An interpretive model for understanding a system whose pathways multiply without producing clear resolution.",
       "category": "Analytical concept",
       "source": "Study context for The Trial",
+      "page": "13",
       "tags": ["#bureaucracy", "#confusion", "#institutional-labyrinth"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "The experience of having limited control over decisions, procedures, or institutions that significantly affect one's life.",
       "category": "Theme",
       "source": "Study context for The Trial",
+      "page": "38",
       "tags": ["#authority", "#alienation", "#powerlessness"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "Uncertainty concerning individual responsibility, meaning, freedom, and one's position within an incomprehensible situation.",
       "category": "Philosophical theme",
       "source": "Study context for The Trial",
+      "page": "14",
       "tags": ["#existentialism", "#identity", "#existential-uncertainty"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "Formed from French bureau, meaning office, and the Greek-derived suffix -cracy, meaning rule or power.",
       "synonyms": ["administration", "officialdom"],
       "contextSentence": "The bureaucracy appears increasingly difficult to understand as each procedure leads toward another official or office.",
-      "page": 0,
+      "page": "70",
       "tags": ["#bureaucracy", "#authority"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -359,9 +368,8 @@
       "etymology": "Derived from Latin alienare, meaning to make another's or estrange.",
       "synonyms": ["estrangement", "isolation"],
       "contextSentence": "His alienation becomes more visible as ordinary social life is increasingly overshadowed by the case.",
-      "page": 0,
+      "page": "34",
       "tags": ["#alienation", "#existentialism"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -374,9 +382,8 @@
       "etymology": "From Latin tribunal, referring to a raised platform associated with a magistrate.",
       "synonyms": ["court", "judicial body"],
       "contextSentence": "The tribunal seems powerful even when its boundaries and procedures remain unclear.",
-      "page": 0,
+      "page": "78",
       "tags": ["#court", "#law"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -389,9 +396,8 @@
       "etymology": "Derived from the verb acquit through Old French forms associated with releasing an obligation.",
       "synonyms": ["exoneration", "clearance"],
       "contextSentence": "The possibility of acquittal becomes complicated when the system itself cannot be clearly understood.",
-      "page": 0,
+      "page": "43",
       "tags": ["#justice", "#trial"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -404,9 +410,8 @@
       "etymology": "From Latin accusatio, meaning a charge or prosecution.",
       "synonyms": ["charge", "allegation"],
       "contextSentence": "An accusation becomes especially destabilizing when its precise basis remains unknown.",
-      "page": 0,
+      "page": "96",
       "tags": ["#guilt", "#law"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -419,9 +424,8 @@
       "etymology": "From Latin auctoritas, associated with influence, command, and authorization.",
       "synonyms": ["power", "control"],
       "contextSentence": "Authority grows more intimidating when its source cannot be directly confronted.",
-      "page": 0,
+      "page": "52",
       "tags": ["#authority", "#power"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -434,9 +438,8 @@
       "etymology": "From French procédure and Latin procedere, meaning to advance or proceed.",
       "synonyms": ["process", "method"],
       "contextSentence": "Every procedure seems to promise order while generating new uncertainty.",
-      "page": 0,
+      "page": "11",
       "tags": ["#procedure", "#bureaucracy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -449,9 +452,8 @@
       "etymology": "From Latin opacus, meaning shaded or darkened.",
       "synonyms": ["obscure", "unclear"],
       "contextSentence": "The institution remains opaque despite repeated attempts to discover how it operates.",
-      "page": 0,
+      "page": "23",
       "tags": ["#authority", "#uncertainty"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -464,9 +466,8 @@
       "etymology": "From Latin absurdus, associated with incongruity or irrationality.",
       "synonyms": ["irrational", "incongruous"],
       "contextSentence": "The situation appears absurd because serious consequences coexist with an absence of understandable explanation.",
-      "page": 0,
+      "page": "28",
       "tags": ["#absurdity", "#reason"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -479,9 +480,8 @@
       "etymology": "Derived through Old French from Latin roots associated with law and saying or declaring.",
       "synonyms": ["verdict", "decision"],
       "contextSentence": "The fear of judgment persists even when the standards behind that judgment remain inaccessible.",
-      "page": 0,
+      "page": "86",
       "tags": ["#judgment", "#justice"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -494,9 +494,8 @@
       "passageText": "The officials spoke as though everything had already been decided, yet none could explain what decision had been made. Their certainty made the absence of information more disturbing.",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": 0,
+      "page": "67",
       "tags": ["#sample", "#authority", "#uncertainty"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "One doorway led to a corridor and the corridor to another waiting room. Each person knew a portion of the procedure, but no one appeared to know its whole design.",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": 0,
+      "page": "98",
       "tags": ["#sample", "#bureaucracy", "#procedure"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "Defending himself would have been simpler if he had known what required a defense. Instead he argued against a shape made almost entirely from unanswered questions.",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": 0,
+      "page": "67",
       "tags": ["#sample", "#guilt", "#law"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "Outside, people hurried toward familiar obligations. The ordinary rhythm of the street seemed almost offensive beside the private certainty that something incomprehensible had changed.",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": 0,
+      "page": "80",
       "tags": ["#sample", "#alienation", "#ordinary-life"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "Everyone offered advice with confidence. One recommended patience, another influence, another obedience. The abundance of answers only made the correct path harder to identify.",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": 0,
+      "page": "59",
       "tags": ["#sample", "#dependence", "#uncertainty"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "The rules seemed most powerful precisely where they could not be read. Everyone behaved as though they understood them, leaving the newcomer uncertain whether ignorance itself was another offense.",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": 0,
+      "page": "88",
       "tags": ["#sample", "#rules", "#authority"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Waiting became another procedure. Chairs, doors, whispered names, and unexplained delays created the impression of movement without measurable progress.",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": 0,
+      "page": "96",
       "tags": ["#sample", "#bureaucracy", "#waiting"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "He searched for the center of the institution and found only representatives of representatives. Authority seemed to recede whenever he believed he had finally approached it.",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": 0,
+      "page": "43",
       "tags": ["#sample", "#institution", "#power"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "The explanation sounded simple until he examined it. Each sentence contained another uncertainty, and each certainty depended upon a rule he had never been permitted to see.",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": 0,
+      "page": "27",
       "tags": ["#sample", "#interpretation", "#law"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "He had spent so long searching for the meaning of the accusation that the search itself had become part of his identity. The unanswered question now followed him everywhere.",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": 0,
+      "page": "54",
       "tags": ["#sample", "#judgment", "#identity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#827A72",
       "description": "The residential setting where Josef K. encounters the officials who anNounce his arrest.",
       "source": "The Trial",
+      "page": "72",
       "tags": ["#boarding-house", "#arrest", "#josef-k"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#556270",
       "description": "Josef K.'s workplace and an important setting for the contrast between his professional responsibilities and the growing demands of his case.",
       "source": "The Trial",
+      "page": "23",
       "tags": ["#bank", "#work", "#josef-k"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#6D6875",
       "description": "The obscure judicial offices associated with the proceedings against Josef K.",
       "source": "The Trial",
+      "page": "72",
       "tags": ["#court", "#bureaucracy", "#law"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#7F6A5A",
       "description": "A judicial setting associated with Josef K.'s attempts to confront and understand the proceedings.",
       "source": "The Trial",
+      "page": "30",
       "tags": ["#courtroom", "#trial", "#authority"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#785964",
       "description": "The home of Advocate Huld and a setting connected with Josef K.'s search for legal assistance.",
       "source": "The Trial",
+      "page": "88",
       "tags": ["#huld", "#lawyer", "#law"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#9C755F",
       "description": "The painter's workspace where Josef K. learns more about the apparent possibilities within the court system.",
       "source": "The Trial",
+      "page": "84",
       "tags": ["#titorelli", "#studio", "#court"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#4A4E69",
       "description": "The cathedral setting where Josef K. encounters the priest and confronts questions concerning law, judgment, and interpretation.",
       "source": "The Trial",
+      "page": "42",
       "tags": ["#cathedral", "#priest", "#law"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#68605B",
       "description": "An analytical sample designation for the oppressive interior spaces associated with the court's offices and confusing administrative environment.",
       "source": "Analytical sample context for The Trial",
+      "page": "19",
       "tags": ["#analytical-sample", "#court", "#labyrinth"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#59656F",
       "description": "An analytical sample designation for the unnamed urban environment in which Josef K.'s professional and legal experiences unfold.",
       "source": "Analytical sample context for The Trial",
+      "page": "93",
       "tags": ["#analytical-sample", "#city", "#alienation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#3D405B",
       "description": "An explicitly analytical sample location representing the interconnected offices, officials, waiting spaces, and inaccessible levels of authority surrounding Josef K.'s case.",
       "source": "Analytical sample context for The Trial",
+      "page": "7",
       "tags": ["#analytical-sample", "#bureaucracy", "#authority"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "A system becomes most frightening when everyone obeys rules that no one can clearly explain.",
       "analysis": "An original reflection on opaque institutional authority and bureaucracy.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "23",
       "tags": ["#sample", "#bureaucracy", "#authority"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "An accusation without explanation forces the accused to search endlessly for a crime inside himself.",
       "analysis": "An original reflection on guilt, uncertainty, and self-examination.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "77",
       "tags": ["#sample", "#guilt", "#uncertainty"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "Every additional procedure can look like progress while carrying a person farther from resolution.",
       "analysis": "An original reflection on bureaucratic complexity and procedural uncertainty.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "19",
       "tags": ["#sample", "#procedure", "#bureaucracy"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Authority needs no visible center when its consequences are felt everywhere.",
       "analysis": "An original reflection on dispersed and inaccessible institutional power.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "39",
       "tags": ["#sample", "#authority", "#power"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "A labyrinth does not require walls when every answer produces another question.",
       "analysis": "An original reflection on the novel's recurring pattern of explanation leading to further uncertainty.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "63",
       "tags": ["#sample", "#labyrinth", "#uncertainty"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "The fear of judgment can become a punishment long before any verdict arrives.",
       "analysis": "An original reflection on psychological pressure created by accusation and unresolved proceedings.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "16",
       "tags": ["#sample", "#judgment", "#guilt"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "When the rules remain hidden, obedience and resistance can become equally uncertain.",
       "analysis": "An original reflection on agency within an opaque institutional system.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "85",
       "tags": ["#sample", "#rules", "#powerlessness"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "The absurd begins where the demand for explanation meets a world that refuses to provide one.",
       "analysis": "An original reflection on absurdity and the frustrated search for rational meaning.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "53",
       "tags": ["#sample", "#absurdity", "#meaning"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "A person may lose freedom gradually by organizing every ordinary decision around an unnamed threat.",
       "analysis": "An original reflection on alienation and the progressive influence of the legal process on individual life.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "47",
       "tags": ["#sample", "#freedom", "#alienation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "Seeking certainty from an incomprehensible institution can make uncertainty itself the center of existence.",
       "analysis": "An original reflection on existential uncertainty and institutional power.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "84",
       "tags": ["#sample", "#existentialism", "#uncertainty"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "The Trial",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "90",
       "tags": ["#authority"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "The Trial",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "46",
       "tags": ["#authority", "#institution", "#bureaucracy"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "The Trial",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "19",
       "tags": ["#josef-k", "#guilt", "#alienation"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "The Trial",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "72",
       "tags": ["#boarding-house", "#arrest", "#josef-k"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "A system becomes most frightening when everyone obeys rules that no one can clearly explain.",
       "bookRow": 4,
       "bookName": "The Trial",
-      "page": "0",
+      "page": "23",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#bureaucracy", "#authority"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "An Unexplained Notice",
       "bookRow": 4,
       "bookName": "The Trial",
-      "page": "0",
+      "page": "67",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#authority", "#uncertainty"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "The Trial",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "56",
       "tags": [
         "#authority",
         "#josef-k",
@@ -1002,7 +991,6 @@
         "#boarding-house",
         "#arrest"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1017,8 +1005,8 @@
       "bookName": "The Trial",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "92",
       "tags": ["#josef-k", "#guilt", "#alienation", "#buerstner", "#boarding-house", "#authority"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1033,6 +1021,7 @@
       "bookName": "The Trial",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "73",
       "tags": [
         "#bureaucracy",
         "#authority",
@@ -1041,7 +1030,6 @@
         "#isolation",
         "#existentialism"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1055,11 +1043,10 @@
       "sourceTerm": "bureaucracy",
       "bookRow": 4,
       "bookName": "The Trial",
-      "page": "0",
+      "page": "70",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#bureaucracy", "#authority"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1078,7 +1065,7 @@
       "color": "#B56576",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "56",
       "tags": [
         "#authority",
         "#josef-k",
@@ -1089,7 +1076,6 @@
         "#boarding-house",
         "#arrest"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1106,7 +1092,7 @@
       "color": "#4F6D7A",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "76",
       "tags": [
         "#guilt",
         "#huld",
@@ -1117,7 +1103,6 @@
         "#work",
         "#josef-k"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1134,7 +1119,7 @@
       "color": "#C49A3A",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "91",
       "tags": [
         "#bureaucracy",
         "#titorelli",
@@ -1144,7 +1129,6 @@
         "#power",
         "#law"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1161,7 +1145,7 @@
       "color": "#D17B49",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "7",
       "tags": [
         "#alienation",
         "#priest",
@@ -1174,7 +1158,6 @@
         "#trial",
         "#authority"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1191,9 +1174,8 @@
       "color": "#B56576",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "92",
       "tags": ["#josef-k", "#guilt", "#alienation", "#buerstner", "#boarding-house", "#authority"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1208,9 +1190,8 @@
       "color": "#4F6D7A",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "53",
       "tags": ["#huld", "#law", "#bureaucracy", "#leni", "#court", "#guilt"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1225,7 +1206,7 @@
       "color": "#C49A3A",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "80",
       "tags": [
         "#titorelli",
         "#court",
@@ -1235,7 +1216,6 @@
         "#law",
         "#bureaucracy"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1250,7 +1230,7 @@
       "color": "#D17B49",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "75",
       "tags": [
         "#priest",
         "#law",
@@ -1260,7 +1240,6 @@
         "#dependence",
         "#alienation"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1277,7 +1256,7 @@
       "color": "#735D78",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "73",
       "tags": [
         "#bureaucracy",
         "#authority",
@@ -1286,7 +1265,6 @@
         "#isolation",
         "#existentialism"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1301,9 +1279,8 @@
       "color": "#2F6690",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "6",
       "tags": ["#guilt", "#judgment", "#law", "#absurdity", "#reason", "#existentialism"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1318,9 +1295,8 @@
       "color": "#A44A3F",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "75",
       "tags": ["#opaque-authority", "#power", "#bureaucracy", "#procedural-uncertainty", "#law"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1335,7 +1311,7 @@
       "color": "#5C4D7D",
       "book": "The Trial",
       "author": "Franz Kafka",
-      "page": "",
+      "page": "93",
       "tags": [
         "#judgment",
         "#guilt",
@@ -1345,7 +1321,6 @@
         "#confusion",
         "#alienation"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

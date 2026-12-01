@@ -52,17 +52,17 @@ describe('PassageEntryCardComponent', () => {
     expect(fixture.nativeElement.querySelectorAll('.passage-tag')).toHaveLength(1);
   });
 
-  it('shows the same localized page label in the card and exported note', () => {
+  it('shows the localized page in the footer and retains it in the exported note', () => {
     fixture.componentRef.setInput('showContext', true);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.passage-meta').textContent.trim()).toBe('Page 12');
+    expect(fixture.nativeElement.querySelector('.domain-card-footer__page').textContent.trim()).toBe('p. 12');
     const footer = fixture.debugElement.query(By.directive(DomainEntryFooterComponent))
       .componentInstance as DomainEntryFooterComponent;
     expect(footer.exportData()?.note).toBe('Page 12');
 
     TestBed.inject(TranslocoService).setActiveLang('es');
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.passage-meta').textContent.trim()).toBe('Página 12');
+    expect(fixture.nativeElement.querySelector('.domain-card-footer__page').textContent.trim()).toBe('pág. 12');
     expect(footer.exportData()?.note).toBe('Página 12');
   });
 

@@ -139,12 +139,7 @@
   font-weight: 500;
 }
 
-.card-face-front .quote-meta strong,
 .flip-card-footer strong {
-  color: var(--quote-card-muted);
-}
-
-.quote-page {
   color: var(--quote-card-muted);
 }
 

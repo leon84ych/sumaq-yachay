@@ -57,6 +57,13 @@ describe('LocalSampleData fixtures', () => {
           expect(row['contributor'], `${bookRecord.id} ${domain} contributor`).toBe('leon84ych');
           expect(row['syncStatus'], `${bookRecord.id} ${domain} sync status`).toBe('pending');
           expect(row, `${bookRecord.id} ${domain}`).not.toHaveProperty('tag');
+          expect(row, `${bookRecord.id} ${domain}`).not.toHaveProperty('feed');
+          if (domain === 'INDEX') {
+            expect(row, `${bookRecord.id} INDEX`).not.toHaveProperty('page');
+          } else {
+            expect(row['page'], `${bookRecord.id} ${domain} page`).toMatch(/^[1-9]\d*$/);
+            expect(Number(row['page'])).toBeLessThanOrEqual(bookRecord.pages || 100);
+          }
         }
       }
       expect(
@@ -127,6 +134,10 @@ describe('LocalSampleData fixtures', () => {
           sourceRows.some((row) => row['id'] === question['sourceRowId']),
           `${bookRecord.id} ${String(question['id'])} source`,
         ).toBe(true);
+        const source = sourceRows.find((row) => row['id'] === question['sourceRowId']);
+        if (question['sourceDomain'] !== 'INDEX') {
+          expect(question['page']).toBe(source?.['page']);
+        }
 
         if (question['type'] === 'multiple-choice' || question['type'] === 'true-false') {
           const options = question['options'] as Array<{ isCorrect: boolean }>;

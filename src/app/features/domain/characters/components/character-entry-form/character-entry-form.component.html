@@ -116,6 +116,11 @@
       />
     </div>
     <div class="form-group">
+      <label for="character-page">{{ 'DOMAINS.PAGE' | transloco }}</label>
+      <input id="character-page" type="text" [ngModel]="form().newPage()"
+        (ngModelChange)="form().newPage.set($event)" />
+    </div>
+    <div class="form-group">
       <label for="character-tags">{{ 'DOMAINS.CHARACTERS.TAGS' | transloco }}</label>
       <app-tag-picker
         [ariaLabel]="'DOMAINS.CHARACTERS.TAGS' | transloco"

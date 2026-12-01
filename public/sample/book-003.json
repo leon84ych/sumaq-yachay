@@ -100,8 +100,8 @@
       "description": "The narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the work.",
       "archetype": "Remembering narrator",
       "source": "In Search of Lost Time",
+      "page": "22",
       "tags": ["#marcel", "#memory", "#identity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -114,8 +114,8 @@
       "description": "A cultivated family acquaintance whose social life and relationship with Odette provide an important exploration of love and jealousy.",
       "archetype": "Jealous lover",
       "source": "In Search of Lost Time",
+      "page": "63",
       "tags": ["#swann", "#love", "#jealousy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -128,8 +128,8 @@
       "description": "A central figure in Swann's romantic life whose relationship with him becomes intertwined with desire, uncertainty, and social aspiration.",
       "archetype": "Elusive beloved",
       "source": "In Search of Lost Time",
+      "page": "82",
       "tags": ["#odette", "#swann", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -142,8 +142,8 @@
       "description": "A major figure in Marcel's emotional life whose relationship with him develops themes of desire, jealousy, possession, and uncertainty.",
       "archetype": "Elusive beloved",
       "source": "In Search of Lost Time",
+      "page": "69",
       "tags": ["#albertine", "#love", "#jealousy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -156,8 +156,8 @@
       "description": "The daughter of Charles Swann and Odette whose relationship with Marcel is important to his youthful emotional and social development.",
       "archetype": "Youthful beloved",
       "source": "In Search of Lost Time",
+      "page": "66",
       "tags": ["#gilberte", "#youth", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -170,8 +170,8 @@
       "description": "A prominent aristocratic character through whom the narrative examines social performance, reputation, desire, and changing status.",
       "archetype": "Aristocratic outsider",
       "source": "In Search of Lost Time",
+      "page": "14",
       "tags": ["#charlus", "#aristocracy", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -184,8 +184,8 @@
       "description": "Marcel's friend and a member of the Guermantes family who connects personal friendship with the aristocratic social world.",
       "archetype": "Aristocratic friend",
       "source": "In Search of Lost Time",
+      "page": "22",
       "tags": ["#saint-loup", "#friendship", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -198,8 +198,8 @@
       "description": "The Duchess of Guermantes and an important focus of Marcel's fascination with aristocratic society and social prestige.",
       "archetype": "Idealized aristocrat",
       "source": "In Search of Lost Time",
+      "page": "75",
       "tags": ["#guermantes", "#aristocracy", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -212,8 +212,8 @@
       "description": "A longtime servant associated with Marcel's family whose presence links domestic routines, social observation, and continuity across time.",
       "archetype": "Domestic observer",
       "source": "In Search of Lost Time",
+      "page": "65",
       "tags": ["#francoise", "#family", "#domestic-life"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -226,8 +226,8 @@
       "description": "A celebrated writer whose work and presence contribute to Marcel's reflections about literature, artistic vocation, and aesthetic judgment.",
       "archetype": "Artist",
       "source": "In Search of Lost Time",
+      "page": "31",
       "tags": ["#bergotte", "#art", "#literature"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -240,6 +240,7 @@
       "definition": "The unexpected recovery of past experience through a sensory impression rather than deliberate recollection.",
       "category": "Theme",
       "source": "Study context for In Search of Lost Time",
+      "page": "80",
       "tags": ["#memory", "#time", "#involuntary-memory"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "The experience of time as shaped by consciousness, memory, anticipation, and emotion rather than chronology alone.",
       "category": "Theme",
       "source": "Study context for In Search of Lost Time",
+      "page": "15",
       "tags": ["#time", "#consciousness", "#subjective-time"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "The reconstruction and transformation of past experience within present consciousness.",
       "category": "Theme",
       "source": "Study context for In Search of Lost Time",
+      "page": "59",
       "tags": ["#past", "#identity", "#memory"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "An emotional condition in which uncertainty about another person generates suspicion, interpretation, and attempts at control.",
       "category": "Theme",
       "source": "Study context for In Search of Lost Time",
+      "page": "24",
       "tags": ["#love", "#desire", "#jealousy"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "The presentation of identity through manners, conversation, reputation, status, and participation in social groups.",
       "category": "Social theme",
       "source": "Study context for In Search of Lost Time",
+      "page": "73",
       "tags": ["#society", "#identity", "#social-performance"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "The gradual recognition of artistic creation as a means of understanding and transforming lived experience.",
       "category": "Theme",
       "source": "Study context for In Search of Lost Time",
+      "page": "54",
       "tags": ["#art", "#literature", "#artistic-vocation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "The subjective interpretation of people, objects, places, and experiences through changing states of consciousness.",
       "category": "Theme",
       "source": "Study context for In Search of Lost Time",
+      "page": "10",
       "tags": ["#consciousness", "#interpretation", "#perception"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "The organization of society through distinctions of status, prestige, family background, wealth, and cultural recognition.",
       "category": "Social theme",
       "source": "Study context for In Search of Lost Time",
+      "page": "3",
       "tags": ["#society", "#aristocracy", "#social-class"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "The evolving understanding of self produced through memory, relationships, social experience, and changing perceptions.",
       "category": "Theme",
       "source": "Study context for In Search of Lost Time",
+      "page": "27",
       "tags": ["#self", "#memory", "#identity"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "A narrative emphasis on the complexity of consciousness, perception, memory, and subjective experience.",
       "category": "Narrative technique",
       "source": "Study context for In Search of Lost Time",
+      "page": "21",
       "tags": ["#modernism", "#consciousness", "#modernist-introspection"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "From Latin recollectus, associated with gathering again.",
       "synonyms": ["memory", "remembrance"],
       "contextSentence": "A deliberate recollection may produce a different experience from a memory triggered unexpectedly by sensation.",
-      "page": 0,
+      "page": "71",
       "tags": ["#memory", "#time"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -359,9 +368,8 @@
       "etymology": "From Latin roots meaning to look within.",
       "synonyms": ["self-examination", "reflection"],
       "contextSentence": "Introspection transforms a seemingly minor experience into an extended investigation of consciousness.",
-      "page": 0,
+      "page": "38",
       "tags": ["#consciousness", "#modernism"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -374,9 +382,8 @@
       "etymology": "Derived from Latin temporalis, meaning related to time.",
       "synonyms": ["time experience", "temporal condition"],
       "contextSentence": "The narrative explores temporality by allowing past and present experience to overlap.",
-      "page": 0,
+      "page": "46",
       "tags": ["#time", "#narrative"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -389,9 +396,8 @@
       "etymology": "From Latin evocare, meaning to call forth.",
       "synonyms": ["recollection", "summoning"],
       "contextSentence": "A familiar sensation can become an evocation of an experience thought to have disappeared.",
-      "page": 0,
+      "page": "36",
       "tags": ["#memory", "#sensation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -404,9 +410,8 @@
       "etymology": "From French salon, originally referring to a reception room.",
       "synonyms": ["gathering", "reception"],
       "contextSentence": "The salon provides a setting in which status can be created, displayed, questioned, and lost.",
-      "page": 0,
+      "page": "15",
       "tags": ["#society", "#social-class"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -419,9 +424,8 @@
       "etymology": "From Greek aristokratia, referring to rule by those considered best.",
       "synonyms": ["nobility", "upper class"],
       "contextSentence": "The narrator's fascination with aristocracy changes as imagined prestige encounters ordinary social reality.",
-      "page": 0,
+      "page": "33",
       "tags": ["#aristocracy", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -434,9 +438,8 @@
       "etymology": "From Latin perceptio, meaning receiving or apprehending.",
       "synonyms": ["awareness", "apprehension"],
       "contextSentence": "Perception changes as expectation gives way to direct experience.",
-      "page": 0,
+      "page": "70",
       "tags": ["#perception", "#consciousness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -449,9 +452,8 @@
       "etymology": "Derived from ideal, ultimately from Greek idea.",
       "synonyms": ["romanticization", "glorification"],
       "contextSentence": "Idealization can make an imagined person more powerful than the person encountered in reality.",
-      "page": 0,
+      "page": "83",
       "tags": ["#imagination", "#desire"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -464,9 +466,8 @@
       "etymology": "From Greek epiphaneia, meaning manifestation or appearance.",
       "synonyms": ["realization", "revelation"],
       "contextSentence": "An ordinary sensation may lead unexpectedly toward an epiphany about memory or time.",
-      "page": 0,
+      "page": "12",
       "tags": ["#insight", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -479,9 +480,8 @@
       "etymology": "From Greek aisthesis, meaning perception or sensation.",
       "synonyms": ["artistic", "art-related"],
       "contextSentence": "An aesthetic experience can reorganize how ordinary events are remembered and understood.",
-      "page": 0,
+      "page": "70",
       "tags": ["#art", "#perception"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -494,9 +494,8 @@
       "passageText": "A familiar taste arrived before its explanation. For an instant the present seemed incomplete, as though another room and another afternoon were waiting just beyond conscious recollection.",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": 0,
+      "page": "66",
       "tags": ["#sample", "#memory", "#sensation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Evening seemed longer when something was awaited. Minutes that normally disappeared unnoticed acquired weight, and every sound from the corridor appeared to anNounce a possibility.",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": 0,
+      "page": "16",
       "tags": ["#sample", "#time", "#anticipation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "Before visiting a place, the mind may already have built its streets from names, pictures, hopes, and fragments of conversation. Arrival then becomes a meeting between two landscapes.",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": 0,
+      "page": "92",
       "tags": ["#sample", "#imagination", "#places"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "Prestige is often strongest at a distance. Once the admired room is entered, its inhabitants resume the proportions of ordinary people, complete with habits, vanities, kindnesses, and mistakes.",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": 0,
+      "page": "16",
       "tags": ["#sample", "#society", "#perception"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "Uncertainty supplied what knowledge could not. Each unexplained hour invited another theory, and imagination worked hardest precisely where evidence was weakest.",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": 0,
+      "page": "44",
       "tags": ["#sample", "#jealousy", "#imagination"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "The person remembered was not identical to the person once known. Time had altered the observer as thoroughly as absence had altered the image preserved in memory.",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": 0,
+      "page": "17",
       "tags": ["#sample", "#love", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Around the room reputations moved faster than people. A name spoken approvingly in one corner might lose half its brilliance before reaching another.",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": 0,
+      "page": "57",
       "tags": ["#sample", "#society", "#status"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Absence did not preserve the past untouched. Each return to memory changed its emphasis until grief itself became part of the person being remembered.",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": 0,
+      "page": "45",
       "tags": ["#sample", "#loss", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Experiences once dismissed as trivial returned with unexpected importance. The failed conversation, the familiar street, and the forgotten sensation became material from which understanding could be made.",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": 0,
+      "page": "18",
       "tags": ["#sample", "#art", "#experience"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "The past was not recovered by moving backward. It appeared suddenly inside the present, transformed by years of experience yet carrying a sensation that seemed untouched by them.",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": 0,
+      "page": "50",
       "tags": ["#sample", "#time", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#8A7650",
       "description": "The fictional town strongly associated with the narrator's childhood memories and early experiences.",
       "source": "In Search of Lost Time",
+      "page": "63",
       "tags": ["#combray", "#childhood", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#66717E",
       "description": "A major setting for the narrator's social, artistic, and personal experiences.",
       "source": "In Search of Lost Time",
+      "page": "43",
       "tags": ["#paris", "#society", "#art"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#4A90A4",
       "description": "The fictional seaside resort associated with travel, youth, social encounters, and the narrator's changing perceptions.",
       "source": "In Search of Lost Time",
+      "page": "18",
       "tags": ["#balbec", "#travel", "#youth"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#856D4D",
       "description": "A fictional place associated with the Guermantes name and with the narrator's imagination of aristocratic society.",
       "source": "In Search of Lost Time",
+      "page": "18",
       "tags": ["#guermantes", "#aristocracy", "#imagination"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#718355",
       "description": "A fictional area associated with one of the contrasting walking routes originating around Combray.",
       "source": "In Search of Lost Time",
+      "page": "90",
       "tags": ["#meseglise", "#combray", "#landscape"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#3D7EA6",
       "description": "The Italian city that figures in the narrator's experiences of travel, perception, memory, and changing desire.",
       "source": "In Search of Lost Time",
+      "page": "27",
       "tags": ["#venice", "#travel", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#A98467",
       "description": "An analytical sample designation for the domestic setting associated with Marcel's childhood experiences in Combray.",
       "source": "Analytical sample context for In Search of Lost Time",
+      "page": "84",
       "tags": ["#analytical-sample", "#combray", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#C09F80",
       "description": "An analytical sample designation for the hotel environment at Balbec associated with travel and social observation.",
       "source": "Analytical sample context for In Search of Lost Time",
+      "page": "61",
       "tags": ["#analytical-sample", "#balbec", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#9B7E6B",
       "description": "An analytical sample entry representing the salon culture through which the work examines prestige, conversation, social mobility, and reputation.",
       "source": "Analytical sample context for In Search of Lost Time",
+      "page": "60",
       "tags": ["#analytical-sample", "#salon", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#6B8E5A",
       "description": "An analytical sample entry grouping the landscapes around Combray that become closely connected with memory, imagination, and perception.",
       "source": "Analytical sample context for In Search of Lost Time",
+      "page": "93",
       "tags": ["#analytical-sample", "#landscape", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "The past sometimes returns through sensation before the mind has found a name for it.",
       "analysis": "An original reflection on involuntary memory and sensory experience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "72",
       "tags": ["#sample", "#memory", "#sensation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "Time changes not only what we remember but also the person who performs the remembering.",
       "analysis": "An original reflection on the relationship between memory, time, and identity.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "22",
       "tags": ["#sample", "#time", "#identity"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "An imagined place can exist for years before the real journey begins.",
       "analysis": "An original reflection on anticipation and the power of place-names within imagination.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "3",
       "tags": ["#sample", "#imagination", "#places"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Jealousy writes stories wherever knowledge leaves an empty space.",
       "analysis": "An original reflection on uncertainty, imagination, and emotional possession.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "25",
       "tags": ["#sample", "#jealousy", "#love"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Prestige often diminishes when the distant figure finally enters an ordinary room.",
       "analysis": "An original reflection on idealization and the narrator's changing perception of social status.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "5",
       "tags": ["#sample", "#society", "#perception"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "Memory preserves nothing unchanged; remembering is also a form of transformation.",
       "analysis": "An original reflection on memory as an active reconstruction rather than a static archive.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "3",
       "tags": ["#sample", "#memory", "#transformation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "Desire often belongs as much to imagination as to the person who inspires it.",
       "analysis": "An original reflection on idealization, romantic attachment, and subjective perception.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "37",
       "tags": ["#sample", "#desire", "#imagination"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "Society constructs invisible rooms from reputation, invitation, exclusion, and expectation.",
       "analysis": "An original reflection on social hierarchy and the importance of status within the work.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "84",
       "tags": ["#sample", "#society", "#social-class"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "Art begins when experience is examined long enough to reveal a form hidden inside it.",
       "analysis": "An original reflection on the relationship between lived experience and artistic creation.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "83",
       "tags": ["#sample", "#art", "#experience"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "Lost time is not simply found; it is understood differently when it returns.",
       "analysis": "An original reflection on recovered memory, interpretation, and the transformation produced by time.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "30",
       "tags": ["#sample", "#time", "#memory"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "In Search of Lost Time",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "10",
       "tags": ["#memory"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "In Search of Lost Time",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "80",
       "tags": ["#memory", "#time", "#involuntary-memory"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "In Search of Lost Time",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "22",
       "tags": ["#marcel", "#memory", "#identity"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "In Search of Lost Time",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "63",
       "tags": ["#combray", "#childhood", "#memory"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "The past sometimes returns through sensation before the mind has found a name for it.",
       "bookRow": 3,
       "bookName": "In Search of Lost Time",
-      "page": "0",
+      "page": "72",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#memory", "#sensation"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "A Familiar Taste",
       "bookRow": 3,
       "bookName": "In Search of Lost Time",
-      "page": "0",
+      "page": "66",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#memory", "#sensation"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "In Search of Lost Time",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "74",
       "tags": [
         "#memory",
         "#marcel",
@@ -1001,7 +990,6 @@
         "#combray",
         "#childhood"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1016,8 +1004,8 @@
       "bookName": "In Search of Lost Time",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "44",
       "tags": ["#marcel", "#memory", "#identity", "#swann", "#love", "#jealousy"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1032,8 +1020,8 @@
       "bookName": "In Search of Lost Time",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "74",
       "tags": ["#involuntary-memory", "#memory", "#time", "#subjective-time", "#consciousness"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1047,11 +1035,10 @@
       "sourceTerm": "recollection",
       "bookRow": 3,
       "bookName": "In Search of Lost Time",
-      "page": "0",
+      "page": "71",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#memory", "#time"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1070,7 +1057,7 @@
       "color": "#2F6690",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "74",
       "tags": [
         "#memory",
         "#marcel",
@@ -1080,7 +1067,6 @@
         "#combray",
         "#childhood"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1097,7 +1083,7 @@
       "color": "#C49A3A",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "43",
       "tags": [
         "#childhood",
         "#odette",
@@ -1109,7 +1095,6 @@
         "#paris",
         "#art"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1126,7 +1111,7 @@
       "color": "#B56576",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "50",
       "tags": [
         "#love",
         "#gilberte",
@@ -1138,7 +1123,6 @@
         "#balbec",
         "#travel"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1155,7 +1139,7 @@
       "color": "#D17B49",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "64",
       "tags": [
         "#imagination",
         "#saint-loup",
@@ -1167,7 +1151,6 @@
         "#guermantes",
         "#aristocracy"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1184,9 +1167,8 @@
       "color": "#2F6690",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "44",
       "tags": ["#marcel", "#memory", "#identity", "#swann", "#love", "#jealousy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1201,9 +1183,8 @@
       "color": "#C49A3A",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "28",
       "tags": ["#odette", "#swann", "#society", "#albertine", "#love", "#jealousy", "#childhood"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1218,9 +1199,8 @@
       "color": "#B56576",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "60",
       "tags": ["#gilberte", "#youth", "#memory", "#charlus", "#aristocracy", "#society", "#love"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1235,7 +1215,7 @@
       "color": "#D17B49",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "7",
       "tags": [
         "#saint-loup",
         "#friendship",
@@ -1244,7 +1224,6 @@
         "#aristocracy",
         "#imagination"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1261,9 +1240,8 @@
       "color": "#735D78",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "74",
       "tags": ["#involuntary-memory", "#memory", "#time", "#subjective-time", "#consciousness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1278,9 +1256,8 @@
       "color": "#2F6690",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "79",
       "tags": ["#memory", "#past", "#identity", "#jealousy", "#love", "#desire", "#childhood"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1295,7 +1272,7 @@
       "color": "#A44A3F",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "19",
       "tags": [
         "#social-performance",
         "#society",
@@ -1305,7 +1282,6 @@
         "#literature",
         "#love"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1320,7 +1296,7 @@
       "color": "#5C4D7D",
       "book": "In Search of Lost Time",
       "author": "Marcel Proust",
-      "page": "",
+      "page": "72",
       "tags": [
         "#perception",
         "#consciousness",
@@ -1330,7 +1306,6 @@
         "#aristocracy",
         "#imagination"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

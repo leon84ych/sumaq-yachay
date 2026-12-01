@@ -37,7 +37,7 @@ function setup(initialHeaders, initialRow) {
     sheetName: 'CONCEPTS',
     rowData: payload.rowData,
     targetSheet: sheet,
-    headers: api._ensureBookContextHeaders(sheet, 'CONCEPTS'),
+    headers: api._ensureBookContextHeaders(sheet, 'CONCEPTS', payload.rowData.page !== undefined),
     primaryKey: 'id',
   });
   return { api, headers, rows, locks: () => locks };
@@ -68,4 +68,20 @@ test('update preserves an omitted legacy glossary source column', () => {
   api.updateRow({ rowData: { id: 'old', page: '5', book: 'Book', author: 'Author' } });
   assert.deepEqual(headers, ['id', 'source', 'page', 'book', 'author']);
   assert.deepEqual(rows[0], ['old', 'Legacy source', '5', 'Book', 'Author']);
+});
+
+test('adds a missing page column on create and reuses it on update', () => {
+  const { api, headers, rows } = setup(['id', 'title', 'book', 'author'], ['old', 'Existing', 'Book', 'Author']);
+  api.createRow({ rowData: { id: 'new', title: 'New', page: '12-14' } });
+  api.updateRow({ rowData: { id: 'new', page: '20' } });
+  assert.deepEqual(headers, ['id', 'title', 'book', 'author', 'page']);
+  assert.equal(rows[1][4], '20');
+  assert.equal(rows[0][1], 'Existing');
+});
+
+test('writes to an existing case-insensitive page header', () => {
+  const { api, headers, rows } = setup(['id', 'Page', 'book', 'author'], ['old', '1', 'Book', 'Author']);
+  api.updateRow({ rowData: { id: 'old', page: '2-3' } });
+  assert.deepEqual(headers, ['id', 'Page', 'book', 'author']);
+  assert.equal(rows[0][1], '2-3');
 });

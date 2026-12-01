@@ -119,4 +119,10 @@ export class BookList {
 
     await this.bookService.syncFromRemote();
   }
+
+  async handleCatalogSync(): Promise<void> {
+    const warning = this.transloco.translate('BOOK.HEADER.CATALOG_SYNC_WARNING');
+    if (!confirm(warning)) return;
+    await this.bookService.mergeFromRemote();
+  }
 }

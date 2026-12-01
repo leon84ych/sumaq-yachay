@@ -27,6 +27,10 @@ describe('BookEventGASMapper secondaryCharacterIds', () => {
     expect(mapper.toRowValues(record)[3]).toBe('c-1|c-2|c-3');
   });
 
+  it('includes the page range in the serialized row', () => {
+    expect(mapper.toRowValues({ ...record, page: '12-14' }).at(-1)).toBe('12-14');
+  });
+
   it('parses a pipe-separated raw string into an array', () => {
     const raw = { ...mapper.toRaw(record), secondaryCharacterIds: ' c-1 | c-2||c-3 ' } as BookEventRaw;
 

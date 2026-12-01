@@ -100,8 +100,8 @@
       "description": "Figura central cuya infancia, familia, formación intelectual y descubrimiento de la poesía articulan buena parte de la novela.",
       "archetype": "Aprendiz poético",
       "source": "Paradiso",
+      "page": "120",
       "tags": ["#josé-cemí", "#poesía", "#formación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -114,8 +114,8 @@
       "description": "Figura vinculada con el horizonte intelectual y poético de Cemí y con una concepción del conocimiento basada en la imagen y la creación.",
       "archetype": "Mentor poético",
       "source": "Paradiso",
+      "page": "219",
       "tags": ["#oppiano-licario", "#poesía", "#conocimiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -128,8 +128,8 @@
       "description": "Amigo de Cemí asociado con su formación universitaria, sus conversaciones intelectuales y el desarrollo de nuevas perspectivas sobre la experiencia.",
       "archetype": "Compañero intelectual",
       "source": "Paradiso",
+      "page": "215",
       "tags": ["#fronesis", "#amistad", "#universidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -142,8 +142,8 @@
       "description": "Personaje relacionado con Cemí y Fronesis dentro del complejo entramado de amistad, deseo, pensamiento y formación intelectual.",
       "archetype": "Intelectual conflictivo",
       "source": "Paradiso",
+      "page": "85",
       "tags": ["#foción", "#amistad", "#ideas"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -156,8 +156,8 @@
       "description": "Padre de José Cemí y figura importante dentro de su memoria familiar y de su proceso de formación.",
       "archetype": "Figura paterna",
       "source": "Paradiso",
+      "page": "75",
       "tags": ["#familia-cemí", "#padre", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -170,8 +170,8 @@
       "description": "Madre de José Cemí y figura decisiva en el espacio familiar, afectivo y formativo del protagonista.",
       "archetype": "Figura materna",
       "source": "Paradiso",
+      "page": "46",
       "tags": ["#rialta", "#familia", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -184,8 +184,8 @@
       "description": "Personaje relacionado con el entorno doméstico de la infancia de Cemí y con los cuidados que rodean sus primeras experiencias.",
       "archetype": "Cuidadora",
       "source": "Paradiso",
+      "page": "17",
       "tags": ["#baldovina", "#infancia", "#casa"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -198,8 +198,8 @@
       "description": "Figura vinculada con la familia y con acontecimientos que amplían la dimensión genealógica y memorial de la novela.",
       "archetype": "Figura familiar",
       "source": "Paradiso",
+      "page": "60",
       "tags": ["#alberto-olaya", "#familia", "#pasado"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -212,8 +212,8 @@
       "description": "Figura analítica de muestra que representa al lector o creador que aprende a relacionar imágenes, referencias y metáforas como formas de conocimiento.",
       "archetype": "Intérprete poético",
       "source": "Contexto analítico de muestra para Paradiso",
+      "page": "222",
       "tags": ["#muestra-analítica", "#imagen", "#poesía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -226,8 +226,8 @@
       "description": "Figura analítica de muestra que representa al lector enfrentado a una prosa de gran densidad metafórica, cultural y conceptual.",
       "archetype": "Lector interpretativo",
       "source": "Contexto analítico de muestra para Paradiso",
+      "page": "219",
       "tags": ["#muestra-analítica", "#barroco", "#lectura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -240,6 +240,7 @@
       "definition": "Estética caracterizada por la elaboración formal, la abundancia de imágenes, la complejidad expresiva y la proliferación de relaciones culturales.",
       "category": "Estética",
       "source": "Contexto de estudio para Paradiso",
+      "page": "83",
       "tags": ["#lenguaje", "#estilo", "#barroco"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "Construcción verbal capaz de establecer relaciones imaginativas entre elementos y producir nuevas posibilidades de sentido.",
       "category": "Poética",
       "source": "Contexto de estudio para Paradiso",
+      "page": "232",
       "tags": ["#poesía", "#metáfora", "#imagen-poética"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "Procedimiento mediante el cual un elemento es comprendido o expresado a través de una relación imaginativa con otro.",
       "category": "Recurso literario",
       "source": "Contexto de estudio para Paradiso",
+      "page": "61",
       "tags": ["#lenguaje", "#imagen", "#metáfora"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "Proceso mediante el cual una persona desarrolla sensibilidad, pensamiento, identidad y comprensión a través de experiencias y relaciones.",
       "category": "Tema",
       "source": "Contexto de estudio para Paradiso",
+      "page": "233",
       "tags": ["#identidad", "#conocimiento", "#formación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "Conjunto de recuerdos, relatos y experiencias mediante los cuales una familia transmite y reconstruye su pasado.",
       "category": "Tema",
       "source": "Contexto de estudio para Paradiso",
+      "page": "194",
       "tags": ["#familia", "#pasado", "#memoria-familiar"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Red de relaciones entre una obra y otros textos, autores, mitologías, filosofías y tradiciones culturales.",
       "category": "Técnica literaria",
       "source": "Contexto de estudio para Paradiso",
+      "page": "80",
       "tags": ["#referencias", "#literatura", "#intertextualidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "Forma de comprensión que utiliza imágenes, asociaciones, intuiciones y relaciones simbólicas además del razonamiento discursivo.",
       "category": "Concepto filosófico",
       "source": "Contexto de estudio para Paradiso",
+      "page": "45",
       "tags": ["#poesía", "#conocimiento", "#conocimiento-poético"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "Relación entre experiencia corporal, vulnerabilidad, percepción y formación de la conciencia individual.",
       "category": "Tema",
       "source": "Contexto de estudio para Paradiso",
+      "page": "162",
       "tags": ["#cuerpo", "#experiencia", "#cuerpo-enfermedad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "Relación entre generaciones mediante la cual experiencias familiares anteriores participan en la formación del presente.",
       "category": "Tema",
       "source": "Contexto de estudio para Paradiso",
+      "page": "21",
       "tags": ["#familia", "#memoria", "#genealogía"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "Escritura que modifica expectativas convencionales mediante sintaxis compleja, asociaciones inesperadas y una alta densidad de referencias.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para Paradiso",
+      "page": "8",
       "tags": ["#experimentación", "#lenguaje", "#prosa-experimental"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "Término de historia compleja, asociado en lenguas europeas con formas irregulares y posteriormente con un estilo artístico y cultural.",
       "synonyms": ["ornamentado", "elaborado"],
       "contextSentence": "El lenguaje barroco multiplica asociaciones y obliga al lector a detenerse en la construcción de cada imagen.",
-      "page": 0,
+      "page": "21",
       "tags": ["#barroco", "#estilo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -359,9 +368,8 @@
       "etymology": "Del griego metaphora, relacionado con trasladar o transferir.",
       "synonyms": ["imagen", "comparación implícita"],
       "contextSentence": "Una metáfora puede conectar una experiencia corporal con una imagen histórica o mitológica.",
-      "page": 0,
+      "page": "34",
       "tags": ["#metáfora", "#imagen"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -374,9 +382,8 @@
       "etymology": "Del latín eruditio, relacionado con instrucción y aprendizaje.",
       "synonyms": ["sabiduría", "conocimiento"],
       "contextSentence": "La erudición amplía el campo de asociaciones disponibles para una escritura cargada de referencias.",
-      "page": 0,
+      "page": "180",
       "tags": ["#erudición", "#cultura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -389,9 +396,8 @@
       "etymology": "Formado por inter-, que indica relación entre elementos, y textualidad.",
       "synonyms": ["relación textual", "referencia literaria"],
       "contextSentence": "La intertextualidad permite que una escena cotidiana dialogue con siglos de literatura y pensamiento.",
-      "page": 0,
+      "page": "183",
       "tags": ["#intertextualidad", "#literatura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -404,9 +410,8 @@
       "etymology": "Del griego genea, generación, y logos, estudio.",
       "synonyms": ["linaje", "ascendencia"],
       "contextSentence": "La genealogía convierte la memoria individual en parte de una historia familiar más extensa.",
-      "page": 0,
+      "page": "166",
       "tags": ["#genealogía", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -419,9 +424,8 @@
       "etymology": "Del griego kosmos, mundo, y goneia, generación u origen.",
       "synonyms": ["relato de origen", "visión del cosmos"],
       "contextSentence": "Una imagen poética puede adquirir una dimensión cosmogónica cuando intenta relacionar una experiencia particular con un orden universal.",
-      "page": 0,
+      "page": "105",
       "tags": ["#cosmogonía", "#mitología"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -434,9 +438,8 @@
       "etymology": "Del griego analogia, relacionado con proporción o correspondencia.",
       "synonyms": ["semejanza", "correspondencia"],
       "contextSentence": "La analogía permite unir objetos distantes dentro de una misma estructura imaginativa.",
-      "page": 0,
+      "page": "70",
       "tags": ["#analogía", "#imagen"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -449,9 +452,8 @@
       "etymology": "Relacionado históricamente con Hermes Trismegisto y con tradiciones consideradas secretas o esotéricas.",
       "synonyms": ["oscuridad", "dificultad interpretativa"],
       "contextSentence": "El hermetismo puede exigir múltiples lecturas antes de que una red de imágenes comience a adquirir sentido.",
-      "page": 0,
+      "page": "105",
       "tags": ["#hermetismo", "#lectura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -464,9 +466,8 @@
       "etymology": "Del griego poietike, relacionado con creación o producción.",
       "synonyms": ["teoría poética", "estética literaria"],
       "contextSentence": "Una poética puede entender la imagen no solo como ornamentación sino como instrumento de conocimiento.",
-      "page": 0,
+      "page": "163",
       "tags": ["#poética", "#literatura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -479,9 +480,8 @@
       "etymology": "Del latín imago, relacionado con representación o figura.",
       "synonyms": ["representación", "figura"],
       "contextSentence": "La imagen puede establecer una relación inesperada entre memoria familiar, mito y experiencia presente.",
-      "page": 0,
+      "page": "187",
       "tags": ["#imagen", "#poesía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -494,9 +494,8 @@
       "passageText": "El niño descubría su cuerpo a través de sus límites. Cada respiración difícil parecía multiplicar la atención y convertir el aire, normalmente invisible, en una presencia capaz de ordenar toda la habitación.",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": 0,
+      "page": "200",
       "tags": ["#muestra", "#cuerpo", "#infancia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Alrededor de la mesa, una anécdota convocaba otra y los vivos parecían conversar también con quienes ya pertenecían al recuerdo. La familia construía su historia mientras la contaba.",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": 0,
+      "page": "156",
       "tags": ["#muestra", "#familia", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "La luz sobre un vaso dejó de ser solamente un fenómeno doméstico cuando la imaginación la relacionó con otras formas, otros tiempos y otras historias. El objeto permaneció inmóvil mientras su significado comenzaba a viajar.",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": 0,
+      "page": "19",
       "tags": ["#muestra", "#imagen", "#imaginación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "Los amigos comenzaron hablando de una experiencia inmediata y terminaron discutiendo una antigua doctrina, una pintura y un poema. Las ideas parecían crecer por correspondencias antes que por una línea recta.",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": 0,
+      "page": "34",
       "tags": ["#muestra", "#amistad", "#conocimiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "La calle conocida podía abrirse hacia muchos tiempos. Una fachada, un olor o una conversación bastaban para que la ciudad presente se mezclara con recuerdos familiares y asociaciones culturales.",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": 0,
+      "page": "55",
       "tags": ["#muestra", "#la-habana", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Aprender no consistía solamente en acumular información. Una idea adquiría verdadera fuerza cuando podía encontrar relaciones inesperadas con experiencias que hasta entonces parecían completamente separadas.",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": 0,
+      "page": "130",
       "tags": ["#muestra", "#formación", "#conocimiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Dos realidades distantes se aproximaron mediante una frase y ninguna quedó intacta. La metáfora no servía solamente para decorar el pensamiento; alteraba el modo en que ambas podían ser comprendidas.",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": 0,
+      "page": "69",
       "tags": ["#muestra", "#metáfora", "#poesía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Una referencia conducía a otra con la naturalidad de una conversación antigua. Leer significaba ingresar en una red donde autores separados por siglos podían responderse dentro de una misma página.",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": 0,
+      "page": "71",
       "tags": ["#muestra", "#intertextualidad", "#lectura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "El pasado familiar no era una colección de fechas sino una materia todavía activa. Gestos, relatos y ausencias llegaban al presente transformados, pero conservaban suficiente fuerza para orientar nuevas decisiones.",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": 0,
+      "page": "163",
       "tags": ["#muestra", "#genealogía", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "La frase se extendía, abría una imagen dentro de otra y obligaba a regresar. Comprenderla no consistía en desmontarla rápidamente, sino en mantener durante un momento varias asociaciones simultáneas.",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": 0,
+      "page": "42",
       "tags": ["#muestra", "#barroco", "#lectura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#4F7F8C",
       "description": "Ciudad fundamental para el entorno familiar, cultural e intelectual asociado con José Cemí.",
       "source": "Paradiso",
+      "page": "73",
       "tags": ["#la-habana", "#cuba", "#ciudad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#5B86A3",
       "description": "Contexto nacional y cultural dentro del cual se desarrollan la historia familiar y la formación intelectual presentes en la novela.",
       "source": "Paradiso",
+      "page": "109",
       "tags": ["#cuba", "#cultura", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#A27B61",
       "description": "Entrada analítica de muestra para el espacio doméstico de la infancia, la memoria y las relaciones familiares de José Cemí.",
       "source": "Contexto analítico de muestra para Paradiso",
+      "page": "74",
       "tags": ["#muestra-analítica", "#familia-cemí", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#7A6C8C",
       "description": "Institución asociada con el contexto universitario e intelectual de la formación de Cemí y sus amigos.",
       "source": "Contexto de estudio para Paradiso",
+      "page": "249",
       "tags": ["#universidad", "#la-habana", "#formación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#92765C",
       "description": "Entrada analítica que representa los espacios domésticos, recuerdos y recorridos vinculados con la memoria familiar del protagonista.",
       "source": "Contexto analítico de muestra para Paradiso",
+      "page": "138",
       "tags": ["#muestra-analítica", "#la-habana", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#677487",
       "description": "Entrada analítica que representa los espacios de conversación, lectura, amistad y formación intelectual de los personajes.",
       "source": "Contexto analítico de muestra para Paradiso",
+      "page": "206",
       "tags": ["#muestra-analítica", "#la-habana", "#conocimiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#756580",
       "description": "Entrada explícitamente analítica que representa el conjunto de libros, autores, mitologías y tradiciones culturales convocados por la novela.",
       "source": "Contexto analítico de muestra para Paradiso",
+      "page": "244",
       "tags": ["#muestra-analítica", "#literatura", "#intertextualidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#6B6588",
       "description": "Entrada analítica que representa el territorio imaginativo en el que objetos y experiencias distantes establecen nuevas relaciones poéticas.",
       "source": "Contexto analítico de muestra para Paradiso",
+      "page": "174",
       "tags": ["#muestra-analítica", "#imagen", "#poesía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#886F61",
       "description": "Entrada analítica que representa la acumulación de experiencias, relatos y figuras familiares que participan en la formación de Cemí.",
       "source": "Contexto analítico de muestra para Paradiso",
+      "page": "130",
       "tags": ["#muestra-analítica", "#genealogía", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#594F6A",
       "description": "Entrada explícitamente analítica que representa la compleja red de metáforas, referencias y asociaciones que debe recorrer el lector.",
       "source": "Contexto analítico de muestra para Paradiso",
+      "page": "174",
       "tags": ["#muestra-analítica", "#barroco", "#lectura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Una imagen poética comienza donde dos realidades distantes descubren que pueden iluminarse mutuamente.",
       "analysis": "Reflexión original sobre imagen, metáfora y conocimiento poético.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "48",
       "tags": ["#muestra", "#imagen", "#poesía"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "La memoria familiar transforma una casa en un territorio donde varias generaciones siguen hablando.",
       "analysis": "Reflexión original sobre familia, genealogía y memoria.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "21",
       "tags": ["#muestra", "#familia", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "La dificultad de una frase puede ser una invitación a permanecer dentro de ella el tiempo suficiente para descubrir sus relaciones.",
       "analysis": "Reflexión original sobre lectura de una prosa densa y experimental.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "28",
       "tags": ["#muestra", "#lectura", "#barroco"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "El conocimiento poético no elimina el misterio; aprende a producir sentido sin agotarlo.",
       "analysis": "Reflexión original sobre poesía, conocimiento y misterio.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "42",
       "tags": ["#muestra", "#conocimiento", "#poesía"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Una referencia antigua puede transformar una escena cotidiana cuando ambas quedan unidas por la imaginación.",
       "analysis": "Reflexión original sobre intertextualidad y asociación cultural.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "88",
       "tags": ["#muestra", "#intertextualidad", "#imaginación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "El cuerpo puede convertirse en el primer maestro cuando obliga a la conciencia a reconocer su fragilidad.",
       "analysis": "Reflexión original sobre corporalidad, enfermedad y formación personal.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "159",
       "tags": ["#muestra", "#cuerpo", "#formación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "Una conversación intelectual vale menos por terminar una pregunta que por descubrir preguntas que antes parecían imposibles.",
       "analysis": "Reflexión original sobre amistad, diálogo y aprendizaje.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "59",
       "tags": ["#muestra", "#amistad", "#conocimiento"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "La erudición cobra vida cuando una referencia deja de ser un dato y encuentra una relación inesperada con la experiencia.",
       "analysis": "Reflexión original sobre conocimiento cultural e imaginación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "152",
       "tags": ["#muestra", "#erudición", "#experiencia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "La formación de una persona también ocurre en los relatos que recibe de quienes vivieron antes que ella.",
       "analysis": "Reflexión original sobre genealogía, memoria y desarrollo de la identidad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "49",
       "tags": ["#muestra", "#formación", "#genealogía"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "El barroco no siempre añade para ocultar; a veces multiplica caminos para que ninguna imagen tenga una sola entrada.",
       "analysis": "Reflexión original sobre complejidad estética, metáfora y multiplicidad interpretativa.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "208",
       "tags": ["#muestra", "#barroco", "#interpretación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "Paradiso",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "202",
       "tags": ["#infancia"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "Paradiso",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "83",
       "tags": ["#lenguaje", "#estilo", "#barroco"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "Paradiso",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "120",
       "tags": ["#josé-cemí", "#poesía", "#formación"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "Paradiso",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "73",
       "tags": ["#la-habana", "#cuba", "#ciudad"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Una imagen poética comienza donde dos realidades distantes descubren que pueden iluminarse mutuamente.",
       "bookRow": 19,
       "bookName": "Paradiso",
-      "page": "0",
+      "page": "48",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#imagen", "#poesía"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "La respiración",
       "bookRow": 19,
       "bookName": "Paradiso",
-      "page": "0",
+      "page": "200",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#cuerpo", "#infancia"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "Paradiso",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "207",
       "tags": [
         "#infancia",
         "#josé-cemí",
@@ -1004,7 +993,6 @@
         "#cuba",
         "#ciudad"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1019,6 +1007,7 @@
       "bookName": "Paradiso",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "200",
       "tags": [
         "#josé-cemí",
         "#poesía",
@@ -1027,7 +1016,6 @@
         "#conocimiento",
         "#infancia"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1042,6 +1030,7 @@
       "bookName": "Paradiso",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "82",
       "tags": [
         "#barroco",
         "#lenguaje",
@@ -1051,7 +1040,6 @@
         "#metáfora",
         "#infancia"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1065,11 +1053,10 @@
       "sourceTerm": "barroco",
       "bookRow": 19,
       "bookName": "Paradiso",
-      "page": "0",
+      "page": "21",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#barroco", "#estilo"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1091,7 +1078,7 @@
       "color": "#5C4D7D",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "207",
       "tags": [
         "#infancia",
         "#josé-cemí",
@@ -1104,7 +1091,6 @@
         "#cuba",
         "#ciudad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1124,7 +1110,7 @@
       "color": "#D17B49",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "242",
       "tags": [
         "#identidad",
         "#fronesis",
@@ -1136,7 +1122,6 @@
         "#cuba",
         "#cultura"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1156,7 +1141,7 @@
       "color": "#C49A3A",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "167",
       "tags": [
         "#memoria",
         "#familia-cemí",
@@ -1166,7 +1151,6 @@
         "#pasado",
         "#muestra-analítica"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1186,7 +1170,7 @@
       "color": "#6A994E",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "12",
       "tags": [
         "#cuerpo",
         "#baldovina",
@@ -1199,7 +1183,6 @@
         "#la-habana",
         "#formación"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1216,7 +1199,7 @@
       "color": "#5C4D7D",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "200",
       "tags": [
         "#josé-cemí",
         "#poesía",
@@ -1225,7 +1208,6 @@
         "#conocimiento",
         "#infancia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1240,9 +1222,8 @@
       "color": "#D17B49",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "175",
       "tags": ["#fronesis", "#amistad", "#universidad", "#foción", "#ideas", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1257,9 +1238,8 @@
       "color": "#C49A3A",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "30",
       "tags": ["#familia-cemí", "#padre", "#memoria", "#rialta", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1274,7 +1254,7 @@
       "color": "#6A994E",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "203",
       "tags": [
         "#baldovina",
         "#infancia",
@@ -1284,7 +1264,6 @@
         "#pasado",
         "#cuerpo"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1301,7 +1280,7 @@
       "color": "#735D78",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "82",
       "tags": [
         "#barroco",
         "#lenguaje",
@@ -1311,7 +1290,6 @@
         "#metáfora",
         "#infancia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1326,9 +1304,8 @@
       "color": "#2F6690",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "119",
       "tags": ["#metáfora", "#lenguaje", "#imagen", "#formación", "#identidad", "#conocimiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1343,7 +1320,7 @@
       "color": "#A44A3F",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "23",
       "tags": [
         "#memoria-familiar",
         "#familia",
@@ -1353,7 +1330,6 @@
         "#literatura",
         "#memoria"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1368,7 +1344,7 @@
       "color": "#5C4D7D",
       "book": "Paradiso",
       "author": "José Lezama Lima",
-      "page": "",
+      "page": "62",
       "tags": [
         "#conocimiento-poético",
         "#poesía",
@@ -1377,7 +1353,6 @@
         "#cuerpo",
         "#experiencia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

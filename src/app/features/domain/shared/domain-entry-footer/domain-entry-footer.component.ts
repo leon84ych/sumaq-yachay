@@ -59,6 +59,7 @@ export class DomainEntryFooterComponent {
   private readonly reviewService = inject(DomainEntryReviewService);
 
   readonly contributor = input<unknown>('');
+  readonly page = input<unknown>();
   readonly exportData = input<DomainEntryExportData | null>(null);
   readonly reviewData = input<DomainEntryReviewData | null>(null);
   readonly showDelete = input(false);
@@ -90,11 +91,16 @@ export class DomainEntryFooterComponent {
     const contributor = this.contributor();
     return typeof contributor === 'string' && contributor.trim().length > 0;
   });
+  readonly pageText = computed(() => this.toText(this.page()).trim());
+  readonly hasMultiplePages = computed(() =>
+    /\d+\s*(?:[-–—,;/&]|\b(?:and|to)\b)\s*\d+/i.test(this.pageText()),
+  );
   readonly hasFooterContent = computed(
     () =>
       this.showDelete() ||
       this.showEdit() ||
       this.hasContributor() ||
+      this.pageText().length > 0 ||
       this.reviewData() !== null ||
       this.normalizedExportData() !== null,
   );

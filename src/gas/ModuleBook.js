@@ -264,7 +264,7 @@ const ModuleBook = {
       const rowObj = {};
       headers.forEach((header, colIndex) => {
         const key = header ? header.toString().trim() : `column_${colIndex}`;
-        rowObj[key] = rowValues[colIndex];
+        rowObj[key.toLowerCase() === 'page' ? 'page' : key] = rowValues[colIndex];
       });
       rowObj['itemRow'] = startRow + rIdx; // Row number in sheets
       rowObj['bookId'] = bookId; //BookId in master catalog

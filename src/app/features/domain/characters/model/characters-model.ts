@@ -1,4 +1,4 @@
-import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
+import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
 export const CHARACTER_ROLES = [
@@ -14,11 +14,7 @@ export const CHARACTER_NATURES = ['historical', 'fictitious', 'inspired'] as con
 export type CharacterRole = (typeof CHARACTER_ROLES)[number];
 export type CharacterNature = (typeof CHARACTER_NATURES)[number];
 
-export interface CharacterRaw extends DomainContextRaw {
-  id: string;
-  bookId: string;
-  bookRow: number;
-  itemRow: number;
+export interface CharacterRaw extends DomainPageRaw {
   name: string;
   role: CharacterRole;
   nature?: CharacterNature;
@@ -26,9 +22,6 @@ export interface CharacterRaw extends DomainContextRaw {
   archetype?: string;
   color?: string;
   source?: string;
-  tags: string;
-  contributor: string;
-  syncStatus: string;
 }
 
 export interface CharacterRecord extends Feed {
@@ -44,6 +37,7 @@ export interface CharacterRecord extends Feed {
 export type CharacterRawValues = [
   string,
   number,
+  string,
   string,
   string,
   string,

@@ -88,6 +88,7 @@ export class BookEventGASMapper implements GASMapperInterface<
       record.book ?? '',
       record.contributor,
       record.syncStatus,
+      record.page ?? '',
     ];
   }
 

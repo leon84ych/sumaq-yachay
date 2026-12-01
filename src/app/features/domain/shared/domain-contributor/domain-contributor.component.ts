@@ -17,11 +17,12 @@ import { StudySearchService } from '../../../../core/services/search/study-searc
   `,
   styles: `
     :host {
-      display: block;
+      display: flex;
+      align-items: center;
       min-width: 0;
       max-width: 100%;
       color: var(--text-muted);
-      font-size: 0.75rem;
+      font-size: 0.875rem;
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
@@ -29,6 +30,7 @@ import { StudySearchService } from '../../../../core/services/search/study-searc
       display: none;
     }
     button {
+      display: block;
       max-width: 100%;
       padding: 0;
       border: 0;

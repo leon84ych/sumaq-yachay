@@ -30,8 +30,12 @@ permisos con el propietario si la aplicación no puede leer la fuente.
 
 ## Después de clonar
 
-Revisa la lista y abre una fuente para consultar su material. Utiliza **Sincronizar Remoto (GET)**
-para actualizar los datos cuando lo necesites. Clonar el catálogo maestro no garantiza acceso a
+Revisa la lista y abre una fuente para consultar su material. Utiliza **Sincronizar del servidor**
+para agregar o actualizar entradas del catálogo sin eliminar entradas locales ni otros datos locales.
+Las entradas coincidentes, incluidos los cambios sin sincronizar, se sobrescriben con la versión del
+servidor. Las entradas modificadas durante la descarga se conservan y se notifica que deben
+sincronizarse de nuevo. **Descargar del servidor** borra todos los datos locales antes de descargar
+el catálogo. Clonar el catálogo maestro no garantiza acceso a
 todas las fuentes enlazadas ni hace que el contenido de cada dominio esté disponible localmente de forma automática.
 
 ## Si falla la clonación
@@ -39,6 +43,6 @@ todas las fuentes enlazadas ni hace que el contenido de cada dominio esté dispo
 Comprueba la URL, el inicio de sesión, los permisos de la fuente, la conexión y la dirección
 configurada de la aplicación web. El error permanece en el diálogo para revisarlo antes de reintentar.
 
-Si se agota el tiempo de espera, revisa tu Drive y utiliza **Sincronizar Remoto (GET)** antes de
+Si se agota el tiempo de espera, revisa tu Drive y utiliza **Sincronizar del servidor** antes de
 enviar otra clonación. Un timeout del navegador no demuestra que el script del servidor se haya
 detenido; puede haber creado ya la copia. No envíes repetidamente la misma clonación mientras siga pendiente.

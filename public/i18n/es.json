@@ -92,6 +92,9 @@
       "TITLE": "Sumaq Yachay",
       "SUBTITLE": "Base de Conocimiento",
       "SYNC_REMOTE": "Sincronizar Remoto (GET)",
+      "DOWNLOAD_SERVER": "Descargar del servidor",
+      "CATALOG_SYNC": "Sincronizar del servidor",
+      "CATALOG_SYNC_WARNING": "No se eliminarán registros locales. Los datos del servidor sobrescribirán las entradas coincidentes del catálogo, incluidos los cambios sin sincronizar. ¿Deseas continuar?",
       "SYNC_WARNING": "Todos los datos locales serán sobreescritos",
       "SYNC_LOCAL": "Sincronizar Local",
       "SYNCING": "Sincronizando...",
@@ -193,6 +196,7 @@
     },
     "ERRORS": {
       "malformedBook": "Se recibió una respuesta de libro malformada.",
+      "catalogSyncChanged": "Algunas entradas del catálogo cambiaron durante la sincronización y se conservaron localmente. Sincroniza de nuevo para actualizarlas.",
       "copyBookFailed": "No se pudo clonar el colección principal de libros. Verifica la URL e inténtalo de nuevo.",
       "copyBookUnavailable": "Solo se puede clonar un colección principal de libros cuando el libro remoto está vacío.",
       "cloneItemFailed": "No se pudo clonar la hoja. Revisa la URL y los permisos de la fuente antes de volver a intentarlo.",
@@ -245,6 +249,8 @@
       "RESTORE": "Restaurar tamaño del formulario"
     },
     "PAGE": "Página",
+    "PAGE_SHORT": "pág.",
+    "PAGE_SHORT_PLURAL": "pág.",
     "SYNC": {
       "SYNC_OFFLINE": "La entrada {{id}} del libro {{bookId}} está guardada localmente y pendiente de sincronización. Conéctate e inicia sesión para reintentar.",
       "SYNC_ACCOUNT": "La entrada {{id}} del libro {{bookId}} está pendiente. Inicia sesión como {{ownerEmail}} para sincronizarla.",

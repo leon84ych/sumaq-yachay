@@ -26,10 +26,6 @@
 
   <p class="passage-preview">{{ row().passageText }}</p>
 
-  @if (showContext() && row().page) {
-    <p class="passage-meta">{{ 'DOMAINS.PAGE' | transloco }} {{ row().page }}</p>
-  }
-
   @if (row().tags.length > 0 || showReadAction()) {
     <div class="passage-card__tag-actions">
       @if (row().tags.length > 0) {
@@ -49,6 +45,7 @@
 
   <app-domain-entry-footer
     [contributor]="row().contributor"
+    [page]="row().page"
     [reviewData]="showFeedReview() ? { domain: 'PASSAGES', record: row() } : null"
     [showDelete]="showActions() && !pendingDeletion() && permissions.validatePermission(role(), 'DELETE_ROW')"
     [showEdit]="showActions() && !pendingDeletion() && permissions.validatePermission(role(), 'CREATE_ROW')"

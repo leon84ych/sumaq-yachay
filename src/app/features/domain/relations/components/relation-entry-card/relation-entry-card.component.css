@@ -12,8 +12,7 @@
   font-weight: 700;
 }
 
-.relation-entry-card__direction,
-.relation-entry-card__page {
+.relation-entry-card__direction {
   color: var(--text-muted);
   font-size: 0.875rem;
 }

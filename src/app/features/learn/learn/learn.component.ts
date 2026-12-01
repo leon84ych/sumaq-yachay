@@ -11,6 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { ConfigService } from '../../../core/services/config/config.service';
 import { StudySearchService } from '../../../core/services/search/study-search.service';
 import { PlaceEntryCardComponent } from '../../domain/places/components/place-entry-card/place-entry-card.component';
 import { GlossaryEntryCardComponent } from '../../domain/glossary/components/glossary-entry-card/glossary-entry-card.component';
@@ -32,6 +33,7 @@ const BATCH_SIZE = 20;
 export class Learn {
   private readonly destroyRef = inject(DestroyRef);
   private readonly learnFeedService = inject(LearnFeedService);
+  private readonly configService = inject(ConfigService);
   private readonly seenEntryIds = new Set<string>();
   private readonly loadMoreTrigger = viewChild<ElementRef<HTMLElement>>('loadMoreTrigger');
   private intersectionObserver: IntersectionObserver | null = null;
@@ -146,6 +148,7 @@ export class Learn {
     });
     effect(() => {
       const query = this.searchQuery();
+      this.configService.localSampleDataEnabled();
       untracked(() => this.scheduleSearch(query));
     });
   }

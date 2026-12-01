@@ -1,17 +1,23 @@
 // @vitest-environment jsdom
 
 import { TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { signal } from '@angular/core';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ConfigService } from '../../../core/services/config/config.service';
 import { QuestionAttemptService } from '../../domain/questions/services/question-attempt.service';
 import { QuestionPracticeItem, QuestionPracticeService } from '../../domain/questions/services/question-practice.service';
 import { QuestionPracticeComponent } from './question-practice.component';
 
 describe('QuestionPracticeComponent', () => {
   let recordAttempt: ReturnType<typeof vi.fn>;
+  let sampleMode: ReturnType<typeof signal<boolean>>;
+  let loadRandomBatch: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     TestBed.resetTestingModule();
     recordAttempt = vi.fn().mockResolvedValue(1);
+    sampleMode = signal(false);
+    loadRandomBatch = vi.fn().mockResolvedValue([]);
     TestBed.configureTestingModule({
       providers: [
         {
@@ -19,13 +25,19 @@ describe('QuestionPracticeComponent', () => {
           useValue: {
             loadBooks: vi.fn().mockResolvedValue([]),
             loadAvailableTags: vi.fn().mockResolvedValue([]),
-            loadRandomBatch: vi.fn().mockResolvedValue([]),
+            loadRandomBatch,
             optionsFor: (question: QuestionPracticeItem) => question.options,
           },
         },
         { provide: QuestionAttemptService, useValue: { record: recordAttempt } },
+        { provide: ConfigService, useValue: { localSampleDataEnabled: sampleMode } },
       ],
     });
+  });
+
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    vi.useRealTimers();
   });
 
   function createComponent(question: QuestionPracticeItem): QuestionPracticeComponent {
@@ -33,6 +45,22 @@ describe('QuestionPracticeComponent', () => {
     component.questions.set([question]);
     return component;
   }
+
+  it('reloads questions when sample mode is enabled without navigating away', async () => {
+    vi.useFakeTimers();
+    const sampleQuestion = createQuestion('flashcard');
+    loadRandomBatch.mockImplementation(async () => sampleMode() ? [sampleQuestion] : []);
+    const component = TestBed.runInInjectionContext(() => new QuestionPracticeComponent());
+    TestBed.flushEffects();
+    await vi.advanceTimersByTimeAsync(250);
+    expect(component.questions()).toEqual([]);
+
+    sampleMode.set(true);
+    TestBed.flushEffects();
+    await vi.advanceTimersByTimeAsync(250);
+
+    expect(component.questions()).toEqual([sampleQuestion]);
+  });
 
   it('records a flashcard self-assessment after its answer is revealed', async () => {
     const question = createQuestion('flashcard');

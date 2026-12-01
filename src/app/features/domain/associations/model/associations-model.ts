@@ -1,21 +1,13 @@
-import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
+import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
-export interface AssociationRaw extends DomainContextRaw {
-  id: string;
-  bookId: string;
-  bookRow: number;
-  itemRow: number;
+export interface AssociationRaw extends DomainPageRaw {
   sourceConceptId: string;
   targetConceptId: string;
   relationType: string;
   directed: boolean | string;
   description: string;
   color: string;
-  page?: string | number;
-  tags: string;
-  contributor: string;
-  syncStatus: string;
 }
 
 export interface AssociationRecord extends Feed {

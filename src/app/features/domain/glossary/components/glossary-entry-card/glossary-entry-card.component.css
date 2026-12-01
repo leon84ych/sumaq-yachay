@@ -56,15 +56,6 @@
   font-style: italic;
 }
 
-.glossary-entry-card__page {
-  flex: 0 0 auto;
-  border-radius: var(--radius-sm);
-  padding: 0.1rem 0.4rem;
-  background: var(--surface-subtle);
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
 .glossary-entry-card__footer {
   margin-top: 0.2rem;
 }

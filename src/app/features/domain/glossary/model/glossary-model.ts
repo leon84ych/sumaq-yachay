@@ -1,4 +1,4 @@
-import type { DomainContextRaw } from '../../shared/model/domain-shared-model';
+import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
 export const GLOSSARY_PARTS_OF_SPEECH = [
@@ -12,11 +12,7 @@ export const GLOSSARY_PARTS_OF_SPEECH = [
 
 export type GlossaryPartOfSpeech = (typeof GLOSSARY_PARTS_OF_SPEECH)[number];
 
-export interface GlossaryRaw extends DomainContextRaw {
-  id: string;
-  bookId: string;
-  bookRow: number;
-  itemRow: number;
+export interface GlossaryRaw extends DomainPageRaw {
   term: string;
   language: string;
   definition: string;
@@ -24,10 +20,6 @@ export interface GlossaryRaw extends DomainContextRaw {
   etymology?: string;
   synonyms?: string;
   contextSentence?: string;
-  page?: string | number;
-  tags: string;
-  contributor: string;
-  syncStatus: string;
 }
 
 export interface GlossaryRecord extends Feed {

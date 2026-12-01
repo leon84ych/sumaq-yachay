@@ -2,6 +2,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StudySearchService } from '../../../core/services/search/study-search.service';
+import { ConfigService } from '../../../core/services/config/config.service';
 import { Learn } from './learn.component';
 import { LearnFeedService } from '../services/learn-feed.service';
 
@@ -33,12 +34,14 @@ describe('Learn', () => {
   const loadRandomBatch = vi.fn();
   const markAsShown = vi.fn();
   const canFetchRemote = vi.fn();
+  let sampleMode: ReturnType<typeof signal<boolean>>;
 
   beforeEach(() => {
     MockIntersectionObserver.latest = undefined;
     loadRandomBatch.mockReset().mockResolvedValue([]);
     markAsShown.mockReset().mockResolvedValue(undefined);
     canFetchRemote.mockReset().mockReturnValue(false);
+    sampleMode = signal(false);
     vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
 
     TestBed.configureTestingModule({
@@ -49,6 +52,7 @@ describe('Learn', () => {
           useValue: { loadRandomBatch, markAsShown, canFetchRemote },
         },
         { provide: StudySearchService, useValue: { query: signal('') } },
+        { provide: ConfigService, useValue: { localSampleDataEnabled: sampleMode } },
       ],
     });
     TestBed.overrideComponent(Learn, {
@@ -57,8 +61,26 @@ describe('Learn', () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     TestBed.resetTestingModule();
+  });
+
+  it('reloads the feed when sample mode is enabled without navigating away', async () => {
+    vi.useFakeTimers();
+    const sampleEntry = { id: 'sample-1' };
+    loadRandomBatch.mockImplementation(async () => sampleMode() ? [sampleEntry] : []);
+    const fixture = TestBed.createComponent(Learn);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+    expect(fixture.componentInstance.entries()).toEqual([]);
+
+    sampleMode.set(true);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+
+    expect(fixture.componentInstance.entries()).toEqual([sampleEntry]);
+    fixture.destroy();
   });
 
   it('loads the next batch when the feed sentinel enters the viewport', async () => {

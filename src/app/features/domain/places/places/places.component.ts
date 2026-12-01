@@ -74,6 +74,7 @@ export class PlacesComponent implements OnInit {
   readonly newColor = signal(PLACE_DEFAULT_COLOR);
   readonly newDescription = signal('');
   readonly newSource = signal('');
+  readonly newPage = signal('');
 
   private readonly placeDataService = inject(PlaceDataService);
   private readonly globalMessageService = inject(GlobalMessageService);
@@ -182,6 +183,7 @@ export class PlacesComponent implements OnInit {
     this.newColor.set(record.color);
     this.newDescription.set(record.description ?? '');
     this.newSource.set(record.source ?? '');
+    this.newPage.set(record.page ?? '');
     this.newTags.set(record.tags);
     void this.refreshAllowedTags();
   }
@@ -197,6 +199,7 @@ export class PlacesComponent implements OnInit {
     this.newColor.set(PLACE_DEFAULT_COLOR);
     this.newDescription.set('');
     this.newSource.set('');
+    this.newPage.set('');
     this.newTags.set([]);
     this.closeEntry.emit();
   }
@@ -235,6 +238,7 @@ export class PlacesComponent implements OnInit {
       color: this.newColor(),
       description: this.newDescription().trim() || undefined,
       source: this.newSource().trim() || undefined,
+      page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
       contributor: original?.contributor ?? '',
       syncStatus: 'pending',

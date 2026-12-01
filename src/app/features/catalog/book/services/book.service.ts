@@ -50,6 +50,7 @@ export class BookService {
   readonly searchQuery = inject(StudySearchService).query;
   readonly showActiveOnly = signal<boolean>(false);
   readonly isLoading = signal<boolean>(false);
+  readonly catalogSyncMode = signal<'download' | 'merge' | null>(null);
   readonly errorMessage = signal<string | null>(null);
   readonly lastSyncedAt = signal<string | null>(null);
   readonly recentlyAddedId = signal<string | null>(null);
@@ -207,7 +208,7 @@ export class BookService {
    * HTTP GET: Syncs the book from Google Apps Script Web App
    */
   async syncFromRemote(): Promise<void> {
-    if (this.configService.isLocalSampleDataEnabled()) {
+    if (this.configService.isLocalSampleDataEnabled() || this.catalogSyncMode()) {
       return;
     }
 
@@ -217,6 +218,7 @@ export class BookService {
       return;
     }
 
+    this.catalogSyncMode.set('download');
     const operation = this.globalLoadingService.begin();
     this.isLoading.set(true);
     this.errorMessage.set(null);
@@ -265,6 +267,64 @@ export class BookService {
     } finally {
       this.globalLoadingService.end(operation);
       this.isLoading.set(false);
+      this.catalogSyncMode.set(null);
+    }
+  }
+
+  async mergeFromRemote(): Promise<void> {
+    if (this.configService.isLocalSampleDataEnabled() || this.catalogSyncMode()) return;
+    if (!this.authService.idToken()) {
+      this.errorMessage.set('BOOK.ERRORS.authRequired');
+      return;
+    }
+
+    this.catalogSyncMode.set('merge');
+    this.isLoading.set(true);
+    this.errorMessage.set(null);
+    try {
+      const database = this.localDBService.indexedDB;
+      const initialBooks = await database.books.toArray();
+      const initialById = new Map(initialBooks.map((book) => [book.id, JSON.stringify(book)]));
+      const remoteBooks: BookRecord[] = [];
+      let totalPages = 1;
+      for (let page = 1; page <= totalPages; page++) {
+        const response = await this.bookGASRepository.getBooks(page, PAGE_SIZE);
+        const message = typeof response.message === 'string' ? response.message : '';
+        if (response.status === Status.ERROR && message.includes('Invalid or expired Google token')) {
+          this.authService.logout();
+        }
+        if (
+          response.status !== Status.SUCCESS ||
+          !response.data ||
+          !Array.isArray(response.data.rows) ||
+          !Number.isInteger(response.data.totalPages) ||
+          response.data.totalPages < 0 ||
+          response.data.rows.some((book) => !book.id)
+        ) {
+          throw new Error(message || 'BOOK.ERRORS.malformedBook');
+        }
+        remoteBooks.push(...response.data.rows);
+        totalPages = response.data.totalPages;
+      }
+
+      const { merged, skipped } = await database.transaction('rw', database.books, async () => {
+        const currentBooks = await database.books.toArray();
+        const currentById = new Map(currentBooks.map((book) => [book.id, JSON.stringify(book)]));
+        const unchanged = remoteBooks.filter(
+          (book) => currentById.get(book.id) === initialById.get(book.id),
+        );
+        await database.books.bulkPut(unchanged);
+        return { merged: await database.books.toArray(), skipped: remoteBooks.length - unchanged.length };
+      });
+      this.items.set(merged);
+      this.lastSyncedAt.set(new Date().toLocaleTimeString());
+      if (skipped > 0) this.errorMessage.set('BOOK.ERRORS.catalogSyncChanged');
+    } catch (error: unknown) {
+      this.errorMessage.set('BOOK.ERRORS.syncFailed');
+      console.error('Catalog sync from remote failed:', error);
+    } finally {
+      this.isLoading.set(false);
+      this.catalogSyncMode.set(null);
     }
   }
 

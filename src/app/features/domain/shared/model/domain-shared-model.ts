@@ -51,6 +51,20 @@ export interface DomainContextRaw {
     author?: string;
 }
 
+export interface DomainRaw extends DomainContextRaw {
+    id: string;
+    bookId: string;
+    bookRow: number;
+    itemRow: number;
+    tags: string;
+    contributor: string;
+    syncStatus: string;
+}
+
+export interface DomainPageRaw extends DomainRaw {
+    page?: string | number;
+}
+
 export interface Feed extends Domain {
     affinity?: number; // indicates the interest for the item by the user
     forgotten?: number; // indicates the number of times the feed item was forgotten

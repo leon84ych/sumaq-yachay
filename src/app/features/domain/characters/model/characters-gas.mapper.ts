@@ -29,6 +29,7 @@ export class CharacterGASMapper implements GASMapperInterface<
       archetype: raw.archetype,
       color: raw.color,
       source: raw.source,
+      page: String(raw.page ?? ''),
       tags: mapTagsToArray(raw.tags),
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
@@ -50,6 +51,7 @@ export class CharacterGASMapper implements GASMapperInterface<
       archetype: record.archetype,
       color: record.color,
       source: record.source,
+      page: record.page ?? '',
       tags: mapTagsToString(record.tags),
       contributor: record.contributor,
       syncStatus: record.syncStatus,
@@ -70,6 +72,7 @@ export class CharacterGASMapper implements GASMapperInterface<
       mapTagsToString(record.tags),
       record.contributor,
       record.syncStatus,
+      record.page ?? '',
     ];
   }
 }

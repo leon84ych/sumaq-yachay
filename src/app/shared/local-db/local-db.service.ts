@@ -87,13 +87,10 @@ export class IndexedDB extends Dexie {
 export class LocalDBService {
   readonly indexedDB = new IndexedDB();
   private sampleSeedPromise: Promise<void> | null = null;
-  private samplesSeeded = false;
 
   seedLocalSampleData(): Promise<void> {
-    if (this.samplesSeeded) return Promise.resolve();
     if (!this.sampleSeedPromise) {
       this.sampleSeedPromise = this.seedSamples()
-        .then(() => { this.samplesSeeded = true; })
         .finally(() => { this.sampleSeedPromise = null; });
     }
     return this.sampleSeedPromise;

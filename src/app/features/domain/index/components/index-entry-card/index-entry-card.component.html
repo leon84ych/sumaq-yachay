@@ -41,6 +41,7 @@
 
   <app-domain-entry-footer
     [contributor]="row().contributor"
+    [page]="row().page"
     [showDelete]="
       showActions() && !pendingDeletion() && permissions.validatePermission(role(), 'DELETE_ROW')
     "
