@@ -119,7 +119,7 @@ export class DomainDataService {
       const domains = await this.fetchRemoteDomains(row);
       if (requestId !== this.loadRequestId) return;
 
-      this.applyRemoteDomains(domains, localBook);
+      this.applyRemoteDomains(domains, localBook, row);
       await this.retrieveDomains(row);
     } catch (error: unknown) {
       if (requestId !== this.loadRequestId) return;
@@ -143,8 +143,15 @@ export class DomainDataService {
   private applyRemoteDomains(
     data: Awaited<ReturnType<DomainDataService['fetchRemoteDomains']>>,
     localBook: BookRecord | null | undefined,
+    row: number,
   ): void {
-    this.bookInfo.set(data.id || localBook || null);
+    // The ID tab only describes the book's content; its identity (catalog id and row) is
+    // owned by the master catalog, so the requested row and the local id always win.
+    const remoteBook = data.id?.id ? data.id : undefined;
+    const base = localBook ?? remoteBook;
+    this.bookInfo.set(base
+      ? { ...base, ...remoteBook, id: localBook?.id || base.id, row }
+      : null);
     this.domainsInfo.set(data.domains.map((sheet) => ({
       id: sheet.id,
       index: sheet.index,
@@ -162,7 +169,7 @@ export class DomainDataService {
     const requestId = this.loadRequestId;
     try {
       const domains = await this.fetchRemoteDomains(row);
-      if (requestId === this.loadRequestId) this.applyRemoteDomains(domains, this.bookInfo());
+      if (requestId === this.loadRequestId) this.applyRemoteDomains(domains, this.bookInfo(), row);
       const toDownload = domains.domains.filter(
         (domain) => LOCAL_SAMPLE_DOMAIN_TABLES[domain.id] && DOMAIN_REPOSITORIES[domain.id],
       );

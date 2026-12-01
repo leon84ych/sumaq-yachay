@@ -123,7 +123,7 @@ export class BookDetail {
       return;
     }
 
-    const bookRow = this.domainDataService.bookInfo()?.row;
+    const bookRow = this.item()?.row;
     if (!bookRow || bookRow < 2) {
       this.globalMessageService.showError('No active book row is available for domain creation.');
       return;

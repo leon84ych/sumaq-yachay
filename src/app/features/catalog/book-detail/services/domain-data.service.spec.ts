@@ -132,6 +132,20 @@ describe('DomainDataService', () => {
     expect(service.isOverwriting()).toBe(false);
   });
 
+  it('keeps the catalog row and id when the server ID tab reports a different row', async () => {
+    sampleMode = false;
+    getBookInfo.mockResolvedValue({
+      status: 'success',
+      data: { id: { id: 'id-tab-book', row: 2, name: 'Remote name' }, domains: [{ id: 'INDEX', index: 0, count: 2 }] },
+    });
+    const service = TestBed.inject(DomainDataService);
+
+    await service.loadForCatalog(7);
+
+    await vi.waitFor(() => expect(service.bookInfo()?.name).toBe('Remote name'));
+    expect(service.bookInfo()).toMatchObject({ id: 'book-1', row: 7 });
+  });
+
   it('shows session-expired info when a synced cached book cannot refresh', async () => {
     sampleMode = false;
     getBookInfo.mockRejectedValue(new Error('AUTHENTICATION_REQUIRED_READ'));

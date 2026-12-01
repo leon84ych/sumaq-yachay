@@ -57,7 +57,7 @@ const ModuleBook = {
           const key = header ? header.toString().trim() : `column_${colIndex}`;
           idData[key] = firstRowValues[colIndex];
         });
-        idData['row'] = 2;
+        idData['row'] = rowIndex; // Master catalog row (the book's identity), not the ID tab row
       }
       // Return lightweight tab metadata for the "sheets" array
       return {
