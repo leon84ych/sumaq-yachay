@@ -77,7 +77,8 @@
     },
     "SYNC": {
       "PENDING": "{{count}} changes need synchronization",
-      "UP_TO_DATE": "All changes are synchronized"
+      "UP_TO_DATE": "All changes are synchronized",
+      "RETRIEVING": "Downloading {{count}} items from the server in the background"
     },
     "SETTINGS": {
       "TITLE": "Settings",
@@ -236,6 +237,15 @@
   "BOOK_DETAIL": {
     "LOADING": "Loading book entry...",
     "SESSION_EXPIRED": "Showing saved local data. Your session may have expired; sign in to refresh from the server.",
+    "BACKGROUND_RETRIEVAL": {
+      "STARTED": "Updating {{count}} items from the server in the background. You can keep working.",
+      "COMPLETED": "Book data is up to date.",
+      "FAILED": "Some data could not be updated from the server: {{domains}}"
+    },
+    "RELOAD_FROM_SERVER": {
+      "LABEL": "Download everything from the server",
+      "CONFIRM": "Warning: all local data in every domain of this book will be overwritten with the server version.\n\nAny changes not yet synchronized will be lost. Your study progress is kept.\n\nDo you want to continue?"
+    },
     "NO_DEFINITIONS": "No definitions found in this sheet.",
     "SYNONYMS": "Synonyms:",
     "UNSUPPORTED_SHEET": "This sheet type isn't supported for viewing yet.",
