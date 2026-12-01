@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { BookEventGASMapper } from './book-events-gas.mapper';
+import { BookEventRaw, EventRecord } from './event-model';
+
+const record: EventRecord = {
+  id: 'e-1',
+  bookId: 'book-1',
+  bookRow: 2,
+  itemRow: 5,
+  mainCharacterId: 'c-main',
+  secondaryCharacterIds: ['c-1', 'c-2', 'c-3'],
+  eventOrder: 1,
+  event: 'Event',
+  description: '',
+  color: '#D4A373',
+  page: '',
+  tags: [],
+  contributor: '',
+  syncStatus: 'synced',
+};
+
+describe('BookEventGASMapper secondaryCharacterIds', () => {
+  const mapper = new BookEventGASMapper();
+
+  it('serializes the record array as a pipe-separated string', () => {
+    expect(mapper.toRaw(record).secondaryCharacterIds).toBe('c-1|c-2|c-3');
+    expect(mapper.toRowValues(record)[3]).toBe('c-1|c-2|c-3');
+  });
+
+  it('parses a pipe-separated raw string into an array', () => {
+    const raw = { ...mapper.toRaw(record), secondaryCharacterIds: ' c-1 | c-2||c-3 ' } as BookEventRaw;
+
+    expect(mapper.toRecord(raw).secondaryCharacterIds).toEqual(['c-1', 'c-2', 'c-3']);
+  });
+
+  it('returns an empty array for empty values and corrupted Java array dumps', () => {
+    const toIds = (value: unknown) =>
+      mapper.toRecord({ ...mapper.toRaw(record), secondaryCharacterIds: value } as BookEventRaw)
+        .secondaryCharacterIds;
+
+    expect(toIds('')).toEqual([]);
+    expect(toIds(undefined)).toEqual([]);
+    expect(toIds('[Ljava.lang.Object;@6d06d69c')).toEqual([]);
+  });
+});

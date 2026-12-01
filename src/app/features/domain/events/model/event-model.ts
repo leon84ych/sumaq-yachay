@@ -7,7 +7,7 @@ export interface BookEventRaw extends DomainContextRaw {
   bookRow: number;
   itemRow: number;
   mainCharacterId: string;
-  secondaryCharacterIds: string[] | string;
+  secondaryCharacterIds: string; // "id1|id2|id3"
   placeId?: string;
   dateTimeStart?: string;
   dateTimeEnd?: string;
@@ -39,7 +39,7 @@ export type BookEventRawValues = [
   string,
   number,
   string,
-  string[],
+  string,
   string,
   string,
   string,

@@ -1,6 +1,10 @@
 import { Injectable } from '@angular/core';
 import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
-import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
+import {
+  parseIdList,
+  parseSyncStatus,
+  serializeIdList,
+} from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
 import {
   BOOK_EVENT_DEFAULT_COLOR,
@@ -16,11 +20,7 @@ export class BookEventGASMapper implements GASMapperInterface<
   BookEventRawValues
 > {
   toRecord(raw: BookEventRaw): EventRecord {
-    const secondaryCharacterIds = Array.isArray(raw.secondaryCharacterIds)
-      ? raw.secondaryCharacterIds.map(String)
-      : typeof raw.secondaryCharacterIds === 'string'
-        ? raw.secondaryCharacterIds.split(/[,;\s]+/).filter(Boolean)
-        : [];
+    const secondaryCharacterIds = parseIdList(raw.secondaryCharacterIds);
 
     return {
       id: String(raw.id),
@@ -53,7 +53,7 @@ export class BookEventGASMapper implements GASMapperInterface<
       bookRow: record.bookRow,
       itemRow: record.itemRow,
       mainCharacterId: record.mainCharacterId,
-      secondaryCharacterIds: record.secondaryCharacterIds,
+      secondaryCharacterIds: serializeIdList(record.secondaryCharacterIds),
       placeId: record.placeId,
       dateTimeStart: record.dateTimeStart,
       dateTimeEnd: record.dateTimeEnd,
@@ -76,7 +76,7 @@ export class BookEventGASMapper implements GASMapperInterface<
       record.id,
       record.itemRow,
       record.mainCharacterId,
-      record.secondaryCharacterIds,
+      serializeIdList(record.secondaryCharacterIds),
       record.placeId ?? '',
       record.dateTimeStart ?? '',
       record.dateTimeEnd ?? '',

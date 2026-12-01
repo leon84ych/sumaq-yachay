@@ -67,3 +67,29 @@ export function parseSyncStatus(value: unknown): SyncStatus {
     : 'pending';
 }
 
+
+//-----------------ID LIST MAPPERS---------------------------
+
+export const ID_LIST_SEPARATOR = '|';
+
+/**
+ * Parses a GAS id list cell ("id1|id2|id3") into an array of ids.
+ * Arrays are accepted for legacy rows; corrupted Java array dumps ("[Ljava.lang.Object;@...") are dropped.
+ */
+export function parseIdList(value: unknown): string[] {
+  const tokens = Array.isArray(value)
+    ? value.map((id) => String(id ?? ''))
+    : typeof value === 'string'
+      ? value.split(ID_LIST_SEPARATOR)
+      : [];
+  const ids = tokens
+    .map((id) => id.trim())
+    .filter((id) => id && !id.startsWith('[Ljava.'));
+  return [...new Set(ids)];
+}
+
+/** Serializes ids into a GAS id list cell ("id1|id2|id3"). */
+export function serializeIdList(ids: readonly string[] | null | undefined): string {
+  return parseIdList(ids ?? []).join(ID_LIST_SEPARATOR);
+}
+
