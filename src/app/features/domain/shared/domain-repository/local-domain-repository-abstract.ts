@@ -21,7 +21,47 @@ export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
   protected abstract get localTable(): Table<TRecord, [string, string]>;
   protected abstract get writeGateway(): DomainWriteGateway<TRecord>;
 
-  abstract getDomain(bookRow: number, total: number | null): Promise<TRecord[]>;
+  abstract getDomain(
+    bookRow: number,
+    total: number | null,
+    onPage?: (retrieved: number) => void,
+  ): Promise<TRecord[]>;
+
+  /**
+   * Replaces the book's local records with the server version, discarding unsynced local
+   * changes and records missing on the server. Local study progress is preserved by the merge.
+   */
+  async overwriteFromServer(
+    bookRow: number,
+    total: number | null,
+    onPage?: (retrieved: number) => void,
+  ): Promise<TRecord[]> {
+    const book = await this.localDBService.indexedDB.books.where('row').equals(bookRow).first();
+    const unsynced = book
+      ? await this.localTable.where('bookId').equals(book.id)
+        .filter((record) => record.syncStatus !== 'synced').toArray()
+      : [];
+    // Unsynced records are protected by the regular merge, so release them before refreshing.
+    if (unsynced.length > 0) {
+      await this.localTable.bulkPut(unsynced.map((record) => ({ ...record, syncStatus: 'synced' })));
+    }
+
+    let records: TRecord[];
+    try {
+      records = await this.getDomain(bookRow, total, onPage);
+    } catch (error) {
+      if (unsynced.length > 0) await this.localTable.bulkPut(unsynced);
+      throw error;
+    }
+
+    const bookId = book?.id ?? records[0]?.bookId;
+    if (bookId) {
+      const serverIds = new Set(records.map((record) => record.id));
+      await this.localTable.where('bookId').equals(bookId)
+        .filter((record) => !serverIds.has(record.id)).delete();
+    }
+    return records;
+  }
 
   protected async snapshotForRefresh(bookRow: number) {
     const database = this.localDBService.indexedDB;

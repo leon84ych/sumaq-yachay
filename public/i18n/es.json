@@ -48,7 +48,8 @@
     },
     "SYNC": {
       "PENDING": "{{count}} cambios requieren sincronización",
-      "UP_TO_DATE": "Todos los cambios están sincronizados"
+      "UP_TO_DATE": "Todos los cambios están sincronizados",
+      "RETRIEVING": "Descargando {{count}} elementos del servidor en segundo plano"
     },
     "SETTINGS": {
       "TITLE": "Configuración",
@@ -207,6 +208,15 @@
   "BOOK_DETAIL": {
     "LOADING": "Cargando entrada del libro...",
     "SESSION_EXPIRED": "Mostrando los datos locales guardados. Es posible que tu sesión haya caducado; inicia sesión para actualizar desde el servidor.",
+    "BACKGROUND_RETRIEVAL": {
+      "STARTED": "Actualizando {{count}} elementos desde el servidor en segundo plano. Puedes seguir trabajando.",
+      "COMPLETED": "Los datos del libro están actualizados.",
+      "FAILED": "No se pudieron actualizar algunos datos desde el servidor: {{domains}}"
+    },
+    "RELOAD_FROM_SERVER": {
+      "LABEL": "Descargar todo desde el servidor",
+      "CONFIRM": "Advertencia: todos los datos locales de cada dominio de este libro se sobrescribirán con la versión del servidor.\n\nSe perderán los cambios que aún no se hayan sincronizado. Tu progreso de estudio se conserva.\n\n¿Deseas continuar?"
+    },
     "NO_DEFINITIONS": "No se encontraron definiciones en esta hoja.",
     "SYNONYMS": "Sinonimos:",
     "UNSUPPORTED_SHEET": "Este tipo de hoja no está soportado para visualización aún.",

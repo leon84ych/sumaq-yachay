@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { LocalDBService, IndexedDB } from '../../../shared/local-db/local-db.service';
 import { SyncComponent } from './sync.component';
+import { BackgroundRetrievalService } from '../../services/sync/background-retrieval.service';
 
 describe('SyncComponent', () => {
   const databaseName = 'sync-component-spec';
@@ -63,5 +64,23 @@ describe('SyncComponent', () => {
 
     await database.quotes.update(['book-1', 'pending'], { syncStatus: 'synced' });
     await vi.waitFor(() => expect(fixture.componentInstance.unsyncedCount()).toBe(1));
+  });
+
+  it('shows a yellow indicator with the remaining count while retrieving in background', async () => {
+    const fixture = TestBed.createComponent(SyncComponent);
+    const operation = TestBed.inject(BackgroundRetrievalService).begin(10);
+    fixture.detectChanges();
+
+    const indicator = fixture.nativeElement.querySelector('.sync-indicator');
+    expect(indicator.classList).toContain('sync-indicator--retrieving');
+    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe('10');
+
+    operation.progress(4);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe('6');
+
+    operation.end();
+    fixture.detectChanges();
+    expect(indicator.classList).not.toContain('sync-indicator--retrieving');
   });
 });

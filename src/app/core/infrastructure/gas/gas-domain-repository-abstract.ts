@@ -25,14 +25,20 @@ export abstract class GASDomainRepositoryAbstract<
      * Retrieves the domain items in a paginated manner until the total number of items is reached.
     * @param row The row number to start fetching from.
     * @param total The total number of items to retrieve (optional). If not provided, all items will be fetched.
+    * @param onPage Optional callback invoked with the number of items received in each page.
     * @returns A promise that resolves to an array of domain items.
     */
-    async getDomain(row: number, total: number | null = null): Promise<TRaw[]> {
+    async getDomain(
+        row: number,
+        total: number | null = null,
+        onPage?: (retrieved: number) => void,
+    ): Promise<TRaw[]> {
         const domain: TRaw[] = [];
         const totalPages = total ? Math.ceil(total / PAGE_SIZE) : Infinity;
         for (let page = 1; page <= totalPages; page++) {
             const response = await this.getDomainPaginated(row, page, PAGE_SIZE);
             domain.push(...response.rows);
+            if (response.rows.length > 0) onPage?.(response.rows.length);
             if (response.rows.length === 0) break;
         }
         return domain;

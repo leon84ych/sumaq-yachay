@@ -2,7 +2,7 @@ import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, i
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 import { BookSheetTabsComponent } from '../components/book-sheet-tabs/book-sheet-tabs.component';
 import { DomainViewResolverComponent } from '../components/domain-view-resolver/domain-view-resolver.component';
@@ -12,6 +12,7 @@ import { BookService } from '../../book/services/book.service';
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
+import { BackgroundRetrievalService } from '../../../../core/services/sync/background-retrieval.service';
 
 
 @Component({
@@ -40,6 +41,8 @@ export class BookDetail {
   readonly role = this.permissionService.role;
   
   private readonly globalMessageService = inject(GlobalMessageService);
+  private readonly backgroundRetrieval = inject(BackgroundRetrievalService);
+  private readonly transloco = inject(TranslocoService);
   private readonly paramMap = toSignal(this.route.paramMap);
 
   readonly itemId = computed(() => this.paramMap()?.get('id') ?? null);
@@ -102,6 +105,17 @@ export class BookDetail {
 
   toggleAddingEntry(): void {
     this.isAddingEntry.update((isAddingEntry) => !isAddingEntry);
+  }
+
+  readonly isReloadDisabled = computed(
+    () => this.domainDataService.isOverwriting() || this.backgroundRetrieval.isRetrieving(),
+  );
+
+  reloadFromServer(): void {
+    const row = this.item()?.row;
+    if (!row || this.isReloadDisabled()) return;
+    if (!window.confirm(this.transloco.translate('BOOK_DETAIL.RELOAD_FROM_SERVER.CONFIRM'))) return;
+    void this.domainDataService.overwriteFromServer(row);
   }
 
   async onDomainSelected(domainName: string): Promise<void> {

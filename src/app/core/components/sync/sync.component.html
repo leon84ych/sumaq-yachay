@@ -1,16 +1,11 @@
 <span
   class="sync-indicator"
-  [class.sync-indicator--pending]="unsyncedCount() > 0"
-  [attr.aria-label]="
-    (unsyncedCount() > 0 ? 'NAV.SYNC.PENDING' : 'NAV.SYNC.UP_TO_DATE')
-      | transloco: { count: unsyncedCount() }
-  "
-  [title]="
-    (unsyncedCount() > 0 ? 'NAV.SYNC.PENDING' : 'NAV.SYNC.UP_TO_DATE')
-      | transloco: { count: unsyncedCount() }
-  "
+  [class.sync-indicator--pending]="!isRetrieving() && unsyncedCount() > 0"
+  [class.sync-indicator--retrieving]="isRetrieving()"
+  [attr.aria-label]="statusKey() | transloco: { count: statusCount() }"
+  [title]="statusKey() | transloco: { count: statusCount() }"
   role="status"
   aria-live="polite"
 >
-  <span class="sync-indicator__ball" aria-hidden="true">{{ unsyncedCount() > 0 ? badgeText() : '✓' }}</span>
+  <span class="sync-indicator__ball" aria-hidden="true">{{ isRetrieving() || unsyncedCount() > 0 ? badgeText() : '✓' }}</span>
 </span>

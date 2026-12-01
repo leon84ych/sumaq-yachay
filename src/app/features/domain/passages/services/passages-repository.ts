@@ -19,14 +19,14 @@ export class PassageRepository extends LocalDomainRepositoryAbstract<PassageReco
     return this.gasRepository;
   }
 
-  async getDomain(bookRow: number, total: number | null = null): Promise<PassageRecord[]> {
+  async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<PassageRecord[]> {
     const database = this.localDBService.indexedDB;
     const ownerBook = await database.books.where('row').equals(bookRow).first();
     const initialRecords = ownerBook
       ? await database.passages.where('bookId').equals(ownerBook.id).toArray()
       : [];
     const initialById = new Map(initialRecords.map((record) => [record.id, JSON.stringify(record)]));
-    const raws: PassageRaw[] = await this.gasRepository.getDomain(bookRow, total);
+    const raws: PassageRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
 
     // Rows from GAS may omit the owning book; the fetch argument is the source of truth.
     const records = raws.map((raw) => ({

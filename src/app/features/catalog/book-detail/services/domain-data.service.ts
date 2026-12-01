@@ -1,10 +1,9 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, Injector, signal, Type } from '@angular/core';
 import { DomainInfo, DomainSheet } from '../models/domain-sheet.model';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { BookGASRepository } from '../../book/services/book-gas-repository';
 import { BookRecord } from '../../book/models/book-item.model';
-import { IndexRecord } from '../../../domain/index/model/index-model';
 import { IndexRepository } from '../../../domain/index/services/index-repository';
 import { TagPickerService } from '../../../../shared/tag-picker/tag-picker.service';
 import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
@@ -12,6 +11,33 @@ import { GlobalLoadingService } from '../../../../core/services/loading/global-l
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { LOCAL_SAMPLE_DOMAIN_TABLES } from '../../../../core/services/storage/local-sample-data';
 import { TranslocoService } from '@jsverse/transloco';
+import { BackgroundRetrievalService } from '../../../../core/services/sync/background-retrieval.service';
+import { LocalDomainRepositoryAbstract } from '../../../domain/shared/domain-repository/local-domain-repository-abstract';
+import { Domain } from '../../../domain/shared/model/domain-shared-model';
+import { ConceptRepository } from '../../../domain/concepts/services/concepts-repository';
+import { QuoteRepository } from '../../../domain/quotes/services/quotes-repository';
+import { PassageRepository } from '../../../domain/passages/services/passages-repository';
+import { CharacterRepository } from '../../../domain/characters/services/characters-repository';
+import { PlaceRepository } from '../../../domain/places/services/places-repository';
+import { BookEventRepository } from '../../../domain/events/services/book-events-repository';
+import { RelationRepository } from '../../../domain/relations/services/relations-repository';
+import { AssociationRepository } from '../../../domain/associations/services/associations-repository';
+import { GlossaryRepository } from '../../../domain/glossary/services/glossary-repository';
+import { QuestionRepository } from '../../../domain/questions/services/questions-repository';
+
+const DOMAIN_REPOSITORIES: Record<string, Type<LocalDomainRepositoryAbstract<Domain>>> = {
+  INDEX: IndexRepository,
+  CONCEPTS: ConceptRepository,
+  QUOTES: QuoteRepository,
+  PASSAGES: PassageRepository,
+  CHARACTER: CharacterRepository,
+  PLACES: PlaceRepository,
+  BOOK_EVENTS: BookEventRepository,
+  RELATIONS: RelationRepository,
+  ASSOCIATIONS: AssociationRepository,
+  GLOSARY: GlossaryRepository,
+  QUESTIONS: QuestionRepository,
+};
 
 
 
@@ -23,6 +49,7 @@ export class DomainDataService {
 
 
   readonly isLoading = signal<boolean>(false);
+  readonly isOverwriting = signal<boolean>(false);
 
   readonly sheets = signal<DomainSheet<Record<string, unknown>>[]>([]);
 
@@ -31,7 +58,8 @@ export class DomainDataService {
   private bookGASRepository = inject(BookGASRepository);
   private globalMessageService = inject(GlobalMessageService);
   private tagPickerService = inject(TagPickerService);
-  private indexGasRepository = inject(IndexRepository);
+  private injector = inject(Injector);
+  private backgroundRetrieval = inject(BackgroundRetrievalService);
   private gasDomainAPI = inject(GASDomainAPI<Record<string, unknown>, unknown>);
   private globalLoadingService = inject(GlobalLoadingService);
   private localDBService = inject(LocalDBService);
@@ -88,18 +116,10 @@ export class DomainDataService {
     requestId: number,
   ): Promise<void> {
     try {
-      const response = await this.bookGASRepository.getBookInfo(row);
-      if (response.status !== 'success' || !Array.isArray(response.data?.domains)) {
-        throw new Error(response.message || 'Failed to load domain sheets.');
-      }
+      const domains = await this.fetchRemoteDomains(row);
       if (requestId !== this.loadRequestId) return;
 
-      this.bookInfo.set(response.data.id || localBook || null);
-      this.domainsInfo.set(response.data.domains.map((sheet) => ({
-        id: sheet.id,
-        index: sheet.index,
-        count: sheet.count,
-      })));
+      this.applyRemoteDomains(domains, localBook);
       await this.retrieveDomains(row);
     } catch (error: unknown) {
       if (requestId !== this.loadRequestId) return;
@@ -109,6 +129,50 @@ export class DomainDataService {
       } else {
         this.globalMessageService.showError(message);
       }
+    }
+  }
+
+  private async fetchRemoteDomains(row: number) {
+    const response = await this.bookGASRepository.getBookInfo(row);
+    if (response.status !== 'success' || !Array.isArray(response.data?.domains)) {
+      throw new Error(response.message || 'Failed to load domain sheets.');
+    }
+    return response.data;
+  }
+
+  private applyRemoteDomains(
+    data: Awaited<ReturnType<DomainDataService['fetchRemoteDomains']>>,
+    localBook: BookRecord | null | undefined,
+  ): void {
+    this.bookInfo.set(data.id || localBook || null);
+    this.domainsInfo.set(data.domains.map((sheet) => ({
+      id: sheet.id,
+      index: sheet.index,
+      count: sheet.count,
+    })));
+  }
+
+  /**
+   * Manually re-downloads book info and every domain, overwriting local data
+   * (including unsynced changes). Runs in the background; progress is shown by the sync indicator.
+   */
+  async overwriteFromServer(row: number): Promise<void> {
+    if (this.isOverwriting() || this.configService.isLocalSampleDataEnabled()) return;
+    this.isOverwriting.set(true);
+    const requestId = this.loadRequestId;
+    try {
+      const domains = await this.fetchRemoteDomains(row);
+      if (requestId === this.loadRequestId) this.applyRemoteDomains(domains, this.bookInfo());
+      const toDownload = domains.domains.filter(
+        (domain) => LOCAL_SAMPLE_DOMAIN_TABLES[domain.id] && DOMAIN_REPOSITORIES[domain.id],
+      );
+      await this.downloadDomains(row, toDownload, true);
+    } catch (error: unknown) {
+      this.globalMessageService.showError(
+        error instanceof Error ? error.message : 'Failed to refresh book data.',
+      );
+    } finally {
+      this.isOverwriting.set(false);
     }
   }
 
@@ -144,12 +208,71 @@ export class DomainDataService {
   }
 
   async retrieveDomains(row: number): Promise<void> {
-    for (const domain of this.domainsInfo()) {
-      if (domain.id === "INDEX") {
-        await this.indexGasRepository.getDomain(row, domain.count);
-        await this.tagPickerService.loadBookTagsByRow(row);
+    const outdatedDomains = await this.findOutdatedDomains();
+    if (outdatedDomains.length === 0) return;
+    await this.downloadDomains(row, outdatedDomains, false);
+  }
+
+  private async downloadDomains(
+    row: number,
+    domains: DomainInfo[],
+    overwrite: boolean,
+  ): Promise<void> {
+    const total = domains.reduce((sum, domain) => sum + domain.count, 0);
+    const operation = this.backgroundRetrieval.begin(total);
+    this.globalMessageService.showInfo(
+      this.transloco.translate('BOOK_DETAIL.BACKGROUND_RETRIEVAL.STARTED', { count: total }),
+    );
+    const failedDomains: string[] = [];
+    try {
+      for (const domain of domains) {
+        try {
+          const repository = this.injector.get(DOMAIN_REPOSITORIES[domain.id]);
+          const onPage = (retrieved: number) => operation.progress(retrieved);
+          if (overwrite) {
+            await repository.overwriteFromServer(row, domain.count, onPage);
+          } else {
+            await repository.getDomain(row, domain.count, onPage);
+          }
+          if (domain.id === 'INDEX') {
+            await this.tagPickerService.loadBookTagsByRow(row);
+          }
+        } catch (error: unknown) {
+          console.error(`Failed to retrieve domain ${domain.id}`, error);
+          failedDomains.push(domain.id);
+        }
       }
+    } finally {
+      operation.end();
     }
+
+    if (failedDomains.length > 0) {
+      this.globalMessageService.showError(
+        this.transloco.translate('BOOK_DETAIL.BACKGROUND_RETRIEVAL.FAILED', {
+          domains: failedDomains.join(', '),
+        }),
+      );
+    } else {
+      this.globalMessageService.showSuccess(
+        this.transloco.translate('BOOK_DETAIL.BACKGROUND_RETRIEVAL.COMPLETED'),
+      );
+    }
+  }
+
+  /** Domains whose LocalDB record count differs from the count reported by the server. */
+  private async findOutdatedDomains(): Promise<DomainInfo[]> {
+    const database = this.localDBService.indexedDB;
+    const bookId = this.bookInfo()?.id;
+    const outdated: DomainInfo[] = [];
+    for (const domain of this.domainsInfo()) {
+      const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domain.id];
+      if (!tableName || !DOMAIN_REPOSITORIES[domain.id]) continue;
+      const localCount = bookId
+        ? await database.table(tableName).where('bookId').equals(bookId).count()
+        : 0;
+      if (localCount !== domain.count) outdated.push(domain);
+    }
+    return outdated;
   }
 
 }

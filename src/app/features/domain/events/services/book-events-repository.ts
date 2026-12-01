@@ -17,9 +17,9 @@ export class BookEventRepository extends LocalDomainRepositoryAbstract<EventReco
     return this.gasRepository;
   }
 
-  async getDomain(bookRow: number, total: number | null = null): Promise<EventRecord[]> {
+  async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<EventRecord[]> {
     const snapshot = await this.snapshotForRefresh(bookRow);
-    const raws: BookEventRaw[] = await this.gasRepository.getDomain(bookRow, total);
+    const raws: BookEventRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
     const ownerBook = snapshot.book;
 
     const records = raws.map((raw, index) => {

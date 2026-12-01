@@ -31,3 +31,22 @@
   border-color: #ff9a9a;
   background: #a82626;
 }
+
+.sync-indicator--retrieving .sync-indicator__ball {
+  border-color: #ffe08a;
+  background: #f2c230;
+  color: #3d2e00;
+  animation: sync-indicator-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes sync-indicator-pulse {
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sync-indicator--retrieving .sync-indicator__ball {
+    animation: none;
+  }
+}

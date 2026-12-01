@@ -11,6 +11,7 @@ import { BookGASRepository } from '../../book/services/book-gas-repository';
 import { IndexRepository } from '../../../domain/index/services/index-repository';
 import { DomainDataService } from './domain-data.service';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
+import { BackgroundRetrievalService } from '../../../../core/services/sync/background-retrieval.service';
 
 describe('DomainDataService', () => {
   let sampleMode: boolean;
@@ -39,7 +40,7 @@ describe('DomainDataService', () => {
         { provide: IndexRepository, useValue: { getDomain: getIndex } },
         { provide: TagPickerService, useValue: { loadBookTagsByRow: loadTags } },
         { provide: TranslocoService, useValue: { translate: (key: string) => key } },
-        { provide: GlobalMessageService, useValue: { showInfo, showError } },
+        { provide: GlobalMessageService, useValue: { showInfo, showError, showSuccess: vi.fn() } },
         { provide: GASDomainAPI, useValue: {} },
         { provide: LocalDBService, useValue: { indexedDB: {
           books: { where: () => ({ equals: () => ({ first: async () => ({ id: 'book-1', row: 1, syncStatus: localSyncStatus }) }) }) },
@@ -77,7 +78,58 @@ describe('DomainDataService', () => {
       status: 'success',
       data: { id: { id: 'book-1', row: 1 }, domains: [{ id: 'INDEX', index: 0, count: 3 }] },
     });
-    await vi.waitFor(() => expect(getIndex).toHaveBeenCalledWith(1, 3));
+    await vi.waitFor(() => expect(getIndex).toHaveBeenCalledWith(1, 3, expect.any(Function)));
+  });
+
+  it('reports retrieval progress and informs the user when local and remote counts differ', async () => {
+    sampleMode = false;
+    getBookInfo.mockResolvedValue({
+      status: 'success',
+      data: { id: { id: 'book-1', row: 1 }, domains: [{ id: 'INDEX', index: 0, count: 5 }] },
+    });
+    let releasePage!: () => void;
+    getIndex.mockImplementation(async (_row: number, _total: number, onPage: (n: number) => void) => {
+      onPage(2);
+      await new Promise<void>((resolve) => { releasePage = resolve; });
+      onPage(3);
+      return [];
+    });
+    const progress = TestBed.inject(BackgroundRetrievalService);
+
+    await TestBed.inject(DomainDataService).loadForCatalog(1);
+
+    await vi.waitFor(() => expect(progress.remaining()).toBe(3));
+    expect(progress.isRetrieving()).toBe(true);
+    expect(showInfo).toHaveBeenCalledWith('BOOK_DETAIL.BACKGROUND_RETRIEVAL.STARTED');
+    releasePage();
+    await vi.waitFor(() => expect(progress.isRetrieving()).toBe(false));
+    expect(progress.remaining()).toBe(0);
+  });
+
+  it('does not contact the server for domains whose local count matches', async () => {
+    sampleMode = false;
+    const service = TestBed.inject(DomainDataService);
+
+    await service.loadForCatalog(1);
+
+    await vi.waitFor(() => expect(getBookInfo).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(getIndex).not.toHaveBeenCalled();
+    expect(TestBed.inject(BackgroundRetrievalService).isRetrieving()).toBe(false);
+  });
+
+  it('overwrites every domain from the server on manual reload even when counts match', async () => {
+    sampleMode = false;
+    const overwriteIndex = vi.fn().mockResolvedValue([]);
+    TestBed.overrideProvider(IndexRepository, { useValue: { getDomain: getIndex, overwriteFromServer: overwriteIndex } });
+    const service = TestBed.inject(DomainDataService);
+
+    await service.overwriteFromServer(1);
+
+    expect(overwriteIndex).toHaveBeenCalledWith(1, 2, expect.any(Function));
+    expect(getIndex).not.toHaveBeenCalled();
+    expect(loadTags).toHaveBeenCalledWith(1);
+    expect(service.isOverwriting()).toBe(false);
   });
 
   it('shows session-expired info when a synced cached book cannot refresh', async () => {

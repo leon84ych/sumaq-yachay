@@ -19,9 +19,9 @@ export class QuoteRepository extends LocalDomainRepositoryAbstract<QuoteRecord> 
     return this.gasRepository;
   }
 
-  async getDomain(bookRow: number, total: number | null = null): Promise<QuoteRecord[]> {
+  async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<QuoteRecord[]> {
     const snapshot = await this.snapshotForRefresh(bookRow);
-    const raws: QuoteRaw[] = await this.gasRepository.getDomain(bookRow, total);
+    const raws: QuoteRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
     const ownerBook = snapshot.book;
 
     // Rows from GAS may omit the owning book; the fetch argument is the source of truth.

@@ -17,9 +17,9 @@ export class RelationRepository extends LocalDomainRepositoryAbstract<RelationRe
     return this.gasRepository;
   }
 
-  async getDomain(bookRow: number, total: number | null = null): Promise<RelationRecord[]> {
+  async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<RelationRecord[]> {
     const snapshot = await this.snapshotForRefresh(bookRow);
-    const raws: RelationRaw[] = await this.gasRepository.getDomain(bookRow, total);
+    const raws: RelationRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
     const ownerBook = snapshot.book;
 
     const records = raws.map((raw) => ({

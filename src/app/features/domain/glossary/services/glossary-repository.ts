@@ -17,9 +17,9 @@ export class GlossaryRepository extends LocalDomainRepositoryAbstract<GlossaryRe
     return this.gasRepository;
   }
 
-  async getDomain(bookRow: number, total: number | null = null): Promise<GlossaryRecord[]> {
+  async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<GlossaryRecord[]> {
     const snapshot = await this.snapshotForRefresh(bookRow);
-    const raws: GlossaryRaw[] = await this.gasRepository.getDomain(bookRow, total);
+    const raws: GlossaryRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
     const ownerBook = snapshot.book;
 
     const records = raws.map((raw) => ({

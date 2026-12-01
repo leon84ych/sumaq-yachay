@@ -23,14 +23,14 @@ export class IndexRepository extends LocalDomainRepositoryAbstract<IndexRecord> 
     return this.gasRepository;
   }
 
-  async getDomain(bookRow: number, total: number | null = null): Promise<IndexRecord[]> {
+  async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<IndexRecord[]> {
     const database = this.localDBService.indexedDB;
     const book = await database.books.where('row').equals(bookRow).first();
     const initialRecords = book
       ? await database.indexes.where('bookId').equals(book.id).toArray()
       : [];
     const initialById = new Map(initialRecords.map((record) => [record.id, JSON.stringify(record)]));
-    const domain: IndexRaw[] = await this.gasRepository.getDomain(bookRow, total);
+    const domain: IndexRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
     const domainRecords = domain.map((item) => ({
       ...this.mapper.toRecord({ ...item, bookId: item.bookId || book?.id || '' }),
       bookRow,

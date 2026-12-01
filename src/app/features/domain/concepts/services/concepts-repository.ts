@@ -19,9 +19,9 @@ export class ConceptRepository extends LocalDomainRepositoryAbstract<ConceptReco
     return this.gasRepository;
   }
 
-  async getDomain(bookRow: number, total: number | null = null): Promise<ConceptRecord[]> {
+  async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<ConceptRecord[]> {
     const snapshot = await this.snapshotForRefresh(bookRow);
-    const raws: ConceptRaw[] = await this.gasRepository.getDomain(bookRow, total);
+    const raws: ConceptRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
     const ownerBook = snapshot.book;
 
     // Rows from GAS may omit the owning book; the fetch argument is the source of truth.

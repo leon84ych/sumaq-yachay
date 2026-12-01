@@ -32,9 +32,20 @@ class FakeConceptsTable {
 
   where(field: string) {
     return {
-      equals: (value: string) => ({
-        toArray: async () => [...this.rows.values()].filter((row) => row[field] === value),
-      }),
+      equals: (value: string) => {
+        const matching = () => [...this.rows.values()].filter((row) => row[field] === value);
+        return {
+          toArray: async () => matching(),
+          filter: (predicate: (row: ConceptRecord) => boolean) => ({
+            toArray: async () => matching().filter(predicate),
+            delete: async () => {
+              for (const row of matching().filter(predicate)) {
+                this.rows.delete(storageKey(row.bookId, row.id));
+              }
+            },
+          }),
+        };
+      },
     };
   }
 }
@@ -156,6 +167,37 @@ describe('ConceptRepository', () => {
 
     expect(await refresh).toEqual([expect.objectContaining({ id: 'existing', term: 'Local edit' })]);
     expect(concepts.rows.get(storageKey('book-1', 'deleted'))).toBeUndefined();
+  });
+
+  it('overwrites unsynced edits and removes local-only rows while keeping study progress', async () => {
+    const lastSeen = new Date('2026-01-02T03:04:05.000Z');
+    const serverRow = { ...record, id: 'c-1', term: 'Server', syncStatus: 'synced' as const };
+    await concepts.put({ ...serverRow, term: 'Local edit', syncStatus: 'pending', lastSeen, interval: 8 });
+    await concepts.put({ ...record, id: 'local-only', syncStatus: 'error' });
+    await concepts.put({ ...record, id: 'removed-on-server', syncStatus: 'synced' });
+    gasRepository.getDomain.mockResolvedValue([new ConceptGASMapper().toRaw(serverRow)]);
+
+    await repository.overwriteFromServer(7, 1);
+
+    expect([...concepts.rows.keys()]).toEqual([storageKey('book-1', 'c-1')]);
+    expect(concepts.rows.get(storageKey('book-1', 'c-1'))).toMatchObject({
+      term: 'Server',
+      syncStatus: 'synced',
+      lastSeen,
+      interval: 8,
+    });
+  });
+
+  it('restores unsynced rows when the overwrite download fails', async () => {
+    await concepts.put({ ...record, id: 'c-1', term: 'Local edit', syncStatus: 'pending' });
+    gasRepository.getDomain.mockRejectedValue(new Error('offline'));
+
+    await expect(repository.overwriteFromServer(7, 1)).rejects.toThrow('offline');
+
+    expect(concepts.rows.get(storageKey('book-1', 'c-1'))).toMatchObject({
+      term: 'Local edit',
+      syncStatus: 'pending',
+    });
   });
 
   it('writes pending first, then replaces the temporary id with the GAS id on create', async () => {
