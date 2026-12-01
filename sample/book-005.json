@@ -100,8 +100,8 @@
       "description": "The eldest Karamazov brother, passionate and impulsive, whose conflicts over money, desire, and his father become central to the novel.",
       "archetype": "Passionate seeker",
       "source": "The Brothers Karamazov",
+      "page": "71",
       "tags": ["#dmitri", "#passion", "#guilt"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -114,8 +114,8 @@
       "description": "The intellectual Karamazov brother whose ideas and doubts frame major philosophical questions about suffering, morality, freedom, and faith.",
       "archetype": "Skeptical intellectual",
       "source": "The Brothers Karamazov",
+      "page": "53",
       "tags": ["#ivan", "#reason", "#faith"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -128,8 +128,8 @@
       "description": "Known as Alyosha, the youngest Karamazov brother is associated with compassion, spiritual searching, and engagement with the suffering of others.",
       "archetype": "Spiritual seeker",
       "source": "The Brothers Karamazov",
+      "page": "53",
       "tags": ["#alyosha", "#faith", "#compassion"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -142,8 +142,8 @@
       "description": "The father of the Karamazov brothers, whose selfish behavior and conflicts with his sons drive much of the family's turmoil.",
       "archetype": "Corrupt patriarch",
       "source": "The Brothers Karamazov",
+      "page": "61",
       "tags": ["#fyodor", "#family", "#conflict"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -156,8 +156,8 @@
       "description": "A servant in Fyodor Pavlovich's household whose actions and conversations become deeply connected with questions of responsibility and moral consequence.",
       "archetype": "Alienated servant",
       "source": "The Brothers Karamazov",
+      "page": "43",
       "tags": ["#smerdyakov", "#responsibility", "#guilt"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -170,8 +170,8 @@
       "description": "Known as Grushenka, she is central to the emotional rivalry involving Dmitri and Fyodor Pavlovich and develops beyond the expectations others place upon her.",
       "archetype": "Transformative beloved",
       "source": "The Brothers Karamazov",
+      "page": "71",
       "tags": ["#grushenka", "#dmitri", "#desire"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -184,8 +184,8 @@
       "description": "A woman closely connected with Dmitri and Ivan whose relationships with them involve pride, sacrifice, obligation, and emotional conflict.",
       "archetype": "Proud idealist",
       "source": "The Brothers Karamazov",
+      "page": "40",
       "tags": ["#katerina", "#pride", "#relationships"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -198,8 +198,8 @@
       "description": "A spiritual elder and influential mentor to Alyosha whose teachings emphasize love, humility, responsibility, and active compassion.",
       "archetype": "Spiritual mentor",
       "source": "The Brothers Karamazov",
+      "page": "36",
       "tags": ["#zosima", "#faith", "#responsibility"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -212,8 +212,8 @@
       "description": "A young boy whose experiences connect Alyosha with themes of childhood, suffering, reconciliation, and memory.",
       "archetype": "Suffering child",
       "source": "The Brothers Karamazov",
+      "page": "16",
       "tags": ["#ilyusha", "#children", "#suffering"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -226,8 +226,8 @@
       "description": "An intelligent and self-conscious schoolboy whose interactions with Alyosha and Ilyusha contribute to the novel's exploration of youth, friendship, and moral development.",
       "archetype": "Young intellectual",
       "source": "The Brothers Karamazov",
+      "page": "16",
       "tags": ["#kolya", "#youth", "#friendship"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -240,6 +240,7 @@
       "definition": "The philosophical problem of whether individuals possess meaningful freedom to choose their actions and accept responsibility for them.",
       "category": "Philosophical theme",
       "source": "Study context for The Brothers Karamazov",
+      "page": "89",
       "tags": ["#freedom", "#responsibility", "#free-will"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "The idea that individuals may bear responsibility not only for actions but also for choices, influence, and their relationships with others.",
       "category": "Moral philosophy",
       "source": "Study context for The Brothers Karamazov",
+      "page": "90",
       "tags": ["#ethics", "#guilt", "#moral-responsibility"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "Religious and spiritual trust explored alongside doubt, suffering, reason, and moral action.",
       "category": "Philosophical theme",
       "source": "Study context for The Brothers Karamazov",
+      "page": "28",
       "tags": ["#religion", "#doubt", "#faith"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "The philosophical challenge of reconciling suffering and injustice with belief in a good and powerful God.",
       "category": "Philosophical problem",
       "source": "Study context for The Brothers Karamazov",
+      "page": "85",
       "tags": ["#suffering", "#faith", "#problem-of-evil"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "A condition involving legal accusation, personal conscience, indirect responsibility, and moral self-judgment.",
       "category": "Theme",
       "source": "Study context for The Brothers Karamazov",
+      "page": "42",
       "tags": ["#responsibility", "#justice", "#guilt"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "The possibility of moral transformation through recognition, compassion, suffering, responsibility, or renewed commitment to others.",
       "category": "Theme",
       "source": "Study context for The Brothers Karamazov",
+      "page": "5",
       "tags": ["#transformation", "#morality", "#redemption"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "The tension between individual liberty and the desire for institutions or leaders to provide certainty, order, and security.",
       "category": "Political philosophy",
       "source": "Study context for The Brothers Karamazov",
+      "page": "100",
       "tags": ["#freedom", "#authority", "#freedom-authority"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "Physical and emotional pain examined as a challenge to moral reasoning, religious faith, and relationships between people.",
       "category": "Philosophical theme",
       "source": "Study context for The Brothers Karamazov",
+      "page": "12",
       "tags": ["#faith", "#morality", "#suffering"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "The use of rational inquiry to challenge religious, moral, and metaphysical assumptions while confronting the consequences of uncertainty.",
       "category": "Philosophical theme",
       "source": "Study context for The Brothers Karamazov",
+      "page": "74",
       "tags": ["#reason", "#faith", "#reason-doubt"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "An ethical ideal centered on concrete compassion and responsibility toward other people rather than abstract moral sentiment alone.",
       "category": "Ethical concept",
       "source": "Study context for The Brothers Karamazov",
+      "page": "27",
       "tags": ["#compassion", "#responsibility", "#active-love"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "From Greek roots meaning God and justice.",
       "synonyms": ["problem of evil", "religious justification"],
       "contextSentence": "The problem of theodicy becomes especially difficult when philosophical reasoning confronts innocent suffering.",
-      "page": 0,
+      "page": "84",
       "tags": ["#faith", "#suffering"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -359,9 +368,8 @@
       "etymology": "From Latin pater, meaning father, and a root associated with killing.",
       "synonyms": ["killing of a father"],
       "contextSentence": "Patricide functions as both a criminal question and a catalyst for examining moral responsibility.",
-      "page": 0,
+      "page": "24",
       "tags": ["#crime", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -374,9 +382,8 @@
       "etymology": "From Latin redemptio, associated with buying back or recovering.",
       "synonyms": ["salvation", "restoration"],
       "contextSentence": "The possibility of redemption depends on whether a person can confront responsibility and change.",
-      "page": 0,
+      "page": "3",
       "tags": ["#redemption", "#morality"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -389,9 +396,8 @@
       "etymology": "From Latin conscientia, referring to knowledge within oneself.",
       "synonyms": ["moral sense", "scruple"],
       "contextSentence": "Conscience may impose a judgment even before any formal court reaches a verdict.",
-      "page": 0,
+      "page": "96",
       "tags": ["#guilt", "#morality"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -404,9 +410,8 @@
       "etymology": "From Greek skeptikos, associated with inquiry and examination.",
       "synonyms": ["doubt", "questioning"],
       "contextSentence": "Skepticism can challenge inherited belief without automatically resolving the ethical questions that remain.",
-      "page": 0,
+      "page": "76",
       "tags": ["#reason", "#doubt"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -419,9 +424,8 @@
       "etymology": "Derived from Latin respondere, meaning to answer or respond.",
       "synonyms": ["accountability", "duty"],
       "contextSentence": "Responsibility becomes difficult to measure when intention, influence, and action point in different directions.",
-      "page": 0,
+      "page": "24",
       "tags": ["#responsibility", "#ethics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -434,9 +438,8 @@
       "etymology": "A philosophical expression combining freedom with the faculty of willing or choosing.",
       "synonyms": ["volition", "freedom of choice"],
       "contextSentence": "The question of free will becomes inseparable from discussions of guilt and moral responsibility.",
-      "page": 0,
+      "page": "37",
       "tags": ["#free-will", "#philosophy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -449,9 +452,8 @@
       "etymology": "From Latin roots meaning to suffer with.",
       "synonyms": ["sympathy", "mercy"],
       "contextSentence": "Compassion turns an abstract moral principle into attention toward another person's suffering.",
-      "page": 0,
+      "page": "93",
       "tags": ["#compassion", "#ethics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -464,9 +466,8 @@
       "etymology": "Derived through Old French from Latin roots associated with law and declaration.",
       "synonyms": ["verdict", "evaluation"],
       "contextSentence": "Legal judgment and moral judgment do not necessarily answer the same questions.",
-      "page": 0,
+      "page": "32",
       "tags": ["#justice", "#guilt"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -479,9 +480,8 @@
       "etymology": "Associated through Latin and Old French roots with regret and reconsideration.",
       "synonyms": ["remorse", "contrition"],
       "contextSentence": "Repentance matters morally when recognition of wrongdoing produces a genuine change in conduct.",
-      "page": 0,
+      "page": "32",
       "tags": ["#repentance", "#redemption"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -494,9 +494,8 @@
       "passageText": "Three brothers could inherit the same family name yet carry entirely different questions into adulthood. One followed passion, another argument, and another compassion, but none could remain untouched by the others.",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": 0,
+      "page": "62",
       "tags": ["#sample", "#family", "#identity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "An elegant argument seemed weaker when placed beside a suffering child. The mind continued demanding coherence even when the heart rejected the cost of achieving it.",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": 0,
+      "page": "6",
       "tags": ["#sample", "#suffering", "#reason"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "Freedom sounded simple when discussed as an idea. It became more demanding when every choice carried consequences that could not be transferred entirely to another person.",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": 0,
+      "page": "89",
       "tags": ["#sample", "#freedom", "#responsibility"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "Before the courtroom could decide anything, conscience had already begun its own proceedings. Its evidence was scattered across wishes, words, silences, and consequences.",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": 0,
+      "page": "81",
       "tags": ["#sample", "#guilt", "#conscience"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "Faith and doubt did not stand on opposite sides of a closed door. They argued in the same room, returning repeatedly to suffering, freedom, love, and the demand for an answer.",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": 0,
+      "page": "56",
       "tags": ["#sample", "#faith", "#doubt"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Old injuries moved through the family like unpaid debts. Each person remembered a different account, and resentment grew wherever affection had failed to settle it.",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": 0,
+      "page": "59",
       "tags": ["#sample", "#family", "#resentment"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "It was comforting to imagine that guilt belonged only to the person who performed the final act. It was harder to ask what belonged to those who encouraged, ignored, desired, or quietly permitted.",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": 0,
+      "page": "36",
       "tags": ["#sample", "#responsibility", "#guilt"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Compassion was easiest while it remained an idea. Its real test appeared in the inconvenient presence of another person, asking for patience, attention, and an action rather than a sentiment.",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": 0,
+      "page": "21",
       "tags": ["#sample", "#compassion", "#ethics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Evidence created a persuasive sequence, yet a persuasive sequence was not identical to complete knowledge. The court required a verdict even where human motives resisted simple arrangement.",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": 0,
+      "page": "18",
       "tags": ["#sample", "#justice", "#judgment"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "A shared memory could become a small defense against despair. What remained important was not perfection but the possibility that kindness once received might influence a future choice.",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": 0,
+      "page": "96",
       "tags": ["#sample", "#memory", "#hope"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#6F6558",
       "description": "The fictional provincial town in which the principal events surrounding the Karamazov family unfold.",
       "source": "The Brothers Karamazov",
+      "page": "31",
       "tags": ["#skotoprigonyevsk", "#town", "#setting"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#536878",
       "description": "The national setting providing the broader cultural, religious, legal, and social context of the novel.",
       "source": "The Brothers Karamazov",
+      "page": "43",
       "tags": ["#russia", "#society", "#culture"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#8C654D",
       "description": "The residence of Fyodor Pavlovich and an important setting for conflicts surrounding the Karamazov family.",
       "source": "The Brothers Karamazov",
+      "page": "26",
       "tags": ["#karamazov", "#family", "#home"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#786C50",
       "description": "The religious community associated with Alyosha and Elder Zosima and with important discussions of spirituality and responsibility.",
       "source": "The Brothers Karamazov",
+      "page": "6",
       "tags": ["#monastery", "#faith", "#zosima"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#9A8768",
       "description": "The monastic room associated with Elder Zosima and significant conversations concerning family conflict, faith, and moral responsibility.",
       "source": "The Brothers Karamazov",
+      "page": "56",
       "tags": ["#zosima", "#monastery", "#faith"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#7B6651",
       "description": "A settlement associated with important developments in Dmitri's story.",
       "source": "The Brothers Karamazov",
+      "page": "76",
       "tags": ["#mokroye", "#dmitri", "#setting"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#595959",
       "description": "The judicial setting in which competing narratives, evidence, guilt, and legal responsibility are publicly examined.",
       "source": "The Brothers Karamazov",
+      "page": "6",
       "tags": ["#courtroom", "#trial", "#justice"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#A26769",
       "description": "An analytical sample designation for the domestic setting associated with Grushenka and the emotional conflicts surrounding her.",
       "source": "Analytical sample context for The Brothers Karamazov",
+      "page": "64",
       "tags": ["#analytical-sample", "#grushenka", "#relationships"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#8D7B68",
       "description": "An analytical sample designation for the family environment associated with Captain Snegiryov and Ilyusha.",
       "source": "Analytical sample context for The Brothers Karamazov",
+      "page": "29",
       "tags": ["#analytical-sample", "#ilyusha", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#766D63",
       "description": "An explicitly analytical sample entry representing the interconnected homes, institutions, religious settings, and public spaces in which the novel's moral conflicts unfold.",
       "source": "Analytical sample context for The Brothers Karamazov",
+      "page": "4",
       "tags": ["#analytical-sample", "#society", "#community"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Freedom becomes morally serious when a person must accept what follows from choosing.",
       "analysis": "An original reflection on free will and responsibility.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "2",
       "tags": ["#sample", "#freedom", "#responsibility"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "Reason can expose a contradiction without healing the suffering contained inside it.",
       "analysis": "An original reflection on rational inquiry and the problem of suffering.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "7",
       "tags": ["#sample", "#reason", "#suffering"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "A family can share a history while carrying entirely different versions of its guilt.",
       "analysis": "An original reflection on family conflict and subjective moral responsibility.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "32",
       "tags": ["#sample", "#family", "#guilt"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Doubt asks faith difficult questions, but certainty is not the only possible answer.",
       "analysis": "An original reflection on the novel's sustained dialogue between belief and skepticism.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "14",
       "tags": ["#sample", "#faith", "#doubt"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Legal innocence and moral innocence are questions asked by different kinds of courts.",
       "analysis": "An original reflection on the distinction between legal judgment and conscience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "3",
       "tags": ["#sample", "#justice", "#morality"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "The desire to escape responsibility can itself reveal how deeply responsibility is felt.",
       "analysis": "An original reflection on guilt, conscience, and accountability.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "19",
       "tags": ["#sample", "#responsibility", "#conscience"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "Compassion acquires meaning when it survives inconvenience.",
       "analysis": "An original reflection on active compassion as practical rather than purely abstract morality.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "13",
       "tags": ["#sample", "#compassion", "#ethics"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "An idea becomes dangerous when its consequences are assigned entirely to someone else.",
       "analysis": "An original reflection on the relationship between philosophical beliefs, influence, and responsibility.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "86",
       "tags": ["#sample", "#ideas", "#responsibility"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "Redemption begins where excuses stop being sufficient.",
       "analysis": "An original reflection on accountability, repentance, and moral transformation.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "22",
       "tags": ["#sample", "#redemption", "#repentance"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "A remembered act of kindness can become an argument against despair.",
       "analysis": "An original reflection on memory, community, and the lasting moral significance of compassion.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "71",
       "tags": ["#sample", "#memory", "#hope"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "The Brothers Karamazov",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "14",
       "tags": ["#family"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "The Brothers Karamazov",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "89",
       "tags": ["#freedom", "#responsibility", "#free-will"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "The Brothers Karamazov",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "71",
       "tags": ["#dmitri", "#passion", "#guilt"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "The Brothers Karamazov",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "31",
       "tags": ["#skotoprigonyevsk", "#town", "#setting"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Freedom becomes morally serious when a person must accept what follows from choosing.",
       "bookRow": 5,
       "bookName": "The Brothers Karamazov",
-      "page": "0",
+      "page": "2",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#freedom", "#responsibility"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "Three Brothers",
       "bookRow": 5,
       "bookName": "The Brothers Karamazov",
-      "page": "0",
+      "page": "62",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#family", "#identity"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "The Brothers Karamazov",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "1",
       "tags": [
         "#family",
         "#dmitri",
@@ -1004,7 +993,6 @@
         "#town",
         "#setting"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1019,8 +1007,8 @@
       "bookName": "The Brothers Karamazov",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "63",
       "tags": ["#dmitri", "#passion", "#guilt", "#ivan", "#reason", "#faith", "#family"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1035,6 +1023,7 @@
       "bookName": "The Brothers Karamazov",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "30",
       "tags": [
         "#free-will",
         "#freedom",
@@ -1044,7 +1033,6 @@
         "#guilt",
         "#family"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1058,11 +1046,10 @@
       "sourceTerm": "theodicy",
       "bookRow": 5,
       "bookName": "The Brothers Karamazov",
-      "page": "0",
+      "page": "84",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#faith", "#suffering"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1081,7 +1068,7 @@
       "color": "#D17B49",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "1",
       "tags": [
         "#family",
         "#dmitri",
@@ -1094,7 +1081,6 @@
         "#town",
         "#setting"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1111,7 +1097,7 @@
       "color": "#2F6690",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "21",
       "tags": [
         "#faith",
         "#alyosha",
@@ -1122,7 +1108,6 @@
         "#society",
         "#culture"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1139,7 +1124,7 @@
       "color": "#B56576",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "26",
       "tags": [
         "#desire",
         "#smerdyakov",
@@ -1150,7 +1135,6 @@
         "#family",
         "#home"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1167,7 +1151,7 @@
       "color": "#735D78",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "56",
       "tags": [
         "#suffering",
         "#katerina",
@@ -1180,7 +1164,6 @@
         "#faith",
         "#zosima"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1197,9 +1180,8 @@
       "color": "#D17B49",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "63",
       "tags": ["#dmitri", "#passion", "#guilt", "#ivan", "#reason", "#faith", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1214,9 +1196,8 @@
       "color": "#2F6690",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "24",
       "tags": ["#alyosha", "#faith", "#compassion", "#fyodor", "#family", "#conflict"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1231,9 +1212,8 @@
       "color": "#B56576",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "62",
       "tags": ["#smerdyakov", "#responsibility", "#guilt", "#grushenka", "#dmitri", "#desire"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1248,7 +1228,7 @@
       "color": "#735D78",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "54",
       "tags": [
         "#katerina",
         "#pride",
@@ -1258,7 +1238,6 @@
         "#responsibility",
         "#suffering"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1275,7 +1254,7 @@
       "color": "#735D78",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "30",
       "tags": [
         "#free-will",
         "#freedom",
@@ -1285,7 +1264,6 @@
         "#guilt",
         "#family"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1300,9 +1278,8 @@
       "color": "#2F6690",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "63",
       "tags": ["#faith", "#religion", "#doubt", "#problem-of-evil", "#suffering"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1317,7 +1294,7 @@
       "color": "#A44A3F",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "82",
       "tags": [
         "#guilt",
         "#responsibility",
@@ -1327,7 +1304,6 @@
         "#morality",
         "#desire"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1342,9 +1318,8 @@
       "color": "#5C4D7D",
       "book": "The Brothers Karamazov",
       "author": "Fyodor Dostoevsky",
-      "page": "",
+      "page": "21",
       "tags": ["#freedom-authority", "#freedom", "#authority", "#suffering", "#faith", "#morality"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

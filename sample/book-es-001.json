@@ -100,8 +100,8 @@
       "description": "Fundador de Macondo y patriarca de la familia Buendía, caracterizado por su curiosidad, imaginación y fascinación por descubrimientos e ideas extraordinarias.",
       "archetype": "Fundador visionario",
       "source": "Cien años de soledad",
+      "page": "124",
       "tags": ["#josé-arcadio-buendía", "#macondo", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -114,8 +114,8 @@
       "description": "Matriarca de la familia Buendía y figura fundamental para la continuidad material y emocional de la familia a través de varias generaciones.",
       "archetype": "Matriarca perseverante",
       "source": "Cien años de soledad",
+      "page": "187",
       "tags": ["#úrsula", "#familia", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -128,8 +128,8 @@
       "description": "Miembro central de la familia Buendía cuya trayectoria vincula la historia familiar con la guerra, la política y la soledad.",
       "archetype": "Guerrero solitario",
       "source": "Cien años de soledad",
+      "page": "1",
       "tags": ["#aureliano", "#guerra", "#soledad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -142,8 +142,8 @@
       "description": "Integrante de la familia Buendía cuya vida se relaciona con conflictos afectivos, orgullo, arrepentimiento y aislamiento.",
       "archetype": "Figura de renuncia",
       "source": "Cien años de soledad",
+      "page": "185",
       "tags": ["#amaranta", "#familia", "#soledad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -156,8 +156,8 @@
       "description": "Personaje incorporado al entorno de los Buendía cuya historia contribuye a los temas de pertenencia, deseo, conflicto y aislamiento.",
       "archetype": "Forastera integrada",
       "source": "Cien años de soledad",
+      "page": "216",
       "tags": ["#rebeca", "#familia", "#pertenencia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -170,8 +170,8 @@
       "description": "Miembro de la familia asociada con una presencia extraordinaria que refuerza la convivencia natural entre lo cotidiano y lo maravilloso.",
       "archetype": "Figura maravillosa",
       "source": "Cien años de soledad",
+      "page": "30",
       "tags": ["#remedios-la-bella", "#realismo-mágico", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -184,8 +184,8 @@
       "description": "Descendiente de los Buendía cuya vida se relaciona con la prosperidad, los excesos, las relaciones familiares y los ciclos de transformación de Macondo.",
       "archetype": "Heredero exuberante",
       "source": "Cien años de soledad",
+      "page": "89",
       "tags": ["#aureliano-segundo", "#familia", "#prosperidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -198,8 +198,8 @@
       "description": "Personaje vinculado a la familia Buendía cuya visión de la tradición y el orden entra en tensión con las costumbres y transformaciones de Macondo.",
       "archetype": "Guardiana de la tradición",
       "source": "Cien años de soledad",
+      "page": "98",
       "tags": ["#fernanda", "#tradición", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -212,8 +212,8 @@
       "description": "Gitano estrechamente vinculado con José Arcadio Buendía, el conocimiento, los manuscritos y la relación entre memoria, tiempo y destino.",
       "archetype": "Sabio enigmático",
       "source": "Cien años de soledad",
+      "page": "79",
       "tags": ["#melquíades", "#conocimiento", "#manuscritos"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -226,8 +226,8 @@
       "description": "Descendiente de la familia Buendía cuya búsqueda de conocimiento se vincula profundamente con los manuscritos de Melquíades y el destino de Macondo.",
       "archetype": "Intérprete del destino",
       "source": "Cien años de soledad",
+      "page": "198",
       "tags": ["#aureliano-babilonia", "#manuscritos", "#destino"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -240,6 +240,7 @@
       "definition": "Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lógica interna del mundo narrado.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "230",
       "tags": ["#literatura", "#narrativa", "#realismo-mágico"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "Concepción narrativa del tiempo en la que nombres, conductas, conflictos y circunstancias parecen reaparecer entre distintas generaciones.",
       "category": "Tema",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "21",
       "tags": ["#tiempo", "#repetición", "#tiempo-cíclico"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "Condición emocional y existencial que atraviesa las relaciones, decisiones y experiencias de múltiples integrantes de la familia Buendía.",
       "category": "Tema",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "211",
       "tags": ["#familia", "#identidad", "#soledad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "Proceso mediante el cual personas y comunidades conservan, transforman o pierden su relación con acontecimientos del pasado.",
       "category": "Tema",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "64",
       "tags": ["#historia", "#olvido", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "La tensión entre las elecciones individuales y la sensación de que determinados patrones familiares e históricos tienden a repetirse.",
       "category": "Tema",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "153",
       "tags": ["#tiempo", "#familia", "#destino"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Pérdida o transformación de la memoria compartida sobre acontecimientos que afectan a una comunidad.",
       "category": "Tema",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "209",
       "tags": ["#memoria", "#historia", "#olvido-colectivo"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "Red de relaciones familiares y generacionales mediante la cual nombres, rasgos y conflictos adquieren nuevos significados.",
       "category": "Estructura narrativa",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "153",
       "tags": ["#familia", "#generaciones", "#genealogía"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "Proceso de cambio social y material asociado con nuevas tecnologías, actividades económicas e influencias externas.",
       "category": "Tema histórico",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "52",
       "tags": ["#cambio", "#macondo", "#modernización"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "Interacción narrativa entre acontecimientos reconocibles de la experiencia histórica y elementos imaginarios o maravillosos.",
       "category": "Concepto literario",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "145",
       "tags": ["#historia", "#realismo-mágico", "#historia-y-mito"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "Patrón mediante el cual ciertos nombres, temperamentos, decisiones y conflictos reaparecen con variaciones dentro de una misma familia.",
       "category": "Tema",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "143",
       "tags": ["#familia", "#ciclos", "#repetición-generacional"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "Del latín stirps, relacionado con tronco, raíz o linaje.",
       "synonyms": ["linaje", "descendencia"],
       "contextSentence": "La historia de una estirpe permite observar cómo ciertos conflictos reaparecen a través de diferentes generaciones.",
-      "page": 0,
+      "page": "90",
       "tags": ["#familia", "#generaciones"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -359,9 +368,8 @@
       "etymology": "Del latín solitas, relacionado con la condición de estar solo.",
       "synonyms": ["aislamiento", "retiro"],
       "contextSentence": "La soledad puede existir incluso dentro de una casa llena de familiares.",
-      "page": 0,
+      "page": "185",
       "tags": ["#soledad", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -374,9 +382,8 @@
       "etymology": "Del griego genea, relacionado con generación, y logos, relacionado con estudio.",
       "synonyms": ["linaje", "árbol familiar"],
       "contextSentence": "Comprender la genealogía ayuda a distinguir personajes cuyos nombres reaparecen a lo largo de la historia.",
-      "page": 0,
+      "page": "69",
       "tags": ["#genealogía", "#buendía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -389,9 +396,8 @@
       "etymology": "Del latín praesagium, relacionado con presentimiento o predicción.",
       "synonyms": ["augurio", "señal"],
       "contextSentence": "Un presagio puede adquirir sentido solamente después de que los acontecimientos posteriores permiten reinterpretarlo.",
-      "page": 0,
+      "page": "118",
       "tags": ["#destino", "#tiempo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -404,9 +410,8 @@
       "etymology": "Llegó al español a través del árabe al-kimiya, asociado históricamente con antiguas prácticas sobre la materia.",
       "synonyms": ["arte alquímico"],
       "contextSentence": "La alquimia representa una frontera incierta entre curiosidad, experimentación e imaginación.",
-      "page": 0,
+      "page": "74",
       "tags": ["#alquimia", "#conocimiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -419,9 +424,8 @@
       "etymology": "Del griego melankholia, término histórico relacionado con una teoría antigua de los humores.",
       "synonyms": ["tristeza", "nostalgia"],
       "contextSentence": "La melancolía puede convertir un recuerdo familiar en una presencia más intensa que el presente.",
-      "page": 0,
+      "page": "220",
       "tags": ["#melancolía", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -434,9 +438,8 @@
       "etymology": "Del griego kyklos, relacionado con círculo o ciclo.",
       "synonyms": ["recurrente", "repetitivo"],
       "contextSentence": "Una estructura cíclica puede hacer que una generación parezca reflejar a otra.",
-      "page": 0,
+      "page": "213",
       "tags": ["#cíclico", "#tiempo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -449,9 +452,8 @@
       "etymology": "Del latín prodigium, relacionado con un acontecimiento extraordinario o portentoso.",
       "synonyms": ["maravilla", "portento"],
       "contextSentence": "Un prodigio puede ser recibido por los habitantes como parte natural de la experiencia cotidiana.",
-      "page": 0,
+      "page": "76",
       "tags": ["#realismo-mágico", "#maravilloso"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -464,9 +466,8 @@
       "etymology": "Del griego patriarkhes, relacionado con autoridad familiar.",
       "synonyms": ["fundador", "cabeza de familia"],
       "contextSentence": "El patriarca inicia una historia familiar cuyas consecuencias continúan mucho después de su propia generación.",
-      "page": 0,
+      "page": "86",
       "tags": ["#familia", "#fundación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -479,9 +480,8 @@
       "etymology": "Del latín manu scriptus, literalmente escrito a mano.",
       "synonyms": ["documento", "texto"],
       "contextSentence": "Un manuscrito puede conservar una memoria cuyo significado solamente se comprende mucho tiempo después.",
-      "page": 0,
+      "page": "66",
       "tags": ["#manuscritos", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -494,9 +494,8 @@
       "passageText": "Las primeras casas parecían levantadas contra el vacío. Cada familia añadía una puerta, un árbol o un recuerdo, y poco a poco el lugar dejó de ser solamente un punto en el camino para convertirse en una historia compartida.",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": 0,
+      "page": "57",
       "tags": ["#muestra", "#macondo", "#fundación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Los nombres regresaban a la familia como antiguas preguntas. Aunque pertenecieran a personas distintas, cada repetición parecía despertar recuerdos y expectativas que habían comenzado generaciones atrás.",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": 0,
+      "page": "230",
       "tags": ["#muestra", "#familia", "#repetición"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "Mientras alguien pudiera contar lo ocurrido, el pasado conservaba una forma. Cuando las voces dejaron de coincidir, la memoria comenzó a mezclarse con rumores, silencios y versiones heredadas.",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": 0,
+      "page": "219",
       "tags": ["#muestra", "#memoria", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "La casa crecía y envejecía junto con quienes la habitaban. Las habitaciones acumulaban conversaciones, ausencias y objetos hasta que recorrerlas parecía otra manera de recorrer la historia familiar.",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": 0,
+      "page": "243",
       "tags": ["#muestra", "#casa", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "La guerra prometía transformar el mundo, pero cada regreso encontraba viejas preguntas esperando en el mismo lugar. Las victorias cambiaban los mapas con mayor facilidad que la soledad de quienes volvían.",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": 0,
+      "page": "72",
       "tags": ["#muestra", "#guerra", "#soledad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Aquella mañana ocurrió algo imposible y, sin embargo, las tareas domésticas continuaron. El asombro duró menos que los preparativos del almuerzo, como si lo maravilloso también tuviera que aprender las costumbres de la casa.",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": 0,
+      "page": "223",
       "tags": ["#muestra", "#realismo-mágico", "#cotidiano"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Cada novedad llegaba acompañada por la promesa de un mundo diferente. Al principio todos miraban con curiosidad; después, aquello que parecía imposible se incorporaba a la rutina y modificaba silenciosamente la vida del pueblo.",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": 0,
+      "page": "138",
       "tags": ["#muestra", "#modernización", "#cambio"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Lo más inquietante no era olvidar una respuesta, sino olvidar que alguna vez había existido una pregunta. Para defenderse, las personas comenzaron a confiar en señales, nombres y relatos capaces de sostener el mundo un poco más.",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": 0,
+      "page": "217",
       "tags": ["#muestra", "#olvido", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Cada generación creyó comenzar desde un lugar distinto, pero ciertos deseos encontraban caminos conocidos. La historia familiar avanzaba y regresaba al mismo tiempo.",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": 0,
+      "page": "209",
       "tags": ["#muestra", "#generaciones", "#ciclos"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "El texto parecía contener acontecimientos que todavía estaban siendo comprendidos. Leer dejó de ser una forma de mirar hacia atrás y se convirtió en una manera de descubrir que pasado y presente podían encontrarse en la misma página.",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": 0,
+      "page": "56",
       "tags": ["#muestra", "#tiempo", "#manuscritos"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#D4A373",
       "description": "Pueblo ficticio fundado por José Arcadio Buendía y Úrsula Iguarán y escenario principal de la historia de la familia Buendía.",
       "source": "Cien años de soledad",
+      "page": "201",
       "tags": ["#macondo", "#buendía", "#pueblo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#BC8A5F",
       "description": "Espacio doméstico central vinculado con múltiples generaciones de la familia Buendía.",
       "source": "Cien años de soledad",
+      "page": "180",
       "tags": ["#casa", "#buendía", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#778899",
       "description": "Espacio asociado con la curiosidad intelectual, los experimentos y la influencia de los conocimientos introducidos por Melquíades.",
       "source": "Cien años de soledad",
+      "page": "154",
       "tags": ["#alquimia", "#melquíades", "#conocimiento"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#756D54",
       "description": "Espacio asociado con Melquíades, sus escritos y la preservación de conocimientos vinculados con la historia de los Buendía.",
       "source": "Cien años de soledad",
+      "page": "94",
       "tags": ["#melquíades", "#manuscritos", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#D9B44A",
       "description": "Contexto nacional real relevante para el trasfondo cultural e histórico desde el cual puede estudiarse la novela.",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "147",
       "tags": ["#colombia", "#historia", "#contexto"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#4F9DA6",
       "description": "Región real útil como contexto cultural y geográfico para estudiar varios elementos del mundo narrativo de la novela.",
       "source": "Contexto de estudio para Cien años de soledad",
+      "page": "17",
       "tags": ["#caribe", "#colombia", "#contexto"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#9C7A5B",
       "description": "Designación analítica del espacio asociado con el coronel Aureliano Buendía durante sus períodos de aislamiento y trabajo.",
       "source": "Contexto analítico de muestra para Cien años de soledad",
+      "page": "11",
       "tags": ["#muestra-analítica", "#aureliano", "#soledad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#6C757D",
       "description": "Entrada analítica de muestra que representa los espacios vinculados con la llegada de nuevas conexiones, tecnologías e influencias externas a Macondo.",
       "source": "Contexto analítico de muestra para Cien años de soledad",
+      "page": "222",
       "tags": ["#muestra-analítica", "#ferrocarril", "#modernización"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#8A7E72",
       "description": "Entrada explícitamente analítica que representa las distintas etapas históricas, políticas y económicas atravesadas por la comunidad.",
       "source": "Contexto analítico de muestra para Cien años de soledad",
+      "page": "171",
       "tags": ["#muestra-analítica", "#macondo", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#7A6F9B",
       "description": "Entrada explícitamente analítica que representa a Macondo como espacio construido mediante recuerdos, olvidos, relatos familiares y repetición histórica.",
       "source": "Contexto analítico de muestra para Cien años de soledad",
+      "page": "121",
       "tags": ["#muestra-analítica", "#memoria", "#macondo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Una familia puede avanzar durante generaciones y, sin advertirlo, regresar a las mismas preguntas.",
       "analysis": "Reflexión original sobre los ciclos generacionales y la repetición dentro de la familia Buendía.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "60",
       "tags": ["#muestra", "#familia", "#ciclos"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "La soledad no siempre necesita una habitación vacía; a veces crece en medio de una familia numerosa.",
       "analysis": "Reflexión original sobre el aislamiento emocional como tema recurrente.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "153",
       "tags": ["#muestra", "#soledad", "#familia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "Un pueblo existe dos veces: en sus calles y en la memoria de quienes todavía pueden contarlo.",
       "analysis": "Reflexión original sobre la relación entre comunidad, espacio y memoria colectiva.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "142",
       "tags": ["#muestra", "#macondo", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Lo extraordinario deja de parecer imposible cuando forma parte de la rutina.",
       "analysis": "Reflexión original sobre la convivencia de acontecimientos extraordinarios y vida cotidiana en el realismo mágico.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "144",
       "tags": ["#muestra", "#realismo-mágico", "#cotidiano"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Recordar el pasado no garantiza comprenderlo, pero olvidarlo permite que vuelva sin ser reconocido.",
       "analysis": "Reflexión original sobre memoria histórica, olvido y repetición.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "234",
       "tags": ["#muestra", "#memoria", "#historia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "Los nombres heredados pueden convertirse en espejos donde cada generación busca una identidad diferente.",
       "analysis": "Reflexión original sobre nombres, genealogía e identidad familiar.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "52",
       "tags": ["#muestra", "#genealogía", "#identidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "El progreso cambia las herramientas de una comunidad más rápido de lo que cambia sus viejos deseos.",
       "analysis": "Reflexión original sobre modernización y continuidad de los patrones humanos.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "153",
       "tags": ["#muestra", "#modernización", "#cambio"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "La historia compartida se vuelve frágil cuando nadie conserva una versión capaz de resistir el olvido.",
       "analysis": "Reflexión original sobre memoria colectiva y pérdida del pasado.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "167",
       "tags": ["#muestra", "#historia", "#olvido"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "El destino parece inevitable cuando solamente reconocemos el patrón después de haberlo repetido.",
       "analysis": "Reflexión original sobre destino, interpretación retrospectiva y ciclos familiares.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "145",
       "tags": ["#muestra", "#destino", "#repetición"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "Cuando pasado y presente se encuentran en una misma historia, el tiempo deja de comportarse como una línea.",
       "analysis": "Reflexión original sobre la estructura temporal y generacional de la novela.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "1",
       "tags": ["#muestra", "#tiempo", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "Cien años de soledad",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "198",
       "tags": ["#macondo"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "Cien años de soledad",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "230",
       "tags": ["#literatura", "#narrativa", "#realismo-mágico"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "Cien años de soledad",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "124",
       "tags": ["#josé-arcadio-buendía", "#macondo", "#familia"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "Cien años de soledad",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "201",
       "tags": ["#macondo", "#buendía", "#pueblo"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Una familia puede avanzar durante generaciones y, sin advertirlo, regresar a las mismas preguntas.",
       "bookRow": 11,
       "bookName": "Cien años de soledad",
-      "page": "0",
+      "page": "60",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#familia", "#ciclos"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "La fundación",
       "bookRow": 11,
       "bookName": "Cien años de soledad",
-      "page": "0",
+      "page": "57",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#macondo", "#fundación"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "Cien años de soledad",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "219",
       "tags": [
         "#macondo",
         "#josé-arcadio-buendía",
@@ -1002,7 +991,6 @@
         "#buendía",
         "#pueblo"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1017,8 +1005,8 @@
       "bookName": "Cien años de soledad",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "8",
       "tags": ["#josé-arcadio-buendía", "#macondo", "#familia", "#úrsula", "#memoria"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1033,6 +1021,7 @@
       "bookName": "Cien años de soledad",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "250",
       "tags": [
         "#realismo-mágico",
         "#literatura",
@@ -1042,7 +1031,6 @@
         "#repetición",
         "#macondo"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1056,11 +1044,10 @@
       "sourceTerm": "estirpe",
       "bookRow": 11,
       "bookName": "Cien años de soledad",
-      "page": "0",
+      "page": "90",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#familia", "#generaciones"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1082,7 +1069,7 @@
       "color": "#3A7D44",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "219",
       "tags": [
         "#macondo",
         "#josé-arcadio-buendía",
@@ -1093,7 +1080,6 @@
         "#buendía",
         "#pueblo"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1113,9 +1099,8 @@
       "color": "#5C4D7D",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "246",
       "tags": ["#familia", "#aureliano", "#guerra", "#soledad", "#identidad", "#casa", "#buendía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1135,7 +1120,7 @@
       "color": "#D17B49",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "195",
       "tags": [
         "#memoria",
         "#rebeca",
@@ -1147,7 +1132,6 @@
         "#melquíades",
         "#conocimiento"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1167,7 +1151,7 @@
       "color": "#B56576",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "7",
       "tags": [
         "#soledad",
         "#aureliano-segundo",
@@ -1179,7 +1163,6 @@
         "#manuscritos",
         "#memoria"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1196,9 +1179,8 @@
       "color": "#3A7D44",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "8",
       "tags": ["#josé-arcadio-buendía", "#macondo", "#familia", "#úrsula", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1213,9 +1195,8 @@
       "color": "#5C4D7D",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "222",
       "tags": ["#aureliano", "#guerra", "#soledad", "#amaranta", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1230,7 +1211,7 @@
       "color": "#D17B49",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "245",
       "tags": [
         "#rebeca",
         "#familia",
@@ -1239,7 +1220,6 @@
         "#realismo-mágico",
         "#memoria"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1254,7 +1234,7 @@
       "color": "#B56576",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "91",
       "tags": [
         "#aureliano-segundo",
         "#familia",
@@ -1263,7 +1243,6 @@
         "#tradición",
         "#soledad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1280,7 +1259,7 @@
       "color": "#735D78",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "250",
       "tags": [
         "#realismo-mágico",
         "#literatura",
@@ -1290,7 +1269,6 @@
         "#repetición",
         "#macondo"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1305,9 +1283,8 @@
       "color": "#2F6690",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "249",
       "tags": ["#soledad", "#familia", "#identidad", "#memoria", "#historia", "#olvido"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1322,9 +1299,8 @@
       "color": "#A44A3F",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "49",
       "tags": ["#destino", "#tiempo", "#familia", "#olvido-colectivo", "#memoria", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1339,7 +1315,7 @@
       "color": "#5C4D7D",
       "book": "Cien años de soledad",
       "author": "Gabriel García Márquez",
-      "page": "",
+      "page": "180",
       "tags": [
         "#genealogía",
         "#familia",
@@ -1349,7 +1325,6 @@
         "#macondo",
         "#soledad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

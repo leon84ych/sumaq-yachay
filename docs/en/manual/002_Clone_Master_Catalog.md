@@ -30,8 +30,11 @@ check its sharing permissions with the owner if the application cannot read it.
 
 ## After cloning
 
-Review the catalog list, then open a source to inspect its learning material. Use **Sync Remote (GET)**
-to refresh data when needed. Cloning the master catalog does not guarantee access to every source
+Review the catalog list, then open a source to inspect its learning material. Use **Sync from server**
+to add or update catalog entries without deleting local-only entries or other local data. Matching
+catalog entries, including unsynchronized changes, are overwritten by the server version. Entries
+changed during the download are kept locally and reported for retry. **Download from server**
+instead clears all local data before downloading the catalog. Cloning the master catalog does not guarantee access to every source
 linked inside it, and does not automatically make every domain's content available locally.
 
 ## If cloning fails
@@ -39,6 +42,6 @@ linked inside it, and does not automatically make every domain's content availab
 Check the URL, sign-in status, source permissions, connection, and configured web app address.
 The error remains in the dialog so you can review it before retrying.
 
-If the request times out, check your Drive and use **Sync Remote (GET)** before submitting another
+If the request times out, check your Drive and use **Sync from server** before submitting another
 clone. A browser timeout does not prove that the server-side script stopped; it may already have
 created the copy. Do not repeatedly submit the same clone while the original request is pending.

@@ -31,6 +31,9 @@ especially when using **Clone Master Catalog**; do not repeatedly submit while i
 
 Enable **Local Sample Data** and confirm the warning. Sample data and edits are stored on this device; requests are not sent to the application server while this mode is enabled. Turn it off when you want to use remote data again.
 
+Samples are added once, so edited or deleted samples are not restored when you switch modes.
+After clearing all local data, enable sample mode again to load a fresh copy.
+
 ## Clear local data
 
 **Delete all local data** removes the local browser database after confirmation. Server data is not changed. Preserve any local-only work before deleting, and refresh the page before syncing again.

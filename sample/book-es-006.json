@@ -100,8 +100,8 @@
       "description": "Figura central cuya agonía activa una reconstrucción fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.",
       "archetype": "Hombre de poder moribundo",
       "source": "La muerte de Artemio Cruz",
+      "page": "215",
       "tags": ["#artemio-cruz", "#poder", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -114,8 +114,8 @@
       "description": "Esposa de Artemio, vinculada con la historia familiar, los conflictos emocionales y las consecuencias de las decisiones del protagonista.",
       "archetype": "Esposa distanciada",
       "source": "La muerte de Artemio Cruz",
+      "page": "5",
       "tags": ["#catalina", "#familia", "#artemio-cruz"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -128,8 +128,8 @@
       "description": "Hija de Artemio y Catalina, integrada en el entorno familiar que rodea los últimos momentos del protagonista.",
       "archetype": "Heredera familiar",
       "source": "La muerte de Artemio Cruz",
+      "page": "29",
       "tags": ["#teresa", "#familia", "#herencia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -142,8 +142,8 @@
       "description": "Figura importante en los recuerdos afectivos y revolucionarios de Artemio, asociada con una etapa decisiva de su juventud.",
       "archetype": "Amor del pasado",
       "source": "La muerte de Artemio Cruz",
+      "page": "58",
       "tags": ["#regina", "#amor", "#revolución"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -156,8 +156,8 @@
       "description": "Hermano de Catalina cuya relación con Artemio se vincula con acontecimientos de la Revolución y con tensiones posteriores dentro de la familia Bernal.",
       "archetype": "Compañero revolucionario",
       "source": "La muerte de Artemio Cruz",
+      "page": "164",
       "tags": ["#gonzalo-bernal", "#revolución", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -170,8 +170,8 @@
       "description": "Miembro de la familia Bernal asociado con un orden social y económico que atraviesa importantes transformaciones históricas.",
       "archetype": "Patriarca terrateniente",
       "source": "La muerte de Artemio Cruz",
+      "page": "201",
       "tags": ["#gamaliel-bernal", "#familia", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -184,8 +184,8 @@
       "description": "Colaborador de Artemio relacionado con sus actividades profesionales y con el entorno de influencia construido alrededor del protagonista.",
       "archetype": "Colaborador del poder",
       "source": "La muerte de Artemio Cruz",
+      "page": "66",
       "tags": ["#padilla", "#poder", "#negocios"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -198,8 +198,8 @@
       "description": "Personaje asociado con una etapa de la vida personal de Artemio y con su posición de riqueza y privilegio.",
       "archetype": "Compañera del presente privilegiado",
       "source": "La muerte de Artemio Cruz",
+      "page": "149",
       "tags": ["#lilia", "#riqueza", "#artemio-cruz"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -212,8 +212,8 @@
       "description": "Hijo de Artemio cuya historia forma parte de las pérdidas, expectativas y recuerdos familiares del protagonista.",
       "archetype": "Hijo recordado",
       "source": "La muerte de Artemio Cruz",
+      "page": "180",
       "tags": ["#lorenzo-cruz", "#familia", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -226,8 +226,8 @@
       "description": "Personaje del entorno familiar de Artemio que forma parte de las relaciones presentes alrededor de su agonía.",
       "archetype": "Figura familiar",
       "source": "La muerte de Artemio Cruz",
+      "page": "203",
       "tags": ["#gloria", "#familia", "#presente"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -240,6 +240,7 @@
       "definition": "Reconstrucción del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronológico.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "147",
       "tags": ["#memoria", "#tiempo", "#memoria-fragmentaria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "Uso de diferentes personas y posiciones narrativas para representar distintas dimensiones de una misma conciencia y existencia.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "204",
       "tags": ["#voz", "#conciencia", "#perspectiva-múltiple"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "Conciencia de la muerte y de los límites físicos de la existencia humana.",
       "category": "Tema filosófico",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "65",
       "tags": ["#muerte", "#existencia", "#mortalidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "Capacidad de influir sobre personas, instituciones, recursos y decisiones mediante posición económica, política o social.",
       "category": "Tema político",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "245",
       "tags": ["#política", "#influencia", "#poder"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "Transformación política y social que funciona además como contexto para examinar ideales, violencia, oportunidades y cambios de poder.",
       "category": "Tema histórico",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "244",
       "tags": ["#historia", "#méxico", "#revolución"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Proceso mediante el cual ideales iniciales pueden ser desplazados por ambición, conveniencia, riqueza o búsqueda de influencia.",
       "category": "Tema ético",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "83",
       "tags": ["#poder", "#responsabilidad", "#corrupción-del-ideal"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "Comprensión del propio yo mediante la reinterpretación de decisiones, pérdidas y experiencias anteriores desde el presente.",
       "category": "Tema filosófico",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "155",
       "tags": ["#identidad", "#memoria", "#identidad-retrospectiva"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "Problema ético relacionado con las decisiones personales y las consecuencias que producen sobre otras personas.",
       "category": "Tema ético",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "116",
       "tags": ["#ética", "#decisiones", "#responsabilidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "Relación entre la trayectoria de un individuo y las transformaciones políticas, sociales y económicas de su país.",
       "category": "Concepto histórico",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "120",
       "tags": ["#méxico", "#historia", "#historia-personal"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "Organización narrativa en la que diferentes momentos de una vida aparecen según asociaciones, recuerdos y perspectivas en lugar de una secuencia cronológica continua.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "218",
       "tags": ["#tiempo", "#estructura", "#tiempo-no-lineal"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "Del latín agonia y del griego agonia, relacionado originalmente con lucha o combate.",
       "synonyms": ["trance final", "declive"],
       "contextSentence": "La agonía convierte el cuerpo y la memoria en centros simultáneos de la experiencia.",
-      "page": 0,
+      "page": "112",
       "tags": ["#mortalidad", "#cuerpo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -359,9 +368,8 @@
       "etymology": "Del latín revolutio, relacionado con giro o vuelta.",
       "synonyms": ["transformación", "insurrección"],
       "contextSentence": "Una revolución puede modificar instituciones sin garantizar que todos sus ideales sobrevivan a la lucha por el poder.",
-      "page": 0,
+      "page": "76",
       "tags": ["#revolución", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -374,9 +382,8 @@
       "etymology": "Derivado de cacique, término de origen taíno incorporado al español.",
       "synonyms": ["clientelismo", "dominio local"],
       "contextSentence": "El caciquismo permite que una red personal de influencias condicione decisiones aparentemente institucionales.",
-      "page": 0,
+      "page": "225",
       "tags": ["#poder", "#política"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -389,9 +396,8 @@
       "etymology": "Del latín latifundium, formado por elementos relacionados con amplio y propiedad rural.",
       "synonyms": ["gran propiedad", "hacienda extensa"],
       "contextSentence": "El latifundio puede convertirse en una fuente de poder económico y social dentro de una región.",
-      "page": 0,
+      "page": "198",
       "tags": ["#tierra", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -404,9 +410,8 @@
       "etymology": "Derivado del latín fragmentum, relacionado con una parte separada.",
       "synonyms": ["discontinuidad", "segmentación"],
       "contextSentence": "La fragmentación obliga al lector a reconstruir la trayectoria del protagonista a partir de momentos separados.",
-      "page": 0,
+      "page": "242",
       "tags": ["#estructura", "#tiempo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -419,9 +424,8 @@
       "etymology": "Del latín conscientia, relacionado con conocimiento compartido o interior.",
       "synonyms": ["percepción", "autoconciencia"],
       "contextSentence": "La conciencia mezcla sensaciones presentes con recuerdos que alteran continuamente la percepción del pasado.",
-      "page": 0,
+      "page": "189",
       "tags": ["#conciencia", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -434,9 +438,8 @@
       "etymology": "Del griego oligarkhia, formado por términos relacionados con pocos y gobierno.",
       "synonyms": ["élite", "minoría dominante"],
       "contextSentence": "La oligarquía puede conservar influencia mediante la propiedad, las relaciones y el acceso privilegiado a las decisiones.",
-      "page": 0,
+      "page": "124",
       "tags": ["#oligarquía", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -449,9 +452,8 @@
       "etymology": "Del latín memoria.",
       "synonyms": ["recuerdo", "remembranza"],
       "contextSentence": "La memoria no devuelve necesariamente una vida en orden, sino mediante escenas cargadas de significado presente.",
-      "page": 0,
+      "page": "220",
       "tags": ["#memoria", "#pasado"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -464,9 +466,8 @@
       "etymology": "Del latín mortalitas, relacionado con la condición de ser mortal.",
       "synonyms": ["finitud", "condición mortal"],
       "contextSentence": "La mortalidad obliga a reconsiderar decisiones que anteriormente parecían justificarse solamente por el éxito.",
-      "page": 0,
+      "page": "86",
       "tags": ["#mortalidad", "#existencia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -479,9 +480,8 @@
       "etymology": "Del latín legatum, relacionado originalmente con una disposición testamentaria.",
       "synonyms": ["herencia", "patrimonio"],
       "contextSentence": "El legado de una persona incluye también consecuencias que no pueden medirse únicamente en propiedades.",
-      "page": 0,
+      "page": "40",
       "tags": ["#legado", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -494,9 +494,8 @@
       "passageText": "El cuerpo imponía un presente del que ya no era posible escapar. Cada sensación interrumpía los recuerdos y recordaba que toda la riqueza acumulada dependía ahora de una respiración incierta.",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "132",
       "tags": ["#muestra", "#cuerpo", "#mortalidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Los recuerdos no llegaron ordenados. Una habitación llamó a un rostro, el rostro a una decisión y la decisión a un momento que durante años había preferido interpretar de otra manera.",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "195",
       "tags": ["#muestra", "#memoria", "#pasado"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "La juventud había convertido el futuro en una promesa colectiva. Muchos años después, resultaba más difícil separar cuánto de aquella promesa había sobrevivido y cuánto había sido cambiado por conveniencia.",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "8",
       "tags": ["#muestra", "#revolución", "#idealismo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "Cada nueva influencia parecía resolver una antigua inseguridad y crear otra dependencia. Con el tiempo, proteger lo conquistado exigió tanta energía como había requerido conseguirlo.",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "75",
       "tags": ["#muestra", "#poder", "#ambición"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "Las personas alrededor de la cama compartían un apellido y recuerdos incompatibles. Cada una conocía una versión distinta del hombre cuya vida parecía ahora concentrarse en pocas horas.",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "15",
       "tags": ["#muestra", "#familia", "#perspectiva"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "En su momento la decisión había parecido inevitable. Vista desde el final, recuperaba todas las alternativas que entonces habían sido descartadas y cada una exigía una explicación.",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "69",
       "tags": ["#muestra", "#decisión", "#responsabilidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "El yo recordaba, el tú acusaba y otra voz reconstruía los hechos desde una distancia diferente. La identidad parecía repartida entre las maneras posibles de narrar una misma existencia.",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "41",
       "tags": ["#muestra", "#voz", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Los grandes acontecimientos del país habían dejado marcas privadas: propiedades adquiridas, amistades perdidas, alianzas nuevas y silencios familiares. La historia nacional también había ocurrido dentro de las casas.",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "220",
       "tags": ["#muestra", "#méxico", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Durante años encontró razones suficientes para cada decisión. Al acercarse el final, las razones seguían existiendo, pero habían perdido la capacidad de borrar sus consecuencias.",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "177",
       "tags": ["#muestra", "#responsabilidad", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "La vida dejó de parecer una línea y se convirtió en una habitación llena de momentos simultáneos. El joven, el soldado, el amante y el hombre poderoso parecían reunidos ante el mismo límite.",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "197",
       "tags": ["#muestra", "#tiempo", "#mortalidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#6F8B61",
       "description": "Contexto nacional dentro del cual se relacionan la trayectoria de Artemio Cruz y las transformaciones políticas y sociales del país.",
       "source": "La muerte de Artemio Cruz",
+      "page": "42",
       "tags": ["#méxico", "#historia", "#revolución"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#687C83",
       "description": "Espacio urbano relevante para la vida de poder, negocios, familia e influencia asociada con Artemio.",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "224",
       "tags": ["#ciudad-de-méxico", "#poder", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#A07855",
       "description": "Región mexicana asociada con acontecimientos y relaciones importantes dentro de la trayectoria histórica y familiar reconstruida por la novela.",
       "source": "Contexto de estudio para La muerte de Artemio Cruz",
+      "page": "62",
       "tags": ["#puebla", "#méxico", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#8B6E5C",
       "description": "Entrada analítica de muestra para el espacio doméstico asociado con la enfermedad, la familia y los últimos momentos del protagonista.",
       "source": "Contexto analítico de muestra para La muerte de Artemio Cruz",
+      "page": "22",
       "tags": ["#muestra-analítica", "#artemio-cruz", "#familia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#967249",
       "description": "Entrada analítica de muestra que representa el entorno familiar, territorial y económico relacionado con Catalina y la familia Bernal.",
       "source": "Contexto analítico de muestra para La muerte de Artemio Cruz",
+      "page": "25",
       "tags": ["#muestra-analítica", "#bernal", "#hacienda"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#8F4B3E",
       "description": "Entrada analítica que representa los espacios de conflicto, transformación política y movilidad social asociados con la experiencia revolucionaria.",
       "source": "Contexto analítico de muestra para La muerte de Artemio Cruz",
+      "page": "182",
       "tags": ["#muestra-analítica", "#revolución", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#59656F",
       "description": "Entrada analítica que representa la red de negocios, propiedades e intereses económicos relacionados con el poder adquirido por Artemio.",
       "source": "Contexto analítico de muestra para La muerte de Artemio Cruz",
+      "page": "212",
       "tags": ["#muestra-analítica", "#negocios", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#71627C",
       "description": "Entrada analítica que representa la superposición de lugares y épocas producida por los recuerdos fragmentarios del protagonista.",
       "source": "Contexto analítico de muestra para La muerte de Artemio Cruz",
+      "page": "122",
       "tags": ["#muestra-analítica", "#memoria", "#tiempo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#81714F",
       "description": "Entrada analítica que representa los escenarios de movilización, enfrentamiento y decisiones vinculados con el pasado revolucionario de Artemio.",
       "source": "Contexto analítico de muestra para La muerte de Artemio Cruz",
+      "page": "215",
       "tags": ["#muestra-analítica", "#revolución", "#artemio-cruz"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#647467",
       "description": "Entrada analítica que representa el entorno social, económico y político en el que los ideales revolucionarios conviven con nuevas estructuras de poder.",
       "source": "Contexto analítico de muestra para La muerte de Artemio Cruz",
+      "page": "202",
       "tags": ["#muestra-analítica", "#méxico", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Al final de una vida, las decisiones regresan acompañadas por las alternativas que alguna vez fueron descartadas.",
       "analysis": "Reflexión original sobre memoria, elección y responsabilidad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "202",
       "tags": ["#muestra", "#decisiones", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "El poder puede cambiar las circunstancias de una persona sin resolver las contradicciones con las que comenzó.",
       "analysis": "Reflexión original sobre poder, identidad y ambición.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "122",
       "tags": ["#muestra", "#poder", "#identidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "La memoria no organiza una vida como un archivo; la devuelve según las preguntas del presente.",
       "analysis": "Reflexión original sobre memoria fragmentaria y temporalidad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "126",
       "tags": ["#muestra", "#memoria", "#tiempo"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Una revolución puede abrir caminos nuevos sin garantizar que quienes los recorran conserven los ideales que los hicieron posibles.",
       "analysis": "Reflexión original sobre revolución, transformación y pérdida de ideales.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "210",
       "tags": ["#muestra", "#revolución", "#idealismo"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "La riqueza puede convertirse en una medida del éxito y seguir siendo incapaz de medir una vida.",
       "analysis": "Reflexión original sobre poder económico, éxito y evaluación retrospectiva.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "208",
       "tags": ["#muestra", "#riqueza", "#existencia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "El cuerpo recuerda sus límites cuando la voluntad ya no puede imponerle una versión conveniente de la realidad.",
       "analysis": "Reflexión original sobre mortalidad, corporalidad y control.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "34",
       "tags": ["#muestra", "#cuerpo", "#mortalidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "Una misma vida cambia de significado cuando el yo que recuerda no coincide con el hombre que tomó la decisión.",
       "analysis": "Reflexión original sobre identidad, memoria y distancia temporal.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "51",
       "tags": ["#muestra", "#identidad", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "La historia de un país también puede leerse en las oportunidades que algunos aprovecharon y otros nunca tuvieron.",
       "analysis": "Reflexión original sobre historia nacional, poder y desigualdad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "138",
       "tags": ["#muestra", "#historia", "#poder"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "Justificar una decisión no elimina las consecuencias que esa decisión dejó en otras personas.",
       "analysis": "Reflexión original sobre responsabilidad y autojustificación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "108",
       "tags": ["#muestra", "#responsabilidad", "#consecuencias"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "La muerte convierte el pasado en una pregunta cuyo último intérprete también está desapareciendo.",
       "analysis": "Reflexión original sobre mortalidad, memoria e interpretación de la propia existencia.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "159",
       "tags": ["#muestra", "#muerte", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "La muerte de Artemio Cruz",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "143",
       "tags": ["#mortalidad"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "La muerte de Artemio Cruz",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "147",
       "tags": ["#memoria", "#tiempo", "#memoria-fragmentaria"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "La muerte de Artemio Cruz",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "215",
       "tags": ["#artemio-cruz", "#poder", "#memoria"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "La muerte de Artemio Cruz",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "42",
       "tags": ["#méxico", "#historia", "#revolución"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Al final de una vida, las decisiones regresan acompañadas por las alternativas que alguna vez fueron descartadas.",
       "bookRow": 16,
       "bookName": "La muerte de Artemio Cruz",
-      "page": "0",
+      "page": "202",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#decisiones", "#memoria"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "El cuerpo",
       "bookRow": 16,
       "bookName": "La muerte de Artemio Cruz",
-      "page": "0",
+      "page": "132",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#cuerpo", "#mortalidad"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "La muerte de Artemio Cruz",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "95",
       "tags": [
         "#mortalidad",
         "#artemio-cruz",
@@ -1003,7 +992,6 @@
         "#historia",
         "#revolución"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1018,8 +1006,8 @@
       "bookName": "La muerte de Artemio Cruz",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "44",
       "tags": ["#artemio-cruz", "#poder", "#memoria", "#catalina", "#familia", "#mortalidad"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1034,6 +1022,7 @@
       "bookName": "La muerte de Artemio Cruz",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "38",
       "tags": [
         "#memoria-fragmentaria",
         "#memoria",
@@ -1043,7 +1032,6 @@
         "#conciencia",
         "#mortalidad"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1057,11 +1045,10 @@
       "sourceTerm": "agonía",
       "bookRow": 16,
       "bookName": "La muerte de Artemio Cruz",
-      "page": "0",
+      "page": "112",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#mortalidad", "#cuerpo"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1083,7 +1070,7 @@
       "color": "#5C4D7D",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "95",
       "tags": [
         "#mortalidad",
         "#artemio-cruz",
@@ -1095,7 +1082,6 @@
         "#historia",
         "#revolución"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1115,7 +1101,7 @@
       "color": "#D17B49",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "64",
       "tags": [
         "#memoria",
         "#teresa",
@@ -1128,7 +1114,6 @@
         "#poder",
         "#sociedad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1148,9 +1133,8 @@
       "color": "#735D78",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "106",
       "tags": ["#revolución", "#gonzalo-bernal", "#familia", "#historia", "#méxico", "#puebla"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1170,7 +1154,7 @@
       "color": "#C49A3A",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "136",
       "tags": [
         "#poder",
         "#padilla",
@@ -1182,7 +1166,6 @@
         "#artemio-cruz",
         "#familia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1199,9 +1182,8 @@
       "color": "#5C4D7D",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "44",
       "tags": ["#artemio-cruz", "#poder", "#memoria", "#catalina", "#familia", "#mortalidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1216,9 +1198,8 @@
       "color": "#D17B49",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "40",
       "tags": ["#teresa", "#familia", "#herencia", "#regina", "#amor", "#revolución", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1233,9 +1214,8 @@
       "color": "#735D78",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "117",
       "tags": ["#gonzalo-bernal", "#revolución", "#familia", "#gamaliel-bernal", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1250,9 +1230,8 @@
       "color": "#C49A3A",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "73",
       "tags": ["#padilla", "#poder", "#negocios", "#lilia", "#riqueza", "#artemio-cruz"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1269,7 +1248,7 @@
       "color": "#735D78",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "38",
       "tags": [
         "#memoria-fragmentaria",
         "#memoria",
@@ -1279,7 +1258,6 @@
         "#conciencia",
         "#mortalidad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1294,7 +1272,7 @@
       "color": "#2F6690",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "144",
       "tags": [
         "#mortalidad",
         "#muerte",
@@ -1304,7 +1282,6 @@
         "#influencia",
         "#memoria"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1319,7 +1296,7 @@
       "color": "#A44A3F",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "172",
       "tags": [
         "#revolución",
         "#historia",
@@ -1328,7 +1305,6 @@
         "#poder",
         "#responsabilidad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1343,7 +1319,7 @@
       "color": "#5C4D7D",
       "book": "La muerte de Artemio Cruz",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "37",
       "tags": [
         "#identidad-retrospectiva",
         "#identidad",
@@ -1353,7 +1329,6 @@
         "#decisiones",
         "#poder"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

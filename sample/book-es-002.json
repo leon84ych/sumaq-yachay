@@ -100,8 +100,8 @@
       "description": "Intelectual argentino cuyas experiencias en París y Buenos Aires articulan la exploración de la alienación, el sentido, el amor y la incertidumbre intelectual.",
       "archetype": "Intelectual errante",
       "source": "Rayuela",
+      "page": "173",
       "tags": ["#oliveira", "#búsqueda", "#alienación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -114,8 +114,8 @@
       "description": "Compañera uruguaya de Oliveira en París, asociada con la intuición, la espontaneidad y una manera de experimentar el mundo que contrasta con el intelectualismo de Oliveira.",
       "archetype": "Buscadora intuitiva",
       "source": "Rayuela",
+      "page": "145",
       "tags": ["#la-maga", "#intuición", "#amor"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -128,8 +128,8 @@
       "description": "Amigo de Oliveira en Buenos Aires cuya relación con él adquiere importancia después del regreso de Oliveira desde París.",
       "archetype": "Amigo y doble",
       "source": "Rayuela",
+      "page": "114",
       "tags": ["#traveler", "#amistad", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -142,8 +142,8 @@
       "description": "Compañera de Traveler cuya presencia se entrelaza con los recuerdos, percepciones y asociaciones emocionales de Oliveira.",
       "archetype": "Contrapunto reflexivo",
       "source": "Rayuela",
+      "page": "245",
       "tags": ["#talita", "#traveler", "#percepción"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -156,8 +156,8 @@
       "description": "Escritor cuyas ideas sobre la literatura y la lectura se relacionan con la experimentación narrativa y la participación activa del lector.",
       "archetype": "Teórico experimental",
       "source": "Rayuela",
+      "page": "24",
       "tags": ["#morelli", "#literatura", "#experimentación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -170,8 +170,8 @@
       "description": "Miembro del Club de la Serpiente cuyas conversaciones contribuyen al ambiente artístico e intelectual de las secciones parisinas.",
       "archetype": "Compañero intelectual",
       "source": "Rayuela",
+      "page": "101",
       "tags": ["#étienne", "#club-de-la-serpiente", "#arte"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -184,8 +184,8 @@
       "description": "Miembro del Club de la Serpiente asociado con las conversaciones, la música y el ambiente bohemio del grupo.",
       "archetype": "Intelectual bohemio",
       "source": "Rayuela",
+      "page": "121",
       "tags": ["#ronald", "#club-de-la-serpiente", "#jazz"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -198,8 +198,8 @@
       "description": "Miembro del Club de la Serpiente y parte del círculo social e intelectual que rodea a Oliveira y La Maga.",
       "archetype": "Compañera bohemia",
       "source": "Rayuela",
+      "page": "178",
       "tags": ["#babs", "#club-de-la-serpiente", "#parís"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -212,8 +212,8 @@
       "description": "Miembro del Club de la Serpiente cuyas relaciones y conversaciones forman parte de las tensiones filosóficas y emocionales de las secciones parisinas.",
       "archetype": "Compañero intelectual",
       "source": "Rayuela",
+      "page": "207",
       "tags": ["#gregorovius", "#club-de-la-serpiente", "#filosofía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -226,8 +226,8 @@
       "description": "Hijo pequeño de La Maga cuya presencia se vincula con importantes tensiones emocionales de la novela.",
       "archetype": "Niño vulnerable",
       "source": "Rayuela",
+      "page": "225",
       "tags": ["#rocamadour", "#la-maga", "#vulnerabilidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -240,6 +240,7 @@
       "definition": "Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresión secuencial convencional.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para Rayuela",
+      "page": "180",
       "tags": ["#estructura", "#experimentación", "#lectura-no-lineal"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "Idea según la cual el lector construye activamente conexiones y significados en lugar de recibir una secuencia narrativa completamente predeterminada.",
       "category": "Concepto literario",
       "source": "Contexto de estudio para Rayuela",
+      "page": "166",
       "tags": ["#lectura", "#interpretación", "#participación-del-lector"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "Búsqueda de sentido, autenticidad, conexión o una realidad situada más allá de las formas habituales de experiencia.",
       "category": "Tema filosófico",
       "source": "Contexto de estudio para Rayuela",
+      "page": "27",
       "tags": ["#sentido", "#identidad", "#búsqueda-existencial"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "Condición de distancia emocional, intelectual o social respecto de otras personas y de la experiencia cotidiana.",
       "category": "Tema",
       "source": "Contexto de estudio para Rayuela",
+      "page": "73",
       "tags": ["#aislamiento", "#identidad", "#alienación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "Tensión entre una comprensión inmediata surgida de la experiencia y una comprensión basada en el análisis y la abstracción.",
       "category": "Tema filosófico",
       "source": "Contexto de estudio para Rayuela",
+      "page": "110",
       "tags": ["#intuición", "#razón", "#intuición-intelecto"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Ficción que llama la atención sobre su propia construcción, sus convenciones narrativas y la actividad de leer o escribir.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para Rayuela",
+      "page": "233",
       "tags": ["#literatura", "#experimentación", "#metaficción"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "Organización de la narración mediante episodios, referencias, voces y materiales discontinuos en lugar de una progresión única y continua.",
       "category": "Estructura narrativa",
       "source": "Contexto de estudio para Rayuela",
+      "page": "47",
       "tags": ["#estructura", "#narrativa", "#fragmentación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "Uso deliberado de la estructura, el lenguaje, el humor y las posibilidades de elección para cuestionar las convenciones narrativas.",
       "category": "Concepto literario",
       "source": "Contexto de estudio para Rayuela",
+      "page": "145",
       "tags": ["#lenguaje", "#experimentación", "#juego"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "Modelo analítico para comprender la espontaneidad, la variación, el ritmo y la libertad estructural dentro de la experiencia artística.",
       "category": "Concepto analítico",
       "source": "Contexto de estudio para Rayuela",
+      "page": "79",
       "tags": ["#jazz", "#arte", "#improvisación-jazzística"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "Idea analítica asociada con el deseo de alcanzar una forma de comprensión más allá de los hábitos, categorías y estructuras racionales ordinarias.",
       "category": "Concepto filosófico",
       "source": "Contexto de estudio para Rayuela",
+      "page": "152",
       "tags": ["#búsqueda", "#sentido", "#otro-lado"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "Formado por la negación no y lineal, derivado del latín linea.",
       "synonyms": ["no secuencial", "fragmentario"],
       "contextSentence": "Una lectura no lineal permite descubrir relaciones inesperadas entre capítulos distantes.",
-      "page": 0,
+      "page": "205",
       "tags": ["#estructura", "#lectura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -359,9 +368,8 @@
       "etymology": "Formado por meta-, elemento que indica reflexión sobre sí mismo, y ficción.",
       "synonyms": ["ficción autorreflexiva"],
       "contextSentence": "La metaficción invita al lector a pensar en la construcción de la novela mientras participa en su lectura.",
-      "page": 0,
+      "page": "127",
       "tags": ["#metaficción", "#literatura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -374,9 +382,8 @@
       "etymology": "Derivado del latín fragmentum, relacionado con una pieza separada o rota.",
       "synonyms": ["discontinuidad", "división"],
       "contextSentence": "La fragmentación obliga al lector a establecer conexiones entre distintas partes de la narración.",
-      "page": 0,
+      "page": "17",
       "tags": ["#fragmentación", "#estructura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -389,9 +396,8 @@
       "etymology": "Del latín alienare, relacionado con separar o hacer ajeno.",
       "synonyms": ["extrañamiento", "aislamiento"],
       "contextSentence": "El exceso de análisis puede intensificar la alienación cuando reemplaza el contacto directo con la experiencia.",
-      "page": 0,
+      "page": "188",
       "tags": ["#alienación", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -404,9 +410,8 @@
       "etymology": "Del latín intueri, relacionado con mirar o contemplar.",
       "synonyms": ["percepción inmediata", "presentimiento"],
       "contextSentence": "La intuición puede alcanzar una comprensión que el pensamiento analítico todavía intenta formular.",
-      "page": 0,
+      "page": "22",
       "tags": ["#intuición", "#percepción"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -419,9 +424,8 @@
       "etymology": "Del latín improvisus, relacionado con aquello que no ha sido previsto.",
       "synonyms": ["espontaneidad", "creación espontánea"],
       "contextSentence": "La improvisación sirve como analogía para una narración abierta a variaciones y conexiones inesperadas.",
-      "page": 0,
+      "page": "39",
       "tags": ["#jazz", "#experimentación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -434,9 +438,8 @@
       "etymology": "Derivado históricamente de Bohemia y posteriormente aplicado a comunidades artísticas de vida no convencional.",
       "synonyms": ["artístico", "no convencional"],
       "contextSentence": "El ambiente bohemio favorece largas conversaciones sobre música, literatura, filosofía y experiencia.",
-      "page": 0,
+      "page": "155",
       "tags": ["#parís", "#arte"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -449,9 +452,8 @@
       "etymology": "Formado por inter-, que indica relación entre elementos, y textualidad.",
       "synonyms": ["relación textual", "referencia literaria"],
       "contextSentence": "La intertextualidad amplía la interpretación al relacionar una obra con otros textos y tradiciones.",
-      "page": 0,
+      "page": "2",
       "tags": ["#referencias", "#literatura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -464,9 +466,8 @@
       "etymology": "Del latín absurdus, relacionado con lo incongruente o contrario a la razón.",
       "synonyms": ["incongruencia", "irracionalidad"],
       "contextSentence": "El absurdo puede revelar que ciertas costumbres consideradas naturales dependen de convenciones poco examinadas.",
-      "page": 0,
+      "page": "197",
       "tags": ["#absurdo", "#sentido"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -479,9 +480,8 @@
       "etymology": "Derivado del latín experimentum, relacionado con prueba o ensayo.",
       "synonyms": ["innovador", "no convencional"],
       "contextSentence": "Una novela experimental puede obligar al lector a reconsiderar sus expectativas sobre la secuencia y la autoridad narrativa.",
-      "page": 0,
+      "page": "132",
       "tags": ["#experimental", "#literatura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -494,9 +494,8 @@
       "passageText": "Caminó por la ciudad sin decidir si el recorrido necesitaba un destino. Cada esquina ofrecía otra posibilidad y la casualidad parecía una forma más honesta de orientación que cualquier mapa.",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": 0,
+      "page": "108",
       "tags": ["#muestra", "#parís", "#búsqueda"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Podía explicar una emoción desde varias teorías y todavía dudaba de haberla vivido realmente. El análisis había construido un puente perfecto sin garantizar que alguien llegara al otro lado.",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": 0,
+      "page": "61",
       "tags": ["#muestra", "#intelecto", "#alienación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "La música descubría su dirección mientras avanzaba. Una frase contradecía a la anterior, luego regresaba transformada, y la conversación alrededor parecía aprender la misma libertad.",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": 0,
+      "page": "198",
       "tags": ["#muestra", "#jazz", "#improvisación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "Él buscaba la explicación correcta mientras ella observaba lo que estaba ocurriendo. Cuando la teoría estuvo completa, el momento ya había cambiado y ella había cambiado con él.",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": 0,
+      "page": "152",
       "tags": ["#muestra", "#intuición", "#razón"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "Las piezas se resistían a permanecer en el lugar que se les había asignado. Al moverlas aparecían nuevos ecos, como si la secuencia fuera otra forma de interpretación.",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": 0,
+      "page": "51",
       "tags": ["#muestra", "#estructura", "#lectura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "La ciudad conocida no produjo la sensación esperada de llegada. Regresar modificaba las coordenadas del cuerpo, pero no resolvía la distancia que seguía acompañándolo.",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": 0,
+      "page": "207",
       "tags": ["#muestra", "#buenos-aires", "#alienación"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "La memoria colocó un rostro sobre otro hasta volver incierto el reconocimiento. La razón insistía en la diferencia mientras la emoción continuaba buscando una semejanza.",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": 0,
+      "page": "182",
       "tags": ["#muestra", "#identidad", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Libros, discos, humo, discusiones y teorías incompletas llenaban la habitación. Nadie poseía la respuesta definitiva y precisamente por eso la conversación podía continuar.",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": 0,
+      "page": "77",
       "tags": ["#muestra", "#club-de-la-serpiente", "#ideas"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Terminaba un capítulo, pero el siguiente paso no estaba completamente decidido. Elegir por dónde continuar convertía la lectura en una sucesión de cruces y posibilidades.",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": 0,
+      "page": "152",
       "tags": ["#muestra", "#lectura", "#elección"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "Seguía buscando un paso fuera de las categorías habituales, sospechando que las herramientas utilizadas para encontrarlo podían formar parte de las paredes que impedían llegar.",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": 0,
+      "page": "168",
       "tags": ["#muestra", "#búsqueda", "#sentido"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#5B6D92",
       "description": "Escenario principal de la primera gran sección de la novela, asociado con Oliveira, La Maga, la vida intelectual, el jazz y el Club de la Serpiente.",
       "source": "Rayuela",
+      "page": "228",
       "tags": ["#parís", "#francia", "#oliveira"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#5F7D68",
       "description": "Ciudad argentina asociada con el regreso de Oliveira y sus relaciones con Traveler y Talita.",
       "source": "Rayuela",
+      "page": "83",
       "tags": ["#buenos-aires", "#argentina", "#regreso"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#526D82",
       "description": "País que contiene el escenario parisino de una parte fundamental de las experiencias de Oliveira.",
       "source": "Rayuela",
+      "page": "56",
       "tags": ["#francia", "#parís", "#europa"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#75AADB",
       "description": "País asociado con el regreso de Oliveira a Buenos Aires.",
       "source": "Rayuela",
+      "page": "176",
       "tags": ["#argentina", "#buenos-aires", "#regreso"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#4D8FAC",
       "description": "Río asociado con la geografía parisina y con los recorridos urbanos de los personajes.",
       "source": "Contexto de estudio para Rayuela",
+      "page": "199",
       "tags": ["#sena", "#parís", "#río"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#735D78",
       "description": "Entrada analítica de muestra que representa los ambientes de reunión asociados con las conversaciones, la música y los intereses literarios del Club de la Serpiente.",
       "source": "Contexto analítico de muestra para Rayuela",
+      "page": "105",
       "tags": ["#muestra-analítica", "#club-de-la-serpiente", "#jazz"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#7D8491",
       "description": "Entrada analítica de muestra que representa las calles y barrios atravesados durante los recorridos y encuentros de Oliveira.",
       "source": "Contexto analítico de muestra para Rayuela",
+      "page": "178",
       "tags": ["#muestra-analítica", "#parís", "#recorrido"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#C97B63",
       "description": "Designación analítica del entorno circense asociado con Oliveira, Traveler y Talita después del regreso de Oliveira a Argentina.",
       "source": "Contexto analítico de muestra para Rayuela",
+      "page": "181",
       "tags": ["#muestra-analítica", "#circo", "#buenos-aires"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#6C757D",
       "description": "Designación analítica del entorno institucional relacionado con acontecimientos posteriores que involucran a Oliveira, Traveler y Talita.",
       "source": "Contexto analítico de muestra para Rayuela",
+      "page": "168",
       "tags": ["#muestra-analítica", "#clínica", "#buenos-aires"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#D9A441",
       "description": "Entrada explícitamente analítica que representa la metáfora estructural del movimiento, la secuencia, la elección y la búsqueda de otra forma de comprensión.",
       "source": "Contexto analítico de muestra para Rayuela",
+      "page": "175",
       "tags": ["#muestra-analítica", "#rayuela", "#estructura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Un orden diferente de lectura puede producir un mapa distinto de la misma incertidumbre.",
       "analysis": "Reflexión original sobre la estructura no lineal y la participación del lector.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "168",
       "tags": ["#muestra", "#lectura", "#estructura"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "La mente puede buscar tanto el sentido que termina alejándose de la experiencia que intentaba comprender.",
       "analysis": "Reflexión original sobre intelectualismo, alienación y experiencia inmediata.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "65",
       "tags": ["#muestra", "#sentido", "#alienación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "Algunos viajes empiezan cuando dejamos de exigir que el próximo paso tenga un destino previsto.",
       "analysis": "Reflexión original sobre recorrido, posibilidad y progresión narrativa no convencional.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "91",
       "tags": ["#muestra", "#viaje", "#posibilidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "La intuición puede entrar en la habitación mientras el intelecto todavía estudia el mapa.",
       "analysis": "Reflexión original sobre el contraste entre las formas intuitivas y analíticas de comprender.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "26",
       "tags": ["#muestra", "#intuición", "#intelecto"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Improvisar es construir un orden sin exigir que ese orden exista antes de comenzar.",
       "analysis": "Reflexión original sobre el jazz como modelo analítico de experimentación artística y narrativa.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "169",
       "tags": ["#muestra", "#jazz", "#improvisación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "Regresar a casa cambia la geografía con mayor facilidad que a la persona que regresa.",
       "analysis": "Reflexión original sobre desplazamiento, identidad y regreso.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "242",
       "tags": ["#muestra", "#regreso", "#identidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "Una conversación sin conclusión todavía puede transformar a quienes participan en ella.",
       "analysis": "Reflexión original sobre las conversaciones intelectuales y artísticas que rodean a los personajes.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "105",
       "tags": ["#muestra", "#conversación", "#ideas"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "El lector entra en el experimento cuando pasar a la página siguiente deja de ser una decisión automática.",
       "analysis": "Reflexión original sobre la participación del lector dentro de una estructura narrativa no convencional.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "166",
       "tags": ["#muestra", "#lector", "#experimentación"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "Un doble inquieta porque la semejanza formula preguntas que la diferencia por sí sola no puede formular.",
       "analysis": "Reflexión original sobre identidad, proyección y semejanza percibida.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "211",
       "tags": ["#muestra", "#identidad", "#duplicidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "El otro lado puede permanecer inaccesible si todo camino hacia él debe convertirse primero en una teoría.",
       "analysis": "Reflexión original sobre la tensión entre búsqueda intelectual y experiencia directa.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "88",
       "tags": ["#muestra", "#búsqueda", "#sentido"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "Rayuela",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "204",
       "tags": ["#búsqueda"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "Rayuela",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "180",
       "tags": ["#estructura", "#experimentación", "#lectura-no-lineal"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "Rayuela",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "173",
       "tags": ["#oliveira", "#búsqueda", "#alienación"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "Rayuela",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "228",
       "tags": ["#parís", "#francia", "#oliveira"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Un orden diferente de lectura puede producir un mapa distinto de la misma incertidumbre.",
       "bookRow": 12,
       "bookName": "Rayuela",
-      "page": "0",
+      "page": "168",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#lectura", "#estructura"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "Cruzar París",
       "bookRow": 12,
       "bookName": "Rayuela",
-      "page": "0",
+      "page": "108",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#parís", "#búsqueda"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "Rayuela",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "220",
       "tags": [
         "#búsqueda",
         "#oliveira",
@@ -1002,7 +991,6 @@
         "#parís",
         "#francia"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1017,8 +1005,8 @@
       "bookName": "Rayuela",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "79",
       "tags": ["#oliveira", "#búsqueda", "#alienación", "#la-maga", "#intuición", "#amor"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1033,6 +1021,7 @@
       "bookName": "Rayuela",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "107",
       "tags": [
         "#lectura-no-lineal",
         "#estructura",
@@ -1042,7 +1031,6 @@
         "#interpretación",
         "#búsqueda"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1056,11 +1044,10 @@
       "sourceTerm": "no lineal",
       "bookRow": 12,
       "bookName": "Rayuela",
-      "page": "0",
+      "page": "205",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#estructura", "#lectura"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1082,7 +1069,7 @@
       "color": "#3A7D44",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "220",
       "tags": [
         "#búsqueda",
         "#oliveira",
@@ -1093,7 +1080,6 @@
         "#parís",
         "#francia"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1113,7 +1099,7 @@
       "color": "#6A994E",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "135",
       "tags": [
         "#amor",
         "#traveler",
@@ -1125,7 +1111,6 @@
         "#argentina",
         "#regreso"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1145,7 +1130,7 @@
       "color": "#D17B49",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "25",
       "tags": [
         "#parís",
         "#morelli",
@@ -1157,7 +1142,6 @@
         "#francia",
         "#europa"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1177,7 +1161,7 @@
       "color": "#A44A3F",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "25",
       "tags": [
         "#regreso",
         "#ronald",
@@ -1189,7 +1173,6 @@
         "#argentina",
         "#buenos-aires"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1206,9 +1189,8 @@
       "color": "#3A7D44",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "79",
       "tags": ["#oliveira", "#búsqueda", "#alienación", "#la-maga", "#intuición", "#amor"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1223,9 +1205,8 @@
       "color": "#6A994E",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "52",
       "tags": ["#traveler", "#amistad", "#identidad", "#talita", "#percepción", "#amor"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1240,7 +1221,7 @@
       "color": "#D17B49",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "16",
       "tags": [
         "#morelli",
         "#literatura",
@@ -1250,7 +1231,6 @@
         "#arte",
         "#parís"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1265,9 +1245,8 @@
       "color": "#A44A3F",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "144",
       "tags": ["#ronald", "#club-de-la-serpiente", "#jazz", "#babs", "#parís", "#regreso"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1284,7 +1263,7 @@
       "color": "#735D78",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "107",
       "tags": [
         "#lectura-no-lineal",
         "#estructura",
@@ -1294,7 +1273,6 @@
         "#interpretación",
         "#búsqueda"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1309,7 +1287,7 @@
       "color": "#2F6690",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "129",
       "tags": [
         "#búsqueda-existencial",
         "#sentido",
@@ -1318,7 +1296,6 @@
         "#aislamiento",
         "#amor"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1333,7 +1310,7 @@
       "color": "#A44A3F",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "158",
       "tags": [
         "#intuición-intelecto",
         "#intuición",
@@ -1343,7 +1320,6 @@
         "#experimentación",
         "#parís"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1358,7 +1334,7 @@
       "color": "#5C4D7D",
       "book": "Rayuela",
       "author": "Julio Cortázar",
-      "page": "",
+      "page": "134",
       "tags": [
         "#fragmentación",
         "#estructura",
@@ -1368,7 +1344,6 @@
         "#experimentación",
         "#regreso"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

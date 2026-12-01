@@ -31,6 +31,9 @@ Espera a que termine la solicitud, especialmente al **Clonar catálogo maestro**
 
 Activa los **datos de ejemplo locales** y confirma el aviso. Los datos y las modificaciones se guardan en este dispositivo; mientras este modo está activo no se envían solicitudes al servidor de la aplicación. Desactívalo para volver a utilizar datos remotos.
 
+Los ejemplos se agregan una sola vez; los que edites o elimines no se restauran al cambiar de modo.
+Después de borrar todos los datos locales, activa de nuevo el modo de ejemplo para cargar una copia nueva.
+
 ## Borrar datos locales
 
 La opción para **eliminar todos los datos locales** borra la base de datos del navegador tras la confirmación. No modifica los datos del servidor. Conserva cualquier trabajo que solo exista localmente y actualiza la página antes de volver a sincronizar.

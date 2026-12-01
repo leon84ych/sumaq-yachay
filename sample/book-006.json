@@ -100,8 +100,8 @@
       "description": "The central character, an intellectually restless man who approaches society and identity through skepticism, analysis, and a strong sense of unrealized possibility.",
       "archetype": "Skeptical intellectual",
       "source": "The Man Without Qualities",
+      "page": "40",
       "tags": ["#ulrich", "#identity", "#possibility"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -114,8 +114,8 @@
       "description": "Ulrich's sister, whose renewed relationship with him becomes important to the novel's later exploration of intimacy, morality, and alternative ways of living.",
       "archetype": "Intimate counterpart",
       "source": "The Man Without Qualities",
+      "page": "17",
       "tags": ["#agathe", "#ulrich", "#relationship"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -128,8 +128,8 @@
       "description": "A prominent hostess associated with the Parallel Campaign whose intellectual aspirations interact with ambition, idealism, and social prestige.",
       "archetype": "Idealistic organizer",
       "source": "The Man Without Qualities",
+      "page": "31",
       "tags": ["#diotima", "#idealism", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -142,8 +142,8 @@
       "description": "A wealthy and intellectually ambitious businessman whose presence links economic power, culture, politics, and philosophical conversation.",
       "archetype": "Intellectual industrialist",
       "source": "The Man Without Qualities",
+      "page": "47",
       "tags": ["#arnheim", "#power", "#politics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -156,8 +156,8 @@
       "description": "Ulrich's friend, associated with artistic aspiration and anxiety about modern intellectual and cultural life.",
       "archetype": "Frustrated artist",
       "source": "The Man Without Qualities",
+      "page": "6",
       "tags": ["#walter", "#art", "#modernity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -170,8 +170,8 @@
       "description": "Walter's wife, an intense and intellectually provocative figure involved in the novel's explorations of art, psychology, and instability.",
       "archetype": "Radical visionary",
       "source": "The Man Without Qualities",
+      "page": "42",
       "tags": ["#clarisse", "#psychology", "#art"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -184,8 +184,8 @@
       "description": "A convicted murderer whose case becomes an object of fascination and debate about criminal responsibility, psychology, and social judgment.",
       "archetype": "Disturbing outsider",
       "source": "The Man Without Qualities",
+      "page": "12",
       "tags": ["#moosbrugger", "#justice", "#psychology"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -198,8 +198,8 @@
       "description": "A military officer whose engagement with intellectual society creates contrasts between institutional organization and the complexity of ideas.",
       "archetype": "Practical institutionalist",
       "source": "The Man Without Qualities",
+      "page": "48",
       "tags": ["#stumm", "#military", "#ideas"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -212,8 +212,8 @@
       "description": "An aristocratic figure involved in the Parallel Campaign and its efforts to formulate an appropriate public initiative.",
       "archetype": "Political organizer",
       "source": "The Man Without Qualities",
+      "page": "44",
       "tags": ["#leinsdorf", "#politics", "#parallel-campaign"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -226,8 +226,8 @@
       "description": "A woman involved with Ulrich whose presence contributes to the novel's exploration of desire, convention, and interpersonal contradiction.",
       "archetype": "Socially constrained lover",
       "source": "The Man Without Qualities",
+      "page": "5",
       "tags": ["#bonadea", "#ulrich", "#relationships"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -240,6 +240,7 @@
       "definition": "A mode of thinking that considers what could exist alongside or instead of what currently exists.",
       "category": "Philosophical concept",
       "source": "Study context for The Man Without Qualities",
+      "page": "49",
       "tags": ["#philosophy", "#ulrich", "#possibility"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "An orientation toward existing conditions, practical facts, and established arrangements.",
       "category": "Philosophical concept",
       "source": "Study context for The Man Without Qualities",
+      "page": "10",
       "tags": ["#reality", "#possibility"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "A conception of identity shaped by competing roles, disciplines, institutions, ideas, and social expectations rather than a single stable essence.",
       "category": "Theme",
       "source": "Study context for The Man Without Qualities",
+      "page": "31",
       "tags": ["#identity", "#modernity", "#modern-identity"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "The increasing organization of life according to calculation, systematic reasoning, administration, and specialized knowledge.",
       "category": "Social concept",
       "source": "Study context for The Man Without Qualities",
+      "page": "6",
       "tags": ["#reason", "#modernity", "#rationalization"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "The use of public initiatives, ceremonies, institutions, or ideas to express political meaning beyond immediate practical outcomes.",
       "category": "Political concept",
       "source": "Study context for The Man Without Qualities",
+      "page": "45",
       "tags": ["#politics", "#society", "#political-symbolism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "The presentation of identity and status through conversation, manners, intellectual positions, reputation, and institutional roles.",
       "category": "Social theme",
       "source": "Study context for The Man Without Qualities",
+      "page": "7",
       "tags": ["#society", "#identity", "#social-performance"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "The coexistence of multiple frameworks, disciplines, ideologies, and interpretations without an obvious principle that conclusively unifies them.",
       "category": "Philosophical concept",
       "source": "Study context for The Man Without Qualities",
+      "page": "12",
       "tags": ["#ideas", "#philosophy", "#intellectual-pluralism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "A condition in which ethical judgments resist simple classification because motives, circumstances, and consequences point in competing directions.",
       "category": "Ethical concept",
       "source": "Study context for The Man Without Qualities",
+      "page": "5",
       "tags": ["#ethics", "#judgment", "#moral-ambiguity"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "The analytical examination of institutions, conventions, hierarchies, and assumptions operating within society.",
       "category": "Literary concept",
       "source": "Study context for The Man Without Qualities",
+      "page": "26",
       "tags": ["#society", "#politics", "#social-critique"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "A narrative mode in which storytelling repeatedly opens into extended reflection, analysis, speculation, and intellectual argument.",
       "category": "Narrative technique",
       "source": "Study context for The Man Without Qualities",
+      "page": "29",
       "tags": ["#modernism", "#philosophy", "#essayistic-fiction"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "From Latin possibilitas, associated with what can be done or exist.",
       "synonyms": ["potential", "alternative"],
       "contextSentence": "The sense of possibility asks whether reality could be arranged differently from the way it currently appears.",
-      "page": 0,
+      "page": "44",
       "tags": ["#possibility", "#philosophy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -359,9 +368,8 @@
       "etymology": "Derived from Latin ratio, meaning reason or calculation.",
       "synonyms": ["reason-based thought", "intellectualism"],
       "contextSentence": "Rationalism can provide structure while still leaving questions of value unresolved.",
-      "page": 0,
+      "page": "46",
       "tags": ["#reason", "#philosophy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -374,9 +382,8 @@
       "etymology": "Derived from ideal, ultimately connected with Greek idea.",
       "synonyms": ["aspiration", "visionary thinking"],
       "contextSentence": "Political idealism becomes complicated when participants cannot agree on which ideal deserves priority.",
-      "page": 0,
+      "page": "15",
       "tags": ["#idealism", "#politics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -389,9 +396,8 @@
       "etymology": "Formed from Latin-derived elements suggesting strength in two directions.",
       "synonyms": ["uncertainty", "mixed feelings"],
       "contextSentence": "Ambivalence allows the observer to criticize an institution while remaining fascinated by it.",
-      "page": 0,
+      "page": "45",
       "tags": ["#ambivalence", "#psychology"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -404,9 +410,8 @@
       "etymology": "Derived from modern, ultimately from Latin modernus.",
       "synonyms": ["modern condition", "modern age"],
       "contextSentence": "Modernity produces both new possibilities and new forms of uncertainty.",
-      "page": 0,
+      "page": "1",
       "tags": ["#modernity", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -419,9 +424,8 @@
       "etymology": "Formed from French bureau, meaning office, and the Greek-derived suffix -cracy.",
       "synonyms": ["administration", "officialdom"],
       "contextSentence": "Bureaucracy can transform ambitious political ideals into meetings, documents, classifications, and procedures.",
-      "page": 0,
+      "page": "19",
       "tags": ["#bureaucracy", "#politics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -434,9 +438,8 @@
       "etymology": "From Greek eironeia, associated with dissimulation or understated speech.",
       "synonyms": ["incongruity", "satirical contrast"],
       "contextSentence": "Irony exposes the distance between elevated public ideals and ordinary human motives.",
-      "page": 0,
+      "page": "38",
       "tags": ["#irony", "#social-critique"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -449,9 +452,8 @@
       "etymology": "From Latin identitas, associated with sameness.",
       "synonyms": ["selfhood", "sense of self"],
       "contextSentence": "Identity becomes less stable when no single profession, belief, or social role seems sufficient to define a person.",
-      "page": 0,
+      "page": "10",
       "tags": ["#identity", "#self"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -464,9 +466,8 @@
       "etymology": "From Greek-derived elements meaning no place, popularized as the title of Thomas More's work.",
       "synonyms": ["ideal society", "ideal order"],
       "contextSentence": "The search for a unifying social ideal can drift toward utopia when practical contradictions are ignored.",
-      "page": 0,
+      "page": "20",
       "tags": ["#idealism", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -479,9 +480,8 @@
       "etymology": "From Latin roots meaning to look within.",
       "synonyms": ["self-examination", "reflection"],
       "contextSentence": "Introspection can turn an ordinary decision into a philosophical question about character and possibility.",
-      "page": 0,
+      "page": "49",
       "tags": ["#introspection", "#psychology"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -494,9 +494,8 @@
       "passageText": "He regarded each decision as only one member of a large family of unrealized decisions. What existed therefore seemed less final than it did to people who considered facts sufficient evidence of necessity.",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": 0,
+      "page": "5",
       "tags": ["#sample", "#possibility", "#identity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "Everyone agreed that the occasion required a great idea. Agreement became more difficult when anyone attempted to explain what the idea should contain, and enthusiasm increased as precision disappeared.",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": 0,
+      "page": "32",
       "tags": ["#sample", "#politics", "#irony"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "Numbers promised impartiality, but measurement did not decide what deserved to be measured. Behind every precise answer waited another question about value.",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": 0,
+      "page": "1",
       "tags": ["#sample", "#reason", "#values"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "The conversation moved elegantly from art to economics and from morality to politics. Each subject became impressive for several minutes before yielding to another subject of equal importance.",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": 0,
+      "page": "37",
       "tags": ["#sample", "#society", "#ideas"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "He could describe his abilities more easily than himself. Every description seemed accurate until it claimed permanence, at which point another possible self immediately appeared beside it.",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": 0,
+      "page": "24",
       "tags": ["#sample", "#identity", "#possibility"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "The committee needed an idea large enough to represent everyone and precise enough to offend no one. The resulting phrases grew more impressive as their meaning became less certain.",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": 0,
+      "page": "12",
       "tags": ["#sample", "#idealism", "#politics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Society preferred a clean explanation, yet the human mind presented untidy evidence. Between diagnosis, responsibility, and condemnation, certainty repeatedly changed its vocabulary.",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": 0,
+      "page": "49",
       "tags": ["#sample", "#psychology", "#judgment"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Each specialist understood a narrow region with admirable precision. The confusion began when all these precise regions were assembled and someone asked what the whole arrangement meant.",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": 0,
+      "page": "6",
       "tags": ["#sample", "#modernity", "#knowledge"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "For a moment they considered whether ordinary life was merely one arrangement among many. Familiar rules lost some of their authority when treated as possibilities rather than necessities.",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": 0,
+      "page": "32",
       "tags": ["#sample", "#possibility", "#relationship"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "He wanted the clarity of mathematics without surrendering everything that could not be calculated. Between precision and mystery, thought discovered a territory neither could occupy alone.",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": 0,
+      "page": "13",
       "tags": ["#sample", "#reason", "#philosophy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#6D6875",
       "description": "The principal urban model for the novel's metropolitan setting and its intellectual, political, and social life.",
       "source": "Study context for The Man Without Qualities",
+      "page": "33",
       "tags": ["#vienna", "#city", "#modernity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#7A6C5D",
       "description": "The historical imperial context reflected through the novel's fictionalized political and social environment.",
       "source": "Study context for The Man Without Qualities",
+      "page": "30",
       "tags": ["#austria-hungary", "#empire", "#politics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#806D5A",
       "description": "The novel's satirical designation for its imperial Austrian social and political world.",
       "source": "The Man Without Qualities",
+      "page": "8",
       "tags": ["#kakania", "#empire", "#satire"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#9B7E6B",
       "description": "An analytical designation for the social environment organized around Diotima and discussions connected with the Parallel Campaign.",
       "source": "Analytical sample context for The Man Without Qualities",
+      "page": "7",
       "tags": ["#analytical-sample", "#diotima", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#718096",
       "description": "An analytical sample designation for Ulrich's domestic space and a setting for reflection and conversation.",
       "source": "Analytical sample context for The Man Without Qualities",
+      "page": "20",
       "tags": ["#analytical-sample", "#ulrich", "#reflection"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#59656F",
       "description": "An explicitly analytical sample entry representing the organizational and administrative spaces associated with the Parallel Campaign.",
       "source": "Analytical sample context for The Man Without Qualities",
+      "page": "30",
       "tags": ["#analytical-sample", "#parallel-campaign", "#bureaucracy"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#4F5D75",
       "description": "An analytical sample entry representing the administrative institutions examined through the novel's political and social satire.",
       "source": "Analytical sample context for The Man Without Qualities",
+      "page": "9",
       "tags": ["#analytical-sample", "#administration", "#politics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#847577",
       "description": "An analytical sample entry grouping the salons and social networks through which intellectual, cultural, and political ideas circulate.",
       "source": "Analytical sample context for The Man Without Qualities",
+      "page": "23",
       "tags": ["#analytical-sample", "#vienna", "#intellectual-life"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#A27B5C",
       "description": "An analytical sample designation for the domestic environment associated with Walter, Clarisse, artistic aspiration, and psychological conflict.",
       "source": "Analytical sample context for The Man Without Qualities",
+      "page": "39",
       "tags": ["#analytical-sample", "#walter", "#clarisse"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#66717E",
       "description": "An explicitly analytical sample location representing the urban networks of bureaucracy, culture, technology, commerce, and social life examined in the novel.",
       "source": "Analytical sample context for The Man Without Qualities",
+      "page": "1",
       "tags": ["#analytical-sample", "#modernity", "#city"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Reality becomes less inevitable when possibility is treated with equal seriousness.",
       "analysis": "An original reflection on the tension between existing conditions and alternative possibilities.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "42",
       "tags": ["#sample", "#possibility", "#reality"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "A person may possess many abilities and still resist turning them into a permanent definition of the self.",
       "analysis": "An original reflection on identity and the idea of living without a fixed collection of defining qualities.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "18",
       "tags": ["#sample", "#identity", "#self"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "Grand political ideas often become most impressive just before someone asks what they mean in practice.",
       "analysis": "An original reflection on idealism, political symbolism, and institutional ambiguity.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "45",
       "tags": ["#sample", "#politics", "#idealism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Precision can explain how something works without deciding why it should matter.",
       "analysis": "An original reflection on the limits of technical and rational explanation.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "42",
       "tags": ["#sample", "#reason", "#values"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Modern life multiplies specialized answers faster than it produces a common question.",
       "analysis": "An original reflection on specialization, fragmentation, and modernity.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "45",
       "tags": ["#sample", "#modernity", "#knowledge"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "Irony begins when society's highest ideals stand beside its most ordinary motives.",
       "analysis": "An original reflection on social criticism and the contrast between declared values and human behavior.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "44",
       "tags": ["#sample", "#irony", "#society"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "To imagine another way of living is already to weaken the claim that the present way is necessary.",
       "analysis": "An original reflection on possibility as a philosophical challenge to established conventions.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "48",
       "tags": ["#sample", "#possibility", "#freedom"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "Intelligence can multiply perspectives until certainty becomes another problem to investigate.",
       "analysis": "An original reflection on intellectual pluralism, analysis, and skepticism.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "29",
       "tags": ["#sample", "#intelligence", "#uncertainty"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "Institutions prefer categories because human contradictions are difficult to file.",
       "analysis": "An original reflection on bureaucracy, psychology, and the complexity of individual experience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "43",
       "tags": ["#sample", "#institutions", "#psychology"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "The unfinished answer may sometimes remain more honest than the perfect system.",
       "analysis": "An original reflection on the novel's resistance to simple philosophical and social conclusions.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "6",
       "tags": ["#sample", "#philosophy", "#uncertainty"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "The Man Without Qualities",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "50",
       "tags": ["#identity"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "The Man Without Qualities",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "49",
       "tags": ["#philosophy", "#ulrich", "#possibility"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "The Man Without Qualities",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "40",
       "tags": ["#ulrich", "#identity", "#possibility"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "The Man Without Qualities",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "33",
       "tags": ["#vienna", "#city", "#modernity"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Reality becomes less inevitable when possibility is treated with equal seriousness.",
       "bookRow": 6,
       "bookName": "The Man Without Qualities",
-      "page": "0",
+      "page": "42",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#possibility", "#reality"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "Possible Lives",
       "bookRow": 6,
       "bookName": "The Man Without Qualities",
-      "page": "0",
+      "page": "5",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#possibility", "#identity"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "The Man Without Qualities",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "18",
       "tags": [
         "#identity",
         "#ulrich",
@@ -1001,7 +990,6 @@
         "#city",
         "#modernity"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1016,8 +1004,8 @@
       "bookName": "The Man Without Qualities",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "25",
       "tags": ["#ulrich", "#identity", "#possibility", "#agathe", "#relationship"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1032,8 +1020,8 @@
       "bookName": "The Man Without Qualities",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "49",
       "tags": ["#possibility", "#philosophy", "#ulrich", "#reality", "#identity"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1047,11 +1035,10 @@
       "sourceTerm": "possibility",
       "bookRow": 6,
       "bookName": "The Man Without Qualities",
-      "page": "0",
+      "page": "44",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#possibility", "#philosophy"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1070,7 +1057,7 @@
       "color": "#735D78",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "18",
       "tags": [
         "#identity",
         "#ulrich",
@@ -1080,7 +1067,6 @@
         "#city",
         "#modernity"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1097,7 +1083,7 @@
       "color": "#C49A3A",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "33",
       "tags": [
         "#politics",
         "#diotima",
@@ -1109,7 +1095,6 @@
         "#austria-hungary",
         "#empire"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1126,7 +1111,7 @@
       "color": "#D17B49",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "1",
       "tags": [
         "#society",
         "#walter",
@@ -1138,7 +1123,6 @@
         "#empire",
         "#satire"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1155,7 +1139,7 @@
       "color": "#B56576",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "6",
       "tags": [
         "#possibility",
         "#moosbrugger",
@@ -1168,7 +1152,6 @@
         "#diotima",
         "#society"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1185,9 +1168,8 @@
       "color": "#735D78",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "25",
       "tags": ["#ulrich", "#identity", "#possibility", "#agathe", "#relationship"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1202,9 +1184,8 @@
       "color": "#C49A3A",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "13",
       "tags": ["#diotima", "#idealism", "#society", "#arnheim", "#power", "#politics"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1219,9 +1200,8 @@
       "color": "#D17B49",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "28",
       "tags": ["#walter", "#art", "#modernity", "#clarisse", "#psychology", "#society"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1236,7 +1216,7 @@
       "color": "#B56576",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "12",
       "tags": [
         "#moosbrugger",
         "#justice",
@@ -1246,7 +1226,6 @@
         "#ideas",
         "#possibility"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1263,9 +1242,8 @@
       "color": "#735D78",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "49",
       "tags": ["#possibility", "#philosophy", "#ulrich", "#reality", "#identity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1280,7 +1258,7 @@
       "color": "#2F6690",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "13",
       "tags": [
         "#modern-identity",
         "#identity",
@@ -1289,7 +1267,6 @@
         "#reason",
         "#politics"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1304,9 +1281,8 @@
       "color": "#A44A3F",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "4",
       "tags": ["#political-symbolism", "#politics", "#society", "#social-performance", "#identity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1321,7 +1297,7 @@
       "color": "#5C4D7D",
       "book": "The Man Without Qualities",
       "author": "Robert Musil",
-      "page": "",
+      "page": "40",
       "tags": [
         "#intellectual-pluralism",
         "#ideas",
@@ -1331,7 +1307,6 @@
         "#judgment",
         "#possibility"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

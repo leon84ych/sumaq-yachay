@@ -100,8 +100,8 @@
       "description": "Figura monárquica central vinculada con el poder, la religión, el imperio y la visión de una España definida por la autoridad y la permanencia.",
       "archetype": "Monarca",
       "source": "Terra Nostra",
+      "page": "97",
       "tags": ["#felipe", "#poder", "#imperio"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -114,8 +114,8 @@
       "description": "Figura perteneciente al complejo entramado familiar, político y simbólico mediante el cual la novela revisa la historia y la identidad hispánicas.",
       "archetype": "Figura dinástica",
       "source": "Terra Nostra",
+      "page": "203",
       "tags": ["#juana", "#dinastía", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -128,8 +128,8 @@
       "description": "Personaje vinculado con las discusiones intelectuales y espirituales que atraviesan la reinterpretación histórica de la novela.",
       "archetype": "Pensador",
       "source": "Terra Nostra",
+      "page": "72",
       "tags": ["#ludovico", "#ideas", "#religión"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -142,8 +142,8 @@
       "description": "Figura que participa en la red de referencias literarias, culturales y simbólicas mediante las cuales la novela conecta diferentes épocas.",
       "archetype": "Figura literaria",
       "source": "Terra Nostra",
+      "page": "250",
       "tags": ["#celestina", "#literatura", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -156,8 +156,8 @@
       "description": "Personaje relacionado con el marco moderno de la novela y con la conexión entre diferentes tiempos, espacios y dimensiones de la experiencia histórica.",
       "archetype": "Viajero temporal",
       "source": "Terra Nostra",
+      "page": "97",
       "tags": ["#polo-febo", "#tiempo", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -170,8 +170,8 @@
       "description": "Figura asociada con el desplazamiento, la búsqueda y el encuentro entre diferentes espacios culturales y simbólicos.",
       "archetype": "Viajero",
       "source": "Terra Nostra",
+      "page": "14",
       "tags": ["#peregrino", "#viaje", "#búsqueda"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -184,8 +184,8 @@
       "description": "Figura central de autoridad vinculada con la monarquía, el poder político y la construcción simbólica del imperio.",
       "archetype": "Soberano",
       "source": "Terra Nostra",
+      "page": "59",
       "tags": ["#señor", "#autoridad", "#monarquía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -198,8 +198,8 @@
       "description": "Figura de la corte vinculada con las relaciones dinásticas, familiares y políticas que organizan parte del mundo narrativo.",
       "archetype": "Figura cortesana",
       "source": "Terra Nostra",
+      "page": "245",
       "tags": ["#señora", "#corte", "#dinastía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -212,8 +212,8 @@
       "description": "Figura cultural y literaria incorporada al entramado de mitos y tradiciones que la novela reelabora dentro de su visión del mundo hispánico.",
       "archetype": "Figura mítica",
       "source": "Terra Nostra",
+      "page": "216",
       "tags": ["#don-juan", "#mito", "#literatura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -226,8 +226,8 @@
       "description": "Figura analítica de muestra que representa la función de narrar, interpretar y reorganizar acontecimientos históricos dentro del complejo universo de la novela.",
       "archetype": "Intérprete de la historia",
       "source": "Contexto analítico de muestra para Terra Nostra",
+      "page": "110",
       "tags": ["#muestra-analítica", "#historia", "#narración"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -240,6 +240,7 @@
       "definition": "Reelaboración literaria del pasado que combina acontecimientos históricos con posibilidades imaginarias y reinterpretaciones simbólicas.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "105",
       "tags": ["#historia", "#ficción", "#historia-alternativa"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "Construcción cultural compleja formada por múltiples tradiciones, conflictos, lenguas, religiones y experiencias históricas.",
       "category": "Tema",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "50",
       "tags": ["#identidad", "#historia", "#identidad-hispánica"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "Concepción narrativa en la que acontecimientos, figuras y conflictos pueden repetirse o reaparecer transformados.",
       "category": "Tema",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "76",
       "tags": ["#tiempo", "#repetición", "#tiempo-circular"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "Estructura política y cultural examinada a través de las relaciones entre autoridad, expansión, religión, violencia e identidad.",
       "category": "Tema histórico",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "18",
       "tags": ["#poder", "#historia", "#imperio"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "Combinación y transformación de tradiciones culturales, religiosas o simbólicas procedentes de diferentes orígenes.",
       "category": "Concepto cultural",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "243",
       "tags": ["#cultura", "#religión", "#sincretismo"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "Relación entre las sociedades y los acontecimientos del pasado mediante relatos, símbolos, interpretaciones y olvidos.",
       "category": "Tema",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "169",
       "tags": ["#memoria", "#historia", "#memoria-histórica"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "Presencia y transformación de referencias provenientes de otras obras, tradiciones, mitos y discursos culturales.",
       "category": "Técnica literaria",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "104",
       "tags": ["#literatura", "#referencias", "#intertextualidad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "Estructura narrativa y simbólica mediante la cual una cultura interpreta orígenes, conflictos, figuras y valores fundamentales.",
       "category": "Concepto literario",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "212",
       "tags": ["#cultura", "#religión", "#mito"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "Influencia ejercida por instituciones, creencias y autoridades religiosas dentro de la organización política y cultural.",
       "category": "Tema histórico",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "146",
       "tags": ["#religión", "#autoridad", "#poder-religioso"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "Procedimiento literario que revisa acontecimientos y relatos históricos para explorar interpretaciones alternativas del presente y la identidad.",
       "category": "Técnica narrativa",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "217",
       "tags": ["#historia", "#memoria", "#reescritura"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "Del latín imperium, relacionado con mando, autoridad y poder.",
       "synonyms": ["dominio", "potencia imperial"],
       "contextSentence": "El imperio puede buscar unidad política mientras conserva profundas diferencias culturales en su interior.",
-      "page": 0,
+      "page": "204",
       "tags": ["#imperio", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -359,9 +368,8 @@
       "etymology": "Del griego dynasteia, relacionado con poder o dominio.",
       "synonyms": ["linaje", "casa real"],
       "contextSentence": "La continuidad de una dinastía puede convertir los conflictos familiares en asuntos políticos.",
-      "page": 0,
+      "page": "210",
       "tags": ["#dinastía", "#monarquía"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -374,9 +382,8 @@
       "etymology": "Del griego synkretismos, término posteriormente aplicado a la combinación de doctrinas y tradiciones.",
       "synonyms": ["fusión", "combinación cultural"],
       "contextSentence": "El sincretismo transforma las tradiciones al ponerlas en contacto con nuevas creencias y experiencias.",
-      "page": 0,
+      "page": "73",
       "tags": ["#sincretismo", "#cultura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -389,9 +396,8 @@
       "etymology": "Del latín haeresis y del griego hairesis, relacionado con elección o escuela de pensamiento.",
       "synonyms": ["heterodoxia", "disidencia religiosa"],
       "contextSentence": "Una acusación de herejía puede convertir una disputa de ideas en un conflicto de autoridad.",
-      "page": 0,
+      "page": "196",
       "tags": ["#religión", "#autoridad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -404,9 +410,8 @@
       "etymology": "Del latín chronica y del griego chronikos, relacionado con el tiempo.",
       "synonyms": ["relato histórico", "narración"],
       "contextSentence": "Una crónica puede registrar acontecimientos y al mismo tiempo reflejar la perspectiva de quien los narra.",
-      "page": 0,
+      "page": "192",
       "tags": ["#crónica", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -419,9 +424,8 @@
       "etymology": "Derivado del latín conquirere, relacionado con buscar, adquirir o ganar.",
       "synonyms": ["ocupación", "dominación"],
       "contextSentence": "La conquista transforma tanto al territorio sometido como a la sociedad que intenta dominarlo.",
-      "page": 0,
+      "page": "167",
       "tags": ["#conquista", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -434,9 +438,8 @@
       "etymology": "Del griego, a partir de elementos relacionados con no y lugar, difundido por la obra de Tomás Moro.",
       "synonyms": ["sociedad ideal", "ideal"],
       "contextSentence": "Una utopía puede revelar tanto los deseos de una época como las limitaciones de su organización política.",
-      "page": 0,
+      "page": "60",
       "tags": ["#utopía", "#sociedad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -449,9 +452,8 @@
       "etymology": "Del griego eskhatos, relacionado con lo último, y logos, relacionado con estudio.",
       "synonyms": ["doctrina de los últimos tiempos"],
       "contextSentence": "La imaginación escatológica interpreta el final de una época como una revelación sobre su sentido.",
-      "page": 0,
+      "page": "104",
       "tags": ["#religión", "#tiempo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -464,9 +466,8 @@
       "etymology": "Del griego genea, generación, y logos, estudio.",
       "synonyms": ["linaje", "ascendencia"],
       "contextSentence": "La genealogía puede conectar conflictos políticos con decisiones familiares tomadas generaciones antes.",
-      "page": 0,
+      "page": "48",
       "tags": ["#genealogía", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -479,9 +480,8 @@
       "etymology": "Del griego ana, contra o hacia atrás, y chronos, tiempo.",
       "synonyms": ["desfase temporal", "incongruencia histórica"],
       "contextSentence": "El anacronismo deliberado puede utilizarse para establecer relaciones entre épocas alejadas.",
-      "page": 0,
+      "page": "73",
       "tags": ["#tiempo", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "Spanish"
@@ -494,9 +494,8 @@
       "passageText": "El edificio crecía como si quisiera contener una versión definitiva del mundo. Cada corredor establecía un orden, pero detrás de las puertas seguían multiplicándose las dudas que ninguna piedra podía resolver.",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "164",
       "tags": ["#muestra", "#poder", "#palacio"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "El pasado no permanecía quieto en los archivos. Cada generación lo ordenaba de nuevo, seleccionando héroes, silencios y derrotas para explicar un presente que también estaba destinado a cambiar.",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "200",
       "tags": ["#muestra", "#historia", "#memoria"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "El encuentro no unió simplemente dos territorios. Puso frente a frente lenguas, dioses, memorias y maneras distintas de explicar el tiempo, la muerte y la autoridad.",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "133",
       "tags": ["#muestra", "#encuentro", "#cultura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "La corona prometía continuidad, pero cada sucesión revelaba cuánto dependía el poder de cuerpos mortales, alianzas inciertas y relatos cuidadosamente conservados.",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "203",
       "tags": ["#muestra", "#monarquía", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "La fe ofrecía respuestas sobre lo eterno mientras el poder exigía decisiones inmediatas. Cuando ambos hablaban con una sola voz, distinguir convicción de obediencia se volvía más difícil.",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "218",
       "tags": ["#muestra", "#religión", "#autoridad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "Cruzar el océano alteró algo más que la posición de los viajeros. Al llegar, las antiguas certezas tuvieron que enfrentarse a geografías, pueblos y relatos que no cabían en sus mapas.",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "81",
       "tags": ["#muestra", "#viaje", "#nuevo-mundo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Los nombres cambiaban y los siglos avanzaban, pero ciertos conflictos regresaban bajo nuevas formas. La historia parecía recordar incluso cuando quienes la vivían preferían olvidar.",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "145",
       "tags": ["#muestra", "#repetición", "#tiempo"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "Un relato antiguo podía sobrevivir al sustituir sus nombres y conservar su estructura. Bajo una nueva religión o una nueva bandera, la misma pregunta encontraba otra manera de ser formulada.",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "35",
       "tags": ["#muestra", "#mito", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Ninguna identidad parecía provenir de una sola raíz. Lenguas, conquistas, migraciones, creencias y recuerdos se acumulaban hasta convertir cualquier definición sencilla en una reducción.",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "15",
       "tags": ["#muestra", "#identidad", "#cultura"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "El presente abrió una puerta y encontró varios siglos esperando detrás. Por un momento, la historia dejó de parecer una línea y se convirtió en una habitación llena de voces simultáneas.",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": 0,
+      "page": "110",
       "tags": ["#muestra", "#tiempo", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#AA7B48",
       "description": "Espacio histórico y cultural fundamental para la exploración de la monarquía, la religión, el imperio y la identidad hispánica.",
       "source": "Terra Nostra",
+      "page": "211",
       "tags": ["#españa", "#historia", "#imperio"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#65758B",
       "description": "Ciudad vinculada con el marco moderno y con la superposición temporal característica de la novela.",
       "source": "Terra Nostra",
+      "page": "190",
       "tags": ["#parís", "#tiempo", "#modernidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#668B63",
       "description": "Espacio cultural e histórico relevante para la dimensión americana de la novela y su reflexión sobre la identidad hispánica.",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "178",
       "tags": ["#méxico", "#américa", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#7A7167",
       "description": "Complejo histórico español estrechamente asociado con la monarquía de Felipe II y relevante para el imaginario político y religioso explorado por la novela.",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "135",
       "tags": ["#escorial", "#monarquía", "#españa"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#4F8A71",
       "description": "Entrada analítica que representa los territorios americanos y las transformaciones culturales e históricas asociadas con el encuentro colonial.",
       "source": "Contexto analítico de muestra para Terra Nostra",
+      "page": "71",
       "tags": ["#muestra-analítica", "#nuevo-mundo", "#américa"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#8B7355",
       "description": "Entrada analítica que representa el espacio europeo de tradiciones, instituciones, religiones y memorias históricas contrapuesto al Nuevo Mundo.",
       "source": "Contexto analítico de muestra para Terra Nostra",
+      "page": "1",
       "tags": ["#muestra-analítica", "#viejo-mundo", "#europa"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#75665A",
       "description": "Espacio analítico de muestra que representa la concentración de autoridad monárquica, religiosa y dinástica.",
       "source": "Contexto analítico de muestra para Terra Nostra",
+      "page": "73",
       "tags": ["#muestra-analítica", "#palacio", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#397D9B",
       "description": "Espacio geográfico que separa y conecta Europa y América dentro del marco histórico de expansión, conquista e intercambio cultural.",
       "source": "Contexto de estudio para Terra Nostra",
+      "page": "51",
       "tags": ["#atlántico", "#europa", "#américa"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#A56A55",
       "description": "Entrada analítica que representa el amplio espacio cultural, lingüístico e histórico cuya identidad constituye uno de los grandes temas de la novela.",
       "source": "Contexto analítico de muestra para Terra Nostra",
+      "page": "250",
       "tags": ["#muestra-analítica", "#mundo-hispánico", "#identidad"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#6D6278",
       "description": "Espacio explícitamente analítico que representa la acumulación de relatos, documentos, mitos y recuerdos mediante los cuales el pasado es reconstruido.",
       "source": "Contexto analítico de muestra para Terra Nostra",
+      "page": "15",
       "tags": ["#muestra-analítica", "#memoria", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "La historia cambia de significado cuando cada generación vuelve a interrogarla.",
       "analysis": "Reflexión original sobre la reinterpretación del pasado y la memoria histórica.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "19",
       "tags": ["#muestra", "#historia", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "Un imperio puede conquistar territorios sin lograr que todas sus memorias cuenten la misma historia.",
       "analysis": "Reflexión original sobre poder imperial, diversidad cultural y memoria.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "3",
       "tags": ["#muestra", "#imperio", "#memoria"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "El pasado nunca desaparece por completo cuando sus instituciones continúan organizando el presente.",
       "analysis": "Reflexión original sobre continuidad histórica y estructuras de poder.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "96",
       "tags": ["#muestra", "#pasado", "#poder"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "Toda identidad colectiva contiene más de una memoria y más de una contradicción.",
       "analysis": "Reflexión original sobre la complejidad de la identidad cultural e histórica.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "215",
       "tags": ["#muestra", "#identidad", "#cultura"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "El mito puede sobrevivir durante siglos porque sabe cambiar de nombre sin abandonar sus preguntas.",
       "analysis": "Reflexión original sobre la persistencia y transformación de estructuras míticas.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "95",
       "tags": ["#muestra", "#mito", "#tiempo"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "Cuando la religión y el poder comparten un lenguaje, la obediencia puede confundirse con la verdad.",
       "analysis": "Reflexión original sobre autoridad política, religión y legitimidad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "220",
       "tags": ["#muestra", "#religión", "#autoridad"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "El encuentro entre culturas transforma también a quienes llegan convencidos de que solo ellos vienen a transformar.",
       "analysis": "Reflexión original sobre intercambio cultural, conquista y transformación histórica.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "193",
       "tags": ["#muestra", "#encuentro", "#cultura"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "Una versión oficial del pasado nunca contiene todas las voces que hicieron posible la historia.",
       "analysis": "Reflexión original sobre historiografía, memoria y pluralidad de perspectivas.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "53",
       "tags": ["#muestra", "#historia", "#perspectiva"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "El tiempo parece circular cuando una sociedad repite conflictos que creía haber dejado atrás.",
       "analysis": "Reflexión original sobre repetición histórica y temporalidad.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "176",
       "tags": ["#muestra", "#tiempo", "#repetición"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "Reescribir el pasado no significa borrarlo, sino revelar las preguntas que una versión anterior dejó sin responder.",
       "analysis": "Reflexión original sobre ficción histórica, memoria e interpretación.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "190",
       "tags": ["#muestra", "#reescritura", "#historia"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "Terra Nostra",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "15",
       "tags": ["#historia"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "Terra Nostra",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "105",
       "tags": ["#historia", "#ficción", "#historia-alternativa"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "Terra Nostra",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "97",
       "tags": ["#felipe", "#poder", "#imperio"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "Terra Nostra",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "211",
       "tags": ["#españa", "#historia", "#imperio"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "La historia cambia de significado cuando cada generación vuelve a interrogarla.",
       "bookRow": 13,
       "bookName": "Terra Nostra",
-      "page": "0",
+      "page": "19",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#historia", "#memoria"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "El palacio",
       "bookRow": 13,
       "bookName": "Terra Nostra",
-      "page": "0",
+      "page": "164",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#muestra", "#poder", "#palacio"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "Terra Nostra",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "194",
       "tags": [
         "#historia",
         "#felipe",
@@ -1001,7 +990,6 @@
         "#ficción",
         "#españa"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1016,8 +1004,8 @@
       "bookName": "Terra Nostra",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "157",
       "tags": ["#felipe", "#poder", "#imperio", "#juana", "#dinastía", "#historia"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1032,6 +1020,7 @@
       "bookName": "Terra Nostra",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "165",
       "tags": [
         "#historia-alternativa",
         "#historia",
@@ -1039,7 +1028,6 @@
         "#identidad-hispánica",
         "#identidad"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1053,11 +1041,10 @@
       "sourceTerm": "imperio",
       "bookRow": 13,
       "bookName": "Terra Nostra",
-      "page": "0",
+      "page": "204",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#imperio", "#poder"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1079,7 +1066,7 @@
       "color": "#2F6690",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "194",
       "tags": [
         "#historia",
         "#felipe",
@@ -1089,7 +1076,6 @@
         "#ficción",
         "#españa"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1109,7 +1095,7 @@
       "color": "#D17B49",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "154",
       "tags": [
         "#encuentro",
         "#ludovico",
@@ -1121,7 +1107,6 @@
         "#parís",
         "#modernidad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1141,7 +1126,7 @@
       "color": "#6A994E",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "110",
       "tags": [
         "#tiempo",
         "#polo-febo",
@@ -1153,7 +1138,6 @@
         "#américa",
         "#identidad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1173,7 +1157,7 @@
       "color": "#C49A3A",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "207",
       "tags": [
         "#poder",
         "#señor",
@@ -1185,7 +1169,6 @@
         "#escorial",
         "#españa"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1202,9 +1185,8 @@
       "color": "#2F6690",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "157",
       "tags": ["#felipe", "#poder", "#imperio", "#juana", "#dinastía", "#historia"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1219,7 +1201,7 @@
       "color": "#D17B49",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "225",
       "tags": [
         "#ludovico",
         "#ideas",
@@ -1229,7 +1211,6 @@
         "#memoria",
         "#encuentro"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1244,9 +1225,8 @@
       "color": "#6A994E",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "28",
       "tags": ["#polo-febo", "#tiempo", "#historia", "#peregrino", "#viaje", "#búsqueda"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1261,9 +1241,8 @@
       "color": "#C49A3A",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "111",
       "tags": ["#señor", "#autoridad", "#monarquía", "#señora", "#corte", "#dinastía", "#poder"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1280,7 +1259,7 @@
       "color": "#735D78",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "165",
       "tags": [
         "#historia-alternativa",
         "#historia",
@@ -1288,7 +1267,6 @@
         "#identidad-hispánica",
         "#identidad"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1303,7 +1281,7 @@
       "color": "#2F6690",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "116",
       "tags": [
         "#tiempo-circular",
         "#tiempo",
@@ -1313,7 +1291,6 @@
         "#historia",
         "#encuentro"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1328,7 +1305,7 @@
       "color": "#A44A3F",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "146",
       "tags": [
         "#sincretismo",
         "#cultura",
@@ -1338,7 +1315,6 @@
         "#historia",
         "#tiempo"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1353,7 +1329,7 @@
       "color": "#5C4D7D",
       "book": "Terra Nostra",
       "author": "Carlos Fuentes",
-      "page": "",
+      "page": "103",
       "tags": [
         "#intertextualidad",
         "#literatura",
@@ -1363,7 +1339,6 @@
         "#religión",
         "#poder"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }

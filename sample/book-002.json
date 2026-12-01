@@ -100,8 +100,8 @@
       "description": "A member of the Compson family whose fragmented perceptions and memories form the novel's opening narrative perspective.",
       "archetype": "Fragmented observer",
       "source": "The Sound and the Fury",
+      "page": "81",
       "tags": ["#benjy", "#memory", "#perception"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#D17B49"
@@ -114,8 +114,8 @@
       "description": "A Compson sibling whose perspective is deeply concerned with family, memory, morality, identity, and time.",
       "archetype": "Tormented intellectual",
       "source": "The Sound and the Fury",
+      "page": "98",
       "tags": ["#quentin", "#time", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#735D78"
@@ -128,8 +128,8 @@
       "description": "A Compson sibling whose narrative perspective is characterized by resentment, self-interest, anger, and a desire for control.",
       "archetype": "Embittered controller",
       "source": "The Sound and the Fury",
+      "page": "96",
       "tags": ["#jason", "#resentment", "#control"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#C49A3A"
@@ -142,8 +142,8 @@
       "description": "Known as Caddy, she is a central member of the Compson family whose relationships strongly influence the memories and concerns of her brothers.",
       "archetype": "Absent center",
       "source": "The Sound and the Fury",
+      "page": "16",
       "tags": ["#caddy", "#family", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#3A7D44"
@@ -156,8 +156,8 @@
       "description": "A member of the Gibson family whose presence provides an important perspective on endurance, responsibility, and the Compson household.",
       "archetype": "Enduring caretaker",
       "source": "The Sound and the Fury",
+      "page": "32",
       "tags": ["#dilsey", "#endurance", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#A44A3F"
@@ -170,8 +170,8 @@
       "description": "The mother of the Compson children and an important presence within the troubled family structure.",
       "archetype": "Family matriarch",
       "source": "The Sound and the Fury",
+      "page": "34",
       "tags": ["#caroline", "#family", "#compson"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#4F6D7A"
@@ -184,8 +184,8 @@
       "description": "The father of Benjy, Quentin, Caddy, and Jason, whose ideas and presence contribute to the family's intellectual and emotional environment.",
       "archetype": "Disillusioned father",
       "source": "The Sound and the Fury",
+      "page": "64",
       "tags": ["#father", "#compson", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#5C4D7D"
@@ -198,8 +198,8 @@
       "description": "Caddy's daughter, whose conflicts with Jason become part of the later Compson family story.",
       "archetype": "Rebellious descendant",
       "source": "The Sound and the Fury",
+      "page": "67",
       "tags": ["#miss-quentin", "#family", "#conflict"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#6A994E"
@@ -212,8 +212,8 @@
       "description": "A member of the Gibson family who looks after Benjy during portions of the novel.",
       "archetype": "Young caretaker",
       "source": "The Sound and the Fury",
+      "page": "63",
       "tags": ["#luster", "#benjy", "#gibson-family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#B56576"
@@ -226,8 +226,8 @@
       "description": "A member of the Gibson family connected with the Compson household and Benjy's memories.",
       "archetype": "Household companion",
       "source": "The Sound and the Fury",
+      "page": "16",
       "tags": ["#tp", "#gibson-family", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "color": "#2F6690"
@@ -240,6 +240,7 @@
       "definition": "A narrative structure in which events are presented outside straightforward chronological order.",
       "category": "Narrative technique",
       "source": "Study context for The Sound and the Fury",
+      "page": "66",
       "tags": ["#time", "#structure", "#nonlinear-chronology"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -250,6 +251,7 @@
       "definition": "A narrative technique that attempts to represent the shifting movement of thoughts, memories, sensations, and associations.",
       "category": "Narrative technique",
       "source": "Study context for The Sound and the Fury",
+      "page": "12",
       "tags": ["#modernism", "#consciousness", "#stream-of-consciousness"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -260,6 +262,7 @@
       "definition": "The experience of time as shaped by memory, perception, emotion, and individual consciousness rather than chronology alone.",
       "category": "Theme",
       "source": "Study context for The Sound and the Fury",
+      "page": "29",
       "tags": ["#time", "#memory", "#subjective-time"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -270,6 +273,7 @@
       "definition": "The presentation of narrative information through discontinuous memories, perspectives, scenes, or shifts in time.",
       "category": "Narrative structure",
       "source": "Study context for The Sound and the Fury",
+      "page": "22",
       "tags": ["#modernism", "#structure", "#fragmentation"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -280,6 +284,7 @@
       "definition": "The deterioration of a family's cohesion, status, relationships, and shared sense of identity.",
       "category": "Theme",
       "source": "Study context for The Sound and the Fury",
+      "page": "87",
       "tags": ["#family", "#decline", "#family-decline"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -290,6 +295,7 @@
       "definition": "The persistence of earlier experiences within present consciousness, often disrupting chronological narration.",
       "category": "Theme",
       "source": "Study context for The Sound and the Fury",
+      "page": "32",
       "tags": ["#past", "#consciousness", "#memory"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -300,6 +306,7 @@
       "definition": "A narrative approach in which different viewpoints reshape the reader's understanding of characters and events.",
       "category": "Narrative technique",
       "source": "Study context for The Sound and the Fury",
+      "page": "96",
       "tags": ["#narrator", "#interpretation", "#multiple-perspective"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -310,6 +317,7 @@
       "definition": "A broad artistic movement associated with experimentation in form, perspective, chronology, and representation of consciousness.",
       "category": "Literary movement",
       "source": "Study context for The Sound and the Fury",
+      "page": "41",
       "tags": ["#literature", "#experimentation", "#modernism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -320,6 +328,7 @@
       "definition": "The understanding of self as shaped by memory, family relationships, personal values, and social circumstances.",
       "category": "Theme",
       "source": "Study context for The Sound and the Fury",
+      "page": "56",
       "tags": ["#self", "#family", "#identity"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -330,6 +339,7 @@
       "definition": "The capacity to continue through instability, loss, conflict, and changing circumstances.",
       "category": "Theme",
       "source": "Study context for The Sound and the Fury",
+      "page": "59",
       "tags": ["#dilsey", "#family", "#endurance"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -344,9 +354,8 @@
       "etymology": "From Greek roots associated with time and study.",
       "synonyms": ["sequence", "timeline"],
       "contextSentence": "Reconstructing the chronology can help clarify a deliberately fragmented narrative.",
-      "page": 0,
+      "page": "49",
       "tags": ["#time", "#structure"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -359,9 +368,8 @@
       "etymology": "Derived from Latin fragmentum, meaning a broken piece.",
       "synonyms": ["discontinuity", "division"],
       "contextSentence": "Fragmentation requires the reader to connect memories and events across shifts in perspective.",
-      "page": 0,
+      "page": "8",
       "tags": ["#modernism", "#narrative"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -374,9 +382,8 @@
       "etymology": "From Latin perspicere, meaning to look through or inspect.",
       "synonyms": ["viewpoint", "point of view"],
       "contextSentence": "A change in perspective can transform the meaning of an event already encountered.",
-      "page": 0,
+      "page": "78",
       "tags": ["#perspective", "#narrator"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -389,9 +396,8 @@
       "etymology": "From Latin recollectus, associated with gathering again.",
       "synonyms": ["memory", "remembrance"],
       "contextSentence": "A sensory impression may suddenly trigger a recollection from years earlier.",
-      "page": 0,
+      "page": "54",
       "tags": ["#memory", "#past"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -404,9 +410,8 @@
       "etymology": "Derived from Latin interior, meaning inner.",
       "synonyms": ["inner life", "subjectivity"],
       "contextSentence": "The narrative emphasizes interiority rather than relying only on external description.",
-      "page": 0,
+      "page": "14",
       "tags": ["#consciousness", "#narrative"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -419,9 +424,8 @@
       "etymology": "Derived from subject and ultimately from Latin subjectus.",
       "synonyms": ["individual perspective", "personal viewpoint"],
       "contextSentence": "Subjectivity makes each account incomplete but valuable to the larger narrative.",
-      "page": 0,
+      "page": "91",
       "tags": ["#perspective", "#consciousness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -434,9 +438,8 @@
       "etymology": "From French decadence and Latin roots associated with falling down.",
       "synonyms": ["decline", "deterioration"],
       "contextSentence": "The family's difficulties can be studied through the broader theme of decline.",
-      "page": 0,
+      "page": "97",
       "tags": ["#decline", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -449,9 +452,8 @@
       "etymology": "From French motif, associated with a recurring idea or design.",
       "synonyms": ["pattern", "recurring element"],
       "contextSentence": "Tracking a motif across narrators may reveal connections that chronology obscures.",
-      "page": 0,
+      "page": "78",
       "tags": ["#analysis", "#theme"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -464,9 +466,8 @@
       "etymology": "Formed from the prefix dis- and orientation.",
       "synonyms": ["confusion", "uncertainty"],
       "contextSentence": "Initial disorientation can become an intentional part of reading a fragmented narrative.",
-      "page": 0,
+      "page": "34",
       "tags": ["#reading", "#fragmentation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -479,9 +480,8 @@
       "etymology": "Derived from Old French endurer, meaning to withstand.",
       "synonyms": ["persistence", "resilience"],
       "contextSentence": "Endurance provides a useful contrast to the deterioration surrounding the family.",
-      "page": 0,
+      "page": "34",
       "tags": ["#endurance", "#theme"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending",
       "language": "English"
@@ -494,9 +494,8 @@
       "passageText": "The present held for an instant, then something small opened the past again. A sound, scarcely noticed by anyone else, was enough to make years stand beside one another.",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": 0,
+      "page": "45",
       "tags": ["#sample", "#memory", "#time"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -506,9 +505,8 @@
       "passageText": "The clock measured one kind of time, but the mind kept another. Numbers moved forward while memory traveled freely between mornings separated by years.",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": 0,
+      "page": "23",
       "tags": ["#sample", "#time", "#consciousness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -518,9 +516,8 @@
       "passageText": "A house can preserve arguments long after the voices cease. Each room seems to remember who entered angry, who departed silently, and who refused to return.",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": 0,
+      "page": "82",
       "tags": ["#sample", "#family", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -530,9 +527,8 @@
       "passageText": "One event became several stories because no two minds carried it in the same way. What seemed certain from one window appeared uncertain from another.",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": 0,
+      "page": "13",
       "tags": ["#sample", "#perspective", "#subjectivity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -542,9 +538,8 @@
       "passageText": "The children inherited more than names and possessions. They received unfinished arguments, expectations, regrets, and memories that had begun before any of them could understand.",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": 0,
+      "page": "67",
       "tags": ["#sample", "#family", "#identity"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -554,9 +549,8 @@
       "passageText": "He counted every inconvenience as evidence against someone. By evening the smallest frustration had joined a private ledger whose balance could never be settled.",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": 0,
+      "page": "62",
       "tags": ["#sample", "#resentment", "#anger"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -566,9 +560,8 @@
       "passageText": "Around the household everything seemed capable of breaking, yet the necessary work continued. Meals were prepared, doors opened, people were cared for, and morning followed night.",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": 0,
+      "page": "99",
       "tags": ["#sample", "#endurance", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -578,9 +571,8 @@
       "passageText": "There was no complete story waiting to be discovered, only pieces. A name here, an image there, a remembered movement, and the reader's patient attempt to understand their connection.",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": 0,
+      "page": "16",
       "tags": ["#sample", "#fragmentation", "#reading"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -590,9 +582,8 @@
       "passageText": "Nothing collapsed at once. Decline arrived through smaller losses, repeated disappointments, damaged relationships, and the gradual disappearance of old certainties.",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": 0,
+      "page": "93",
       "tags": ["#sample", "#decline", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -602,9 +593,8 @@
       "passageText": "Understanding came slowly, assembled from voices that did not agree. The gaps mattered almost as much as the explanations, because absence also shaped the story.",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": 0,
+      "page": "64",
       "tags": ["#sample", "#perspective", "#interpretation"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -619,8 +609,8 @@
       "color": "#6B705C",
       "description": "Faulkner's fictional Mississippi community and the principal geographic context surrounding the Compson family.",
       "source": "The Sound and the Fury",
+      "page": "71",
       "tags": ["#jefferson", "#mississippi", "#setting"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -633,8 +623,8 @@
       "color": "#8A795D",
       "description": "Faulkner's fictional Mississippi county, used as the broader regional setting for this novel and other works.",
       "source": "The Sound and the Fury",
+      "page": "57",
       "tags": ["#yoknapatawpha", "#region", "#faulkner"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -647,8 +637,8 @@
       "color": "#7F5539",
       "description": "The Compson family home and surrounding property, serving as an important center for family memory and conflict.",
       "source": "The Sound and the Fury",
+      "page": "4",
       "tags": ["#compson", "#home", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -661,8 +651,8 @@
       "color": "#A51C30",
       "description": "The university associated with Quentin's portion of the narrative.",
       "source": "The Sound and the Fury",
+      "page": "38",
       "tags": ["#harvard", "#quentin", "#university"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -675,8 +665,8 @@
       "color": "#4D6A6D",
       "description": "The Massachusetts city associated with Quentin's Harvard environment.",
       "source": "The Sound and the Fury",
+      "page": "2",
       "tags": ["#cambridge", "#quentin", "#massachusetts"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -689,8 +679,8 @@
       "color": "#5B7F5B",
       "description": "The American state providing the broader geographic and cultural context for the fictional Jefferson and Yoknapatawpha County.",
       "source": "Study context for The Sound and the Fury",
+      "page": "4",
       "tags": ["#mississippi", "#south", "#setting"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -703,8 +693,8 @@
       "color": "#718355",
       "description": "An area associated with the Compson property and with memories connected to family change and loss.",
       "source": "The Sound and the Fury",
+      "page": "1",
       "tags": ["#compson", "#pasture", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -717,8 +707,8 @@
       "color": "#9C6644",
       "description": "An analytical sample location representing the domestic interior where many family memories and interactions are situated.",
       "source": "Analytical sample context for The Sound and the Fury",
+      "page": "100",
       "tags": ["#analytical-sample", "#home", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -731,8 +721,8 @@
       "color": "#B08968",
       "description": "An analytical sample designation for the public urban environment of fictional Jefferson rather than a distinct canonical place name.",
       "source": "Analytical sample context for The Sound and the Fury",
+      "page": "100",
       "tags": ["#analytical-sample", "#jefferson", "#community"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -745,8 +735,8 @@
       "color": "#A98467",
       "description": "An analytical sample entry grouping the family property and its surroundings as a symbolic landscape of memory and decline.",
       "source": "Analytical sample context for The Sound and the Fury",
+      "page": "47",
       "tags": ["#analytical-sample", "#landscape", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -757,7 +747,7 @@
       "quote": "Memory does not respect the borders that clocks draw around experience.",
       "analysis": "An original reflection on the novel's nonlinear treatment of remembered and present experience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "31",
       "tags": ["#sample", "#memory", "#time"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -767,7 +757,7 @@
       "quote": "One family can contain several histories because every member remembers a different past.",
       "analysis": "An original reflection on multiple perspectives and conflicting interpretations of shared experience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "82",
       "tags": ["#sample", "#family", "#perspective"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -777,7 +767,7 @@
       "quote": "A broken chronology can reveal an emotional order that a calendar cannot.",
       "analysis": "An original reflection on the interpretive purpose of nonlinear narrative structure.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "25",
       "tags": ["#sample", "#chronology", "#modernism"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -787,7 +777,7 @@
       "quote": "What returns most insistently from the past is often what the mind cannot resolve.",
       "analysis": "An original reflection on recurring memory and unresolved experience.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "57",
       "tags": ["#sample", "#past", "#memory"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -797,7 +787,7 @@
       "quote": "Decline is easier to recognize in retrospect than while living through each small loss.",
       "analysis": "An original reflection on gradual family deterioration.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "33",
       "tags": ["#sample", "#decline", "#family"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -807,7 +797,7 @@
       "quote": "Every narrator illuminates one corner while leaving another in shadow.",
       "analysis": "An original reflection on the opportunities and limitations created by subjective narration.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "97",
       "tags": ["#sample", "#narrator", "#perspective"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -817,7 +807,7 @@
       "quote": "To understand a fragmented story, the reader must learn to listen to its silences.",
       "analysis": "An original reflection on interpreting gaps and discontinuities in experimental fiction.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "59",
       "tags": ["#sample", "#fragmentation", "#reading"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -827,7 +817,7 @@
       "quote": "The same house can be shelter, inheritance, memory, and burden at once.",
       "analysis": "An original reflection on the different meanings a family home may acquire across perspectives.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "7",
       "tags": ["#sample", "#home", "#family"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -837,7 +827,7 @@
       "quote": "Resentment keeps its own account, recording injuries more carefully than kindness.",
       "analysis": "An original reflection on bitterness and the selective nature of personal interpretation.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "61",
       "tags": ["#sample", "#resentment", "#perspective"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -847,7 +837,7 @@
       "quote": "Endurance is sometimes the quiet act of continuing while everything familiar changes.",
       "analysis": "An original reflection on persistence amid instability and decline.",
       "author": "Sumaq Yachay Sample",
-      "page": 0,
+      "page": "77",
       "tags": ["#sample", "#endurance", "#change"],
       "syncStatus": "pending",
       "contributor": "leon84ych"
@@ -870,8 +860,8 @@
       "bookName": "The Sound and the Fury",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "44",
       "tags": ["#time"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -893,8 +883,8 @@
       "bookName": "The Sound and the Fury",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "66",
       "tags": ["#time", "#structure", "#nonlinear-chronology"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -916,8 +906,8 @@
       "bookName": "The Sound and the Fury",
       "difficulty": "easy",
       "aiGenerated": false,
+      "page": "81",
       "tags": ["#benjy", "#memory", "#perception"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -939,8 +929,8 @@
       "bookName": "The Sound and the Fury",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "71",
       "tags": ["#jefferson", "#mississippi", "#setting"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -954,11 +944,10 @@
       "sourceTerm": "Memory does not respect the borders that clocks draw around experience.",
       "bookRow": 2,
       "bookName": "The Sound and the Fury",
-      "page": "0",
+      "page": "31",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#memory", "#time"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -972,11 +961,10 @@
       "sourceTerm": "Memory Without Warning",
       "bookRow": 2,
       "bookName": "The Sound and the Fury",
-      "page": "0",
+      "page": "45",
       "difficulty": "medium",
       "aiGenerated": false,
       "tags": ["#sample", "#memory", "#time"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -992,6 +980,7 @@
       "bookName": "The Sound and the Fury",
       "difficulty": "medium",
       "aiGenerated": false,
+      "page": "69",
       "tags": [
         "#time",
         "#benjy",
@@ -1003,7 +992,6 @@
         "#mississippi",
         "#setting"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1018,8 +1006,8 @@
       "bookName": "The Sound and the Fury",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "8",
       "tags": ["#benjy", "#memory", "#perception", "#quentin", "#time", "#family"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1034,6 +1022,7 @@
       "bookName": "The Sound and the Fury",
       "difficulty": "hard",
       "aiGenerated": false,
+      "page": "13",
       "tags": [
         "#nonlinear-chronology",
         "#time",
@@ -1042,7 +1031,6 @@
         "#modernism",
         "#consciousness"
       ],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1056,11 +1044,10 @@
       "sourceTerm": "chronology",
       "bookRow": 2,
       "bookName": "The Sound and the Fury",
-      "page": "0",
+      "page": "49",
       "difficulty": "hard",
       "aiGenerated": false,
       "tags": ["#time", "#structure"],
-      "feed": 5,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1079,7 +1066,7 @@
       "color": "#D17B49",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "69",
       "tags": [
         "#time",
         "#benjy",
@@ -1091,7 +1078,6 @@
         "#mississippi",
         "#setting"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1108,7 +1094,7 @@
       "color": "#C49A3A",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "8",
       "tags": [
         "#memory",
         "#jason",
@@ -1120,7 +1106,6 @@
         "#region",
         "#faulkner"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1137,7 +1122,7 @@
       "color": "#A44A3F",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "61",
       "tags": [
         "#family",
         "#dilsey",
@@ -1147,7 +1132,6 @@
         "#compson",
         "#home"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1164,7 +1148,7 @@
       "color": "#5C4D7D",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "20",
       "tags": [
         "#time",
         "#father",
@@ -1177,7 +1161,6 @@
         "#quentin",
         "#university"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1194,9 +1177,8 @@
       "color": "#D17B49",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "8",
       "tags": ["#benjy", "#memory", "#perception", "#quentin", "#time", "#family"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1211,9 +1193,8 @@
       "color": "#C49A3A",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "65",
       "tags": ["#jason", "#resentment", "#control", "#caddy", "#family", "#memory"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1228,9 +1209,8 @@
       "color": "#A44A3F",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "42",
       "tags": ["#dilsey", "#endurance", "#family", "#caroline", "#compson"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1245,9 +1225,8 @@
       "color": "#5C4D7D",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "30",
       "tags": ["#father", "#compson", "#family", "#miss-quentin", "#conflict", "#time"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
@@ -1264,7 +1243,7 @@
       "color": "#735D78",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "13",
       "tags": [
         "#nonlinear-chronology",
         "#time",
@@ -1273,7 +1252,6 @@
         "#modernism",
         "#consciousness"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1288,7 +1266,7 @@
       "color": "#2F6690",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "52",
       "tags": [
         "#subjective-time",
         "#time",
@@ -1297,7 +1275,6 @@
         "#modernism",
         "#structure"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1312,9 +1289,8 @@
       "color": "#A44A3F",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "3",
       "tags": ["#family-decline", "#family", "#decline", "#memory", "#past", "#consciousness"],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     },
@@ -1329,7 +1305,7 @@
       "color": "#5C4D7D",
       "book": "The Sound and the Fury",
       "author": "William Faulkner",
-      "page": "",
+      "page": "62",
       "tags": [
         "#multiple-perspective",
         "#narrator",
@@ -1339,7 +1315,6 @@
         "#experimentation",
         "#time"
       ],
-      "feed": 1,
       "contributor": "leon84ych",
       "syncStatus": "pending"
     }
