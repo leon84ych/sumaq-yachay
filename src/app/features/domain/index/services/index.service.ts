@@ -55,6 +55,7 @@ export class IndexDataService {
         this.globalMessageService.showInfo(this.transloco.translate('DOMAINS.INDEX.REFRESHING'));
         try {
             const records = await this.indexGasRepository.getDomain(book.row);
+            await this.tagPickerService.loadBookTagsByRow(book.row);
             this.globalMessageService.showSuccess(this.transloco.translate('DOMAINS.INDEX.REFRESHED'));
             return records;
         } catch (error) {
@@ -105,9 +106,11 @@ export class IndexDataService {
         try {
             const remoteRecords = await this.indexGasRepository.getDomain(bookRow);
             if (!this.recordsEqual(localRecords, remoteRecords)) {
+                await this.tagPickerService.loadBookTagsByRow(bookRow);
                 onRemoteUpdate?.(remoteRecords);
                 this.globalMessageService.showSuccess(this.transloco.translate('DOMAINS.INDEX.UPDATED'));
             } else {
+                await this.tagPickerService.loadBookTagsByRow(bookRow);
                 this.globalMessageService.showInfo(this.transloco.translate('DOMAINS.INDEX.UP_TO_DATE'));
             }
         } catch (error) {

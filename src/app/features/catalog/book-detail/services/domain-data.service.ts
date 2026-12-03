@@ -189,6 +189,7 @@ export class DomainDataService {
       throw new Error('Invalid row number.');
     }
     this.isLoading.set(true);
+    const operation = this.globalLoadingService.begin();
     try {
       const response = await this.gasDomainAPI.createDomain(row, domainName, headers);
       if (response.status !== 'success') {
@@ -210,6 +211,7 @@ export class DomainDataService {
       });
     } finally {
       this.isLoading.set(false);
+      this.globalLoadingService.end(operation);
     }
 
   }
