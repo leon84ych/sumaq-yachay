@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { ConfigService } from '../../services/config/config.service';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
 import { PermissionService } from '../../services/permission/permission.service';
+import { TOKEN_KEY } from '../../infrastructure/gas/gas-constants.constants';
 
 const THEME_KEY = 'sumaq_yachay_theme';
 const FONT_SCALE_KEY = 'sumaq_yachay_font_scale';
@@ -126,6 +127,23 @@ export class SettingsPanelComponent {
         } finally {
             this.isSavingApiUrl.set(false);
         }
+    }
+
+    testGasHealth(): void {
+        const normalized = this.configService.normalizeWebAppUrl(this.apiUrlInput());
+        if (normalized === null) {
+            this.apiUrlStatus.set('error');
+            this.apiUrlMessage.set('NAV.SETTINGS.API_URL_INVALID');
+            return;
+        }
+
+        const idToken = localStorage.getItem(TOKEN_KEY);
+        let endpoint = `${normalized}?action=GET_HEALTH`;
+        if (idToken) {
+            endpoint += `&idToken=${encodeURIComponent(idToken)}`;
+        }
+
+        window.open(endpoint, 'gas_health_check', 'width=600,height=400');
     }
 
     setLocalSampleDataEnabled(enabled: boolean): void {

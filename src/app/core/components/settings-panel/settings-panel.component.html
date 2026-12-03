@@ -35,9 +35,19 @@
           class="url-input"
         />
 
-        <button type="button" class="btn-save" [disabled]="isSavingApiUrl()" (click)="saveApiConfig()">
-          {{ (isSavingApiUrl() ? 'NAV.SETTINGS.SAVING' : 'NAV.SETTINGS.SAVE') | transloco }}
-        </button>
+        <div class="settings-buttons">
+          <button type="button" class="btn-save" [disabled]="isSavingApiUrl()" (click)="saveApiConfig()">
+            {{ (isSavingApiUrl() ? 'NAV.SETTINGS.SAVING' : 'NAV.SETTINGS.SAVE') | transloco }}
+          </button>
+          <button
+            type="button"
+            class="btn-test"
+            [attr.title]="'NAV.SETTINGS.TEST_GAS_HEALTH' | transloco"
+            (click)="testGasHealth()"
+          >
+            {{ 'NAV.SETTINGS.TEST' | transloco }}
+          </button>
+        </div>
         @if (apiUrlMessage(); as message) {
           <p
             class="settings-url-status"

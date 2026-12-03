@@ -100,6 +100,8 @@
       "TEXT_SIZE_LABEL": "Text Size",
       "LANGUAGE_LABEL": "Language",
       "LANGUAGE_SELECTOR": "Language selector",
+      "TEST": "Test Connection",
+      "TEST_GAS_HEALTH": "Test GAS connection and permissions",
       "LOCAL_DATA_TITLE": "Local data",
       "LOCAL_DATA_DESCRIPTION": "Clear all data stored in this browser. Server data will not be changed.",
       "CLEAR_LOCAL_DATA": "Delete all local data",

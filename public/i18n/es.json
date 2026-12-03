@@ -71,6 +71,8 @@
       "TEXT_SIZE_LABEL": "Tamaño de Texto",
       "LANGUAGE_LABEL": "Idioma",
       "LANGUAGE_SELECTOR": "Selector de idioma",
+      "TEST": "Probar Conexion",
+      "TEST_GAS_HEALTH": "Probar conexión y permisos de GAS",
       "LOCAL_DATA_TITLE": "Datos locales",
       "LOCAL_DATA_DESCRIPTION": "Borra todos los datos guardados en este navegador. No modifica los datos del servidor.",
       "CLEAR_LOCAL_DATA": "Borrar todos los datos locales",
