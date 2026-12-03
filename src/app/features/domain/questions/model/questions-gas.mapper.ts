@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
+import { domainTimestampsFromRaw, domainTimestampsToRaw } from '../../shared/model/domain-shared-model';
 import {
   QuestionDifficulty,
   QuestionOption,
@@ -42,6 +43,7 @@ export class QuestionGASMapper implements GASMapperInterface<
       tags: mapTagsToArray(raw.tags),
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
+      ...domainTimestampsFromRaw(raw),
     };
   }
 
@@ -67,6 +69,7 @@ export class QuestionGASMapper implements GASMapperInterface<
       tags: mapTagsToString(record.tags),
       contributor: record.contributor,
       syncStatus: record.syncStatus,
+      ...domainTimestampsToRaw(record),
     };
   }
 

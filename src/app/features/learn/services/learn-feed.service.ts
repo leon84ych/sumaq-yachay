@@ -23,6 +23,7 @@ import { BookEventRepository } from '../../domain/events/services/book-events-re
 import { RelationRepository } from '../../domain/relations/services/relations-repository';
 import { AssociationRepository } from '../../domain/associations/services/associations-repository';
 import { GlossaryRepository } from '../../domain/glossary/services/glossary-repository';
+import { NoteRepository } from '../../domain/notes/services/notes-repository';
 
 export type LearnFeedDomain = Exclude<DomainName, 'INDEX' | 'QUESTIONS'>;
 
@@ -42,9 +43,9 @@ export interface LearnFeedEntry {
 const BATCH_SIZE = 20;
 const DOMAIN_REPOSITORIES = [ConceptRepository, QuoteRepository,
   PassageRepository, CharacterRepository, PlaceRepository, BookEventRepository,
-  RelationRepository, AssociationRepository, GlossaryRepository] as const;
+  RelationRepository, AssociationRepository, GlossaryRepository, NoteRepository] as const;
 const DOMAIN_TABLES = ['concepts', 'quotes', 'passages', 'characters', 'places',
-  'bookEvents', 'relations', 'associations', 'glossary'] as const;
+  'bookEvents', 'relations', 'associations', 'glossary', 'notes'] as const;
 const DOMAIN_TABLE_BY_DOMAIN: Record<LearnFeedDomain, string> = {
   CONCEPTS: 'concepts',
   QUOTES: 'quotes',
@@ -55,6 +56,7 @@ const DOMAIN_TABLE_BY_DOMAIN: Record<LearnFeedDomain, string> = {
   RELATIONS: 'relations',
   ASSOCIATIONS: 'associations',
   GLOSARY: 'glossary',
+  NOTES: 'notes',
 };
 const DOMAIN_SEARCH_TERMS: Record<LearnFeedDomain, string[]> = {
   CONCEPTS: ['concepts', 'conceptos'],
@@ -66,6 +68,7 @@ const DOMAIN_SEARCH_TERMS: Record<LearnFeedDomain, string[]> = {
   RELATIONS: ['relations', 'relationships', 'relaciones'],
   ASSOCIATIONS: ['associations', 'concept relationships', 'asociaciones'],
   GLOSARY: ['glossary', 'glosario'],
+  NOTES: ['notes', 'notas'],
 };
 
 export function selectLearnFeedBatch(
@@ -243,6 +246,7 @@ export class LearnFeedService {
           .toArray()
           .then((rows) => ['ASSOCIATIONS', rows] as const),
         db.glossary.toArray().then((rows) => ['GLOSARY', rows] as const),
+        db.notes.toArray().then((rows) => ['NOTES', rows] as const),
       ]),
     ]);
 
@@ -375,6 +379,11 @@ export class LearnFeedService {
         title = getText('term');
         body = getText('definition');
         note = [getText('partOfSpeech'), getText('contextSentence')].filter(Boolean).join(' · ');
+        break;
+      case 'NOTES':
+        title = getText('title');
+        body = getText('text');
+        note = getText('type');
         break;
     }
 

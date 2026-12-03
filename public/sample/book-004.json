@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Unexplained authority", "type": "Idea", "text": "Observe how institutions exercise power while withholding clear explanations.", "color": "#52796f", "page": "1", "tags": ["#authority"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "The meaning of guilt", "type": "Critic", "text": "Question whether the accusation creates guilt or exposes a guilt the character already feels.", "color": "#a44a3f", "page": "2", "tags": ["#guilt"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

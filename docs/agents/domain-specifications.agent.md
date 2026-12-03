@@ -81,6 +81,8 @@ export interface Domain extends Record<string, unknown> {
   syncStatus: SyncStatus;
   itemRow: number;
   page?: string;
+  created?: Date;
+  updated?: Date;
 }
 ```
 
@@ -101,6 +103,10 @@ The row fields have different meanings and must not be conflated:
   and is retained on the domain record.
 - `id`: the stable domain item identifier. It is sent separately when the backend contract
   requires it and must not be silently replaced with either row number.
+- `created` and `updated` are common device-generated metadata, not form fields. New records get
+  both timestamps from the device clock; updates preserve `created` and refresh `updated`. Domain
+  records use `Date`, while raw GAS values use ISO-8601 strings. Mappers must preserve these fields
+  on read and write, and all default domain-sheet headers must include both columns.
 
 For new domain entries, including AI-generated questions, use
 `createDomainId(bookId, domain)` from the shared model. The format is
@@ -132,6 +138,8 @@ export interface ConceptRaw {
   tags: string;
   syncStatus: string;
   contributor: string;
+  created?: string;
+  updated?: string;
 }
 
 export interface ConceptRecord extends Feed {
@@ -165,6 +173,9 @@ Required behavior:
 5. `toRowValues()` may remain for sheet-column operations, but the shared repository request
    path uses `toRaw()` to build object-shaped `rows` payloads. Do not create a per-domain
    `rowValueKeys` list solely to reconstruct the same object.
+6. Preserve timestamps in `toRaw()` and restore valid ISO values as `Date` instances in
+  `toRecord()`. The shared write boundary owns creation/update timestamp generation; forms must
+  not expose editable timestamp fields.
 
 The GAS create/update row object must be derived from the typed raw definition. The transport
 API must not silently remove or rewrite `id`, `bookId`, `bookRow`, or `itemRow`. New domain
@@ -518,6 +529,8 @@ Before considering a domain migrated, verify all of the following:
 - `npm run build` passes.
 - Raw and domain models distinguish `bookRow` and `itemRow`.
 - `toRecord()` and `toRaw()` round-trip tags and sync status correctly.
+- Every domain round-trips optional timestamps; shared create/update paths stamp device time,
+  preserve creation time on edits, refresh update time, and send ISO values in the GAS row object.
 - No `any` is added for request payloads.
 - No per-domain `rowValueKeys` list is needed to reconstruct the raw object.
 
@@ -545,6 +558,12 @@ Before considering a domain migrated, verify all of the following:
 
 ### UI behavior
 
+- Verify that the domain has separate entry-form and entry-card components under its feature
+  `components/` directory, with typed `input()`/`output()` contracts, and that the domain view
+  imports and renders both. Shared overlays, headers, and footers do not replace these components.
+- For a new domain, create both components; for a migrated domain, extract an inline form or card
+  into the corresponding component. Do not mark the domain complete while either is missing or
+  unused.
 - Search updates without reloading the component.
 - Tag searches match both `#tag` and unprefixed `tag` queries.
 - Empty and filtered-empty states are distinct and accessible.

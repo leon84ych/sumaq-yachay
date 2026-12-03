@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Limits of reason", "type": "Idea", "text": "Identify the questions reason can address and the limits the argument places on its claims.", "color": "#52796f", "page": "1", "tags": ["#reason"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "Sources of knowledge", "type": "Critic", "text": "Compare the roles of a priori conditions and experience in the account of knowledge.", "color": "#a44a3f", "page": "2", "tags": ["#knowledge"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

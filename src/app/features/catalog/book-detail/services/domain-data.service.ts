@@ -24,6 +24,7 @@ import { RelationRepository } from '../../../domain/relations/services/relations
 import { AssociationRepository } from '../../../domain/associations/services/associations-repository';
 import { GlossaryRepository } from '../../../domain/glossary/services/glossary-repository';
 import { QuestionRepository } from '../../../domain/questions/services/questions-repository';
+import { NoteRepository } from '../../../domain/notes/services/notes-repository';
 
 const DOMAIN_REPOSITORIES: Record<string, Type<LocalDomainRepositoryAbstract<Domain>>> = {
   INDEX: IndexRepository,
@@ -36,6 +37,7 @@ const DOMAIN_REPOSITORIES: Record<string, Type<LocalDomainRepositoryAbstract<Dom
   RELATIONS: RelationRepository,
   ASSOCIATIONS: AssociationRepository,
   GLOSARY: GlossaryRepository,
+  NOTES: NoteRepository,
   QUESTIONS: QuestionRepository,
 };
 
@@ -93,7 +95,13 @@ export class DomainDataService {
           count: await database.table(tableName).where('bookId').equals(localBook!.id).count(),
         })),
       ) : [];
-      this.domainsInfo.set(domains.filter((domain) => domain.count > 0));
+      this.domainsInfo.set(
+        domains.filter(
+          (domain) =>
+            domain.count > 0 ||
+            (this.configService.isLocalSampleDataEnabled() && domain.id === 'NOTES'),
+        ),
+      );
       if (localBook && domains.some((domain) => domain.id === 'INDEX' && domain.count > 0)) {
         await this.tagPickerService.loadBookTagsByRow(row);
       }

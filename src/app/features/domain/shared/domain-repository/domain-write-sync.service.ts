@@ -18,7 +18,7 @@ const DOMAIN_TABLES: Record<DomainName, string> = {
   INDEX: 'indexes', PASSAGES: 'passages', CONCEPTS: 'concepts', QUOTES: 'quotes',
   CHARACTER: 'characters', PLACES: 'places', BOOK_EVENTS: 'bookEvents',
   RELATIONS: 'relations', ASSOCIATIONS: 'associations', GLOSARY: 'glossary',
-  QUESTIONS: 'questions',
+  NOTES: 'notes', QUESTIONS: 'questions',
 };
 const WRITE_COMPLETED_EVENT = 'sumaq-domain-write-completed';
 
@@ -76,12 +76,19 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
       const alias = await metadata.get(this.aliasKey(record.bookId, record.id));
       const id = alias?.targetId ?? record.id;
       const stored = isEdit ? await indexes.get([record.bookId, id]) : undefined;
+      const existing = await queue.get([this.domain, record.bookId, id]);
+      const now = new Date();
+      const created = isEdit
+        ? stored?.created ?? existing?.record.created ?? record.created ?? now
+        : existing?.record.created ?? stored?.created ?? now;
       const pending: T = this.preserveFeedState({
         ...record, book: book?.name ?? '', author: book?.author ?? '',
-        id, itemRow: record.itemRow || stored?.itemRow || 0, syncStatus: 'pending',
+        id, itemRow: record.itemRow || stored?.itemRow || 0,
+        created,
+        updated: now,
+        syncStatus: 'pending',
       }, stored);
       const key: [string, string, string] = [this.domain, pending.bookId, pending.id];
-      const existing = await queue.get(key);
       if (existing?.operation === 'delete' || existing?.deleteAfterCreate) {
         throw new Error(this.transloco.translate(this.messageKey('DELETE_PENDING')));
       }

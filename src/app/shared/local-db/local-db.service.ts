@@ -11,6 +11,7 @@ import { RelationRecord } from '../../features/domain/relations/model/relations-
 import { QuestionRecord } from '../../features/domain/questions/model/questions-model';
 import { AssociationRecord } from '../../features/domain/associations/model/associations-model';
 import { EventRecord } from '../../features/domain/events/model/event-model';
+import { NoteRecord } from '../../features/domain/notes/model/notes-model';
 import { BookRecord } from '../../features/catalog/book/models/book-item.model';
 import { TagRecord } from '../tag-picker/tag-picker.model';
 import { QuestionAttempt } from '../../features/domain/questions/model/question-attempt.model';
@@ -67,6 +68,7 @@ export class IndexedDB extends Dexie {
   associations!: Table<AssociationRecord, [string, string]>;
   bookEvents!: Table<EventRecord, [string, string]>;
   questions!: Table<QuestionRecord, [string, string]>;
+  notes!: Table<NoteRecord, [string, string]>;
   questionAttempts!: Table<QuestionAttempt, number>;
   tags!: Table<TagRecord, string>;
   metadata!: Table<{ key: string; lastBookRow?: number; targetId?: string; leaseOwner?: string; leaseExpiresAt?: number }, string>;
@@ -80,6 +82,7 @@ export class IndexedDB extends Dexie {
     this.version(3).stores({ metadata: 'key' });
     this.version(4).stores({ languages: 'key' });
     this.version(5).stores({ pendingDomainWrites: '[domain+bookId+id], [domain+state], bookId' });
+    this.version(6).stores({ notes: '[bookId+id], bookId, id, bookRow, itemRow, title, type, *tags' });
   }
 }
 

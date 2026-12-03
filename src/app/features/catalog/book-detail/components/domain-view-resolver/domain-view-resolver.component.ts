@@ -13,6 +13,7 @@ import { RelationsComponent } from '../../../../domain/relations/relations/relat
 import { AssociationsComponent } from '../../../../domain/associations/associations/associations.component';
 import { QuestionsComponent } from '../../../../domain/questions/questions/questions.component';
 import { BookEventsComponent } from '../../../../domain/events/events/book-events.component';
+import { NotesComponent } from '../../../../domain/notes/notes/notes.component';
 
 @Component({
   selector: 'app-domain-view-resolver',
@@ -31,6 +32,7 @@ import { BookEventsComponent } from '../../../../domain/events/events/book-event
     AssociationsComponent,
     QuestionsComponent,
     BookEventsComponent,
+    NotesComponent,
   ],
   templateUrl: './domain-view-resolver.component.html',
 })

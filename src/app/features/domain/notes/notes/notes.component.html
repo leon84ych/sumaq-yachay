@@ -1,0 +1,36 @@
+<section class="notes-view">
+  @if (isAddingEntry() || editingId() !== null) {
+    <app-notes-entry-form
+      [form]="this"
+      (saveRequested)="saveNote()"
+      (closeRequested)="resetForm()"
+    />
+  }
+
+  @if (rows().length === 0) {
+    <p class="empty-state" role="status">{{ 'COMMON.NO_ENTRIES' | transloco }}</p>
+  } @else {
+    <label class="domain-search">
+      <span class="visually-hidden">{{ 'DOMAINS.NOTES.SEARCH' | transloco }}</span>
+      <input type="search" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)" [placeholder]="'DOMAINS.NOTES.SEARCH' | transloco" />
+    </label>
+    @if (filteredRows().length === 0) {
+      <p class="empty-state" role="status">{{ 'DOMAINS.NOTES.NO_MATCHES' | transloco }}</p>
+    } @else {
+      <div class="notes-grid">
+        @for (row of filteredRows(); track row.id) {
+          <app-notes-entry-card
+            [row]="row"
+            [bookName]="bookName()"
+            [bookAuthor]="bookAuthor()"
+            [canRetry]="sync.retryableIds().has(row.id)"
+            [pendingDeletion]="sync.pendingDeletionIds().has(row.id)"
+            (retryRequested)="sync.retry($event)"
+            (deleteRequested)="deleteEntry($event)"
+            (editRequested)="editEntry($event)"
+          />
+        }
+      </div>
+    }
+  }
+</section>

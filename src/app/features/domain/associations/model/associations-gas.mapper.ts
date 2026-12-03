@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
+import { domainTimestampsFromRaw, domainTimestampsToRaw } from '../../shared/model/domain-shared-model';
 import { AssociationRaw, AssociationRawValues, AssociationRecord } from './associations-model';
 
 @Injectable({ providedIn: 'root' })
@@ -28,6 +29,7 @@ export class AssociationGASMapper implements GASMapperInterface<
       tags: mapTagsToArray(raw.tags),
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
+      ...domainTimestampsFromRaw(raw),
     };
   }
 
@@ -49,6 +51,7 @@ export class AssociationGASMapper implements GASMapperInterface<
       tags: mapTagsToString(record.tags),
       contributor: record.contributor,
       syncStatus: record.syncStatus,
+      ...domainTimestampsToRaw(record),
     };
   }
 

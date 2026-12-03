@@ -38,7 +38,7 @@ describe('PlaceGASRepository', () => {
   });
 
   it('reads PLACES using the owning book row', async () => {
-    const raw: PlaceRaw = { ...place, tags: '#setting' };
+    const raw: PlaceRaw = { ...repository.mapper.toRaw(place), tags: '#setting' };
     api.getDomainPaginated.mockResolvedValue({ data: { rows: [raw] } });
 
     const result = await repository.getDomain(8, 1);
@@ -52,7 +52,7 @@ describe('PlaceGASRepository', () => {
 
     const created = await repository.addDomainItem(place);
 
-    expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'PLACES', {
+    expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'PLACES', expect.objectContaining({
       id: 'place-1',
       book: '',
       author: '',
@@ -69,7 +69,7 @@ describe('PlaceGASRepository', () => {
       tags: '#setting|#history',
       contributor: 'reader@example.com',
       syncStatus: 'pending',
-    });
+    }));
     expect(created).toMatchObject({ id: 'gas-place-id', syncStatus: 'synced' });
   });
 

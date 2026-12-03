@@ -1,0 +1,34 @@
+<article class="note-card" [style.--note-accent]="row().color || '#52796f'">
+  <app-domain-entry-header
+    domain="NOTES"
+    [bookName]="bookName() || row().book || ''"
+    [bookAuthor]="bookAuthor() || row().author || ''"
+    [status]="row().syncStatus"
+    [compact]="true"
+  />
+  <span class="note-type">{{ ('DOMAINS.NOTES.TYPES.' + row().type.toUpperCase()) | transloco }}</span>
+  <h2>{{ row().title }}</h2>
+  <p class="note-text">{{ row().text }}</p>
+  @if (row().tags.length) {
+    <div class="note-tags" [attr.aria-label]="'DOMAINS.NOTES.TAGS' | transloco">
+      @for (tag of row().tags; track tag) {
+        <button type="button" [appStudyTag]="tag">{{ tag }}</button>
+      }
+    </div>
+  }
+  <app-domain-sync-controls
+    [status]="canRetry() ? row().syncStatus : null"
+    [canRetry]="canRetry() && permissionService.validatePermission(role(), pendingDeletion() ? 'DELETE_ROW' : 'CREATE_ROW')"
+    [pendingDeletion]="pendingDeletion()"
+    (retryRequested)="retryRequested.emit(row())"
+  />
+  <app-domain-entry-footer
+    [contributor]="row().contributor"
+    [page]="row().page"
+    [showDelete]="!pendingDeletion() && permissionService.validatePermission(role(), 'DELETE_ROW')"
+    [showEdit]="!pendingDeletion() && permissionService.validatePermission(role(), 'CREATE_ROW')"
+    [exportData]="{ id: row().id, domain: 'NOTES', bookName: bookName() || row().book || '', bookAuthor: bookAuthor() || row().author || '', title: row().title, body: row().text, note: row().type, tags: row().tags, accentColor: row().color }"
+    (deleteRequested)="deleteRequested.emit(row())"
+    (editRequested)="editRequested.emit(row())"
+  />
+</article>

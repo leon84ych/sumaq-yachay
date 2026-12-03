@@ -40,7 +40,7 @@ describe('RelationGASRepository', () => {
   });
 
   it('reads RELATIONS using the owning book row', async () => {
-    const raw: RelationRaw = { ...relation, tags: '#family' };
+    const raw: RelationRaw = { ...repository.mapper.toRaw(relation), tags: '#family' };
     api.getDomainPaginated.mockResolvedValue({ data: { rows: [raw] } });
 
     const result = await repository.getDomain(8, 1);
@@ -54,7 +54,7 @@ describe('RelationGASRepository', () => {
 
     const created = await repository.addDomainItem(relation);
 
-    expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'RELATIONS', {
+    expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'RELATIONS', expect.objectContaining({
       id: 'relation-1',
       bookId: 'book-1',
       bookRow: 8,
@@ -71,7 +71,7 @@ describe('RelationGASRepository', () => {
       tags: '#family|#history',
       contributor: 'reader@example.com',
       syncStatus: 'pending',
-    });
+    }));
     expect(created).toMatchObject({ id: 'gas-relation-id', syncStatus: 'synced' });
   });
 

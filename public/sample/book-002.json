@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Fragmented time", "type": "Idea", "text": "Track how shifts in chronology change the meaning of the same family events.", "color": "#52796f", "page": "1", "tags": ["#time"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "Memory and perception", "type": "Critic", "text": "Compare sensory memories across narrators and consider what each account leaves uncertain.", "color": "#a44a3f", "page": "2", "tags": ["#memory"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

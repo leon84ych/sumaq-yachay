@@ -44,6 +44,8 @@ export interface Domain extends Record<string, unknown> {
     syncStatus: SyncStatus; //indicates the synchronization status of this domain sheet
     itemRow: number;           //row number of this entry in domain sheet
     page?: string;          //page or page range in the book
+    created?: Date; //device timestamp when the entry was first created
+    updated?: Date; //device timestamp of the most recent entry change
 }
 
 export interface DomainContextRaw {
@@ -59,6 +61,8 @@ export interface DomainRaw extends DomainContextRaw {
     tags: string;
     contributor: string;
     syncStatus: string;
+    created?: string;
+    updated?: string;
 }
 
 export interface DomainPageRaw extends DomainRaw {
@@ -83,6 +87,38 @@ export interface Learnable extends Domain {
     repetitions?: number; // indicates the number of successfull repetitions
     lastReview?: Date; // indicates the date of the last review of the learnable item
     history?: LearnableHistory[]; // indicates the history of reviews for the learnable item
+}
+
+export function parseDomainTimestamp(value: unknown): Date | undefined {
+    if (value instanceof Date) {
+        return Number.isNaN(value.getTime()) ? undefined : value;
+    }
+    if (typeof value !== 'string' || value.trim() === '') return undefined;
+    const parsed = new Date(value);
+    return Number.isNaN(parsed.getTime()) ? undefined : parsed;
+}
+
+export function serializeDomainTimestamp(value: Date | undefined): string | undefined {
+    if (!(value instanceof Date) || Number.isNaN(value.getTime())) return undefined;
+    return value.toISOString();
+}
+
+export function domainTimestampsFromRaw(raw: Pick<DomainRaw, 'created' | 'updated'>): Pick<Domain, 'created' | 'updated'> {
+    const created = parseDomainTimestamp(raw.created);
+    const updated = parseDomainTimestamp(raw.updated);
+    return {
+        ...(created ? { created } : {}),
+        ...(updated ? { updated } : {}),
+    };
+}
+
+export function domainTimestampsToRaw(record: Pick<Domain, 'created' | 'updated'>): Pick<DomainRaw, 'created' | 'updated'> {
+    const created = serializeDomainTimestamp(record.created);
+    const updated = serializeDomainTimestamp(record.updated);
+    return {
+        ...(created ? { created } : {}),
+        ...(updated ? { updated } : {}),
+    };
 }
 
 export interface LearnableHistory {

@@ -34,6 +34,7 @@ export const LOCAL_SAMPLE_DOMAIN_TABLES: Record<string, string> = {
   RELATIONS: 'relations',
   ASSOCIATIONS: 'associations',
   GLOSARY: 'glossary',
+  NOTES: 'notes',
   QUESTIONS: 'questions',
 };
 

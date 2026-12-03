@@ -21,6 +21,7 @@ import { PlaceGASRepository } from '../../places/services/places-gas-repository'
 import { QuestionGASRepository } from '../../questions/services/questions-gas-repository';
 import { QuoteGASRepository } from '../../quotes/services/quotes-gas-repository';
 import { RelationGASRepository } from '../../relations/services/relations-gas-repository';
+import { NoteGASRepository } from '../../notes/services/notes-gas-repository';
 import { Domain } from '../model/domain-shared-model';
 import { AllDomainWriteSyncService } from './all-domain-write-sync.service';
 
@@ -53,6 +54,7 @@ describe('AllDomainWriteSyncService', () => {
     ['RELATIONS', 'relations'],
     ['ASSOCIATIONS', 'associations'],
     ['GLOSARY', 'glossary'],
+    ['NOTES', 'notes'],
     ['QUESTIONS', 'questions'],
   ];
 
@@ -101,6 +103,7 @@ describe('AllDomainWriteSyncService', () => {
           QuestionGASRepository,
           QuoteGASRepository,
           RelationGASRepository,
+          NoteGASRepository,
         ].map((provide) => ({ provide, useValue: gateway })),
       ],
     });
@@ -124,6 +127,8 @@ describe('AllDomainWriteSyncService', () => {
       syncStatus: 'pending',
       book: 'Catalog book',
       author: 'Catalog author',
+      created: expect.any(Date),
+      updated: expect.any(Date),
     });
     expect(gateway.addDomainItem).not.toHaveBeenCalled();
     token.set('token');
@@ -131,8 +136,30 @@ describe('AllDomainWriteSyncService', () => {
     await vi.waitFor(async () =>
       expect(await database.table(table).get(['book', 'server-id'])).toMatchObject({
         syncStatus: 'synced',
+        created: expect.any(Date),
+        updated: expect.any(Date),
       }),
     );
+  });
+
+  it.each(cases)('sets device timestamps on %s and preserves created on update', async (domain, table) => {
+    const service = TestBed.inject(AllDomainWriteSyncService);
+    const created = new Date('2025-01-02T03:04:05.000Z');
+    const existing = { ...record, id: 'existing', itemRow: 8, created, updated: new Date('2025-02-01T00:00:00.000Z') };
+    await database.table(table).put(existing);
+    const before = Date.now();
+    await service.save(domain, existing, true);
+    const queued = await database.table(table).get(['book', 'existing']);
+    expect(queued?.created).toEqual(created);
+    expect(queued?.updated).toBeInstanceOf(Date);
+    expect((queued?.updated as Date).getTime()).toBeGreaterThanOrEqual(before);
+    expect(gateway.updateDomainItem).not.toHaveBeenCalled();
+    token.set('token');
+    TestBed.tick();
+    await vi.waitFor(() => expect(gateway.updateDomainItem).toHaveBeenCalled());
+    const sent = gateway.updateDomainItem.mock.calls.at(-1)?.[0] as Domain;
+    expect(sent.created).toEqual(created);
+    expect(sent.updated).toEqual(queued?.updated);
   });
 
   it.each(cases)('preserves the created %s ID when the server returns it', async (domain, table) => {

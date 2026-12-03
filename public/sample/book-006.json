@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Identity and possibility", "type": "Idea", "text": "Consider how the possibility of becoming someone else unsettles a fixed sense of identity.", "color": "#52796f", "page": "1", "tags": ["#identity"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "Political symbolism", "type": "Critic", "text": "Examine the gap between political ideals and the practical outcomes of symbolic action.", "color": "#a44a3f", "page": "2", "tags": ["#politics"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

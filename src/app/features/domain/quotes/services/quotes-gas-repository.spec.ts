@@ -51,7 +51,7 @@ describe('QuoteGASRepository', () => {
 
     const created = await repository.addDomainItem(record);
 
-    expect(api.addDomainItem).toHaveBeenCalledWith(7, 'book-1', 'QUOTES', {
+    expect(api.addDomainItem).toHaveBeenCalledWith(7, 'book-1', 'QUOTES', expect.objectContaining({
       id: 'quote-1',
       bookId: 'book-1',
       bookRow: 7,
@@ -64,7 +64,7 @@ describe('QuoteGASRepository', () => {
       tags: '#one|#two',
       syncStatus: 'pending',
       contributor: 'admin@example.com',
-    });
+    }));
     expect(created).toMatchObject({ id: 'gas-id', syncStatus: 'synced', tags: ['#one', '#two'] });
   });
 

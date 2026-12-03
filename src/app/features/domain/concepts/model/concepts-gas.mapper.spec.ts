@@ -19,6 +19,8 @@ const raw: ConceptRaw = {
   tags: '#one|#two',
   syncStatus: 'synced',
   contributor: 'admin@example.com',
+  created: '2025-01-02T03:04:05.000Z',
+  updated: '2025-01-03T03:04:05.000Z',
 };
 
 describe('ConceptGASMapper', () => {
@@ -38,6 +40,8 @@ describe('ConceptGASMapper', () => {
       tags: ['#one', '#two'],
       syncStatus: 'synced',
       contributor: 'admin@example.com',
+      created: new Date('2025-01-02T03:04:05.000Z'),
+      updated: new Date('2025-01-03T03:04:05.000Z'),
     });
   });
 

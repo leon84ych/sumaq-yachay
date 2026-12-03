@@ -18,6 +18,7 @@ describe('LearnFeedService', () => {
   let conceptRelationRows: Record<string, unknown>[];
   let indexRows: Record<string, unknown>[];
   let questionRows: Record<string, unknown>[];
+  let noteRows: Record<string, unknown>[];
   let remoteEnabled: boolean;
   let fetchIndex: ReturnType<typeof vi.fn>;
   let fetchConcept: ReturnType<typeof vi.fn>;
@@ -45,6 +46,7 @@ describe('LearnFeedService', () => {
     conceptRelationRows = [];
     indexRows = [];
     questionRows = [];
+    noteRows = [];
     remoteEnabled = false;
     fetchIndex = vi.fn(async () => {
       indexRows.push({ id: 'remote', bookId: 'book-001', theme: 'Remote entry', tags: [] });
@@ -98,6 +100,7 @@ describe('LearnFeedService', () => {
                 toArray: vi.fn().mockImplementation(async () => conceptRelationRows),
               },
               glossary: emptyTable,
+              notes: { toArray: vi.fn(async () => noteRows) },
               questions: { toArray: vi.fn(async () => questionRows) },
             },
           },
@@ -126,6 +129,21 @@ describe('LearnFeedService', () => {
     expect(secondBatch).toHaveLength(1);
     expect(firstBatch[0]).toMatchObject({ bookName: 'Book One', bookAuthor: 'Author One' });
     expect(new Set([...firstBatch, ...secondBatch].map((entry) => entry.id)).size).toBe(21);
+  });
+
+  it('includes notes in the feed and searches their text and tags', async () => {
+    quoteRows = [];
+    noteRows = [{
+      id: 'note-1', bookId: 'book-001', title: 'Thought', type: 'Idea', text: 'New insight',
+      color: '#123456', tags: ['#memory'],
+    }];
+    const service = TestBed.inject(LearnFeedService);
+    const notes = await service.loadRandomBatch(new Set(), 20, '#memory');
+    expect(notes).toHaveLength(1);
+    expect(notes[0]).toMatchObject({
+      domain: 'NOTES', title: 'Thought', body: 'New insight', note: 'Idea', accentColor: '#123456',
+    });
+    expect(await service.loadRandomBatch(new Set(), 20, 'insight')).toHaveLength(1);
   });
 
   it('records lastSeen for feed entries when they are shown', async () => {

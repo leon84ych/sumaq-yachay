@@ -41,6 +41,13 @@
       (closeEntry)="closeEntry.emit()"
     />
   }
+  @case ('NOTES') {
+    <app-domain-notes
+      [bookId]="bookId()"
+      [isAddingEntry]="isAddingEntry()"
+      (closeEntry)="closeEntry.emit()"
+    />
+  }
   @case ('PLACES') {
     <app-domain-places
       [bookId]="bookId()"

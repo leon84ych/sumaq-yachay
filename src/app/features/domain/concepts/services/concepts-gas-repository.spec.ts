@@ -52,7 +52,7 @@ describe('ConceptGASRepository', () => {
 
     const created = await repository.addDomainItem(record);
 
-    expect(api.addDomainItem).toHaveBeenCalledWith(7, 'book-1', 'CONCEPTS', {
+    expect(api.addDomainItem).toHaveBeenCalledWith(7, 'book-1', 'CONCEPTS', expect.objectContaining({
       id: 'concept-1',
       book: '',
       author: '',
@@ -66,7 +66,7 @@ describe('ConceptGASRepository', () => {
       tags: '#one|#two',
       syncStatus: 'pending',
       contributor: 'admin@example.com',
-    });
+    }));
     expect(created).toMatchObject({ id: 'gas-id', syncStatus: 'synced', tags: ['#one', '#two'] });
   });
 
@@ -75,7 +75,7 @@ describe('ConceptGASRepository', () => {
 
     const updated = await repository.updateDomainItem(record);
 
-    expect(api.updateDomainItem).toHaveBeenCalledWith(7, 'book-1', 'CONCEPTS', 'concept-1', {
+    expect(api.updateDomainItem).toHaveBeenCalledWith(7, 'book-1', 'CONCEPTS', 'concept-1', expect.objectContaining({
       id: 'concept-1',
       bookId: 'book-1',
       bookRow: 7,
@@ -88,7 +88,7 @@ describe('ConceptGASRepository', () => {
       tags: '#one|#two',
       syncStatus: 'pending',
       contributor: 'admin@example.com',
-    });
+    }));
     expect(updated.syncStatus).toBe('synced');
   });
 

@@ -21,6 +21,7 @@ describe('domain sheet configuration', () => {
         'RELATIONS',
         'ASSOCIATIONS',
         'GLOSARY',
+        'NOTES',
         'QUESTIONS',
       ]),
     );
@@ -33,13 +34,21 @@ describe('domain sheet configuration', () => {
       'syncStatus',
       'book',
       'author',
+      'created',
+      'updated',
     ]);
     expect(DOMAIN_DEFINITIONS.QUOTES.headers).toContain('tags');
     expect(DOMAIN_DEFINITIONS.CONCEPTS.headers).toContain('source');
+    expect(DOMAIN_DEFINITIONS.NOTES.headers).toEqual([
+      'id', 'title', 'type', 'text', 'color', 'page', 'tags', 'contributor',
+      'syncStatus', 'book', 'author', 'created', 'updated',
+    ]);
     for (const definition of Object.values(DOMAIN_DEFINITIONS)) {
       expect(definition.headers).not.toContain('feed');
       expect(definition.headers).toContain('book');
       expect(definition.headers).toContain('author');
+      expect(definition.headers).toContain('created');
+      expect(definition.headers).toContain('updated');
     }
     for (const [domain, definition] of Object.entries(DOMAIN_DEFINITIONS)) {
       expect(definition.headers.includes('page')).toBe(domain !== 'INDEX');
@@ -62,6 +71,8 @@ describe('domain sheet configuration', () => {
       'tags',
       'contributor',
       'syncStatus',
+      'created',
+      'updated',
     ]);
     expect(DOMAIN_DEFINITIONS.RELATIONS.headers).toEqual([
       'id',
@@ -77,6 +88,8 @@ describe('domain sheet configuration', () => {
       'tags',
       'contributor',
       'syncStatus',
+      'created',
+      'updated',
     ]);
     expect(DOMAIN_DEFINITIONS.ASSOCIATIONS.headers).toEqual([
       'id',
@@ -92,6 +105,8 @@ describe('domain sheet configuration', () => {
       'tags',
       'contributor',
       'syncStatus',
+      'created',
+      'updated',
     ]);
     expect(getDefaultHeadersForDomain('book_events')).toEqual(
       DOMAIN_DEFINITIONS.BOOK_EVENTS.headers,
@@ -106,6 +121,8 @@ describe('domain sheet configuration', () => {
       'tags',
       'contributor',
       'syncStatus',
+      'created',
+      'updated',
     ]);
     expect(DOMAIN_DEFINITIONS.CHARACTER.headers).toEqual([
       'id',
@@ -122,6 +139,8 @@ describe('domain sheet configuration', () => {
       'syncStatus',
       'book',
       'author',
+      'created',
+      'updated',
     ]);
     expect(DOMAIN_DEFINITIONS.GLOSARY.headers).toEqual([
       'id',
@@ -138,6 +157,8 @@ describe('domain sheet configuration', () => {
       'syncStatus',
       'book',
       'author',
+      'created',
+      'updated',
     ]);
     expect(DOMAIN_DEFINITIONS.QUESTIONS.headers).toEqual([
       'id',
@@ -158,6 +179,8 @@ describe('domain sheet configuration', () => {
       'syncStatus',
       'book',
       'author',
+      'created',
+      'updated',
     ]);
   });
 
@@ -177,6 +200,7 @@ describe('domain sheet configuration', () => {
       'QUOTES',
       'PASSAGES',
       'GLOSARY',
+      'NOTES',
       'QUESTIONS',
     ]);
   });

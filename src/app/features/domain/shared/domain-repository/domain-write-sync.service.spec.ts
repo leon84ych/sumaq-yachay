@@ -61,7 +61,9 @@ describe('DomainWriteSyncService', () => {
     gateway.addDomainItem.mockResolvedValue({ ...record, id: 'server-id', syncStatus: 'synced' });
     const service = TestBed.inject(DomainWriteSyncService);
     await service.saveIndex(record, false);
-    expect(await database.indexes.get(['book', 'temporary'])).toMatchObject({ syncStatus: 'pending' });
+    const locallyCreated = await database.indexes.get(['book', 'temporary']);
+    expect(locallyCreated).toMatchObject({ syncStatus: 'pending', created: expect.any(Date), updated: expect.any(Date) });
+    expect(locallyCreated?.created?.getTime()).toBe(locallyCreated?.updated?.getTime());
     expect(await service.getIndexWrite(record)).toMatchObject({ operation: 'create', state: 'queued' });
     expect(showError).toHaveBeenCalledWith('DOMAINS.INDEX.SYNC_OFFLINE');
     expect(gateway.addDomainItem).not.toHaveBeenCalled();
@@ -364,6 +366,9 @@ describe('DomainWriteSyncService', () => {
   it('keeps failed updates pending and retries them automatically after connectivity returns', async () => {
     token.set('token');
     const updated = { ...record, id: 'existing', itemRow: 8, theme: 'Updated' };
+    const created = new Date('2025-01-01T00:00:00.000Z');
+    const existing = { ...updated, created, syncStatus: 'synced' as const };
+    await database.indexes.put(existing);
     gateway.updateDomainItem.mockRejectedValueOnce(new Error('Network failed'))
       .mockResolvedValueOnce({ ...updated, syncStatus: 'synced' });
     const service = TestBed.inject(DomainWriteSyncService);
@@ -372,7 +377,10 @@ describe('DomainWriteSyncService', () => {
     await vi.waitFor(async () => expect(await service.getIndexWrite(updated)).toMatchObject({
       operation: 'update', state: 'queued', lastError: 'Network failed',
     }));
-    expect(await database.indexes.get(['book', 'existing'])).toMatchObject({ syncStatus: 'pending', theme: 'Updated' });
+    expect(await database.indexes.get(['book', 'existing'])).toMatchObject({ syncStatus: 'pending', theme: 'Updated', created, updated: expect.any(Date) });
+    expect((await database.indexes.get(['book', 'existing']))?.updated?.getTime()).toBeGreaterThan(created.getTime());
+    expect(gateway.updateDomainItem.mock.calls[0][0].created).toEqual(created);
+    expect(gateway.updateDomainItem.mock.calls[0][0].updated).toBeInstanceOf(Date);
     window.dispatchEvent(new Event('online'));
     await vi.waitFor(async () => expect(await database.indexes.get(['book', 'existing'])).toMatchObject({ syncStatus: 'synced' }));
     expect(gateway.updateDomainItem).toHaveBeenCalledTimes(2);

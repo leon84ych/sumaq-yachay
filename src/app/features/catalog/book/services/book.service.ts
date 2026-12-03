@@ -25,6 +25,7 @@ const CONTENT_SEARCH_TERMS: Record<string, string[]> = {
   relations: ['relations', 'relationships', 'relaciones'],
   associations: ['associations', 'asociaciones'],
   glossary: ['glossary', 'glosario'],
+  notes: ['notes', 'notas'],
   questions: ['questions', 'preguntas'],
   tags: ['tags', 'etiquetas'],
 };

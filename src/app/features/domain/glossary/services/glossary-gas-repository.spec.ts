@@ -40,7 +40,7 @@ describe('GlossaryGASRepository', () => {
 
   it('reads GLOSARY using the owning book row', async () => {
     const raw: GlossaryRaw = {
-      ...record,
+      ...repository.mapper.toRaw(record),
       tags: '#reason',
     };
     api.getDomainPaginated.mockResolvedValue({ data: { rows: [raw] } });
@@ -56,7 +56,7 @@ describe('GlossaryGASRepository', () => {
 
     const created = await repository.addDomainItem(record);
 
-    expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'GLOSARY', {
+    expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'GLOSARY', expect.objectContaining({
       id: 'term-1',
       book: '',
       author: '',
@@ -74,7 +74,7 @@ describe('GlossaryGASRepository', () => {
       tags: '#reason|#language',
       contributor: 'reader@example.com',
       syncStatus: 'pending',
-    });
+    }));
     expect(created).toMatchObject({ id: 'gas-term-id', syncStatus: 'synced' });
   });
 

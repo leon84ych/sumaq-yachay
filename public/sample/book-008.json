@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Searching for meaning", "type": "Idea", "text": "Follow how the search for meaning leads the characters beyond familiar routines.", "color": "#52796f", "page": "1", "tags": ["#search"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "Intimacy and distance", "type": "Critic", "text": "Compare the characters' desire for intimacy with their difficulty understanding one another.", "color": "#a44a3f", "page": "2", "tags": ["#love"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

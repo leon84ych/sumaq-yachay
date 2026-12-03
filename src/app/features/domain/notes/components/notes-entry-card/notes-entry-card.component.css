@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.note-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--domain-entry-section-gap, 0.75rem);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--note-accent);
+  border-radius: var(--radius-md, 6px);
+  padding: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.note-type {
+  align-self: flex-start;
+  border: 1px solid color-mix(in srgb, var(--note-accent) 50%, transparent);
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  color: var(--note-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.note-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.note-text {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.note-tags button {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  background: var(--surface-alt, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}

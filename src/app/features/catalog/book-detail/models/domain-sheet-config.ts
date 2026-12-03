@@ -9,6 +9,7 @@ export type DomainName =
   | 'RELATIONS'
   | 'ASSOCIATIONS'
   | 'GLOSARY'
+  | 'NOTES'
   | 'QUESTIONS';
 
 export interface DomainDefinition {
@@ -17,13 +18,13 @@ export interface DomainDefinition {
 
 export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
   INDEX: {
-    headers: ['id', 'chapter', 'theme', 'subtheme', 'tags', 'syncStatus', 'book', 'author'],
+    headers: ['id', 'chapter', 'theme', 'subtheme', 'tags', 'syncStatus', 'book', 'author', 'created', 'updated'],
   },
   CONCEPTS: {
-    headers: ['id', 'term', 'definition', 'category', 'source', 'page', 'tags', 'syncStatus', 'book', 'author'],
+    headers: ['id', 'term', 'definition', 'category', 'source', 'page', 'tags', 'syncStatus', 'book', 'author', 'created', 'updated'],
   },
   QUOTES: {
-    headers: ['id', 'quote', 'analysis', 'author', 'page', 'tags', 'syncStatus', 'book'],
+    headers: ['id', 'quote', 'analysis', 'author', 'page', 'tags', 'syncStatus', 'book', 'created', 'updated'],
   },
   PASSAGES: {
     headers: [
@@ -36,6 +37,8 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'tags',
       'contributor',
       'syncStatus',
+      'created',
+      'updated',
     ],
   },
   CHARACTER: {
@@ -54,6 +57,8 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'syncStatus',
       'book',
       'author',
+      'created',
+      'updated',
     ],
   },
   PLACES: {
@@ -72,6 +77,8 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'syncStatus',
       'book',
       'author',
+      'created',
+      'updated',
     ],
   },
   BOOK_EVENTS: {
@@ -93,6 +100,8 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'tags',
       'contributor',
       'syncStatus',
+      'created',
+      'updated',
     ],
   },
   RELATIONS: {
@@ -110,6 +119,8 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'tags',
       'contributor',
       'syncStatus',
+      'created',
+      'updated',
     ],
   },
   ASSOCIATIONS: {
@@ -127,6 +138,8 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'tags',
       'contributor',
       'syncStatus',
+      'created',
+      'updated',
     ],
   },
   GLOSARY: {
@@ -145,6 +158,25 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'syncStatus',
       'book',
       'author',
+      'created',
+      'updated',
+    ],
+  },
+  NOTES: {
+    headers: [
+      'id',
+      'title',
+      'type',
+      'text',
+      'color',
+      'page',
+      'tags',
+      'contributor',
+      'syncStatus',
+      'book',
+      'author',
+      'created',
+      'updated',
     ],
   },
   QUESTIONS: {
@@ -167,6 +199,8 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'syncStatus',
       'book',
       'author',
+      'created',
+      'updated',
     ],
   },
 };
@@ -182,6 +216,7 @@ export const DOMAIN_TAB_ORDER: readonly DomainName[] = [
   'QUOTES',
   'PASSAGES',
   'GLOSARY',
+  'NOTES',
   'QUESTIONS',
 ];
 

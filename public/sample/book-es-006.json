@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Conciencia de la mortalidad", "type": "Idea", "text": "Observar cómo la proximidad de la muerte modifica la relación del protagonista con su cuerpo.", "color": "#52796f", "page": "1", "tags": ["#mortalidad"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "Fragmentos del pasado", "type": "Critic", "text": "Comparar los recuerdos fragmentados para entender cómo se reconstruye una vida.", "color": "#a44a3f", "page": "2", "tags": ["#memoria"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

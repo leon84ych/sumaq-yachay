@@ -12,6 +12,7 @@ import { PlaceGASRepository } from '../../places/services/places-gas-repository'
 import { QuestionGASRepository } from '../../questions/services/questions-gas-repository';
 import { QuoteGASRepository } from '../../quotes/services/quotes-gas-repository';
 import { RelationGASRepository } from '../../relations/services/relations-gas-repository';
+import { NoteGASRepository } from '../../notes/services/notes-gas-repository';
 import { Domain } from '../model/domain-shared-model';
 import { DomainWriteSyncWorker } from './domain-write-sync.service';
 
@@ -88,6 +89,7 @@ export class AllDomainWriteSyncService {
     GLOSARY: workerAdapter(
       new OtherDomainWorker('GLOSARY', this.db.glossary, inject(GlossaryGASRepository)),
     ),
+    NOTES: workerAdapter(new OtherDomainWorker('NOTES', this.db.notes, inject(NoteGASRepository))),
     QUESTIONS: workerAdapter(
       new OtherDomainWorker('QUESTIONS', this.db.questions, inject(QuestionGASRepository)),
     ),
@@ -101,6 +103,7 @@ export class AllDomainWriteSyncService {
     RELATIONS: 'relations',
     ASSOCIATIONS: 'associations',
     GLOSARY: 'glossary',
+    NOTES: 'notes',
     QUESTIONS: 'questions',
   };
 

@@ -115,6 +115,24 @@ describe('LocalSampleData fixtures', () => {
     }
   });
 
+  it('provides at least two valid notes using the book taxonomy for every book', async () => {
+    for (const book of LOCAL_SAMPLE_BOOKS) {
+      const domains = await getLocalSampleDomainData(book.id);
+      const notes = domains['NOTES'];
+      const allowedTags = new Set(domains['INDEX'].flatMap((row) => row['tags'] as string[]));
+      expect(notes.length, book.id).toBeGreaterThanOrEqual(2);
+      for (const note of notes) {
+        expect(note['id'], book.id).toEqual(expect.any(String));
+        expect(String(note['title']).trim(), book.id).not.toBe('');
+        expect(['Idea', 'Critic', 'Guess'], book.id).toContain(note['type']);
+        expect(String(note['text']).trim().length, book.id).toBeGreaterThan(0);
+        expect(String(note['text']).length, book.id).toBeLessThanOrEqual(1000);
+        expect(note['color'], book.id).toMatch(/^#[0-9a-f]{6}$/i);
+        expect((note['tags'] as string[]).every((tag) => allowedTags.has(tag)), book.id).toBe(true);
+      }
+    }
+  });
+
   it('provides ten localized questions with valid domain sources for every book', async () => {
     const supportedTypes = new Set(['flashcard', 'multiple-choice', 'true-false', 'open']);
 
