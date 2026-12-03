@@ -6,7 +6,7 @@
     [status]="row().syncStatus"
     [compact]="true"
   />
-  <span class="note-type">{{ ('DOMAINS.NOTES.TYPES.' + row().type.toUpperCase()) | transloco }}</span>
+  <span class="note-type">{{ isDefaultType(row().type) ? (('DOMAINS.NOTES.TYPES.' + row().type.toUpperCase()) | transloco) : row().type }}</span>
   <h2>{{ row().title }}</h2>
   <p class="note-text">{{ row().text }}</p>
   @if (row().tags.length) {

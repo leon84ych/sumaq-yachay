@@ -6,12 +6,12 @@ import {
   domainTimestampsFromRaw,
   domainTimestampsToRaw,
 } from '../../shared/model/domain-shared-model';
-import { NOTE_TYPES, NoteRaw, NoteRawValues, NoteRecord } from './notes-model';
+import { NoteRaw, NoteRawValues, NoteRecord } from './notes-model';
 
 @Injectable({ providedIn: 'root' })
 export class NoteGASMapper implements GASMapperInterface<NoteRecord, NoteRaw, NoteRawValues> {
   toRecord(raw: NoteRaw): NoteRecord {
-    const type = NOTE_TYPES.find((candidate) => candidate === raw.type) ?? 'Idea';
+    const type = typeof raw.type === 'string' && raw.type.trim() ? raw.type.trim() : 'Idea';
     return {
       id: String(raw.id),
       bookId: raw.bookId,

@@ -35,10 +35,19 @@ export class NotesComponent implements OnInit {
   readonly bookAuthor = signal('');
   readonly bookRow = signal<number | null>(null);
   readonly allowedTags = signal<ReadonlySet<string>>(new Set());
-  readonly noteTypes = NOTE_TYPES;
+  readonly noteTypes = computed(() => {
+    const types = new Map<string, string>();
+    for (const type of [...NOTE_TYPES, ...this.rows().map((row) => row.type)]) {
+      const name = type?.trim();
+      if (name && !types.has(name.toLocaleLowerCase())) types.set(name.toLocaleLowerCase(), name);
+    }
+    return [...types.values()];
+  });
   readonly newTitle = signal('');
   readonly newType = signal<NoteType>('Idea');
+  readonly customType = signal('');
   readonly newText = signal('');
+  readonly newPage = signal('');
   readonly newColor = signal('#52796f');
   readonly newTags = signal<string[]>([]);
   readonly editingId = signal<string | null>(null);
@@ -52,10 +61,15 @@ export class NotesComponent implements OnInit {
       a.localeCompare(b),
     ),
   );
-  readonly sharedTypeColor = computed(
-    () => this.rows().find((row) => row.type === this.newType())?.color || '',
-  );
-  readonly showColorPicker = computed(() => !this.sharedTypeColor());
+  readonly resolvedType = computed(() => {
+    const type = (this.newType() || this.customType()).trim();
+    return this.noteTypes().find((existing) => existing.toLocaleLowerCase() === type.toLocaleLowerCase()) ?? type;
+  });
+  readonly sharedTypeColor = computed(() => {
+    const type = this.resolvedType().toLocaleLowerCase();
+    return this.rows().find((row) => row.type.trim().toLocaleLowerCase() === type && row.color)?.color || '';
+  });
+  readonly showColorPicker = computed(() => !!this.resolvedType() && !this.sharedTypeColor());
   readonly effectiveColor = computed(() => this.sharedTypeColor() || this.newColor());
   readonly invalidTagsDetected = computed(() =>
     parseTagsFromArray(this.newTags()).filter(
@@ -77,6 +91,7 @@ export class NotesComponent implements OnInit {
             row.title,
             row.type,
             row.text,
+            row.page,
             row.book,
             row.author,
             row.contributor,
@@ -97,6 +112,10 @@ export class NotesComponent implements OnInit {
   private readonly transloco = inject(TranslocoService);
   readonly permissionService = inject(PermissionService);
   readonly role = this.permissionService.role;
+
+  isDefaultType(type: string): boolean {
+    return NOTE_TYPES.some((defaultType) => defaultType === type);
+  }
 
   constructor() {
     effect(() => {
@@ -131,8 +150,12 @@ export class NotesComponent implements OnInit {
     this.submitted.set(false);
     this.editingId.set(row.id);
     this.newTitle.set(row.title);
-    this.newType.set(row.type);
+    this.newType.set(
+      this.noteTypes().find((type) => type.toLocaleLowerCase() === row.type.trim().toLocaleLowerCase()) ?? row.type,
+    );
+    this.customType.set('');
     this.newText.set(row.text);
+    this.newPage.set(row.page ?? '');
     this.newColor.set(row.color || '#52796f');
     this.newTags.set(row.tags);
     void this.refreshAllowedTags();
@@ -144,7 +167,9 @@ export class NotesComponent implements OnInit {
     this.editingId.set(null);
     this.newTitle.set('');
     this.newType.set('Idea');
+    this.customType.set('');
     this.newText.set('');
+    this.newPage.set('');
     this.newColor.set('#52796f');
     this.newTags.set([]);
     this.closeEntry.emit();
@@ -163,7 +188,7 @@ export class NotesComponent implements OnInit {
     if (this.isSaving()) return;
     this.submitted.set(true);
     if (
-      !this.newTitle().trim() || !this.newText().trim() ||
+      !this.newTitle().trim() || !this.resolvedType() || !this.newText().trim() ||
       this.newText().length > this.maxTextLength || this.invalidTagsDetected().length
     ) return;
 
@@ -185,10 +210,10 @@ export class NotesComponent implements OnInit {
       bookRow,
       itemRow: original?.itemRow ?? 0,
       title: this.newTitle().trim(),
-      type: this.newType(),
+      type: this.resolvedType(),
       text: this.newText().trim(),
       color: this.effectiveColor(),
-      page: original?.page,
+      page: this.newPage().trim(),
       book: this.bookName(),
       author: this.bookAuthor(),
       tags: normalizeTagsFromArray(this.newTags()),

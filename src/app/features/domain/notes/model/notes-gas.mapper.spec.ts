@@ -21,6 +21,16 @@ describe('NoteGASMapper', () => {
     });
   });
 
+  it('round-trips custom types and text page ranges', () => {
+    const record = mapper.toRecord({
+      id: 'note-2', bookId: 'book-1', bookRow: 3, itemRow: 8,
+      title: 'Observation', type: 'Question to explore', text: 'Investigate', color: '#123456',
+      page: '12-14', tags: '#reading', contributor: 'reader', syncStatus: 'synced',
+    });
+    expect(record).toMatchObject({ type: 'Question to explore', page: '12-14' });
+    expect(mapper.toRaw(record)).toMatchObject({ type: 'Question to explore', page: '12-14' });
+  });
+
   it('serializes the note row with tags and timestamps', () => {
     const raw = mapper.toRaw({
       id: 'note-1', bookId: 'book-1', bookRow: 3, itemRow: 7,

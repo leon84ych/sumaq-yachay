@@ -507,6 +507,9 @@
       "TITLE": "Título",
       "TITLE_REQUIRED": "El título es obligatorio.",
       "TYPE": "Tipo",
+      "ADD_TYPE": "Agregar nuevo tipo...",
+      "CUSTOM_TYPE": "Nuevo tipo",
+      "TYPE_REQUIRED": "El tipo es obligatorio.",
       "TYPES": {
         "IDEA": "Idea",
         "CRITIC": "Crítica",

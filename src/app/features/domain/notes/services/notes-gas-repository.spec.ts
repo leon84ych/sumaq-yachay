@@ -7,7 +7,7 @@ import { NoteGASRepository } from './notes-gas-repository';
 
 const record: NoteRecord = {
   id: 'note-1', bookId: 'book-1', bookRow: 7, itemRow: 15,
-  title: 'Thought', type: 'Idea', text: 'Text', color: '#123456',
+  title: 'Thought', type: 'Observation', text: 'Text', color: '#123456', page: '12-14',
   book: 'Book One', author: 'Author One', tags: ['#memory'],
   contributor: 'reader@example.com', syncStatus: 'pending',
 };
@@ -45,11 +45,11 @@ describe('NoteGASRepository', () => {
     expect(saved.id).toBe('server-id');
     expect(api.addDomainItem).toHaveBeenCalledWith(7, 'book-1', 'NOTES', expect.objectContaining({
       id: 'note-1', bookId: 'book-1', bookRow: 7, itemRow: 15,
-      title: 'Thought', type: 'Idea', text: 'Text', color: '#123456', tags: '#memory',
+      title: 'Thought', type: 'Observation', text: 'Text', color: '#123456', page: '12-14', tags: '#memory',
     }));
     await repository.updateDomainItem(record);
     expect(api.updateDomainItem).toHaveBeenCalledWith(7, 'book-1', 'NOTES', 'note-1', expect.objectContaining({
-      id: 'note-1', bookRow: 7, itemRow: 15, tags: '#memory',
+      id: 'note-1', bookRow: 7, itemRow: 15, type: 'Observation', page: '12-14', tags: '#memory',
     }));
   });
 

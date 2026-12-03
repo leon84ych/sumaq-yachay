@@ -5,7 +5,7 @@ import { StudyTagDirective } from '../../../../../shared/directives/study-tag.di
 import { DomainEntryFooterComponent } from '../../../shared/domain-entry-footer/domain-entry-footer.component';
 import { DomainEntryHeaderComponent } from '../../../shared/domain-entry-header/domain-entry-header.component';
 import { DomainSyncControlsComponent } from '../../../shared/domain-sync-controls/domain-sync-controls.component';
-import { NoteRecord } from '../../model/notes-model';
+import { NOTE_TYPES, NoteRecord } from '../../model/notes-model';
 
 @Component({
   selector: 'app-notes-entry-card',
@@ -24,4 +24,8 @@ export class NotesEntryCardComponent {
   readonly editRequested = output<NoteRecord>();
   readonly permissionService = inject(PermissionService);
   readonly role = this.permissionService.role;
+
+  isDefaultType(type: string): boolean {
+    return NOTE_TYPES.some((defaultType) => defaultType === type);
+  }
 }

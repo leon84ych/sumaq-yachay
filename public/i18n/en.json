@@ -535,6 +535,9 @@
       "TITLE": "Title",
       "TITLE_REQUIRED": "Title is required.",
       "TYPE": "Type",
+      "ADD_TYPE": "Add new type...",
+      "CUSTOM_TYPE": "New type",
+      "TYPE_REQUIRED": "Type is required.",
       "TYPES": {
         "IDEA": "Idea",
         "CRITIC": "Critic",

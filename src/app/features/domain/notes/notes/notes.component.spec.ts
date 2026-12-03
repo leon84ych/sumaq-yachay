@@ -29,6 +29,7 @@ describe('NotesComponent', () => {
   const showError = vi.fn();
   let fixture: ComponentFixture<NotesComponent>;
   let component: NotesComponent;
+  let updateRecords: (rows: NoteRecord[]) => void;
 
   async function create(rows: NoteRecord[]): Promise<void> {
     data.getRecords.mockResolvedValue(rows);
@@ -55,7 +56,10 @@ describe('NotesComponent', () => {
         { provide: NoteDataService, useValue: data },
         { provide: AllDomainWriteSyncService, useValue: {
           resolveId: (_domain: string, _book: string, id: string) => id,
-          watchRecords: () => ({ unsubscribe: vi.fn() }),
+          watchRecords: (_domain: string, _bookId: string, update: (rows: NoteRecord[]) => void) => {
+            updateRecords = update;
+            return { unsubscribe: vi.fn() };
+          },
           watchWrites: () => ({ unsubscribe: vi.fn() }),
           save,
           delete: vi.fn().mockResolvedValue('deleted'),
@@ -177,6 +181,83 @@ describe('NotesComponent', () => {
     type.dispatchEvent(new Event('change'));
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('#note-color')).not.toBeNull();
+  });
+
+  it('creates a custom type with a page and reuses its color on later notes', async () => {
+    await create([]);
+    fixture.componentRef.setInput('isAddingEntry', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const type: HTMLSelectElement = fixture.nativeElement.querySelector('#note-type');
+    type.value = '';
+    type.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    component.newTitle.set('Question');
+    component.newText.set('Consider this');
+    await component.saveNote();
+    fixture.detectChanges();
+    expect(save).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('#note-custom-type').getAttribute('aria-invalid')).toBe('true');
+    const custom: HTMLInputElement = fixture.nativeElement.querySelector('#note-custom-type');
+    custom.value = '  Observation  ';
+    custom.dispatchEvent(new Event('input'));
+    const page: HTMLInputElement = fixture.nativeElement.querySelector('#note-page');
+    page.value = ' 12-14 ';
+    page.dispatchEvent(new Event('input'));
+    component.newColor.set('#abcdef');
+    await component.saveNote();
+    expect(save).toHaveBeenCalledWith('NOTES', expect.objectContaining({
+      type: 'Observation', color: '#abcdef', page: '12-14',
+    }), false);
+    expect(component.noteTypes()).toContain('Observation');
+    component.newType.set('');
+    component.customType.set('observation');
+    expect(component.resolvedType()).toBe('Observation');
+    expect(component.showColorPicker()).toBe(false);
+    expect(component.effectiveColor()).toBe('#abcdef');
+  });
+
+  it('updates the visible type options when refreshed book records arrive', async () => {
+    await create([note()]);
+    fixture.componentRef.setInput('isAddingEntry', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    updateRecords([
+      note(),
+      note({ id: 'remote-1', type: 'Reflection', color: '#abcdef' }),
+      note({ id: 'remote-2', type: 'Counterexample', color: '#123abc' }),
+    ]);
+    fixture.detectChanges();
+    const options = Array.from(fixture.nativeElement.querySelectorAll('#note-type option')) as HTMLOptionElement[];
+    expect(options.map((option) => option.value)).toEqual(['Idea', 'Critic', 'Guess', 'Reflection', 'Counterexample', '']);
+    expect(options.find((option) => option.value === 'Reflection')?.textContent).toContain('Reflection');
+    component.newType.set('Reflection');
+    expect(component.effectiveColor()).toBe('#abcdef');
+    expect(component.showColorPicker()).toBe(false);
+    expect(fixture.nativeElement.querySelector('app-notes-entry-card .note-type')?.textContent).toBeTruthy();
+  });
+
+  it('loads and updates an existing page without changing note identity', async () => {
+    const original = note({ page: '8-9', type: 'Reflection' });
+    await create([original]);
+    component.editEntry(original);
+    expect(component.newPage()).toBe('8-9');
+    expect(component.newType()).toBe('Reflection');
+    component.newPage.set(' 10-12 ');
+    await component.saveNote();
+    expect(save).toHaveBeenCalledWith('NOTES', expect.objectContaining({
+      id: original.id, type: 'Reflection', page: '10-12',
+    }), true);
+    expect(component.newPage()).toBe('');
+  });
+
+  it('selects the canonical existing type when editing a differently cased value', async () => {
+    const original = note({ type: 'idea', page: '1' });
+    await create([original]);
+    component.editEntry(original);
+    expect(component.newType()).toBe('Idea');
+    expect(component.showColorPicker()).toBe(false);
+    expect(component.effectiveColor()).toBe('#123456');
   });
 
   it('routes extracted card actions and hides edit/delete while deletion is pending', async () => {
