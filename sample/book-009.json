@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Being and reality", "type": "Idea", "text": "Distinguish the different ways the text describes existence and the structure of reality.", "color": "#52796f", "page": "1", "tags": ["#being"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "The role of nothingness", "type": "Critic", "text": "Ask how negation depends on consciousness and what this implies for freedom.", "color": "#a44a3f", "page": "2", "tags": ["#nothingness"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

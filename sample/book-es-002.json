@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Búsqueda de sentido", "type": "Idea", "text": "Seguir las preguntas que llevan a los personajes más allá de sus rutinas cotidianas.", "color": "#52796f", "page": "1", "tags": ["#búsqueda"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "Intimidad y distancia", "type": "Critic", "text": "Comparar el deseo de cercanía con la dificultad de comprender al otro.", "color": "#a44a3f", "page": "2", "tags": ["#amor"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

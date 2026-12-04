@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Infancia y conciencia", "type": "Idea", "text": "Observar cómo la vida familiar y las experiencias infantiles forman la sensibilidad del personaje.", "color": "#52796f", "page": "1", "tags": ["#infancia"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "Formación de la identidad", "type": "Critic", "text": "Relacionar el desarrollo intelectual y afectivo con la formación de una voz poética.", "color": "#a44a3f", "page": "2", "tags": ["#identidad"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

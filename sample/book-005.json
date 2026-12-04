@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Family responsibility", "type": "Idea", "text": "Trace how inheritance and family conflict shape each brother's sense of responsibility.", "color": "#52796f", "page": "1", "tags": ["#family"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "Faith and doubt", "type": "Critic", "text": "Compare the competing moral arguments offered by characters who approach faith differently.", "color": "#a44a3f", "page": "2", "tags": ["#faith"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

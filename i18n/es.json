@@ -71,6 +71,8 @@
       "TEXT_SIZE_LABEL": "Tamaño de Texto",
       "LANGUAGE_LABEL": "Idioma",
       "LANGUAGE_SELECTOR": "Selector de idioma",
+      "TEST": "Probar Conexion",
+      "TEST_GAS_HEALTH": "Probar conexión y permisos de GAS",
       "LOCAL_DATA_TITLE": "Datos locales",
       "LOCAL_DATA_DESCRIPTION": "Borra todos los datos guardados en este navegador. No modifica los datos del servidor.",
       "CLEAR_LOCAL_DATA": "Borrar todos los datos locales",
@@ -315,7 +317,8 @@
       "PLACES": "Lugares",
       "BOOK_EVENTS": "Eventos",
       "RELATIONS": "Relaciones",
-      "ASSOCIATIONS": "Asociaciones"
+      "ASSOCIATIONS": "Asociaciones",
+      "NOTES": "Notas"
     },
     "CONCEPTS": {
       "NEW_ENTRY_TITLE": "Agregar Nuevo Concepto",
@@ -498,6 +501,28 @@
       "TAGS": "Etiquetas",
       "CHARACTERS_LEFT": "{{count}} caracteres restantes",
       "REFLECTION": "Para reflexionar"
+    },
+    "NOTES": {
+      "NEW_ENTRY_TITLE": "Agregar nota",
+      "TITLE": "Título",
+      "TITLE_REQUIRED": "El título es obligatorio.",
+      "TYPE": "Tipo",
+      "ADD_TYPE": "Agregar nuevo tipo...",
+      "CUSTOM_TYPE": "Nuevo tipo",
+      "TYPE_REQUIRED": "El tipo es obligatorio.",
+      "TYPES": {
+        "IDEA": "Idea",
+        "CRITIC": "Crítica",
+        "GUESS": "Conjetura"
+      },
+      "TEXT": "Nota",
+      "TEXT_REQUIRED": "El texto de la nota es obligatorio.",
+      "TEXT_TOO_LONG": "El texto de la nota debe tener como máximo 1.000 caracteres.",
+      "COLOR": "Color del tipo",
+      "TAGS": "Hashtags",
+      "CHARACTERS_LEFT": "{{count}} caracteres restantes",
+      "SEARCH": "Buscar notas por título, tipo, texto o hashtag...",
+      "NO_MATCHES": "Ninguna nota coincide con la búsqueda."
     },
     "PASSAGE": {
       "SYNC_OFFLINE": "El pasaje {{title}} ({{id}}) del libro {{bookId}} está guardado localmente y pendiente de sincronización. Conéctate e inicia sesión para reintentar.",

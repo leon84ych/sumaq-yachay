@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Historia e identidad", "type": "Idea", "text": "Examinar cómo las reinterpretaciones del pasado influyen en la construcción de la identidad.", "color": "#52796f", "page": "1", "tags": ["#historia"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "Encuentros culturales", "type": "Critic", "text": "Considerar qué perspectivas se enfrentan cuando entran en contacto culturas y mitos diferentes.", "color": "#a44a3f", "page": "2", "tags": ["#encuentro"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

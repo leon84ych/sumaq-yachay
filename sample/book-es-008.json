@@ -1,4 +1,8 @@
 {
+  "NOTES": [
+    { "id": "sample-note-01", "title": "Un encuentro incierto", "type": "Idea", "text": "Seguir cómo el encuentro inicial mezcla atracción, incertidumbre y descubrimiento.", "color": "#52796f", "page": "1", "tags": ["#encuentro"], "contributor": "leon84ych", "syncStatus": "pending" },
+    { "id": "sample-note-02", "title": "Identidad y soledad", "type": "Critic", "text": "Considerar cómo la inseguridad y la soledad influyen en la búsqueda de identidad.", "color": "#a44a3f", "page": "2", "tags": ["#identidad"], "contributor": "leon84ych", "syncStatus": "pending" }
+  ],
   "INDEX": [
     {
       "id": "sample-index-01",

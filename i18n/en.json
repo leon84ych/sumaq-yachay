@@ -100,6 +100,8 @@
       "TEXT_SIZE_LABEL": "Text Size",
       "LANGUAGE_LABEL": "Language",
       "LANGUAGE_SELECTOR": "Language selector",
+      "TEST": "Test Connection",
+      "TEST_GAS_HEALTH": "Test GAS connection and permissions",
       "LOCAL_DATA_TITLE": "Local data",
       "LOCAL_DATA_DESCRIPTION": "Clear all data stored in this browser. Server data will not be changed.",
       "CLEAR_LOCAL_DATA": "Delete all local data",
@@ -344,7 +346,8 @@
       "PLACES": "Places",
       "BOOK_EVENTS": "Events",
       "RELATIONS": "Relations",
-      "ASSOCIATIONS": "Associations"
+      "ASSOCIATIONS": "Associations",
+      "NOTES": "Notes"
     },
     "CONCEPTS": {
       "NEW_ENTRY_TITLE": "Add New Concept",
@@ -526,6 +529,28 @@
       "TAGS": "Tags",
       "CHARACTERS_LEFT": "{{count}} characters remaining",
       "REFLECTION": "A thought to keep"
+    },
+    "NOTES": {
+      "NEW_ENTRY_TITLE": "Add Note",
+      "TITLE": "Title",
+      "TITLE_REQUIRED": "Title is required.",
+      "TYPE": "Type",
+      "ADD_TYPE": "Add new type...",
+      "CUSTOM_TYPE": "New type",
+      "TYPE_REQUIRED": "Type is required.",
+      "TYPES": {
+        "IDEA": "Idea",
+        "CRITIC": "Critic",
+        "GUESS": "Guess"
+      },
+      "TEXT": "Note",
+      "TEXT_REQUIRED": "Note text is required.",
+      "TEXT_TOO_LONG": "Note text must be 1,000 characters or fewer.",
+      "COLOR": "Type color",
+      "TAGS": "Hashtags",
+      "CHARACTERS_LEFT": "{{count}} characters remaining",
+      "SEARCH": "Search notes by title, type, text, or hashtag...",
+      "NO_MATCHES": "No notes match your search."
     },
     "PASSAGE": {
       "SYNC_OFFLINE": "Passage {{title}} ({{id}}) in book {{bookId}} is saved locally and pending synchronization. Connect and sign in to retry.",
