@@ -37,6 +37,11 @@ Before choosing a type, you can close the selector with its cancel button. If th
 
 The selector uses the application's predefined domain types and their standard fields. It does not create an arbitrary new domain type or let you design a new schema.
 
+Character sheets use the `roleType` header for narrative roles such as protagonist or antagonist.
+They use `role` for a character's role, such as friend or landlord. For existing sheets, first
+rename the former `role` header to `roleType`, then rename `source` to `role`. Review existing
+source values, which may contain book titles rather than character roles.
+
 ## Add content to the domain
 
 1. Keep the new domain selected. On desktop, use the domain tabs; on mobile, use the view selector in the source header.
