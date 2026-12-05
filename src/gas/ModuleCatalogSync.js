@@ -20,9 +20,26 @@ const ModuleCatalogSync = {
       return "El catálogo maestro está vacío.";
     }
 
+    const lastColumn = masterSheet.getLastColumn();
+    const headers = lastColumn > 0
+      ? masterSheet.getRange(1, 1, 1, lastColumn).getValues()[0].map(header => String(header).trim())
+      : [];
+    const resolveColumn = name => {
+      const matches = headers.reduce((indices, header, index) => {
+        if (header === name) indices.push(index + 1);
+        return indices;
+      }, []);
+      if (matches.length !== 1) {
+        throw new Error(`Expected exactly one "${name}" header in the master catalog; found ${matches.length}.`);
+      }
+      return matches[0];
+    };
+    const idColumn = resolveColumn(MASTER_CATALOG.COLUMN_ID);
+    const countColumn = resolveColumn(MASTER_CATALOG.COLUMN_TOTAL_COUNT);
+
     // 2. Read all the IDs of the sub-books at once (optimizes performance)
     const totalRowsToRead = (lastRow - MASTER_CATALOG.START_ROW) + 1;
-    const idRangeValues = masterSheet.getRange(MASTER_CATALOG.START_ROW, MASTER_CATALOG.COLUMN_ID, totalRowsToRead, 1).getValues();
+    const idRangeValues = masterSheet.getRange(MASTER_CATALOG.START_ROW, idColumn, totalRowsToRead, 1).getValues();
 
     // Arrangement to accumulate the results that we will write back
     const updatedCountsOutput = [];
@@ -64,7 +81,7 @@ const ModuleCatalogSync = {
     }
 
     // 4. Write all the calculated counts at once in the totals column
-    masterSheet.getRange(MASTER_CATALOG.START_ROW, MASTER_CATALOG.COLUMN_TOTAL_COUNT, updatedCountsOutput.length, 1).setValues(updatedCountsOutput);
+    masterSheet.getRange(MASTER_CATALOG.START_ROW, countColumn, updatedCountsOutput.length, 1).setValues(updatedCountsOutput);
 
     SpreadsheetApp.flush();
     return `Sincronization completed, processed: ${updatedCountsOutput.length} files.`;

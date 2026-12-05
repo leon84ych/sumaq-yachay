@@ -9,10 +9,10 @@ const MASTER_CATALOG = {
     'author', 'language', 'description', 'source', 'active',
     'page', 'pages', 'updatedAt', 'count', 'syncStatus'
   ],
-  COLUMN_ID: 1,
-  COLUMN_TIMESTAMP: 14,
-  COLUMN_TOTAL_COUNT: 15,
-  COLUMN_SYNCED: 16,
+  COLUMN_ID: 'sheetId',
+  COLUMN_TIMESTAMP: 'updatedAt',
+  COLUMN_TOTAL_COUNT: 'count',
+  COLUMN_SYNCED: 'syncStatus',
   START_ROW: 2
 };
 

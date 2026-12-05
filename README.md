@@ -142,6 +142,8 @@ Instead of managing unique tabs for every subject, `sumaq-yachay` normalizes kno
 
 `sumaq-yachay` uses **Google Sheets** as its database and **Google Apps Script** as a serverless API gateway.
 
+The Apps Script `countRows` trigger reads the master catalog's row 1 headers to locate `sheetId` and `count`, so those columns can be reordered. Each header must appear exactly once.
+
 ### 1. Master Index Sheet Structure
 Create a Google Sheet titled **Master Index** with a tab named `Index`:
 

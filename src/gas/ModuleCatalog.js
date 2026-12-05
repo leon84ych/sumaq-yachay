@@ -525,20 +525,22 @@ const ModuleCatalog = {
     const clonedSpreadsheet = SpreadsheetApp.openById(clonedSpreadsheetId);
     const clonedIdSheet = clonedSpreadsheet.getSheetByName('ID');
     const currentTimestamp = new Date().toISOString();
+    const timestampIndex = this._getDefaultColumnIndex(MASTER_CATALOG.COLUMN_TIMESTAMP);
+    const syncedIndex = this._getDefaultColumnIndex(MASTER_CATALOG.COLUMN_SYNCED);
 
     if (clonedIdSheet) {
       clonedIdSheet.getRange(2, 1).setValue(clonedSpreadsheetId);
 
       // Update timestamp and sync status on the cloned "ID" sheet
-      clonedIdSheet.getRange(2, MASTER_CATALOG.COLUMN_TIMESTAMP).setValue(currentTimestamp); // updatedAt
-      clonedIdSheet.getRange(2, MASTER_CATALOG.COLUMN_SYNCED).setValue('synced'); // syncStatus
+      clonedIdSheet.getRange(2, timestampIndex + 1).setValue(currentTimestamp); // updatedAt
+      clonedIdSheet.getRange(2, syncedIndex + 1).setValue('synced'); // syncStatus
       SpreadsheetApp.flush();
     }
 
     // 5. Update itemRowData with cloned ID and fresh timestamp
     itemRowData[0] = clonedSpreadsheetId;
-    itemRowData[MASTER_CATALOG.COLUMN_TIMESTAMP - 1] = currentTimestamp;
-    itemRowData[MASTER_CATALOG.COLUMN_SYNCED - 1] = 'synced';
+    itemRowData[timestampIndex] = currentTimestamp;
+    itemRowData[syncedIndex] = 'synced';
 
     // 6. Open or create the Master Catalog spreadsheet and locate index sheet
     const masterSpreadsheet = ModuleCatalog._getOrCreateCatalogSpreadsheet();
@@ -693,13 +695,21 @@ const ModuleCatalog = {
     return currentFolder;
   },
 
+  _getDefaultColumnIndex: function (name) {
+    const index = MASTER_CATALOG.HEADERS.indexOf(name);
+    if (index === -1) {
+      throw new Error(`Column "${name}" is missing from the default catalog headers.`);
+    }
+    return index;
+  },
+
   // Normalizes rowValues ​​to ensure they match the catalog columns
   _formatValuesWithSync: function (values) {
     const currentTimestamp = new Date().toISOString();
     const updatedValues = [...values];
     //as is array then is 0 based 
-    updatedValues[MASTER_CATALOG.COLUMN_TIMESTAMP - 2] = currentTimestamp;
-    updatedValues[MASTER_CATALOG.COLUMN_SYNCED - 2] = 'synced';
+    updatedValues[this._getDefaultColumnIndex(MASTER_CATALOG.COLUMN_TIMESTAMP) - 1] = currentTimestamp;
+    updatedValues[this._getDefaultColumnIndex(MASTER_CATALOG.COLUMN_SYNCED) - 1] = 'synced';
 
     return {
       rowValues: updatedValues,
