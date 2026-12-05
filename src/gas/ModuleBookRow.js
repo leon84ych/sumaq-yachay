@@ -3,6 +3,7 @@ const ModuleRow = {
 
   /**
    * Creates one or more new rows in the target domain sheet preserving the frontend ID.
+   * Automatically appends new column headers if incoming rows contain new fields.
    * Expected payload properties: idToken, row (book row), sheetName, rowData (or rows).
    */
   createRow: function (payload) {
@@ -12,11 +13,15 @@ const ModuleRow = {
       sheetName,
       rowData,
       targetSheet,
-      headers,
+      headers: initialHeaders,
       primaryKey
     } = this._resolveTargetSheetContext(payload);
 
     const rowsToCreate = Array.isArray(rowData) ? rowData : [rowData];
+
+    // Ensure any new fields on incoming rows are added as headers first
+    const headers = this._ensureHeadersExist(targetSheet, initialHeaders, rowsToCreate);
+
     const processedRows = [];
     let lastAssignedId = null;
     let nextSheetRow = targetSheet.getLastRow() + 1;
@@ -67,11 +72,14 @@ const ModuleRow = {
       sheetName: sheetName,
       status: "success",
       action: "created",
+      headers: headers,
       rows: processedRows
     };
   },
+
   /**
    * Updates one or more existing rows in the target domain sheet.
+   * Automatically appends new column headers if incoming rows contain new fields.
    * Expects each row object in payload.rowData / payload.rows to include `id` (and optionally `row` sheet index).
    */
   updateRow: function (payload) {
@@ -81,16 +89,20 @@ const ModuleRow = {
       sheetName,
       rowData,
       targetSheet,
-      headers,
+      headers: initialHeaders,
       primaryKey
     } = this._resolveTargetSheetContext(payload);
+
+    const rowsToUpdate = Array.isArray(rowData) ? rowData : [rowData];
+
+    // Append any new headers BEFORE reading getDataRange() so column counts align
+    const headers = this._ensureHeadersExist(targetSheet, initialHeaders, rowsToUpdate);
 
     const values = targetSheet.getDataRange().getValues();
     if (values.length <= 1) {
       throw new Error(`Sheet "${sheetName}" has no data rows to update.`);
     }
 
-    const rowsToUpdate = Array.isArray(rowData) ? rowData : [rowData];
     const processedRows = [];
     let lastUpdatedId = null;
 
@@ -142,7 +154,7 @@ const ModuleRow = {
         if (value !== undefined) {
           return value;
         }
-        return existingRowValues[colIdx];
+        return existingRowValues[colIdx] !== undefined ? existingRowValues[colIdx] : "";
       });
 
       targetSheet.getRange(foundSheetRowIndex, 1, 1, headers.length).setValues([orderedRowValues]);
@@ -164,6 +176,7 @@ const ModuleRow = {
       sheetName: sheetName,
       status: "success",
       action: "updated",
+      headers: headers,
       rows: processedRows
     };
   },
@@ -398,6 +411,56 @@ const ModuleRow = {
     } finally {
       lock.releaseLock();
     }
-  }
+  }, 
+
+  /**
+   * Checks incoming row objects for any fields not yet present in the sheet's header row.
+   * Appends missing headers to Row 1 and returns the updated headers array.
+   *
+   * @param {GoogleAppsScript.Spreadsheet.Sheet} targetSheet
+   * @param {string[]} currentHeaders
+   * @param {Object[]} rowsToProcess
+   * @param {string[]} [reservedKeys=['row']] Keys that should not become sheet columns
+   * @return {string[]} Updated headers array
+   */
+  _ensureHeadersExist: function (targetSheet, currentHeaders, rowsToProcess, reservedKeys = ["row"]) {
+    const updatedHeaders = [...currentHeaders];
+    const normalizedExisting = new Set(
+      updatedHeaders.map((h) => String(h).trim().toLowerCase())
+    );
+    const normalizedReserved = new Set(
+      reservedKeys.map((k) => String(k).trim().toLowerCase())
+    );
+
+    const newHeaders = [];
+
+    rowsToProcess.forEach((rowObj) => {
+      if (!rowObj || typeof rowObj !== "object") return;
+
+      Object.keys(rowObj).forEach((key) => {
+        const cleanKey = String(key).trim();
+        const lowerKey = cleanKey.toLowerCase();
+
+        if (
+          cleanKey &&
+          !normalizedReserved.has(lowerKey) &&
+          !normalizedExisting.has(lowerKey)
+        ) {
+          normalizedExisting.add(lowerKey);
+          newHeaders.push(cleanKey);
+          updatedHeaders.push(cleanKey);
+        }
+      });
+    });
+
+    if (newHeaders.length > 0) {
+      const startCol = currentHeaders.length + 1;
+      const headerRange = targetSheet.getRange(1, startCol, 1, newHeaders.length);
+      headerRange.setValues([newHeaders]);
+      headerRange.setFontWeight("bold");
+    }
+
+    return updatedHeaders;
+  },
 
 };

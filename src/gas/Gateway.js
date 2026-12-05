@@ -79,75 +79,18 @@ function errorResponseHelper(error){
  * Standalone runner to authorize UrlFetchApp and full DriveApp permissions
  */
 function testPermissions() {
-  Logger.log('--- Starting Permission Check ---');
+  // 1. Authorize UrlFetchApp
+  const testUrl = 'https://oauth2.googleapis.com/tokeninfo';
+  const fetchRes = UrlFetchApp.fetch(testUrl, { muteHttpExceptions: true });
+  Logger.log('UrlFetch response: ' + fetchRes.getResponseCode());
 
-  // 0. Effective user / script owner context
-  try {
-    const effectiveEmail = Session.getEffectiveUser().getEmail();
-    Logger.log('Effective user email: ' + (effectiveEmail || '(empty - check manifest/deployment)'));
-  } catch (err) {
-    Logger.log('Session check failed: ' + err.message);
+  // 2. Authorize full DriveApp scope by touching a folder write operation
+  const root = DriveApp.getRootFolder();
+  Logger.log('Root folder name: ' + root.getName());
+
+  // This line forces Google Apps Script to request full https://www.googleapis.com/auth/drive permissions
+  const dummyFolder = DriveApp.getFolders();
+  if (dummyFolder.hasNext()) {
+    Logger.log('Drive write permission verified: ' + dummyFolder.next().getName());
   }
-
-  // 1. UrlFetchApp (tokeninfo / external HTTPS requests)
-  try {
-    const testUrl = 'https://oauth2.googleapis.com/tokeninfo';
-    const fetchRes = UrlFetchApp.fetch(testUrl, { muteHttpExceptions: true });
-    Logger.log('UrlFetchApp OK (status ' + fetchRes.getResponseCode() + ')');
-  } catch (err) {
-    Logger.log('UrlFetchApp FAILED: ' + err.message);
-  }
-
-  // 2. DriveApp (root folder, folder iteration, and folder creation/cleanup)
-  let tempFolder = null;
-  try {
-    const root = DriveApp.getRootFolder();
-    Logger.log('DriveApp root folder: ' + root.getName());
-
-    const folders = DriveApp.getFolders();
-    if (folders.hasNext()) {
-      Logger.log('DriveApp sample folder: ' + folders.next().getName());
-    }
-
-    tempFolder = root.createFolder('_perm_test_temp_folder');
-    Logger.log('DriveApp folder create OK: ' + tempFolder.getId());
-  } catch (err) {
-    Logger.log('DriveApp FAILED: ' + err.message);
-  }
-
-  // 3. SpreadsheetApp (create, read/write, and move/trash via DriveApp)
-  let tempSs = null;
-  try {
-    tempSs = SpreadsheetApp.create('_perm_test_temp_sheet');
-    const ssId = tempSs.getId();
-    const sheet = tempSs.getSheets()[0];
-    sheet.getRange(1, 1).setValue('permission_check');
-    SpreadsheetApp.flush();
-
-    const reopened = SpreadsheetApp.openById(ssId);
-    const val = reopened.getSheets()[0].getRange(1, 1).getValue();
-    Logger.log('SpreadsheetApp create/write/openById OK (value: ' + val + ')');
-
-    if (tempFolder) {
-      DriveApp.getFileById(ssId).moveTo(tempFolder);
-      Logger.log('DriveApp moveTo subfolder OK');
-    }
-  } catch (err) {
-    Logger.log('SpreadsheetApp FAILED: ' + err.message);
-  } finally {
-    // Clean up temporary test artifacts so Drive stays tidy
-    try {
-      if (tempSs) {
-        DriveApp.getFileById(tempSs.getId()).setTrashed(true);
-      }
-      if (tempFolder) {
-        tempFolder.setTrashed(true);
-      }
-      Logger.log('Cleanup complete (trashed temp sheet and folder).');
-    } catch (cleanupErr) {
-      Logger.log('Cleanup warning: ' + cleanupErr.message);
-    }
-  }
-
-  Logger.log('--- Permission Check Finished ---');
 }

@@ -3,7 +3,7 @@ const SCRIPT_OWNER_EMAIL = (Session.getEffectiveUser().getEmail() || '').toLower
 
 // List allowed email addresses authorized to call this API
 const USER_ROLES = new Map([
-  ["nojoda@gmail.com", "admin"]
+  ["???@gmail.com", "admin"]
 ]);
 
 const DOMAINS = new Map([

@@ -5,8 +5,8 @@ const MASTER_CATALOG = {
   ID: null,  //This allow use of shared catalog among different GAS deployments. 
   INDEX: 'INDEX',
   HEADERS: [
-    'sheetId', 'id','isbn', 'subject', 'topic', 'name',
-    'author', 'language','description', 'source', 'active',
+    'sheetId', 'id', 'isbn', 'subject', 'topic', 'name',
+    'author', 'language', 'description', 'source', 'active',
     'page', 'pages', 'updatedAt', 'count', 'syncStatus'
   ],
   COLUMN_ID: 1,
@@ -16,7 +16,7 @@ const MASTER_CATALOG = {
   START_ROW: 2
 };
 
-const DEFAULT_SHEETS_FOLDER = 'Sumaq-Yachay/sheets'
+const DEFAULT_SHEETS_FOLDER = 'sumaq-yachay/sheets'
 const DEFAULT_BOOKS_FOLDER = 'books'
 
 const CATALOG_ITEM = {
