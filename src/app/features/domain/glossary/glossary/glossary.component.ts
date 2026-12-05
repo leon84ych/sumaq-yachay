@@ -55,6 +55,7 @@ export class GlossaryComponent implements OnInit {
   readonly newPartOfSpeech = signal<GlossaryPartOfSpeech | ''>('');
   readonly newEtymology = signal('');
   readonly newSynonyms = signal('');
+  readonly newAntonyms = signal('');
   readonly newContextSentence = signal('');
   readonly newPage = signal('');
   readonly newTags = signal<string[]>([]);
@@ -110,6 +111,7 @@ export class GlossaryComponent implements OnInit {
             row.partOfSpeech ?? '',
             row.etymology ?? '',
             row.synonyms ?? '',
+            row.antonyms ?? '',
             row.contextSentence ?? '',
             row.page ?? '',
             row.contributor,
@@ -180,6 +182,7 @@ export class GlossaryComponent implements OnInit {
     this.newPartOfSpeech.set(record.partOfSpeech ?? '');
     this.newEtymology.set(record.etymology ?? '');
     this.newSynonyms.set(record.synonyms ?? '');
+    this.newAntonyms.set(record.antonyms ?? '');
     this.newContextSentence.set(record.contextSentence ?? '');
     this.newPage.set(record.page ?? '');
     this.newTags.set(record.tags);
@@ -196,6 +199,7 @@ export class GlossaryComponent implements OnInit {
     this.newPartOfSpeech.set('');
     this.newEtymology.set('');
     this.newSynonyms.set('');
+    this.newAntonyms.set('');
     this.newContextSentence.set('');
     this.newPage.set('');
     this.newTags.set([]);
@@ -237,6 +241,7 @@ export class GlossaryComponent implements OnInit {
       partOfSpeech: this.newPartOfSpeech() || undefined,
       etymology: this.newEtymology().trim() || undefined,
       synonyms: this.newSynonyms().trim() || undefined,
+      antonyms: this.newAntonyms().trim() || undefined,
       contextSentence: this.newContextSentence().trim() || undefined,
       page: this.newPage().trim() || undefined,
       tags: normalizeTagsFromArray(this.newTags()),

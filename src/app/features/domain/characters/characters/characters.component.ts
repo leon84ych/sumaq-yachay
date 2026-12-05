@@ -25,10 +25,10 @@ import { CharacterEntryCardComponent } from '../components/character-entry-card/
 import { CharacterEntryFormComponent } from '../components/character-entry-form/character-entry-form.component';
 import {
   CHARACTER_NATURES,
-  CHARACTER_ROLES,
+  CHARACTER_ROLE_TYPES,
   CharacterNature,
   CharacterRecord,
-  CharacterRole,
+  CharacterRoleType,
 } from '../model/characters-model';
 import { CharacterDataService } from '../services/characters.service';
 
@@ -50,14 +50,14 @@ export class CharactersComponent implements OnInit {
   readonly bookRow = signal<number | null>(null);
   private readonly allowedTags = signal<ReadonlySet<string>>(new Set());
 
-  readonly characterRoles = CHARACTER_ROLES;
+  readonly characterRoleTypes = CHARACTER_ROLE_TYPES;
   readonly characterNatures = CHARACTER_NATURES;
   readonly newName = signal('');
-  readonly newRole = signal<CharacterRole>('protagonist');
+  readonly newRoleType = signal<CharacterRoleType>('protagonist');
   readonly newNature = signal<CharacterNature>('historical');
   readonly newDescription = signal('');
   readonly newArchetype = signal('');
-  readonly newSource = signal('');
+  readonly newRole = signal('');
   readonly newPage = signal('');
   readonly newColor = signal('#3b82f6');
   readonly newTags = signal<string[]>([]);
@@ -70,7 +70,6 @@ export class CharactersComponent implements OnInit {
     () => this.descriptionMaxLength - this.newDescription().length,
   );
 
-  readonly source = computed(() => this.newSource().trim() || this.bookName().trim());
   private readonly characterDataService = inject(CharacterDataService);
   private readonly globalMessageService = inject(GlobalMessageService);
   private readonly transloco = inject(TranslocoService);
@@ -87,7 +86,7 @@ export class CharactersComponent implements OnInit {
   readonly isFormInvalid = computed(
     () =>
       !this.newName().trim() ||
-      !this.newRole() ||
+      !this.newRoleType() ||
       !this.newNature() ||
       this.invalidTagsDetected().length > 0,
   );
@@ -108,12 +107,12 @@ export class CharactersComponent implements OnInit {
             'characters',
             'personajes',
             row.name,
-            row.role,
+            row.roleType,
             row.nature ?? '',
             row.color ?? '',
             row.description ?? '',
             row.archetype ?? '',
-            row.source ?? '',
+            row.role ?? '',
             row.contributor,
             ...row.tags,
           ],
@@ -176,11 +175,11 @@ export class CharactersComponent implements OnInit {
     this.submitted.set(false);
     this.editingId.set(record.id);
     this.newName.set(record.name);
-    this.newRole.set(record.role);
+    this.newRoleType.set(record.roleType);
     this.newNature.set(record.nature ?? 'historical');
     this.newDescription.set(record.description ?? '');
     this.newArchetype.set(record.archetype ?? '');
-    this.newSource.set(record.source ?? '');
+    this.newRole.set(record.role ?? '');
     this.newPage.set(record.page ?? '');
     this.newColor.set(record.color ?? '#3b82f6');
     this.newTags.set(record.tags);
@@ -192,11 +191,11 @@ export class CharactersComponent implements OnInit {
     this.submitted.set(false);
     this.editingId.set(null);
     this.newName.set('');
-    this.newRole.set('protagonist');
+    this.newRoleType.set('protagonist');
     this.newNature.set('historical');
     this.newDescription.set('');
     this.newArchetype.set('');
-    this.newSource.set('');
+    this.newRole.set('');
     this.newPage.set('');
     this.newColor.set('#3b82f6');
     this.newTags.set([]);
@@ -228,12 +227,12 @@ export class CharactersComponent implements OnInit {
       bookRow,
       itemRow: original?.itemRow ?? 0,
       name: this.newName().trim(),
-      role: this.newRole(),
+      roleType: this.newRoleType(),
       nature: this.newNature(),
       description: this.newDescription().trim() || undefined,
       archetype: this.newArchetype().trim() || undefined,
       color: this.newColor(),
-      source: this.source() || undefined,
+      role: this.newRole().trim() || undefined,
       page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
       contributor: original?.contributor ?? '',

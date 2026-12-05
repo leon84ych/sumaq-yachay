@@ -55,6 +55,20 @@ const VERSION_ONE_STORES = {
   questions: '[bookId+id], bookId, id, bookRow, itemRow, type, sourceDomain, *tags',
 } as const;
 
+function migrateCharacterRole(record: Record<string, unknown>): void {
+  if (record['roleType'] === undefined && record['role'] !== undefined) {
+    record['roleType'] = record['role'];
+    delete record['role'];
+  }
+}
+
+function migrateCharacterSource(record: Record<string, unknown>): void {
+  if (record['role'] === undefined && record['source'] !== undefined) {
+    record['role'] = record['source'];
+    delete record['source'];
+  }
+}
+
 export class IndexedDB extends Dexie {
   books!: Table<BookRecord, string>;
   indexes!: Table<IndexRecord, [string, string]>;
@@ -83,6 +97,22 @@ export class IndexedDB extends Dexie {
     this.version(4).stores({ languages: 'key' });
     this.version(5).stores({ pendingDomainWrites: '[domain+bookId+id], [domain+state], bookId' });
     this.version(6).stores({ notes: '[bookId+id], bookId, id, bookRow, itemRow, title, type, *tags' });
+    this.version(7).stores({
+      characters: '[bookId+id], bookId, id, bookRow, itemRow, roleType, nature, *tags',
+    }).upgrade(async (transaction) => {
+      await transaction.table('characters').toCollection().modify(migrateCharacterRole);
+      await transaction.table<PendingDomainWrite>('pendingDomainWrites')
+        .toCollection().modify((write) => {
+          if (write.domain === 'CHARACTER') migrateCharacterRole(write.record);
+        });
+    });
+    this.version(8).stores({}).upgrade(async (transaction) => {
+      await transaction.table('characters').toCollection().modify(migrateCharacterSource);
+      await transaction.table<PendingDomainWrite>('pendingDomainWrites')
+        .toCollection().modify((write) => {
+          if (write.domain === 'CHARACTER') migrateCharacterSource(write.record);
+        });
+    });
   }
 }
 
@@ -111,14 +141,21 @@ export class LocalDBService {
           const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domain];
           if (!tableName || rows.length === 0) continue;
           const table = db.table<Record<string, unknown>, [string, string]>(tableName);
-          const records = rows.map((row, index) => ({
-            ...normalizeSampleDomainRow(row),
-            id: `${book.id}-${String(row['id'])}`,
-            bookId: book.id,
-            bookRow: book.row,
-            itemRow: index + 2,
-            ...(domain === 'QUESTIONS' ? { options: row['options'] ?? [], aiGenerated: row['aiGenerated'] ?? false } : {}),
-          }));
+          const records = rows.map((row, index) => {
+            const normalized = normalizeSampleDomainRow(row);
+            if (domain === 'CHARACTER') {
+              migrateCharacterRole(normalized);
+              migrateCharacterSource(normalized);
+            }
+            return {
+              ...normalized,
+              id: `${book.id}-${String(row['id'])}`,
+              bookId: book.id,
+              bookRow: book.row,
+              itemRow: index + 2,
+              ...(domain === 'QUESTIONS' ? { options: row['options'] ?? [], aiGenerated: row['aiGenerated'] ?? false } : {}),
+            };
+          });
           const existing = await table.bulkGet(records.map((record) => [book.id, record.id]));
           await table.bulkAdd(records.filter((_, index) => !existing[index]));
         }

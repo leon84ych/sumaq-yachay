@@ -21,6 +21,7 @@ describe('GlossaryGASMapper', () => {
       language: 'Ancient Greek',
       definition: 'A principle of reason.',
       partOfSpeech: 'Noun',
+      antonyms: 'nonsense',
       page: 42,
       tags: '#reason|#language',
       contributor: 'reader@example.com',
@@ -35,6 +36,7 @@ describe('GlossaryGASMapper', () => {
       page: '42',
       tags: ['#reason', '#language'],
       language: 'Ancient Greek',
+      antonyms: 'nonsense',
       syncStatus: 'synced',
     });
   });
@@ -73,6 +75,7 @@ describe('GlossaryGASMapper', () => {
       partOfSpeech: 'Noun',
       etymology: 'Greek',
       synonyms: 'reason',
+      antonyms: 'nonsense',
       contextSentence: 'The logos guides the argument.',
       page: '42',
       tags: ['#reason', '#language'],
@@ -91,6 +94,7 @@ describe('GlossaryGASMapper', () => {
       partOfSpeech: 'Noun',
       etymology: 'Greek',
       synonyms: 'reason',
+      antonyms: 'nonsense',
       contextSentence: 'The logos guides the argument.',
       page: '42',
       tags: '#reason|#language',
@@ -108,6 +112,7 @@ describe('GlossaryGASMapper', () => {
       term: 'Logos',
       language: 'Ancient Greek',
       definition: 'A principle of reason.',
+      antonyms: 'nonsense',
       tags: [],
       contributor: 'reader@example.com',
       syncStatus: 'pending',
@@ -115,7 +120,24 @@ describe('GlossaryGASMapper', () => {
 
     expect(mapper.toRowValues(record)).toEqual([
       'term-1', 19, 'Logos', 'Ancient Greek', 'A principle of reason.',
-      '', '', '', '', '', '', 'reader@example.com', 'pending',
+      '', '', '', 'nonsense', '', '', '', 'reader@example.com', 'pending',
     ]);
+  });
+
+  it('sends an empty antonyms value to clear an existing sheet cell', () => {
+    const record = mapper.toRecord({
+      id: 'term-1',
+      bookId: 'book-1',
+      bookRow: 8,
+      itemRow: 19,
+      term: 'Logos',
+      language: 'English',
+      definition: 'Reason',
+      tags: '',
+      contributor: '',
+      syncStatus: 'synced',
+    });
+
+    expect(mapper.toRaw(record).antonyms).toBe('');
   });
 });

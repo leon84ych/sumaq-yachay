@@ -58,16 +58,71 @@ describe('LocalDBService', () => {
     db.close();
   });
 
+  it('migrates character roles and pending writes without changing other domains', async () => {
+    const oldDatabase = new Dexie(databaseName);
+    oldDatabase.version(6).stores({
+      characters: '[bookId+id], bookId, id, bookRow, itemRow, role, nature, *tags',
+      pendingDomainWrites: '[domain+bookId+id], [domain+state], bookId',
+    });
+    await oldDatabase.table('characters').bulkAdd([
+      { bookId: 'book-1', id: 'c1', role: 'antagonist', source: 'Friend', name: 'Existing' },
+      { bookId: 'book-1', id: 'c2', roleType: 'supporting', role: 'friend' },
+    ]);
+    await oldDatabase.table('pendingDomainWrites').bulkAdd([
+      { domain: 'CHARACTER', bookId: 'book-1', id: 'c1', record: { role: 'protagonist', source: 'Friend' } },
+      { domain: 'QUOTES', bookId: 'book-1', id: 'q1', record: { role: 'other' } },
+    ]);
+    oldDatabase.close();
+
+    const db = new IndexedDB(databaseName);
+    const character = await db.characters.get(['book-1', 'c1']);
+    expect(character).toMatchObject({ name: 'Existing', roleType: 'antagonist', role: 'Friend' });
+    expect(character).not.toHaveProperty('source');
+    expect(await db.characters.where('roleType').equals('antagonist').count()).toBe(1);
+    expect(await db.characters.get(['book-1', 'c2'])).toMatchObject({ roleType: 'supporting', role: 'friend' });
+    const pending = await db.pendingDomainWrites.get(['CHARACTER', 'book-1', 'c1']);
+    expect(pending?.record).toEqual({ roleType: 'protagonist', role: 'Friend' });
+    expect((await db.pendingDomainWrites.get(['QUOTES', 'book-1', 'q1']))?.record).toEqual({ role: 'other' });
+    db.close();
+  });
+
+  it('migrates source to role from v7 without overwriting an existing role', async () => {
+    const oldDatabase = new Dexie(databaseName);
+    oldDatabase.version(7).stores({
+      characters: '[bookId+id], bookId, id, bookRow, itemRow, roleType, nature, *tags',
+      pendingDomainWrites: '[domain+bookId+id], [domain+state], bookId',
+    });
+    await oldDatabase.table('characters').bulkAdd([
+      { bookId: 'book-1', id: 'c1', roleType: 'supporting', source: 'Landlord' },
+      { bookId: 'book-1', id: 'c2', roleType: 'supporting', role: 'Friend', source: 'Old source' },
+    ]);
+    await oldDatabase.table('pendingDomainWrites').add({
+      domain: 'CHARACTER', bookId: 'book-1', id: 'c1', record: { roleType: 'supporting', source: 'Landlord' },
+    });
+    oldDatabase.close();
+
+    const db = new IndexedDB(databaseName);
+    const character = await db.characters.get(['book-1', 'c1']);
+    expect(character).toMatchObject({ roleType: 'supporting', role: 'Landlord' });
+    expect(character).not.toHaveProperty('source');
+    expect(await db.characters.get(['book-1', 'c2'])).toMatchObject({ role: 'Friend', source: 'Old source' });
+    expect((await db.pendingDomainWrites.get(['CHARACTER', 'book-1', 'c1']))?.record)
+      .toEqual({ roleType: 'supporting', role: 'Landlord' });
+    db.close();
+  });
+
   it('seeds v2 fixtures without replacing existing sample records', async () => {
     const service = new LocalDBService();
     const db = new IndexedDB(databaseName);
     Object.defineProperty(service, 'indexedDB', { value: db });
-    await db.characters.put({ id: 'book-001-sample-character-01', bookId: 'book-001', bookRow: 1, itemRow: 2, name: 'Edited', role: 'protagonist', nature: 'fictitious', description: '', archetype: '', source: '', color: '', tags: [], contributor: '', syncStatus: 'pending' });
+    await db.characters.put({ id: 'book-001-sample-character-01', bookId: 'book-001', bookRow: 1, itemRow: 2, name: 'Edited', roleType: 'protagonist', nature: 'fictitious', description: '', archetype: '', role: '', color: '', tags: [], contributor: '', syncStatus: 'pending' });
     await Promise.all([service.seedLocalSampleData(), service.seedLocalSampleData()]);
     expect(await db.books.get('book-001')).toBeDefined();
     expect(await db.notes.where('bookId').equals('book-001').count()).toBe(2);
     expect(await db.notes.where('bookId').equals('book-es-010').count()).toBe(2);
     expect(await db.characters.get(['book-001', 'book-001-sample-character-01'])).toMatchObject({ name: 'Edited', syncStatus: 'pending' });
+    expect(await db.characters.get(['book-001', 'book-001-sample-character-02']))
+      .toMatchObject({ roleType: expect.any(String), role: 'Ulysses' });
     const relation = await db.relations.where('bookId').equals('book-001').first();
     expect(relation).toBeDefined();
     expect(await db.characters.get(['book-001', relation!.sourceCharacterId])).toBeDefined();

@@ -220,16 +220,18 @@ describe('LocalSampleData fixtures', () => {
     database.close();
   });
 
-  it('normalizes all tag variants to a single array and normalizes synonyms', () => {
+  it('normalizes tags and glossary word lists', () => {
     expect(
       normalizeSampleDomainRow({
         tags: ['#first', '#second'],
         synonyms: ['first term', 'alternate term'],
+        antonyms: ['opposite', ' reverse '],
         feed: 5,
       }),
     ).toEqual({
       tags: ['#first', '#second'],
       synonyms: 'first term, alternate term',
+      antonyms: 'opposite, reverse',
       contributor: 'leon84ych',
     });
   });

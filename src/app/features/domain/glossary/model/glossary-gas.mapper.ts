@@ -29,6 +29,7 @@ export class GlossaryGASMapper implements GASMapperInterface<
       partOfSpeech: raw.partOfSpeech as GlossaryRecord['partOfSpeech'],
       etymology: raw.etymology,
       synonyms: raw.synonyms,
+      antonyms: raw.antonyms,
       contextSentence: raw.contextSentence,
       page:
         raw.page === undefined || raw.page === null || raw.page === ''
@@ -55,6 +56,7 @@ export class GlossaryGASMapper implements GASMapperInterface<
       partOfSpeech: record.partOfSpeech,
       etymology: record.etymology,
       synonyms: record.synonyms,
+      antonyms: record.antonyms ?? '',
       contextSentence: record.contextSentence,
       page: record.page,
       tags: mapTagsToString(record.tags),
@@ -74,6 +76,7 @@ export class GlossaryGASMapper implements GASMapperInterface<
       record.partOfSpeech ?? '',
       record.etymology ?? '',
       record.synonyms ?? '',
+      record.antonyms ?? '',
       record.contextSentence ?? '',
       record.page ?? '',
       mapTagsToString(record.tags),

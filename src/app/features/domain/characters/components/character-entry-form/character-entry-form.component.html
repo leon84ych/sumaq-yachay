@@ -25,24 +25,24 @@
       }
     </div>
     <div class="form-group">
-      <label for="character-role">
-        {{ 'DOMAINS.CHARACTERS.ROLE' | transloco }}
+      <label for="character-role-type">
+        {{ 'DOMAINS.CHARACTERS.ROLE_TYPE' | transloco }}
         <span class="required" aria-hidden="true">*</span>
       </label>
       <select
-        id="character-role"
-        [ngModel]="form().newRole()"
-        (ngModelChange)="form().newRole.set($event)"
+        id="character-role-type"
+        [ngModel]="form().newRoleType()"
+        (ngModelChange)="form().newRoleType.set($event)"
         required
-        [attr.aria-invalid]="form().submitted() && !form().newRole() ? 'true' : null"
+        [attr.aria-invalid]="form().submitted() && !form().newRoleType() ? 'true' : null"
       >
-        @for (role of form().characterRoles; track role) {
+        @for (role of form().characterRoleTypes; track role) {
           <option [value]="role">
             {{ 'DOMAINS.CHARACTERS.ROLE_OPTIONS.' + role | transloco }}
           </option>
         }
       </select>
-      @if (form().submitted() && !form().newRole()) {
+      @if (form().submitted() && !form().newRoleType()) {
         <span class="field-error" role="alert">{{
           'DOMAINS.CHARACTERS.ROLE_REQUIRED' | transloco
         }}</span>
@@ -107,13 +107,19 @@
       />
     </div>
     <div class="form-group">
-      <label for="character-source">{{ 'DOMAINS.CHARACTERS.SOURCE' | transloco }}</label>
+      <label for="character-role">{{ 'DOMAINS.CHARACTERS.ROLE' | transloco }}</label>
       <input
-        id="character-source"
+        id="character-role"
         type="text"
-        [ngModel]="form().newSource()"
-        (ngModelChange)="form().newSource.set($event)"
+        list="character-role-suggestions"
+        [placeholder]="'DOMAINS.CHARACTERS.ROLE_PLACEHOLDER' | transloco"
+        [ngModel]="form().newRole()"
+        (ngModelChange)="form().newRole.set($event)"
       />
+      <datalist id="character-role-suggestions">
+        <option [value]="'DOMAINS.CHARACTERS.ROLE_SUGGESTIONS.FRIEND' | transloco"></option>
+        <option [value]="'DOMAINS.CHARACTERS.ROLE_SUGGESTIONS.LANDLORD' | transloco"></option>
+      </datalist>
     </div>
     <div class="form-group">
       <label for="character-page">{{ 'DOMAINS.PAGE' | transloco }}</label>

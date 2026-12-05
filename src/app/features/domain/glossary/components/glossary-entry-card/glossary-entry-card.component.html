@@ -29,6 +29,11 @@
         <strong>{{ 'DOMAINS.GLOSSARY.SYNONYMS' | transloco }}:</strong> {{ row().synonyms }}
       </p>
     }
+    @if (row().antonyms) {
+      <p>
+        <strong>{{ 'DOMAINS.GLOSSARY.ANTONYMS' | transloco }}:</strong> {{ row().antonyms }}
+      </p>
+    }
     @if (row().contextSentence) {
       <blockquote class="glossary-entry-card__context-sentence">
         {{ row().contextSentence }}

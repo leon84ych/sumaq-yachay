@@ -9,7 +9,7 @@
 >
   <div domain-card-badges class="character-entry-card__badges">
     <span class="character-entry-card__badge">
-      {{ 'DOMAINS.CHARACTERS.ROLE_OPTIONS.' + row().role | transloco }}
+      {{ 'DOMAINS.CHARACTERS.ROLE_OPTIONS.' + row().roleType | transloco }}
     </span>
     @if (row().nature) {
       <span class="character-entry-card__badge">
@@ -19,6 +19,9 @@
   </div>
 
   <div class="character-entry-card__details">
+    @if (row().role) {
+      <p><strong>{{ 'DOMAINS.CHARACTERS.ROLE' | transloco }}:</strong> {{ row().role }}</p>
+    }
     @if (row().description) {
       <p>{{ row().description }}</p>
     }
@@ -67,7 +70,7 @@
       bookAuthor: bookAuthor() || row()['author'],
       title: row().name,
       body: row().description,
-      note: row().role + (row().archetype ? ' · ' + row().archetype : ''),
+      note: row().roleType + (row().archetype ? ' · ' + row().archetype : ''),
       tags: splitTags(row().tags),
       accentColor: row()['color'],
     }"

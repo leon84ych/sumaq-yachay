@@ -21,6 +21,7 @@ function setup(initialHeaders, initialRow) {
         if (row === 1) headers.splice(column - 1, values[0].length, ...values[0]);
         else rows[row - 2] = Array.from(values[0]);
       },
+      setFontWeight: () => {},
     }),
   };
   const source = readFileSync(new URL('./ModuleBookRow.js', import.meta.url), 'utf8');
@@ -68,6 +69,16 @@ test('update preserves an omitted legacy glossary source column', () => {
   api.updateRow({ rowData: { id: 'old', page: '5', book: 'Book', author: 'Author' } });
   assert.deepEqual(headers, ['id', 'source', 'page', 'book', 'author']);
   assert.deepEqual(rows[0], ['old', 'Legacy source', '5', 'Book', 'Author']);
+});
+
+test('adds antonyms to an existing glossary sheet and permits clearing it', () => {
+  const { api, headers, rows } = setup(['id', 'term'], ['old', 'Existing']);
+  api.updateRow({ rowData: { id: 'old', antonyms: 'opposite' } });
+  assert.equal(headers.indexOf('antonyms') >= 0, true);
+  assert.equal(rows[0][headers.indexOf('antonyms')], 'opposite');
+  api.updateRow({ rowData: { id: 'old', antonyms: '' } });
+  assert.equal(rows[0][headers.indexOf('antonyms')], '');
+  assert.equal(rows[0][1], 'Existing');
 });
 
 test('adds a missing page column on create and reuses it on update', () => {

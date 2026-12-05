@@ -96,6 +96,15 @@
       />
     </div>
     <div class="form-group">
+      <label for="glossary-antonyms">{{ 'DOMAINS.GLOSSARY.ANTONYMS' | transloco }}</label>
+      <input
+        id="glossary-antonyms"
+        type="text"
+        [ngModel]="form().newAntonyms()"
+        (ngModelChange)="form().newAntonyms.set($event)"
+      />
+    </div>
+    <div class="form-group">
       <label for="glossary-context">{{ 'DOMAINS.GLOSSARY.CONTEXT_SENTENCE' | transloco }}</label>
       <textarea
         id="glossary-context"

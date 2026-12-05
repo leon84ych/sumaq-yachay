@@ -17,7 +17,7 @@ const character = (id: string, name: string): CharacterRecord => ({
   bookRow: 8,
   itemRow: Number(id.replace(/\D/g, '')) + 1,
   name,
-  role: 'supporting',
+  roleType: 'supporting',
   tags: [],
   contributor: '',
   syncStatus: 'synced',

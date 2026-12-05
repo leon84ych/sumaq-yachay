@@ -48,7 +48,7 @@ const record: CharacterRecord = {
   bookRow: 8,
   itemRow: 0,
   name: 'A character',
-  role: 'protagonist',
+  roleType: 'protagonist',
   tags: ['#one'],
   contributor: '',
   syncStatus: 'pending',

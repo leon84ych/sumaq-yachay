@@ -300,7 +300,7 @@ describe('StudySearchService', () => {
       const fixture = TestBed.createComponent(component);
       const row = {
         id: 'entry-1', name: 'Entry', term: 'Entry', question: 'Entry', answer: 'Answer',
-        quote: 'Entry', analysis: '', role: 'supporting', title: 'Entry', passageText: 'Text',
+        quote: 'Entry', analysis: '', roleType: 'supporting', title: 'Entry', passageText: 'Text',
         definition: 'Text', sourceDomain: 'MANUAL', book: '', author: '', page: '',
         tags: ['#study-tag'], event: 'Entry', description: 'Text', eventOrder: 1,
         dateTimeStart: '', mainCharacterId: 'main', secondaryCharacterIds: [],

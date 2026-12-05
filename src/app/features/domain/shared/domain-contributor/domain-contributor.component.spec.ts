@@ -128,7 +128,7 @@ describe('Contributor card footers', () => {
       term: 'Term',
       title: 'Title',
       name: 'Name',
-      role: 'supporting',
+      roleType: 'supporting',
       type: 'city',
       nature: 'real',
       quote: 'Quote',

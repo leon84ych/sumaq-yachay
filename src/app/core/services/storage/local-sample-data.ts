@@ -91,11 +91,13 @@ export function normalizeSampleDomainRow(row: Record<string, unknown>): Record<s
     normalized['contributor'] = 'leon84ych';
   }
 
-  if (Array.isArray(normalized['synonyms'])) {
-    normalized['synonyms'] = normalized['synonyms']
-      .map((synonym) => String(synonym).trim())
-      .filter(Boolean)
-      .join(', ');
+  for (const field of ['synonyms', 'antonyms']) {
+    if (Array.isArray(normalized[field])) {
+      normalized[field] = normalized[field]
+        .map((value) => String(value).trim())
+        .filter(Boolean)
+        .join(', ');
+    }
   }
 
   return normalized;

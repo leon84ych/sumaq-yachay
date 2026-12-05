@@ -37,6 +37,11 @@ Antes de elegir un tipo, puedes cerrar el selector con el botón de cancelar. Si
 
 El selector utiliza los tipos de dominio predefinidos de la aplicación y sus campos estándar. No permite inventar un tipo de dominio arbitrario ni diseñar un esquema nuevo.
 
+Las hojas de personajes usan la cabecera `roleType` para roles narrativos como protagonista o antagonista.
+La cabecera `role` indica el papel del personaje, por ejemplo amigo o arrendador. En hojas existentes,
+cambia primero la cabecera anterior `role` por `roleType` y después `source` por `role`. Revisa los
+valores anteriores de fuente, que pueden ser títulos de libros en vez de roles de personajes.
+
 ## Añadir contenido al dominio
 
 1. Mantén seleccionado el dominio nuevo. En escritorio, utiliza las pestañas; en móvil, el selector de vista de la cabecera.

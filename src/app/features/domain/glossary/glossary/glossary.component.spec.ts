@@ -104,7 +104,7 @@ describe('GlossaryComponent', () => {
   });
 
   it('filters entries by glossary text and normalized tags', async () => {
-    await create([entry('g1'), entry('g2', { term: 'Something else', tags: [] })]);
+    await create([entry('g1', { antonyms: 'opposite' }), entry('g2', { term: 'Something else', tags: [] })]);
 
     TestBed.inject(StudySearchService).query.set('something');
     expect(component.filteredRows().map((row) => row.id)).toEqual(['g2']);
@@ -113,6 +113,9 @@ describe('GlossaryComponent', () => {
     expect(component.filteredRows().map((row) => row.id)).toEqual(['g1']);
 
     TestBed.inject(StudySearchService).query.set('memory');
+    expect(component.filteredRows().map((row) => row.id)).toEqual(['g1']);
+
+    TestBed.inject(StudySearchService).query.set('opposite');
     expect(component.filteredRows().map((row) => row.id)).toEqual(['g1']);
   });
 
@@ -125,6 +128,7 @@ describe('GlossaryComponent', () => {
     expect(component.newLanguage()).toBe('English');
     component.newLanguage.set('  Ancient Greek  ');
     component.newDefinition.set('  A principle of reason.  ');
+    component.newAntonyms.set('  nonsense  ');
     component.newTags.set(['Memory']);
     await component.saveEntry();
 
@@ -137,6 +141,7 @@ describe('GlossaryComponent', () => {
         term: 'Logos',
         language: 'Ancient Greek',
         definition: 'A principle of reason.',
+        antonyms: 'nonsense',
         tags: ['#memory'],
         syncStatus: 'pending',
       }),
@@ -145,13 +150,15 @@ describe('GlossaryComponent', () => {
     expect(component.rows()).toEqual([saved]);
     expect(component.newTerm()).toBe('');
     expect(component.newLanguage()).toBe('');
+    expect(component.newAntonyms()).toBe('');
   });
 
   it('displays the entry language on the glossary card', async () => {
-    await create([entry('g1', { language: 'Ancient Greek', page: '18-20' })]);
+    await create([entry('g1', { language: 'Ancient Greek', page: '18-20', antonyms: 'nonsense' })]);
 
     expect(fixture.nativeElement.textContent).toContain('Ancient Greek');
     expect(fixture.nativeElement.textContent).toContain('18-20');
+    expect(fixture.nativeElement.textContent).toContain('nonsense');
   });
 
   it('offers shared languages and accepts a new glossary language', async () => {
@@ -180,12 +187,27 @@ describe('GlossaryComponent', () => {
   });
 
   it('updates the original entry while preserving its item row and contributor', async () => {
-    const original = entry('g1', { itemRow: 19 });
+    const original = entry('g1', { itemRow: 19, antonyms: 'nonsense' });
     await create([original]);
     const updated = { ...original, definition: 'Updated definition' };
     dataService.updateDomainItem.mockResolvedValue(updated);
 
     component.editEntry(original);
+    expect(component.newAntonyms()).toBe('nonsense');
+    const showModal = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'showModal');
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { value: vi.fn(), configurable: true });
+    try {
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const antonymsInput = fixture.nativeElement.querySelector('#glossary-antonyms') as HTMLInputElement;
+      expect(antonymsInput.value).toBe('nonsense');
+      antonymsInput.value = '';
+      antonymsInput.dispatchEvent(new Event('input'));
+      expect(component.newAntonyms()).toBe('');
+    } finally {
+      if (showModal) Object.defineProperty(HTMLDialogElement.prototype, 'showModal', showModal);
+      else Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
+    }
     component.newDefinition.set('Updated definition');
     await component.saveEntry();
 
@@ -197,6 +219,7 @@ describe('GlossaryComponent', () => {
         itemRow: 19,
         contributor: 'reader@example.com',
         definition: 'Updated definition',
+        antonyms: undefined,
       }),
     );
     expect(component.rows()).toEqual([updated]);

@@ -19,6 +19,7 @@ export interface GlossaryRaw extends DomainPageRaw {
   partOfSpeech?: string;
   etymology?: string;
   synonyms?: string;
+  antonyms?: string;
   contextSentence?: string;
 }
 
@@ -29,12 +30,14 @@ export interface GlossaryRecord extends Feed {
   partOfSpeech?: GlossaryPartOfSpeech;
   etymology?: string;
   synonyms?: string;
+  antonyms?: string;
   contextSentence?: string;
 }
 
 export type GlossaryRawValues = [
   string,
   number,
+  string,
   string,
   string,
   string,
