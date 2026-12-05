@@ -84,7 +84,6 @@ describe('AssociationGASRepository', () => {
       8,
       'book-1',
       'ASSOCIATIONS',
-      'association-1',
       expect.objectContaining({ bookRow: 8, itemRow: 24, id: 'association-1' }),
     );
   });

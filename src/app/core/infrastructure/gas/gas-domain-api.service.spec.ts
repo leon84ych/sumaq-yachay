@@ -31,7 +31,7 @@ describe('GASDomainAPI row payloads', () => {
     TestBed.resetTestingModule();
   });
 
-  it('sends CREATE_ROW with the book row and a row object without id/bookId', async () => {
+  it('sends CREATE_ROW with the book row and the row identity', async () => {
     const id = await api.addDomainItem(7, 'book-1', 'QUOTES', {
       id: 'temp',
       bookId: 'book-1',
@@ -45,14 +45,15 @@ describe('GASDomainAPI row payloads', () => {
       id: 'book-1',
       row: 7,
       sheetName: 'QUOTES',
-      rows: [{ itemRow: 0, quote: 'A quote' }],
+      rows: [{ id: 'temp', bookId: 'book-1', itemRow: 0, quote: 'A quote' }],
       idToken: 'auth-token',
     });
   });
 
-  it('sends UPDATE_ROW with rowId and never CREATE_ROW', async () => {
-    await api.updateDomainItem(7, 'book-1', 'QUOTES', 'quote-1', {
+  it('sends UPDATE_ROW with id but without itemId', async () => {
+    await api.updateDomainItem(7, 'book-1', 'QUOTES', {
       id: 'quote-1',
+      itemId: 'quote-1',
       bookId: 'book-1',
       itemRow: 15,
       quote: 'Edited',
@@ -63,8 +64,7 @@ describe('GASDomainAPI row payloads', () => {
       id: 'book-1',
       row: 7,
       sheetName: 'QUOTES',
-      rowId: 'quote-1',
-      rows: [{ itemRow: 15, quote: 'Edited' }],
+      rows: [{ id: 'quote-1', bookId: 'book-1', bookRow: 7, itemRow: 15, quote: 'Edited' }],
       idToken: 'auth-token',
     });
   });

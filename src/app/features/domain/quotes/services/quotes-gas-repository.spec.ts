@@ -77,7 +77,6 @@ describe('QuoteGASRepository', () => {
       7,
       'book-1',
       'QUOTES',
-      'quote-1',
       expect.objectContaining({ quote: 'A quote', tags: '#one|#two', itemRow: 15 }),
     );
     expect(updated.syncStatus).toBe('synced');

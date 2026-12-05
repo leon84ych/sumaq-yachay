@@ -87,7 +87,7 @@ export abstract class GASDomainRepositoryAbstract<
         const rowData = this.payload({
             ...this.mapper.toRaw(record), ...context, ...domainTimestampsToRaw(timestamps),
         });
-        await this.api.updateDomainItem(record.bookRow, record.bookId, this.domain, record.id, rowData, ...(signal ? [signal] : []));
+        await this.api.updateDomainItem(record.bookRow, record.bookId, this.domain, rowData, ...(signal ? [signal] : []));
         const rawRecord = {
             ...rowData,
             syncStatus: 'synced',

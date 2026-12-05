@@ -48,7 +48,7 @@ describe('NoteGASRepository', () => {
       title: 'Thought', type: 'Observation', text: 'Text', color: '#123456', page: '12-14', tags: '#memory',
     }));
     await repository.updateDomainItem(record);
-    expect(api.updateDomainItem).toHaveBeenCalledWith(7, 'book-1', 'NOTES', 'note-1', expect.objectContaining({
+    expect(api.updateDomainItem).toHaveBeenCalledWith(7, 'book-1', 'NOTES', expect.objectContaining({
       id: 'note-1', bookRow: 7, itemRow: 15, type: 'Observation', page: '12-14', tags: '#memory',
     }));
   });

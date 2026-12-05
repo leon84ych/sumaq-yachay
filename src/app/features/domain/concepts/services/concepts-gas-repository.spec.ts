@@ -70,17 +70,16 @@ describe('ConceptGASRepository', () => {
     expect(created).toMatchObject({ id: 'gas-id', syncStatus: 'synced', tags: ['#one', '#two'] });
   });
 
-  it('updates with bookRow, itemRow and itemId inside the row object', async () => {
+  it('updates with bookRow, itemRow and id inside the row object', async () => {
     api.updateDomainItem.mockResolvedValue(undefined);
 
     const updated = await repository.updateDomainItem(record);
 
-    expect(api.updateDomainItem).toHaveBeenCalledWith(7, 'book-1', 'CONCEPTS', 'concept-1', expect.objectContaining({
+    expect(api.updateDomainItem).toHaveBeenCalledWith(7, 'book-1', 'CONCEPTS', expect.objectContaining({
       id: 'concept-1',
       bookId: 'book-1',
       bookRow: 7,
       itemRow: 15,
-      itemId: 'concept-1',
       term: 'Eternal return',
       definition: 'The same life repeats infinitely.',
       category: 'principle-axiom',
@@ -133,7 +132,7 @@ describe('ConceptGASRepository request bodies', () => {
     expect([body['rows']].flat()[0]).toMatchObject({
       bookRow: 7,
       itemRow: 15,
-      itemId: 'concept-1',
+      id: 'concept-1',
       term: 'Eternal return',
       category: 'principle-axiom',
       source: 'Zaratustra',
@@ -141,6 +140,7 @@ describe('ConceptGASRepository request bodies', () => {
       syncStatus: 'pending',
       contributor: 'admin@example.com',
     });
+    expect([body['rows']].flat()[0]).not.toHaveProperty('itemId');
   });
 
   it('sends DELETE_ROW with bookRow, itemRow and itemId as the record id', async () => {

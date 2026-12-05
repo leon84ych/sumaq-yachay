@@ -82,7 +82,6 @@ describe('PlaceGASRepository', () => {
       8,
       'book-1',
       'PLACES',
-      'place-1',
       expect.objectContaining({
         bookRow: 8,
         itemRow: 21,

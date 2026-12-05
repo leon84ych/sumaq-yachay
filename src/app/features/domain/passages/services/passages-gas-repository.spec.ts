@@ -77,7 +77,6 @@ describe('PassageGASRepository', () => {
       7,
       'book-1',
       'PASSAGES',
-      'passage-1',
       expect.objectContaining({
         id: 'passage-1',
         bookId: 'book-1',

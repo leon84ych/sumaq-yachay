@@ -54,7 +54,8 @@ describe('abortable domain writes', () => {
     const update = JSON.parse(fetchSpy.mock.calls[1][1].body as string);
     const deletion = JSON.parse(fetchSpy.mock.calls[2][1].body as string);
     expect(create).toMatchObject({ action: 'CREATE_ROW', row: 7, rows: [{ id: 'item', itemRow: 8 }] });
-    expect(update).toMatchObject({ action: 'UPDATE_ROW', row: 7, rows: [{ itemId: 'item', itemRow: 8 }] });
+    expect(update).toMatchObject({ action: 'UPDATE_ROW', row: 7, rows: [{ id: 'item', itemRow: 8 }] });
+    expect(update.rows[0]).not.toHaveProperty('itemId');
     expect(create.rows[0]).toMatchObject({ book: 'Catalog book', author: 'Catalog author' });
     expect(update.rows[0]).toMatchObject({ book: 'Updated book', author: 'Updated author' });
     expect(create.rows[0]).toMatchObject({ created: created.toISOString(), updated: expect.any(String) });
@@ -102,8 +103,9 @@ describe('abortable domain writes', () => {
     });
     expect(update).toMatchObject({
       action: 'UPDATE_ROW', row: 7, sheetName: 'NOTES',
-      rows: [{ id: 'note-1', bookRow: 7, itemRow: 8, itemId: 'note-1', tags: '#memory' }],
+      rows: [{ id: 'note-1', bookRow: 7, itemRow: 8, tags: '#memory' }],
     });
+    expect(update.rows[0]).not.toHaveProperty('itemId');
     expect(deletion).toMatchObject({
       action: 'DELETE_ROW', bookId: 'book', bookRow: 7, sheetName: 'NOTES', itemId: 'note-1', itemRow: 8,
     });

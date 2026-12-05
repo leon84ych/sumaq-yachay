@@ -16,12 +16,10 @@ export class ConceptGASRepository extends GASDomainRepositoryAbstract<
   override api = inject(GASDomainAPI<ConceptRaw, ConceptRawValues>);
   override mapper = inject(ConceptGASMapper);
 
-  /** UPDATE_ROW identifies the item through bookRow, itemRow and itemId inside the row object. */
   override async updateDomainItem(record: ConceptRecord): Promise<ConceptRecord> {
     const raw = this.mapper.toRaw(record);
-    const row: Record<string, unknown> = { ...raw, itemId: record.id };
 
-    await this.api.updateDomainItem(record.bookRow, record.bookId, this.domain, record.id, row);
+    await this.api.updateDomainItem(record.bookRow, record.bookId, this.domain, { ...raw });
 
     return this.mapper.toRecord({ ...raw, syncStatus: 'synced' });
   }

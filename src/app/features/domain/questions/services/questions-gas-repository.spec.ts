@@ -94,7 +94,6 @@ describe('QuestionGASRepository', () => {
       8,
       'book-1',
       'QUESTIONS',
-      'question-1',
       expect.objectContaining({ bookRow: 8, itemRow: 24, id: 'question-1' }),
     );
   });

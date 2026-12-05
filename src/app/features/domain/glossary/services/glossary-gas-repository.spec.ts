@@ -89,7 +89,6 @@ describe('GlossaryGASRepository', () => {
       8,
       'book-1',
       'GLOSARY',
-      'term-1',
       expect.objectContaining({ bookRow: 8, itemRow: 19, id: 'term-1', tags: '#reason|#language' }),
     );
   });

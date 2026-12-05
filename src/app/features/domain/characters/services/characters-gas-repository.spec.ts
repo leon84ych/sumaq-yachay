@@ -97,7 +97,6 @@ describe('CharacterGASRepository', () => {
       8,
       'book-1',
       'CHARACTER',
-      'character-1',
       expect.objectContaining({ bookRow: 8, itemRow: 17, id: 'character-1', roleType: 'protagonist' }),
     );
   });

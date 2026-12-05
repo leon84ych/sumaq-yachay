@@ -193,7 +193,6 @@ export class GASDomainAPI<TRaw, TRowValues> extends GASAPI {
         row: number,
         bookId: string,
         domain: string,
-        itemId: string,
         rowData: Record<string, unknown>,
         signal?: AbortSignal,
     ): Promise<void> {
@@ -207,11 +206,11 @@ export class GASDomainAPI<TRaw, TRowValues> extends GASAPI {
             throw new Error(this.transloco.translate('BOOK_DETAIL.ERRORS.AUTHENTICATION_REQUIRED_UPDATE'));
         }
 
+        const { itemId: _itemId, ...updateData } = rowData;
         const updateRow = {
-            ...rowData,
+            ...updateData,
             bookRow: row,
             itemRow: rowData['itemRow'],
-            itemId,
         };
 
         const response = await fetch(webAppUrl, {
