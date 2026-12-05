@@ -76,17 +76,7 @@
     [showEdit]="
       !pendingDeletion() && showActions() && permissions.validatePermission(role(), 'CREATE_ROW')
     "
-    [exportData]="{
-      id: row().id,
-      domain: 'QUOTES',
-      bookName: contextualBookName(),
-      bookAuthor: contextualBookAuthor(),
-      title: row().quote,
-      body: row().analysis,
-      note: row()['author'],
-      tags: splitTags(row().tags),
-      accentColor: row()['color'],
-    }"
+    [exportData]="activeExportData()"
     (deleteRequested)="deleteRequested.emit(row().id)"
     (editRequested)="editRequested.emit(row())"
   />

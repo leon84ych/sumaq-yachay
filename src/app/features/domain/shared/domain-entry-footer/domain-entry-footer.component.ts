@@ -30,6 +30,7 @@ export interface DomainEntryExportData {
   note?: unknown;
   tags: readonly unknown[];
   accentColor?: unknown;
+  kind?: 'quote' | 'analysis';
 }
 
 interface NormalizedDomainEntryExportData {
@@ -42,6 +43,7 @@ interface NormalizedDomainEntryExportData {
   note: string;
   tags: string[];
   accentColor?: string;
+  kind?: 'quote' | 'analysis';
 }
 
 @Component({
@@ -84,6 +86,7 @@ export class DomainEntryFooterComponent {
           note: this.toText(entry.note),
           tags: entry.tags.filter((tag): tag is string => typeof tag === 'string'),
           ...(typeof entry.accentColor === 'string' ? { accentColor: entry.accentColor } : {}),
+          ...(entry.kind === 'quote' || entry.kind === 'analysis' ? { kind: entry.kind } : {}),
         }
       : null;
   });
@@ -168,5 +171,18 @@ export class DomainEntryFooterComponent {
 
   private toText(value: unknown): string {
     return typeof value === 'string' || typeof value === 'number' ? String(value) : '';
+  }
+
+  quoteExportDensity(text: string): 'standard' | 'compact' | 'dense' | 'very-dense' {
+    if (text.length > 400) {
+      return 'very-dense';
+    }
+    if (text.length > 240) {
+      return 'dense';
+    }
+    if (text.length > 120) {
+      return 'compact';
+    }
+    return 'standard';
   }
 }

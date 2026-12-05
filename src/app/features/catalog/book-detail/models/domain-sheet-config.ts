@@ -18,13 +18,48 @@ export interface DomainDefinition {
 
 export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
   INDEX: {
-    headers: ['id', 'chapter', 'theme', 'subtheme', 'tags', 'syncStatus', 'book', 'author', 'created', 'updated'],
+    headers: [
+      'id',
+      'chapter',
+      'theme',
+      'subtheme',
+      'tags',
+      'syncStatus',
+      'book',
+      'author',
+      'created',
+      'updated',
+    ],
   },
   CONCEPTS: {
-    headers: ['id', 'term', 'definition', 'category', 'source', 'page', 'tags', 'syncStatus', 'book', 'author', 'created', 'updated'],
+    headers: [
+      'id',
+      'term',
+      'definition',
+      'category',
+      'source',
+      'page',
+      'tags',
+      'syncStatus',
+      'book',
+      'author',
+      'created',
+      'updated',
+    ],
   },
   QUOTES: {
-    headers: ['id', 'quote', 'analysis', 'author', 'page', 'tags', 'syncStatus', 'book', 'created', 'updated'],
+    headers: [
+      'id',
+      'quote',
+      'analysis',
+      'author',
+      'page',
+      'tags',
+      'syncStatus',
+      'book',
+      'created',
+      'updated',
+    ],
   },
   PASSAGES: {
     headers: [
@@ -230,22 +265,17 @@ interface SheetTabOrder {
 }
 
 export function sortDomainTabs<T extends SheetTabOrder>(sheets: readonly T[]): T[] {
-  return [...sheets].sort((a, b) => {
-    const aOrder = DOMAIN_TAB_ORDER_INDEX.get(a.name.toUpperCase());
-    const bOrder = DOMAIN_TAB_ORDER_INDEX.get(b.name.toUpperCase());
+  return sheets
+    .filter((sheet) => DOMAIN_TAB_ORDER_INDEX.has(sheet.name.toUpperCase()))
+    .sort((a, b) => {
+      const aOrder = DOMAIN_TAB_ORDER_INDEX.get(a.name.toUpperCase());
+      const bOrder = DOMAIN_TAB_ORDER_INDEX.get(b.name.toUpperCase());
 
-    if (aOrder !== undefined && bOrder !== undefined) {
-      return aOrder - bOrder || a.index - b.index;
-    }
-    if (aOrder !== undefined) {
-      return -1;
-    }
-    if (bOrder !== undefined) {
-      return 1;
-    }
-
-    return a.index - b.index;
-  });
+      if (aOrder !== undefined && bOrder !== undefined) {
+        return aOrder - bOrder || a.index - b.index;
+      }
+      return a.index - b.index;
+    });
 }
 
 export const ALL_AVAILABLE_DOMAINS = Object.keys(DOMAIN_DEFINITIONS) as DomainName[];

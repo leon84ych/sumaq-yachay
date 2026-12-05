@@ -24,6 +24,7 @@ import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { ConceptEntryCardComponent } from '../components/concept-entry-card/concept-entry-card.component';
 import { ConceptEntryFormComponent } from '../components/concept-entry-form/concept-entry-form.component';
 import {
+  CONCEPT_DEFINITION_MAX_LENGTH,
   CONCEPT_NODE_CATEGORIES,
   ConceptRecord,
   isConceptNodeCategory,
@@ -62,9 +63,12 @@ export class ConceptsComponent implements OnInit {
   readonly submitted = signal(false);
   readonly isSaving = signal(false);
   readonly searchTerm = inject(StudySearchService).query;
-  readonly definitionMaxLength = 400;
+  readonly definitionMaxLength = CONCEPT_DEFINITION_MAX_LENGTH;
   readonly definitionCharactersRemaining = computed(
     () => this.definitionMaxLength - this.newDefinition().length,
+  );
+  readonly isDefinitionTooLong = computed(
+    () => this.newDefinition().length > this.definitionMaxLength,
   );
 
   private readonly conceptDataService = inject(ConceptDataService);
@@ -85,6 +89,7 @@ export class ConceptsComponent implements OnInit {
     () =>
       !this.newTerm().trim() ||
       !this.newDefinition().trim() ||
+      this.isDefinitionTooLong() ||
       this.invalidTagsDetected().length > 0,
   );
 

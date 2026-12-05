@@ -39,11 +39,19 @@
         [ngModel]="form().newDefinition()"
         (ngModelChange)="form().newDefinition.set($event)"
         required
-        [attr.aria-invalid]="form().submitted() && !form().newDefinition().trim() ? 'true' : null"
+        [attr.aria-invalid]="
+          form().submitted() && (!form().newDefinition().trim() || form().isDefinitionTooLong())
+            ? 'true'
+            : null
+        "
       ></textarea>
       @if (form().submitted() && !form().newDefinition().trim()) {
         <span class="field-error" role="alert">{{
           'DOMAINS.CONCEPTS.DEFINITION_REQUIRED' | transloco
+        }}</span>
+      } @else if (form().submitted() && form().isDefinitionTooLong()) {
+        <span class="field-error" role="alert">{{
+          'DOMAINS.CONCEPTS.DEFINITION_TOO_LONG' | transloco: { max: form().definitionMaxLength }
         }}</span>
       }
       <small class="character-count">
@@ -89,8 +97,12 @@
     </div>
     <div class="form-group">
       <label for="concept-page">{{ 'DOMAINS.PAGE' | transloco }}</label>
-      <input id="concept-page" type="text" [ngModel]="form().newPage()"
-        (ngModelChange)="form().newPage.set($event)" />
+      <input
+        id="concept-page"
+        type="text"
+        [ngModel]="form().newPage()"
+        (ngModelChange)="form().newPage.set($event)"
+      />
     </div>
     <div class="form-group">
       <label for="concept-tags">{{ 'DOMAINS.CONCEPTS.TAGS' | transloco }}</label>

@@ -3,6 +3,7 @@ import { Feed } from '../../shared/model/domain-shared-model';
 
 export const PLACE_TYPES = ['city', 'country', 'building', 'region', 'institution'] as const;
 export const PLACE_NATURES = ['real', 'fictional', 'inspired'] as const;
+export const PLACE_DESCRIPTION_MAX_LENGTH = 400;
 
 export type PlaceType = (typeof PLACE_TYPES)[number];
 export type PlaceNature = (typeof PLACE_NATURES)[number];

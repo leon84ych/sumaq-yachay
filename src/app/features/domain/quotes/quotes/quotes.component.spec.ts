@@ -61,7 +61,12 @@ describe('QuotesComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: { NAV: { BRAND_NAME: 'Sumaq Yachay' }, DOMAINS: { QUOTE: { QUOTE: 'Quote', REFLECTION: 'Reflection' } } } },
+          langs: {
+            en: {
+              NAV: { BRAND_NAME: 'Sumaq Yachay' },
+              DOMAINS: { QUOTE: { QUOTE: 'Quote', REFLECTION: 'Reflection' } },
+            },
+          },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
         }),
       ],
@@ -181,6 +186,33 @@ describe('QuotesComponent', () => {
     );
     expect(component.rows()).toEqual([updated]);
     expect(component.editingId()).toBeNull();
+  });
+
+  it('rejects quotes over the shared 400-character export limit', async () => {
+    await create([]);
+    component.newQuote.set('a'.repeat(component.quoteMaxLength + 1));
+
+    expect(component.quoteMaxLength).toBe(400);
+    expect(component.isQuoteTooLong()).toBe(true);
+    expect(component.isFormInvalid()).toBe(true);
+
+    await component.saveQuote();
+
+    expect(dataService.addDomainItem).not.toHaveBeenCalled();
+  });
+
+  it('rejects analysis over the shared 400-character export limit', async () => {
+    await create([]);
+    component.newQuote.set('A quote');
+    component.newAnalysis.set('a'.repeat(component.analysisMaxLength + 1));
+
+    expect(component.analysisMaxLength).toBe(400);
+    expect(component.isAnalysisTooLong()).toBe(true);
+    expect(component.isFormInvalid()).toBe(true);
+
+    await component.saveQuote();
+
+    expect(dataService.addDomainItem).not.toHaveBeenCalled();
   });
 
   it('rejects tags outside the book taxonomy', async () => {

@@ -140,8 +140,25 @@ describe('PlacesComponent', () => {
     expect(component.newPage()).toBe('');
   });
 
+  it('rejects descriptions longer than 400 characters', async () => {
+    await create([]);
+    component.newName.set('Dublin');
+    component.newDescription.set('a'.repeat(component.descriptionMaxLength + 1));
+
+    expect(component.descriptionMaxLength).toBe(400);
+    expect(component.isDescriptionTooLong()).toBe(true);
+    expect(component.isFormInvalid()).toBe(true);
+
+    await component.saveEntry();
+
+    expect(dataService.addDomainItem).not.toHaveBeenCalled();
+  });
+
   it('updates the original place while retaining row and contributor metadata', async () => {
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { value: vi.fn(), configurable: true });
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+      value: vi.fn(),
+      configurable: true,
+    });
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     const original = place('p1', { itemRow: 21, page: '42' });
     await create([original]);

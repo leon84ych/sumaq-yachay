@@ -26,6 +26,7 @@ import { PlaceEntryFormComponent } from '../components/place-entry-form/place-en
 import { PlacesMapComponent } from '../components/places-map/places-map.component';
 import {
   PLACE_DEFAULT_COLOR,
+  PLACE_DESCRIPTION_MAX_LENGTH,
   PLACE_NATURES,
   PLACE_TYPES,
   PlaceNature,
@@ -75,6 +76,13 @@ export class PlacesComponent implements OnInit {
   readonly newDescription = signal('');
   readonly newSource = signal('');
   readonly newPage = signal('');
+  readonly descriptionMaxLength = PLACE_DESCRIPTION_MAX_LENGTH;
+  readonly descriptionCharactersRemaining = computed(
+    () => this.descriptionMaxLength - this.newDescription().length,
+  );
+  readonly isDescriptionTooLong = computed(
+    () => this.newDescription().length > this.descriptionMaxLength,
+  );
 
   private readonly placeDataService = inject(PlaceDataService);
   private readonly globalMessageService = inject(GlobalMessageService);
@@ -90,7 +98,10 @@ export class PlacesComponent implements OnInit {
   });
 
   readonly isFormInvalid = computed(
-    () => !this.newName().trim() || this.invalidTagsDetected().length > 0,
+    () =>
+      !this.newName().trim() ||
+      this.isDescriptionTooLong() ||
+      this.invalidTagsDetected().length > 0,
   );
 
   readonly filteredRows = computed(() => {

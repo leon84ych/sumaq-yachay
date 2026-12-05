@@ -1,6 +1,8 @@
 import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
+export const CONCEPT_DEFINITION_MAX_LENGTH = 600;
+
 /**
  * Raw representation of a concept as returned by the GAS backend
  */

@@ -4,7 +4,10 @@ import { PermissionService } from '../../../../../core/services/permission/permi
 import { StudyTagDirective } from '../../../../../shared/directives/study-tag.directive';
 import { parseTagsFromArray } from '../../../../../shared/tag-picker/tag-picker.mapper';
 import { DomainEntryHeaderComponent } from '../../../shared/domain-entry-header/domain-entry-header.component';
-import { DomainEntryFooterComponent } from '../../../shared/domain-entry-footer/domain-entry-footer.component';
+import {
+  DomainEntryExportData,
+  DomainEntryFooterComponent,
+} from '../../../shared/domain-entry-footer/domain-entry-footer.component';
 import { DomainSyncControlsComponent } from '../../../shared/domain-sync-controls/domain-sync-controls.component';
 import { QuoteRecord } from '../../model/quotes-model';
 
@@ -36,6 +39,20 @@ export class QuoteEntryCardComponent {
   readonly isFlipped = signal(false);
   readonly contextualBookName = computed(() => this.bookName() || this.row().book || '');
   readonly contextualBookAuthor = computed(() => this.bookAuthor() || this.row().author || '');
+  readonly activeExportData = computed<DomainEntryExportData>(() => {
+    const analysisActive = this.isFlipped();
+    return {
+      id: `${this.row().id}-${analysisActive ? 'analysis' : 'quote'}`,
+      domain: 'QUOTES',
+      bookName: this.contextualBookName(),
+      bookAuthor: this.contextualBookAuthor(),
+      title: analysisActive ? this.row().analysis : this.row().quote,
+      body: '',
+      tags: [],
+      accentColor: this.row()['color'],
+      kind: analysisActive ? 'analysis' : 'quote',
+    };
+  });
   readonly role = this.permissionService.role;
   readonly permissions = this.permissionService;
 

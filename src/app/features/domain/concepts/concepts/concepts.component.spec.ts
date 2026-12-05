@@ -156,8 +156,28 @@ describe('ConceptsComponent', () => {
     expect(component.newPage()).toBe('');
   });
 
+  it('supports definitions up to 600 characters and rejects longer values', async () => {
+    await create([]);
+    component.newTerm.set('Term');
+    component.newDefinition.set('a'.repeat(600));
+
+    expect(component.definitionMaxLength).toBe(600);
+    expect(component.isFormInvalid()).toBe(false);
+
+    component.newDefinition.set('a'.repeat(601));
+    expect(component.isDefinitionTooLong()).toBe(true);
+    expect(component.isFormInvalid()).toBe(true);
+
+    await component.saveConcept();
+
+    expect(dataService.addDomainItem).not.toHaveBeenCalled();
+  });
+
   it('loads and retains the page when editing a concept', async () => {
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { value: vi.fn(), configurable: true });
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+      value: vi.fn(),
+      configurable: true,
+    });
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     const original = concept('c1', { page: '12-14' });
     await create([original]);
@@ -171,7 +191,9 @@ describe('ConceptsComponent', () => {
     input.value = '15-16';
     input.dispatchEvent(new Event('input'));
     await component.saveConcept();
-    expect(dataService.updateDomainItem).toHaveBeenCalledWith(expect.objectContaining({ page: '15-16' }));
+    expect(dataService.updateDomainItem).toHaveBeenCalledWith(
+      expect.objectContaining({ page: '15-16' }),
+    );
   });
 
   it('closes the form before background synchronization completes and shows its result', async () => {
@@ -212,11 +234,22 @@ describe('ConceptsComponent', () => {
     TestBed.overrideProvider(AllDomainWriteSyncService, {
       useValue: {
         watchRecords: () => ({ unsubscribe: vi.fn() }),
-        watchWrites: (_domain: string, _book: string, update: (writes: PendingDomainWrite[]) => void) => {
-          update([{
-            domain: 'CONCEPTS', bookId: row.bookId, id: row.id, record: row,
-            operation: 'delete', state: 'uncertain', revision: 1,
-          }]);
+        watchWrites: (
+          _domain: string,
+          _book: string,
+          update: (writes: PendingDomainWrite[]) => void,
+        ) => {
+          update([
+            {
+              domain: 'CONCEPTS',
+              bookId: row.bookId,
+              id: row.id,
+              record: row,
+              operation: 'delete',
+              state: 'uncertain',
+              revision: 1,
+            },
+          ]);
           return { unsubscribe: vi.fn() };
         },
       },

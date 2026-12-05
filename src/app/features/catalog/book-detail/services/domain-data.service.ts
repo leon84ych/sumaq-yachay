@@ -1,5 +1,6 @@
 import { computed, inject, Injectable, Injector, signal, Type } from '@angular/core';
 import { DomainInfo, DomainSheet } from '../models/domain-sheet.model';
+import { sortDomainTabs } from '../models/domain-sheet-config';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { BookGASRepository } from '../../book/services/book-gas-repository';
@@ -41,21 +42,20 @@ const DOMAIN_REPOSITORIES: Record<string, Type<LocalDomainRepositoryAbstract<Dom
   QUESTIONS: QuestionRepository,
 };
 
-
-
-
 @Injectable({
   providedIn: 'root',
 })
 export class DomainDataService {
-
-
   readonly isLoading = signal<boolean>(false);
   readonly isOverwriting = signal<boolean>(false);
 
   readonly sheets = signal<DomainSheet<Record<string, unknown>>[]>([]);
 
-  readonly sheetNames = computed(() => this.sheets().filter(sheet => sheet.name != 'ID').map((sheet) => sheet.name));
+  readonly sheetNames = computed(() =>
+    this.sheets()
+      .filter((sheet) => sheet.name != 'ID')
+      .map((sheet) => sheet.name),
+  );
 
   private bookGASRepository = inject(BookGASRepository);
   private globalMessageService = inject(GlobalMessageService);
@@ -70,10 +70,18 @@ export class DomainDataService {
   private loadRequestId = 0;
 
   readonly domainsInfo = signal<DomainInfo[]>([]);
-  readonly domainsNames = computed(() => this.domainsInfo().filter(domain => domain.id != 'ID').map((domain) => domain.id));
+  readonly domainsNames = computed(() =>
+    sortDomainTabs(
+      this.domainsInfo()
+        .filter((domain) => domain.id !== 'ID')
+        .map((domain) => ({
+          ...domain,
+          name: domain.id,
+        })),
+    ).map((domain) => domain.id),
+  );
 
   readonly bookInfo = signal<BookRecord | null>(null);
-
 
   /**
    * Loads the sheet (tab) names of the Domain Data owned by a Book row
@@ -88,13 +96,15 @@ export class DomainDataService {
       const database = this.localDBService.indexedDB;
       localBook = await database.books.where('row').equals(row).first();
       this.bookInfo.set(localBook ?? null);
-      const domains = localBook ? await Promise.all(
-        Object.entries(LOCAL_SAMPLE_DOMAIN_TABLES).map(async ([id, tableName], index) => ({
-          id,
-          index,
-          count: await database.table(tableName).where('bookId').equals(localBook!.id).count(),
-        })),
-      ) : [];
+      const domains = localBook
+        ? await Promise.all(
+            Object.entries(LOCAL_SAMPLE_DOMAIN_TABLES).map(async ([id, tableName], index) => ({
+              id,
+              index,
+              count: await database.table(tableName).where('bookId').equals(localBook!.id).count(),
+            })),
+          )
+        : [];
       this.domainsInfo.set(
         domains.filter(
           (domain) =>
@@ -157,14 +167,14 @@ export class DomainDataService {
     // owned by the master catalog, so the requested row and the local id always win.
     const remoteBook = data.id?.id ? data.id : undefined;
     const base = localBook ?? remoteBook;
-    this.bookInfo.set(base
-      ? { ...base, ...remoteBook, id: localBook?.id || base.id, row }
-      : null);
-    this.domainsInfo.set(data.domains.map((sheet) => ({
-      id: sheet.id,
-      index: sheet.index,
-      count: sheet.count,
-    })));
+    this.bookInfo.set(base ? { ...base, ...remoteBook, id: localBook?.id || base.id, row } : null);
+    this.domainsInfo.set(
+      data.domains.map((sheet) => ({
+        id: sheet.id,
+        index: sheet.index,
+        count: sheet.count,
+      })),
+    );
   }
 
   /**
@@ -193,7 +203,7 @@ export class DomainDataService {
 
   async createDomain(row: number, domainName: string, headers: string[]): Promise<void> {
     console.log('Creating domain for row:', row);
-    if(row  < 2 ){
+    if (row < 2) {
       throw new Error('Invalid row number.');
     }
     this.isLoading.set(true);
@@ -221,7 +231,6 @@ export class DomainDataService {
       this.isLoading.set(false);
       this.globalLoadingService.end(operation);
     }
-
   }
 
   async retrieveDomains(row: number): Promise<void> {
@@ -291,5 +300,4 @@ export class DomainDataService {
     }
     return outdated;
   }
-
 }

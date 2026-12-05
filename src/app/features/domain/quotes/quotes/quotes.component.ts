@@ -23,7 +23,11 @@ import {
 } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { QuoteEntryCardComponent } from '../components/quote-entry-card/quote-entry-card.component';
 import { QuoteEntryFormComponent } from '../components/quote-entry-form/quote-entry-form.component';
-import { QuoteRecord } from '../model/quotes-model';
+import {
+  QUOTE_ANALYSIS_MAX_LENGTH,
+  QUOTE_TEXT_MAX_LENGTH,
+  QuoteRecord,
+} from '../model/quotes-model';
 import { QuoteDataService } from '../services/quotes.service';
 
 @Component({
@@ -54,8 +58,14 @@ export class QuotesComponent implements OnInit {
   readonly submitted = signal(false);
   readonly isSaving = signal(false);
   readonly searchTerm = inject(StudySearchService).query;
-  readonly quoteMaxLength = 600;
+  readonly quoteMaxLength = QUOTE_TEXT_MAX_LENGTH;
   readonly quoteCharactersRemaining = computed(() => this.quoteMaxLength - this.newQuote().length);
+  readonly isQuoteTooLong = computed(() => this.newQuote().length > this.quoteMaxLength);
+  readonly analysisMaxLength = QUOTE_ANALYSIS_MAX_LENGTH;
+  readonly analysisCharactersRemaining = computed(
+    () => this.analysisMaxLength - this.newAnalysis().length,
+  );
+  readonly isAnalysisTooLong = computed(() => this.newAnalysis().length > this.analysisMaxLength);
 
   private readonly quoteDataService = inject(QuoteDataService);
   private readonly globalMessageService = inject(GlobalMessageService);
@@ -74,6 +84,8 @@ export class QuotesComponent implements OnInit {
   readonly isFormInvalid = computed<boolean>(
     () =>
       !this.newQuote().trim() ||
+      this.isQuoteTooLong() ||
+      this.isAnalysisTooLong() ||
       this.invalidTagsDetected().length > 0,
   );
 
@@ -126,8 +138,6 @@ export class QuotesComponent implements OnInit {
       this.bookAuthor.set(book?.author ?? '');
       this.bookRow.set(book?.row ?? null);
 
-
-
       await this.refreshAllowedTags();
       this.sync.observe();
       this.sync.initialize(await this.quoteDataService.getRecords(this.bookId()));
@@ -172,7 +182,6 @@ export class QuotesComponent implements OnInit {
     this.newQuote.set(row.quote);
     this.newAnalysis.set(row.analysis);
 
-
     this.newPage.set(row.page ?? '');
     this.newTags.set(row.tags);
     void this.refreshAllowedTags();
@@ -184,7 +193,6 @@ export class QuotesComponent implements OnInit {
     this.editingId.set(null);
     this.newQuote.set('');
     this.newAnalysis.set('');
-
 
     this.newPage.set('');
     this.newTags.set([]);

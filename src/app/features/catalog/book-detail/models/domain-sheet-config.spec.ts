@@ -40,8 +40,19 @@ describe('domain sheet configuration', () => {
     expect(DOMAIN_DEFINITIONS.QUOTES.headers).toContain('tags');
     expect(DOMAIN_DEFINITIONS.CONCEPTS.headers).toContain('source');
     expect(DOMAIN_DEFINITIONS.NOTES.headers).toEqual([
-      'id', 'title', 'type', 'text', 'color', 'page', 'tags', 'contributor',
-      'syncStatus', 'book', 'author', 'created', 'updated',
+      'id',
+      'title',
+      'type',
+      'text',
+      'color',
+      'page',
+      'tags',
+      'contributor',
+      'syncStatus',
+      'book',
+      'author',
+      'created',
+      'updated',
     ]);
     for (const definition of Object.values(DOMAIN_DEFINITIONS)) {
       expect(definition.headers).not.toContain('feed');
@@ -205,7 +216,7 @@ describe('domain sheet configuration', () => {
     ]);
   });
 
-  it('orders configured tabs before custom tabs without dropping empty sheets', () => {
+  it('orders configured tabs while omitting unavailable and custom tabs', () => {
     const sorted = sortDomainTabs([
       { name: 'QUOTES', index: 0, rows: [{ id: 'quote-1' }] },
       { name: 'ASSOCIATIONS', index: 1, rows: [] },
@@ -219,19 +230,18 @@ describe('domain sheet configuration', () => {
       'CHARACTER',
       'ASSOCIATIONS',
       'QUOTES',
-      'Custom Notes',
     ]);
     expect(sorted[0].rows).toEqual([]);
     expect(sorted[2].rows).toEqual([]);
   });
 
-  it('keeps custom tabs in server order after configured tabs', () => {
+  it('omits custom tabs that are not in the configured order', () => {
     const sorted = sortDomainTabs([
       { name: 'Notes 2', index: 4 },
       { name: 'Notes 1', index: 2 },
       { name: 'CONCEPTS', index: 0 },
     ]);
 
-    expect(sorted.map((sheet) => sheet.name)).toEqual(['CONCEPTS', 'Notes 1', 'Notes 2']);
+    expect(sorted.map((sheet) => sheet.name)).toEqual(['CONCEPTS']);
   });
 });

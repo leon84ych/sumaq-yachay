@@ -1,6 +1,9 @@
 import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
+export const QUOTE_TEXT_MAX_LENGTH = 400;
+export const QUOTE_ANALYSIS_MAX_LENGTH = 600;
+
 /**
  * Raw representation of a quote as returned by the GAS backend
  */

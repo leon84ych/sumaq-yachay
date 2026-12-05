@@ -1,5 +1,6 @@
 import { Type, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
@@ -220,6 +221,37 @@ describe('Contributor card footers', () => {
     expect(fixture.nativeElement.querySelector('.domain-card-footer')).toBeNull();
   });
 
+  it('exports only the active quote-card face', () => {
+    const fixture = createCard(QuoteEntryCardComponent);
+    const footer = fixture.debugElement.query(By.directive(DomainEntryFooterComponent))
+      .componentInstance as DomainEntryFooterComponent;
+
+    expect(footer.exportData()).toEqual(
+      expect.objectContaining({
+        id: 'entry-1-quote',
+        title: 'Quote',
+        body: '',
+        note: undefined,
+        tags: [],
+        kind: 'quote',
+      }),
+    );
+
+    fixture.componentInstance.toggleCard();
+    fixture.detectChanges();
+
+    expect(footer.exportData()).toEqual(
+      expect.objectContaining({
+        id: 'entry-1-analysis',
+        title: 'Analysis',
+        body: '',
+        note: undefined,
+        tags: [],
+        kind: 'analysis',
+      }),
+    );
+  });
+
   for (const { component, inputs } of cards) {
     it(`orders footer actions before attribution in ${component.name}`, () => {
       const fixture = createCard(component, { ...inputs, showActions: true });
@@ -260,6 +292,107 @@ describe('Contributor card footers', () => {
     });
     await fixture.whenStable();
     expect(TestBed.inject(DomainEntryExportService).isExporting()).toBe(false);
+  });
+
+  it('uses dense quote typography for the maximum export length', () => {
+    const fixture = TestBed.createComponent(DomainEntryFooterComponent);
+    fixture.componentRef.setInput('exportData', {
+      id: 'entry-1',
+      domain: 'QUOTES',
+      bookName: 'Book',
+      bookAuthor: 'Author',
+      title: 'a'.repeat(400),
+      body: 'Analysis',
+      tags: ['#memory'],
+    });
+    fixture.detectChanges();
+
+    const component = fixture.componentInstance;
+    component.entryBeingExported.set(component.normalizedExportData());
+    fixture.detectChanges();
+
+    const card: HTMLElement = fixture.nativeElement.querySelector('.learn-ghost-export');
+    const quote: HTMLElement = fixture.nativeElement.querySelector('.learn-ghost-export__quote');
+    expect(card.classList.contains('learn-ghost-export--quote-dense')).toBe(true);
+    expect(quote.classList.contains('learn-ghost-export__quote--dense')).toBe(true);
+  });
+
+  it('uses compact titles and variable body typography for non-quote exports', () => {
+    const fixture = TestBed.createComponent(DomainEntryFooterComponent);
+    fixture.componentRef.setInput('exportData', {
+      id: 'entry-1',
+      domain: 'PLACES',
+      bookName: 'Book',
+      bookAuthor: 'Author',
+      title: 'Place Name',
+      body: 'a'.repeat(400),
+      tags: [],
+    });
+    fixture.detectChanges();
+
+    const component = fixture.componentInstance;
+    component.entryBeingExported.set(component.normalizedExportData());
+    fixture.detectChanges();
+
+    const title: HTMLElement = fixture.nativeElement.querySelector('h1');
+    const body: HTMLElement = fixture.nativeElement.querySelector('.learn-ghost-export__body');
+    expect(title.textContent?.trim()).toBe('Place Name');
+    expect(body.classList.contains('learn-ghost-export__body--dense')).toBe(true);
+  });
+
+  it('uses the smallest typography for legacy 600-character analysis exports', () => {
+    const fixture = TestBed.createComponent(DomainEntryFooterComponent);
+    fixture.componentRef.setInput('exportData', {
+      id: 'entry-1-analysis',
+      domain: 'QUOTES',
+      bookName: 'Book',
+      bookAuthor: 'Author',
+      title: 'a'.repeat(600),
+      body: '',
+      tags: [],
+      kind: 'analysis',
+    });
+    fixture.detectChanges();
+
+    const component = fixture.componentInstance;
+    component.entryBeingExported.set(component.normalizedExportData());
+    fixture.detectChanges();
+
+    const quote: HTMLElement = fixture.nativeElement.querySelector('.learn-ghost-export__quote');
+    expect(quote.classList.contains('learn-ghost-export__quote--very-dense')).toBe(true);
+    expect(
+      fixture.nativeElement.querySelector('.learn-ghost-export__analysis-label'),
+    ).not.toBeNull();
+  });
+
+  it('uses very dense body typography for 600-character concept exports', () => {
+    const fixture = TestBed.createComponent(DomainEntryFooterComponent);
+    fixture.componentRef.setInput('exportData', {
+      id: 'entry-1',
+      domain: 'CONCEPTS',
+      bookName: 'Book',
+      bookAuthor: 'Author',
+      title: 'Term',
+      body: 'a'.repeat(600),
+      note: 'Technical Construct',
+      tags: [],
+    });
+    fixture.detectChanges();
+
+    const component = fixture.componentInstance;
+    component.entryBeingExported.set(component.normalizedExportData());
+    fixture.detectChanges();
+
+    const body: HTMLElement = fixture.nativeElement.querySelector('.learn-ghost-export__body');
+    expect(body.classList.contains('learn-ghost-export__body--very-dense')).toBe(true);
+    const heading: HTMLElement = fixture.nativeElement.querySelector(
+      '.learn-ghost-export__heading',
+    );
+    expect(heading.querySelector('h1')?.textContent?.trim()).toBe('Term');
+    expect(heading.querySelector('.learn-ghost-export__heading-note')?.textContent?.trim()).toBe(
+      'Technical Construct',
+    );
+    expect(fixture.nativeElement.querySelector('.learn-ghost-export__note')).toBeNull();
   });
 
   it('locks both review actions after selection and preserves the clicked color', async () => {

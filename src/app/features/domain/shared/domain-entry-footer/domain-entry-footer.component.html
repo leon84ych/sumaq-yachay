@@ -31,7 +31,8 @@
     }
     @if (pageText(); as page) {
       <span class="domain-card-footer__page">
-        {{ (hasMultiplePages() ? 'DOMAINS.PAGE_SHORT_PLURAL' : 'DOMAINS.PAGE_SHORT') | transloco }} {{ page }}
+        {{ (hasMultiplePages() ? 'DOMAINS.PAGE_SHORT_PLURAL' : 'DOMAINS.PAGE_SHORT') | transloco }}
+        {{ page }}
       </span>
     }
     @if (reviewData()) {
@@ -89,6 +90,10 @@
     #ghostExportCard
     class="learn-ghost-export"
     [class.learn-ghost-export--light]="exportTheme() === 'light'"
+    [class.learn-ghost-export--quote]="entry.domain === 'QUOTES'"
+    [class.learn-ghost-export--quote-dense]="
+      entry.domain === 'QUOTES' && quoteExportDensity(entry.title) === 'dense'
+    "
     [style.border-top-color]="entry.accentColor || 'var(--accent)'"
     aria-hidden="true"
     inert
@@ -97,26 +102,47 @@
       {{ 'NAV.BRAND_NAME' | transloco }} · {{ 'DOMAINS.DOMAINS.' + entry.domain | transloco }}
     </span>
 
+    @if (entry.kind === 'analysis') {
+      <span class="learn-ghost-export__analysis-label">
+        {{ 'DOMAINS.QUOTE.ANALYSIS' | transloco }}
+      </span>
+    }
+
     @if (entry.domain === 'QUOTES') {
-      <blockquote class="learn-ghost-export__quote">&ldquo;{{ entry.title }}&rdquo;</blockquote>
+      <blockquote
+        class="learn-ghost-export__quote"
+        [class.learn-ghost-export__quote--compact]="quoteExportDensity(entry.title) === 'compact'"
+        [class.learn-ghost-export__quote--dense]="quoteExportDensity(entry.title) === 'dense'"
+        [class.learn-ghost-export__quote--very-dense]="
+          quoteExportDensity(entry.title) === 'very-dense'
+        "
+      >
+        &ldquo;{{ entry.title }}&rdquo;
+      </blockquote>
     } @else {
-      <h1>{{ entry.title }}</h1>
+      <div class="learn-ghost-export__heading">
+        <h1>{{ entry.title }}</h1>
+        @if (entry.domain === 'CONCEPTS' && entry.note) {
+          <span class="learn-ghost-export__heading-note">{{ entry.note }}</span>
+        }
+      </div>
     }
 
     @if (entry.body) {
-      <p class="learn-ghost-export__body">{{ entry.body }}</p>
+      <p
+        class="learn-ghost-export__body"
+        [class.learn-ghost-export__body--compact]="quoteExportDensity(entry.body) === 'compact'"
+        [class.learn-ghost-export__body--dense]="quoteExportDensity(entry.body) === 'dense'"
+        [class.learn-ghost-export__body--very-dense]="
+          quoteExportDensity(entry.body) === 'very-dense'
+        "
+      >
+        {{ entry.body }}
+      </p>
     }
 
-    @if (entry.note) {
+    @if (entry.note && entry.domain !== 'CONCEPTS') {
       <p class="learn-ghost-export__note">{{ entry.note }}</p>
-    }
-
-    @if (entry.tags.length > 0) {
-      <div class="learn-ghost-export__tags">
-        @for (tag of entry.tags; track tag) {
-          <span>{{ tag }}</span>
-        }
-      </div>
     }
 
     <footer class="learn-ghost-export__footer">
