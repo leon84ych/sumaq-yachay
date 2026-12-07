@@ -5,7 +5,7 @@
       <ul>
         @for (entry of state().entries; track entry.file) {
           <li>
-            <a [routerLink]="['/documentation', entry.order.toString().padStart(3, '0')]"
+            <a [routerLink]="['/documentation', entry.route]"
               [class.selected]="state().selected?.file === entry.file"
               [attr.aria-current]="state().selected?.file === entry.file ? 'page' : null">
               {{ entry.title }}

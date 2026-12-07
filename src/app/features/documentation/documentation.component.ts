@@ -47,7 +47,10 @@ export class DocumentationComponent {
             const page = params.get('manual');
             const selected = page === null
               ? entries[0] ?? null
-              : entries.find((entry) => /^\d+$/.test(page) && entry.order === Number(page)) ?? null;
+              : entries.find((entry) =>
+                  entry.route === page ||
+                  (/^\d+$/.test(page) && Number(entry.route) === Number(page)),
+                ) ?? null;
             const base = { ...pending, entries, selected, loading: false };
             if (!selected) return of({ ...base, missing: entries.length > 0 });
             return this.documentation.document(language, selected.file).pipe(

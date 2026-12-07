@@ -14,6 +14,7 @@
       </span>
     }
     <input
+      #tagInput
       [id]="inputId() || null"
       type="text"
       role="combobox"
@@ -26,11 +27,13 @@
       (keydown)="onInputKeydown($event)"
       (focus)="setFocused(true)"
       (blur)="onInputBlur()"
+      (pointerdown)="onInputPointerDown()"
+      (click)="onInputClick()"
     />
   </div>
 
   @if (isFocused() && matchingSuggestions().length > 0) {
-    <ul class="tag-picker-suggestions" role="listbox">
+    <ul #suggestionList class="tag-picker-suggestions" role="listbox">
       @for (suggestion of matchingSuggestions(); track suggestion.id) {
         <li role="option" [attr.aria-selected]="false">
           <button

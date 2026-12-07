@@ -1,10 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
-import en from '../../../../../../../public/i18n/en.json';
-import es from '../../../../../../../public/i18n/es.json';
-import { PassageRecord } from '../../model/passages-model';
-import { PassageReaderComponent } from './passage-reader.component';
+import en from '../../../../../../public/i18n/en.json';
+import es from '../../../../../../public/i18n/es.json';
+import { PassageRecord } from '../../passages/model/passages-model';
+import { ReaderComponent } from './reader.component';
 
 const passage: PassageRecord = {
   id: 'p1',
@@ -21,9 +21,9 @@ const passage: PassageRecord = {
   contributor: 'admin@example.com',
 };
 
-describe('PassageReaderComponent', () => {
-  let fixture: ComponentFixture<PassageReaderComponent>;
-  let component: PassageReaderComponent;
+describe('ReaderComponent', () => {
+  let fixture: ComponentFixture<ReaderComponent>;
+  let component: ReaderComponent;
 
   beforeEach(() => {
     document.body.style.overflow = '';
@@ -35,8 +35,9 @@ describe('PassageReaderComponent', () => {
         }),
       ],
     });
-    fixture = TestBed.createComponent(PassageReaderComponent);
-    fixture.componentRef.setInput('passage', passage);
+    fixture = TestBed.createComponent(ReaderComponent);
+    fixture.componentRef.setInput('entry', passage);
+    fixture.componentRef.setInput('text', passage.passageText);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -56,7 +57,7 @@ describe('PassageReaderComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Página 12');
 
-    fixture.componentRef.setInput('passage', { ...passage, page: undefined });
+    fixture.componentRef.setInput('entry', { ...passage, page: undefined });
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).not.toContain('Página');
   });
@@ -94,7 +95,7 @@ describe('PassageReaderComponent', () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('navigator', { clipboard: { writeText } });
 
-    await component.copyPassageText();
+    await component.copyText();
 
     expect(writeText).toHaveBeenCalledWith(passage.passageText);
     expect(component.copyStatus()).toBe('copied');
@@ -106,9 +107,27 @@ describe('PassageReaderComponent', () => {
       clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) },
     });
 
-    await component.copyPassageText();
+    await component.copyText();
 
     expect(component.copyStatus()).toBe('error');
+    vi.unstubAllGlobals();
+  });
+
+  it('uses note text and localized note copy feedback', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    fixture.componentRef.setInput('text', 'A note');
+    fixture.componentRef.setInput('copyLabelKey', 'DOMAINS.NOTES.COPY_TEXT');
+    fixture.componentRef.setInput('copiedLabelKey', 'DOMAINS.NOTES.COPIED');
+    fixture.componentRef.setInput('copyFailedLabelKey', 'DOMAINS.NOTES.COPY_FAILED');
+    TestBed.inject(TranslocoService).setActiveLang('es');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.reader-copy-button').getAttribute('aria-label')).toBe('Copiar nota');
+
+    await component.copyText();
+    fixture.detectChanges();
+    expect(writeText).toHaveBeenCalledWith('A note');
+    expect(fixture.nativeElement.querySelector('.reader-copy-feedback').textContent).toContain('Nota copiada');
     vi.unstubAllGlobals();
   });
 

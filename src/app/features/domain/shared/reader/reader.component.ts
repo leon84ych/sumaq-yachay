@@ -1,24 +1,35 @@
 import { Component, DestroyRef, inject, input, output, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { PassageRecord } from '../../model/passages-model';
-import { parseTagsFromArray } from '../../../../../shared/tag-picker/tag-picker.mapper';
-import { StudyTagDirective } from '../../../../../shared/directives/study-tag.directive';
+import { parseTagsFromArray } from '../../../../shared/tag-picker/tag-picker.mapper';
+import { StudyTagDirective } from '../../../../shared/directives/study-tag.directive';
+
+interface ReaderEntry {
+  title: string;
+  book?: string;
+  author?: string;
+  page?: string;
+  tags: string[];
+}
 
 @Component({
-  selector: 'app-passage-reader',
+  selector: 'app-domain-reader',
   imports: [TranslocoPipe, StudyTagDirective],
-  templateUrl: './passage-reader.component.html',
-  styleUrl: './passage-reader.component.css',
+  templateUrl: './reader.component.html',
+  styleUrl: './reader.component.css',
   host: {
     '(document:keydown.escape)': 'closeReader()',
   },
 })
-export class PassageReaderComponent {
+export class ReaderComponent {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly passage = input.required<PassageRecord>();
+  readonly entry = input.required<ReaderEntry>();
+  readonly text = input.required<string>();
+  readonly copyLabelKey = input('DOMAINS.PASSAGE.COPY_TEXT');
+  readonly copiedLabelKey = input('DOMAINS.PASSAGE.COPIED');
+  readonly copyFailedLabelKey = input('DOMAINS.PASSAGE.COPY_FAILED');
   readonly closeRequested = output<void>();
   readonly readingProgress = signal(0);
   readonly readerFontSize = signal(1.125);
@@ -72,8 +83,8 @@ export class PassageReaderComponent {
     this.readerTheme.update((theme) => (theme === 'dark' ? 'light' : 'dark'));
   }
 
-  async copyPassageText(): Promise<void> {
-    const text = this.passage().passageText;
+  async copyText(): Promise<void> {
+    const text = this.text();
     if (!text) {
       return;
     }

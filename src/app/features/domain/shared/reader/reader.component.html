@@ -5,7 +5,7 @@
     [class.reader-theme-light]="readerTheme() === 'light'"
     role="dialog"
     aria-modal="true"
-    [attr.aria-label]="passage().title"
+    [attr.aria-label]="entry().title"
     tabindex="-1"
   >
     <div
@@ -59,9 +59,9 @@
         <button
           type="button"
           class="reader-control-button reader-copy-button"
-          [attr.aria-label]="'DOMAINS.PASSAGE.COPY_TEXT' | transloco"
-          [title]="'DOMAINS.PASSAGE.COPY_TEXT' | transloco"
-          (click)="copyPassageText()"
+          [attr.aria-label]="copyLabelKey() | transloco"
+          [title]="copyLabelKey() | transloco"
+          (click)="copyText()"
         >
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path
@@ -114,8 +114,8 @@
         <span class="reader-copy-feedback" role="status" aria-live="polite">
           {{
             (copyStatus() === 'copied'
-              ? 'DOMAINS.PASSAGE.COPIED'
-              : 'DOMAINS.PASSAGE.COPY_FAILED'
+              ? copiedLabelKey()
+              : copyFailedLabelKey()
             ) | transloco
           }}
         </span>
@@ -133,17 +133,17 @@
     <div class="reader-scroll" (scroll)="updateReadingProgress($event)">
       <article class="reader-content">
         <p class="reader-kicker">{{ 'NAV.BRAND_NAME' | transloco }}</p>
-        <h1>{{ passage().title }}</h1>
+        <h1>{{ entry().title }}</h1>
         <div class="reader-meta">
-          <strong>{{ passage().author }}</strong>
-          <span>{{ passage().book }}</span>
-          @if (passage().page) {
-            <span>{{ 'DOMAINS.PAGE' | transloco }} {{ passage().page }}</span>
+          <strong>{{ entry().author }}</strong>
+          <span>{{ entry().book }}</span>
+          @if (entry().page) {
+            <span>{{ 'DOMAINS.PAGE' | transloco }} {{ entry().page }}</span>
           }
           <span>
             {{
               'DOMAINS.PASSAGE.READING_TIME'
-                | transloco: { minutes: estimateReadingMinutes(passage().passageText) }
+                | transloco: { minutes: estimateReadingMinutes(text()) }
             }}
           </span>
         </div>
@@ -153,11 +153,11 @@
           [class.reader-justified]="readerJustified()"
           [style.font-size.rem]="readerFontSize()"
         >
-          {{ passage().passageText }}
+          {{ text() }}
         </div>
-        @if (passage().tags.length > 0) {
+        @if (entry().tags.length > 0) {
           <div class="passage-tags reader-tags" [attr.aria-label]="'DOMAINS.PASSAGE.TAGS' | transloco">
-            @for (tag of splitTags(passage().tags); track $index) {
+            @for (tag of splitTags(entry().tags); track $index) {
               <button type="button" class="passage-tag" [appStudyTag]="tag">{{ tag }}</button>
             }
           </div>

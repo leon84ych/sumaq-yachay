@@ -2,6 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { ALL_AVAILABLE_DOMAINS } from '../../../features/catalog/book-detail/models/domain-sheet-config';
+import { CHARACTER_ROLE_TYPES } from '../../../features/domain/characters/model/characters-model';
 import { IndexedDB } from '../../../shared/local-db/local-db.service';
 import {
   LOCAL_SAMPLE_BOOKS,
@@ -32,6 +33,24 @@ describe('LocalSampleData fixtures', () => {
       expect(colors).toHaveLength(10);
       expect([...colors].sort()).toEqual([...expectedColors].sort());
     }
+  });
+
+  it('uses character role types and optional descriptive roles in every sample', async () => {
+    for (const book of LOCAL_SAMPLE_BOOKS) {
+      const characters = (await getLocalSampleDomainData(book.id))['CHARACTER'];
+      expect(characters.some((character) => Boolean(character['role'])), book.id).toBe(true);
+      for (const character of characters) {
+        expect(CHARACTER_ROLE_TYPES, book.id).toContain(character['roleType']);
+        expect(character['role'], book.id).toEqual(expect.any(String));
+        expect(character, book.id).not.toHaveProperty('source');
+      }
+    }
+
+    const characters = (await getLocalSampleDomainData('book-001'))['CHARACTER'];
+    expect(characters.find((character) => character['name'] === 'Simon Dedalus')).toMatchObject({
+      roleType: 'supporting',
+      role: 'Father',
+    });
   });
 
   it('loads the matching JSON fixture for every book item', async () => {
@@ -121,6 +140,10 @@ describe('LocalSampleData fixtures', () => {
       const notes = domains['NOTES'];
       const allowedTags = new Set(domains['INDEX'].flatMap((row) => row['tags'] as string[]));
       expect(notes.length, book.id).toBeGreaterThanOrEqual(2);
+      const sampleNote = notes.find((note) => note['id'] === 'sample-note-03');
+      expect(sampleNote, book.id).toBeDefined();
+      expect(sampleNote?.['text'], book.id).toContain('Lorem ipsum');
+      expect(String(sampleNote?.['text']).split('\n\n'), book.id).toHaveLength(3);
       for (const note of notes) {
         expect(note['id'], book.id).toEqual(expect.any(String));
         expect(String(note['title']).trim(), book.id).not.toBe('');

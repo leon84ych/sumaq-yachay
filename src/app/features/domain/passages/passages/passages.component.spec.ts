@@ -245,10 +245,10 @@ describe('PassagesComponent', () => {
 
     component.openReader(component.rows()[0]);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('app-passage-reader')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-domain-reader')).not.toBeNull();
 
     component.closeReader();
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('app-passage-reader')).toBeNull();
+    expect(fixture.nativeElement.querySelector('app-domain-reader')).toBeNull();
   });
 });

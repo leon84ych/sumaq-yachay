@@ -41,6 +41,6 @@
   }
 
   @if (selectedPassage(); as passage) {
-    <app-passage-reader [passage]="passage" (closeRequested)="closeReader()" />
+    <app-domain-reader [entry]="passage" [text]="passage.passageText" (closeRequested)="closeReader()" />
   }
 </div>

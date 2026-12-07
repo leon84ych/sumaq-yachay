@@ -6,14 +6,14 @@ import { parseTagsFromArray } from '../../../../../shared/tag-picker/tag-picker.
 import { DomainEntryHeaderComponent } from '../../../shared/domain-entry-header/domain-entry-header.component';
 import { DomainEntryFooterComponent } from '../../../shared/domain-entry-footer/domain-entry-footer.component';
 import { PassageRecord } from '../../model/passages-model';
-import { PassageReaderComponent } from '../passage-reader/passage-reader.component';
+import { ReaderComponent } from '../../../shared/reader/reader.component';
 
 @Component({
   selector: 'app-passage-entry-card',
   imports: [
     TranslocoPipe,
     DomainEntryHeaderComponent,
-    PassageReaderComponent,
+    ReaderComponent,
     DomainEntryFooterComponent,
     StudyTagDirective,
   ],

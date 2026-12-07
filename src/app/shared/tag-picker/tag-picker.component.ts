@@ -1,5 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, effect, inject, input, model, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  ElementRef,
+  HostListener,
+  inject,
+  input,
+  model,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { TagRecord } from './tag-picker.model';
 import { LocalDBService } from '../local-db/local-db.service';
@@ -24,6 +35,11 @@ export class TagPickerComponent {
   readonly isFocused = signal(false);
   readonly suggestions = signal<TagRecord[]>([]);
   readonly selectedTags = computed(() => normalizeTagsFromArray(this.value()));
+  @ViewChild('tagInput') private tagInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('suggestionList') private suggestionList?: ElementRef<HTMLUListElement>;
+
+  private inputOpenOnPointerDown: boolean | null = null;
+  private pointerInSuggestions = false;
 
   readonly matchingSuggestions = computed(() => {
     const query = this.inputValue().trim().toLocaleLowerCase();
@@ -74,14 +90,49 @@ export class TagPickerComponent {
 
   onInput(value: string): void {
     this.inputValue.set(value);
+    this.isFocused.set(true);
     if (/[\s,;]$/.test(value)) {
       this.addTag(value);
     }
   }
 
   onInputBlur(): void {
+    if (this.pointerInSuggestions) return;
     this.addTag(this.inputValue());
     this.isFocused.set(false);
+  }
+
+  onInputPointerDown(): void {
+    this.inputOpenOnPointerDown = this.isFocused();
+  }
+
+  onInputClick(): void {
+    this.isFocused.set(!(this.inputOpenOnPointerDown ?? this.isFocused()));
+    this.inputOpenOnPointerDown = null;
+  }
+
+  @HostListener('document:pointerdown', ['$event'])
+  onDocumentPointerDown(event: PointerEvent): void {
+    this.pointerInSuggestions =
+      event.target instanceof Node && !!this.suggestionList?.nativeElement.contains(event.target);
+  }
+
+  @HostListener('document:pointerup')
+  @HostListener('document:pointercancel')
+  onDocumentPointerEnd(): void {
+    this.pointerInSuggestions = false;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target;
+    if (
+      !(target instanceof Node) ||
+      (!this.tagInput?.nativeElement.contains(target) &&
+        !this.suggestionList?.nativeElement.contains(target))
+    ) {
+      this.isFocused.set(false);
+    }
   }
 
   onInputKeydown(event: KeyboardEvent): void {

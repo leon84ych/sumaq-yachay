@@ -22,7 +22,7 @@ import {
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { PassageEntryCardComponent } from '../components/passage-entry-card/passage-entry-card.component';
 import { PassageFormComponent } from '../components/passage-form/passage-form.component';
-import { PassageReaderComponent } from '../components/passage-reader/passage-reader.component';
+import { ReaderComponent } from '../../shared/reader/reader.component';
 import {
   PASSAGE_TEXT_MAX_LENGTH,
   PassageRecord,
@@ -38,7 +38,7 @@ import { createDomainId } from '../../shared/model/domain-shared-model';
     TranslocoPipe,
     PassageFormComponent,
     PassageEntryCardComponent,
-    PassageReaderComponent,
+    ReaderComponent,
   ],
   templateUrl: './passages.component.html',
   styleUrls: ['./passages.component.css'],

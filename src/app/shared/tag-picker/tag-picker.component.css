@@ -13,7 +13,8 @@
   color: var(--text);
 }
 
-.tag-picker.is-focused {
+.tag-picker.is-focused,
+.tag-picker:focus-within {
   border-color: var(--border-focus);
   outline: 2px solid color-mix(in srgb, var(--border-focus) 25%, transparent);
   outline-offset: 1px;

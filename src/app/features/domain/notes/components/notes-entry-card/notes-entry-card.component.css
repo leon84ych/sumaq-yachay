@@ -58,3 +58,19 @@
   overflow-wrap: anywhere;
   cursor: pointer;
 }
+
+.read-note-button {
+  align-self: flex-end;
+  border: 0;
+  padding: 0.25rem 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.read-note-button:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}

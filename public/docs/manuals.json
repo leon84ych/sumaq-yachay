@@ -1,22 +1,24 @@
 {
   "en": [
-    "000_About.md",
-    "001_Configuration.md",
-    "002_Clone_Master_Catalog.md",
-    "003_Add_Catalog_Entry.md",
-    "004_Add_Domain_to_Catalog.md",
-    "005_Search_Across_Catalog_Learn_and_Questions.md",
-    "006_Storage.md",
-    "007_How_the_Learn_Feed_Works.md"
+    { "file": "About_Sumaq_Yachay.md", "menu": "About Sumaq Yachay" },
+    { "file": "Clone_Master_Catalog.md", "menu": "Clone Master Catalog" },
+    { "file": "Configuration.md", "menu": "Configuration" },
+    { "file": "Add_Catalog_Entry.md", "menu": "Add Catalog Entry" },
+    { "file": "Search_Across_Catalog_Learn_and_Questions.md", "menu": "Search Across Catalog Learn and Questions" },
+    { "file": "Add_Domain_to_Catalog.md", "menu": "Add Domain to Catalog" },
+    { "file": "Storage.md", "menu": "Storage" },
+    { "file": "How_the_Learn_Feed_Works.md", "menu": "How the Learn Feed Works" },
+    { "file": "About_Me.md", "menu": "About Me" }
   ],
   "es": [
-    "000_About.md",
-    "001_Configuración.md",
-    "002_Clonar_Catálogo_Maestro.md",
-    "003_Añadir_Entrada_de_Catálogo.md",
-    "004_Añadir_Dominio_al_Catálogo.md",
-    "005_Búsqueda_en_Catálogo_Aprender_y_Preguntas.md",
-    "006_Almacenamiento.md",
-    "007_Cómo_funciona_el_feed_de_Aprender.md"
+    { "file": "Sobre_Sumaq_Yachay.md", "menu": "Sobre Sumaq Yachay" },
+    { "file": "Configuracion.md", "menu": "Configuración" },
+    { "file": "Clonar_Catalogo_Maestro.md", "menu": "Clonar Catálogo Maestro" },
+    { "file": "Anadir_Entrada_de_Catalogo.md", "menu": "Añadir Entrada de Catálogo" },
+    { "file": "Anadir_Dominio_al_Catalogo.md", "menu": "Añadir Dominio al Catálogo" },
+    { "file": "Busqueda_en_Catalogo_Aprender_y_Preguntas.md", "menu": "Búsqueda en Catálogo Aprender y Preguntas" },
+    { "file": "Almacenamiento.md", "menu": "Almacenamiento" },
+    { "file": "Como_funciona_el_feed_de_Aprender.md", "menu": "Cómo funciona el feed de Aprender" },
+    { "file": "Sobre_Mi.md", "menu": "Sobre mí" }
   ]
 }

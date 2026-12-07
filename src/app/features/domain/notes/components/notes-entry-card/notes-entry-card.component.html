@@ -16,6 +16,9 @@
       }
     </div>
   }
+  <button type="button" class="read-note-button" (click)="readerOpen.set(true)">
+    {{ 'DOMAINS.NOTES.READ_NOTE' | transloco }}
+  </button>
   <app-domain-sync-controls
     [status]="canRetry() ? row().syncStatus : null"
     [canRetry]="canRetry() && permissionService.validatePermission(role(), pendingDeletion() ? 'DELETE_ROW' : 'CREATE_ROW')"
@@ -32,3 +35,14 @@
     (editRequested)="editRequested.emit(row())"
   />
 </article>
+
+@if (readerOpen()) {
+  <app-domain-reader
+    [entry]="readerEntry()"
+    [text]="row().text"
+    copyLabelKey="DOMAINS.NOTES.COPY_TEXT"
+    copiedLabelKey="DOMAINS.NOTES.COPIED"
+    copyFailedLabelKey="DOMAINS.NOTES.COPY_FAILED"
+    (closeRequested)="readerOpen.set(false)"
+  />
+}

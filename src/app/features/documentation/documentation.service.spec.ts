@@ -18,32 +18,52 @@ describe('DocumentationService', () => {
 
   afterEach(() => http.verify());
 
-  it('selects the language, sorts numeric prefixes, and derives readable titles', () => {
+  it('uses menu labels in configured order independently of ASCII filenames', () => {
     service.entries('es').subscribe((entries) => {
-      expect(entries.map((entry) => entry.title)).toEqual(['Acerca de', 'Configuracion', 'Catalogo']);
+      expect(entries.map((entry) => entry.title)).toEqual(['Catálogo', 'Configuración', 'Acerca de']);
+      expect(entries.map((entry) => entry.file)).toEqual(['Z.md', '10_Configuracion.md', 'A.md']);
+      expect(entries.map((entry) => entry.route)).toEqual(['000', '001', '002']);
     });
     http.expectOne('docs/manuals.json').flush({
-      en: ['000_About.md'],
-      es: ['010_Catalogo.md', '002_Configuracion.md', '000_Acerca_de.md', '../invalid.md'],
+      en: [{ file: 'About.md', menu: 'About' }],
+      es: [
+        { file: 'Z.md', menu: 'Catálogo' },
+        { file: '10_Configuracion.md', menu: 'Configuración' },
+        { file: 'A.md', menu: 'Acerca de' },
+      ],
     });
   });
 
+  it('reports invalid filenames or missing menu labels', () => {
+    for (const entry of [
+      { file: '../invalid.md', menu: 'Invalid' },
+      { file: 'Configuración.md', menu: 'Configuración' },
+      { file: 'Valid.md', menu: ' ' },
+    ]) {
+      service.entries('es').subscribe({
+        next: () => { throw new Error('Expected invalid entry error'); },
+        error: (error) => expect(error.message).toContain('Invalid manual entry'),
+      });
+      http.expectOne('docs/manuals.json').flush({ en: [], es: [entry] });
+    }
+  });
+
   it('loads public Markdown and renders headings, lists, and links', () => {
-    service.document('en', '001_Configuration.md').subscribe((html) => {
+    service.document('en', 'Configuration.md').subscribe((html) => {
       expect(html).toContain('<h1>Configuration</h1>');
       expect(html).toContain('<li>Open settings</li>');
       expect(html).toContain('<a href="https://example.com">Source</a>');
     });
-    http.expectOne('docs/en/manual/001_Configuration.md')
+    http.expectOne('docs/en/manual/Configuration.md')
       .flush('# Configuration\n\n- Open settings\n\n[Source](https://example.com)');
   });
 
   it('propagates unavailable documents to the viewer error state', () => {
-    service.document('es', '000_Acerca_de.md').subscribe({
+    service.document('es', 'Acerca_de.md').subscribe({
       next: () => { throw new Error('Expected request failure'); },
       error: (error) => expect(error.status).toBe(404),
     });
-    http.expectOne('docs/es/manual/000_Acerca_de.md')
+    http.expectOne('docs/es/manual/Acerca_de.md')
       .flush('Missing', { status: 404, statusText: 'Not Found' });
   });
 });

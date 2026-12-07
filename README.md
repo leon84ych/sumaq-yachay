@@ -10,14 +10,14 @@ Select the application brand to open `/documentation`. The responsive manual fol
 light/dark theme, and text size selected in Settings.
 
 Manuals are public Markdown files in `public/docs/en/manual/` and `public/docs/es/manual/`.
-Name each file `001_Title.md`: the numeric prefix sets the order, and the remaining filename
-becomes the link label, with underscores displayed as spaces. Use the same unique numeric prefix
-for matching topics in both languages so language switching stays on the current topic.
+List entries such as `{ "file": "Configuracion.md", "menu": "Configuración" }` in the desired menu
+order in `public/docs/manuals.json`. Filenames use ASCII letters, digits, underscores, and hyphens;
+menu labels may contain accented characters. The menu's numeric routes follow the array positions,
+so keep corresponding topics at the same position in both languages to retain the topic when
+switching languages. Reordering entries also changes those routes.
 
-`npm start`, `npm run build`, and `npm run watch` regenerate `public/docs/manuals.json` automatically.
-After adding, removing, or renaming files during development, run `npm run docs:index` or restart
-the server. Editing an existing Markdown file does not require regenerating the index. When invoking
-`ng` directly rather than the npm scripts, run `npm run docs:index` first.
+`npm start`, `npm run build`, and `npm run watch` validate the index automatically. After adding,
+removing, or renaming a manual, update the index and run `npm run docs:index` to verify it.
 
 Run the documentation tests independently with:
 

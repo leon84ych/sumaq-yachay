@@ -8,7 +8,12 @@ export type ManualLanguage = 'en' | 'es';
 export interface ManualEntry {
   file: string;
   title: string;
-  order: number;
+  route: string;
+}
+
+interface ManualConfig {
+  file: string;
+  menu: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -16,16 +21,24 @@ export class DocumentationService {
   private readonly http = inject(HttpClient);
 
   entries(language: ManualLanguage) {
-    return this.http.get<Record<ManualLanguage, string[]>>('docs/manuals.json').pipe(
+    return this.http.get<Record<ManualLanguage, ManualConfig[]>>('docs/manuals.json').pipe(
       map((index) =>
-        (index[language] ?? [])
-          .filter((file) => /^\d+_[^/\\]+\.md$/.test(file))
-          .map((file): ManualEntry => ({
-            file,
-            title: file.replace(/^\d+_/, '').replace(/\.md$/, '').replace(/_/g, ' '),
-            order: Number(file.split('_')[0]),
-          }))
-          .sort((first, second) => first.order - second.order || first.file.localeCompare(second.file)),
+        (index[language] ?? []).map((entry, position): ManualEntry => {
+          if (
+            !entry ||
+            typeof entry.file !== 'string' ||
+            !/^[A-Za-z0-9_-]+\.md$/.test(entry.file) ||
+            typeof entry.menu !== 'string' ||
+            !entry.menu.trim()
+          ) {
+            throw new Error(`Invalid manual entry for ${language} at position ${position}.`);
+          }
+          return {
+            file: entry.file,
+            title: entry.menu,
+            route: position.toString().padStart(3, '0'),
+          };
+        }),
       ),
     );
   }

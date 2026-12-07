@@ -66,5 +66,5 @@
 </article>
 
 @if (readerMode() === 'internal' && selectedPassage(); as passage) {
-  <app-passage-reader [passage]="passage" (closeRequested)="selectedPassage.set(null)" />
+  <app-domain-reader [entry]="passage" [text]="passage.passageText" (closeRequested)="selectedPassage.set(null)" />
 }

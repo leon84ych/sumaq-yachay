@@ -1,21 +1,40 @@
-import { readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 
 const docsDirectory = new URL('../public/docs/', import.meta.url);
-const index = {};
+const index = JSON.parse(await readFile(new URL('manuals.json', docsDirectory), 'utf8'));
 
 for (const language of ['en', 'es']) {
-  const files = await readdir(new URL(`${language}/manual/`, docsDirectory), {
+  const entries = index[language];
+  if (!Array.isArray(entries)) {
+    throw new Error(`Manual index must contain an array for ${language}.`);
+  }
+  const files = (await readdir(new URL(`${language}/manual/`, docsDirectory), {
     withFileTypes: true,
-  });
-  index[language] = files
-    .filter((file) => file.isFile() && /^\d+_.+\.md$/.test(file.name))
-    .map((file) => file.name)
-    .sort((first, second) => first.localeCompare(second, 'en', { numeric: true }));
-  const orders = index[language].map((file) => Number(file.split('_')[0]));
-  if (new Set(orders).size !== orders.length) {
-    throw new Error(`Manual numeric prefixes must be unique for ${language}.`);
+  })).filter((file) => file.isFile() && file.name.endsWith('.md')).map((file) => file.name);
+  const configured = new Set();
+  for (const entry of entries) {
+    if (
+      !entry ||
+      typeof entry.file !== 'string' ||
+      !/^[A-Za-z0-9_-]+\.md$/.test(entry.file) ||
+      typeof entry.menu !== 'string' ||
+      !entry.menu.trim()
+    ) {
+      throw new Error(`Invalid manual entry for ${language}: ${JSON.stringify(entry)}`);
+    }
+    const { file } = entry;
+    if (configured.has(file)) {
+      throw new Error(`Duplicate manual for ${language}: ${file}`);
+    }
+    if (!files.includes(file)) {
+      throw new Error(`Manual not found for ${language}: ${file}`);
+    }
+    configured.add(file);
+  }
+  const unlisted = files.filter((file) => !configured.has(file));
+  if (unlisted.length) {
+    throw new Error(`Manuals missing from the ${language} index: ${unlisted.join(', ')}`);
   }
 }
 
-await writeFile(new URL('manuals.json', docsDirectory), `${JSON.stringify(index, null, 2)}\n`);
-console.log(`Indexed ${Object.values(index).flat().length} manuals.`);
+console.log(`Validated ${index.en.length + index.es.length} manuals.`);

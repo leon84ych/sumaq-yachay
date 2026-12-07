@@ -273,4 +273,40 @@ describe('NotesComponent', () => {
     expect(card.querySelector('.domain-edit-button')).toBeNull();
     expect(card.querySelector('.domain-delete-button')).toBeNull();
   });
+
+  it('opens the selected note in the shared reader and closes it with Escape', async () => {
+    await create([
+      note({ id: 'note-1', title: 'First note', text: 'First text' }),
+      note({ id: 'note-2', title: 'Second note', text: 'Second text', page: '42', book: '', author: '' }),
+    ]);
+    const buttons = fixture.nativeElement.querySelectorAll('.read-note-button');
+    buttons[1].click();
+    fixture.detectChanges();
+
+    const reader: HTMLElement = fixture.nativeElement.querySelector('app-domain-reader');
+    expect(reader.querySelector('h1')?.textContent).toBe('Second note');
+    expect(reader.querySelector('.reader-text')?.textContent).toContain('Second text');
+    expect(reader.querySelector('.reader-meta')?.textContent).toContain('Book One');
+    expect(reader.querySelector('.reader-meta')?.textContent).toContain('Author One');
+    expect(reader.querySelector('.reader-meta')?.textContent).toContain('42');
+    expect(reader.querySelector('.reader-tags')?.textContent).toContain('#memory');
+    expect(reader.querySelector('.reader-copy-button')?.getAttribute('aria-label')).toBe('DOMAINS.NOTES.COPY_TEXT');
+    expect(document.body.style.overflow).toBe('hidden');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-domain-reader')).toBeNull();
+    expect(document.body.style.overflow).toBe('');
+  });
+
+  it('opens a note without tags', async () => {
+    await create([note({ tags: [] })]);
+    (fixture.nativeElement.querySelector('.read-note-button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-domain-reader .reader-text')?.textContent).toContain('Remember this');
+    expect(fixture.nativeElement.querySelector('app-domain-reader .reader-tags')).toBeNull();
+    (fixture.nativeElement.querySelector('.reader-back-button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-domain-reader')).toBeNull();
+  });
 });
