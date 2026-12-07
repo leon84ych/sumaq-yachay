@@ -6,7 +6,7 @@ using your search, the time since an entry was last shown, and its review interv
 ## What can appear
 
 Learn includes concepts, quotes, passages, characters, places, events, relations, associations,
-and glossary entries. Index entries and questions are not shown in this feed; questions are
+glossary entries, and notes. Index entries and questions are not shown in this feed; questions are
 available in **Quiz** and the Questions domain.
 
 Learn starts with entries available on this device. When remote access is available, additional
@@ -62,6 +62,23 @@ selected button stays highlighted while that card remains in the feed.
 The next due calculation is based on when the entry was last added to the feed, not the time you
 pressed the review button. Scheduling and review information are stored in this browser's local
 data; do not assume they are shared with another browser or device.
+
+## Study progress and server downloads
+
+This behavior is not limited to characters. When entries from any Learn domain listed above are
+downloaded again, the app keeps their existing local study values when the book ID and entry ID
+match. These include the last shown and review times, interval, forgotten and recalled counts,
+and other saved Feed values. They are stored in this browser, not backed up in the domain sheets.
+
+Questions use separate study fields rather than Feed fields. The same download merge preserves
+their stored scheduling fields for matching questions. Index entries do not have Feed study fields
+and are not shown in Learn.
+
+A normal refresh also protects pending, failed, and concurrently edited local records. The book's
+**Download everything from the server** action instead can replace unsynchronized edits and remove
+local entries missing from the server. It keeps the stored study fields for matching entries;
+removed entries lose the study fields stored on those entries. Clearing local data, or using the
+catalog's **Download from server** action, removes local study progress as well.
 
 ## If an entry does not appear
 

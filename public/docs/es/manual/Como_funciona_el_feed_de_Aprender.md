@@ -5,8 +5,8 @@ búsqueda, el tiempo transcurrido desde que se mostró una entrada y su interval
 
 ## Qué puede aparecer
 
-Aprender incluye conceptos, citas, pasajes, personajes, lugares, eventos, relaciones, asociaciones
-y entradas del glosario. Las entradas de Índice y las preguntas no aparecen en este feed; las
+Aprender incluye conceptos, citas, pasajes, personajes, lugares, eventos, relaciones, asociaciones,
+entradas del glosario y notas. Las entradas de Índice y las preguntas no aparecen en este feed; las
 preguntas están disponibles en **Cuestionario** y en el dominio Preguntas.
 
 Aprender comienza con las entradas disponibles en este dispositivo. Cuando hay acceso remoto,
@@ -64,6 +64,25 @@ deshabilitados y el elegido permanece resaltado mientras la tarjeta siga en el f
 El siguiente cálculo se basa en cuándo se añadió por última vez la entrada al feed, no en cuándo
 pulsaste el botón de repaso. La programación y los datos de repaso se guardan en los datos locales
 de este navegador; no se debe asumir que se comparten con otro navegador o dispositivo.
+
+## Progreso de estudio y descargas del servidor
+
+Este comportamiento no se limita a los personajes. Al volver a descargar entradas de cualquiera
+de los dominios de Aprender indicados arriba, la aplicación conserva sus valores de estudio locales
+cuando coinciden el ID del libro y el de la entrada. Incluyen las fechas de última visualización y
+repaso, el intervalo, los contadores de olvidos y aciertos, y otros valores guardados del feed.
+Estos datos se guardan en este navegador y no se respaldan en las hojas de los dominios.
+
+Las preguntas usan campos de estudio diferentes de los del feed. La misma combinación durante la
+descarga conserva los campos de programación guardados para las preguntas coincidentes. Las
+entradas de Índice no tienen campos de estudio del feed y no aparecen en Aprender.
+
+Una actualización normal también protege las entradas locales pendientes, con error o modificadas
+durante la descarga. En cambio, la acción **Descargar todo desde el servidor** del libro puede
+reemplazar los cambios sin sincronizar y eliminar las entradas locales que no estén en el servidor.
+Conserva los campos de estudio de las entradas coincidentes; las entradas eliminadas pierden los
+campos de estudio guardados en ellas. Borrar los datos locales o usar la acción **Descargar del
+servidor** del catálogo también elimina el progreso de estudio local.
 
 ## Si una entrada no aparece
 

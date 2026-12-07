@@ -111,6 +111,9 @@ Example:
 
 ### 10. Forms, Permissions, And Loading
 
+- For every affected domain form containing both Page and Tags, verify Page appears before Tags
+  in the form, without requiring adjacency or changing validation, behavior, or responsive layout.
+  Questions retains its Page/Difficulty row before Tags.
 - Exercise create, edit, and confirmed/cancelled delete with complete records, correct IDs and row metadata, no duplicate writes, preserved contributor and unchanged fields, and immediate local updates. Local failures keep the form and input; background failures leave the saved entry visible and pending with an item-specific message. Distinguish empty domain from filtered-empty results, and keep search usable when no records match.
 - Verify required fields have accessible asterisks; warnings appear only after an invalid submit, identify only invalid required fields, use localized messages, and reset on deliberate form reset/edit. Optional fields must not produce required warnings. Save must remain actionable to trigger validation unless an explicit submission guard applies.
 - Verify `PermissionService` gates create, update, delete, domain creation, and other writes, including read-only Learn cards. Authentication and role cannot be inferred from contributor presence. Check modal close, cancel, keyboard, disabled and focus states, and that form reset does not clear the shared search.

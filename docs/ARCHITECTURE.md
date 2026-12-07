@@ -89,6 +89,27 @@
 5. **Atomic Update:** A Dexie read-write transaction overwrites or merges local IndexedDB records.
 6. **Reactive UI Refresh:** Observable/Signal streams notify visual components of store changes, triggering instant UI updates without manual reloads.
 
+### Domain refresh and local study state
+
+The shared local repository merge preserves study fields for concepts, quotes, characters, places,
+book events, relations, associations, glossary, notes, and questions. Passages use their own merge
+but call the same preservation helper. For a matching `[bookId, id]`, the helper copies
+`lastSeen` and `lastReview` when they are `Date` objects; `interval`, `forgotten`, and `recalled`
+when they are finite numbers; and `affinity`, `easeFactor`, `complexity`, `repetitions`, and
+`history` when present. The GAS mappers do not serialize these local study fields.
+
+Most Learn domain records extend `Feed`; notes extend `Domain` but Learn can store local study
+fields on them. Questions extend `Learnable`, use the same preservation helper, and are not Learn
+feed entries. INDEX extends `Domain`, is not a Learn feed domain, and has its own refresh logic
+that does not call the study-state preservation helper.
+
+Normal refresh retains pending/error records and records changed during the fetch rather than
+replacing them; records deleted locally during the fetch are not reintroduced. The per-book
+**Download everything from the server** operation intentionally releases unsynchronized records,
+refreshes them, and removes records absent from the returned set. It retains Feed state for matching
+records; removed records lose their state. Clearing IndexedDB, including through the catalog-wide
+**Download from server** action, also removes local study state.
+
 ---
 
 ## Usage Quotas, Rate Limits & Platform Constraints

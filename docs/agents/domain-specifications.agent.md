@@ -118,8 +118,15 @@ Send the ID in the create row. The user states that the backend preserves it; th
 uses the ID returned by GAS and handles a different returned ID through durable aliases. Verify
 the deployed backend separately rather than treating mocks as proof.
 
-Non-INDEX feed records use optional `Feed` fields; `QuestionRecord` extends `Learnable` and
-INDEX extends `Domain`. Preserve optional scheduling/review metadata when refreshing or syncing.
+Learn feed records generally extend `Feed`; notes extend `Domain` but can also hold local feed
+state. `QuestionRecord` extends `Learnable`; INDEX extends `Domain` and is not in Learn.
+Preserve optional scheduling/review metadata when refreshing or syncing. Downloads for every
+domain except INDEX use the shared study-state helper, including passages through their own merge.
+Match by `[bookId, id]`: retain `lastSeen` and `lastReview` as `Date` objects, finite `interval`,
+`forgotten`, and `recalled` values, and `affinity`, `easeFactor`, `complexity`, `repetitions`,
+and `history` when present. GAS mappers do not back up these fields. A normal refresh protects
+pending/error and concurrently changed records; a per-book overwrite can remove local records
+absent from the server along with study state stored on them. INDEX has separate refresh logic.
 
 Every raw model returned by GAS must declare the fields that the mapper needs, including
 `bookRow` when the response contains it. If GAS does not return `bookRow`, the repository must
@@ -374,6 +381,12 @@ The migrated component should follow the signal-based INDEX pattern:
   ad-hoc Dexie writes.
 - the UI reflects the successful local commit immediately and observes later synchronization.
 - failed operations display an error and retain the form/local state needed for retry.
+
+### Form field order
+
+- In every domain form containing both Page and Tags, place Page before Tags. Other fields may
+  appear between them; for example, Questions keeps Page and Difficulty in the same row.
+- Preserve existing form behavior, validation, and responsive layout when changing field order.
 
 ### Required-field warnings
 
