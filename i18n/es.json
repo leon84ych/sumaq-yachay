@@ -519,6 +519,10 @@
         "GUESS": "Conjetura"
       },
       "TEXT": "Nota",
+      "READ_NOTE": "Leer nota",
+      "COPY_TEXT": "Copiar nota",
+      "COPIED": "Nota copiada",
+      "COPY_FAILED": "No se pudo copiar la nota",
       "TEXT_REQUIRED": "El texto de la nota es obligatorio.",
       "TEXT_TOO_LONG": "El texto de la nota debe tener como máximo 1.000 caracteres.",
       "COLOR": "Color del tipo",

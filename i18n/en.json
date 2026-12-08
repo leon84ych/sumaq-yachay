@@ -547,6 +547,10 @@
         "GUESS": "Guess"
       },
       "TEXT": "Note",
+      "READ_NOTE": "Read note",
+      "COPY_TEXT": "Copy note",
+      "COPIED": "Note copied",
+      "COPY_FAILED": "Could not copy note",
       "TEXT_REQUIRED": "Note text is required.",
       "TEXT_TOO_LONG": "Note text must be 1,000 characters or fewer.",
       "COLOR": "Type color",
