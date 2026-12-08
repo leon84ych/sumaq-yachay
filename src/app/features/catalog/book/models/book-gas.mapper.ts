@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { GASMapperInterface } from "../../../../core/infrastructure/gas/gas-mapper-interface";
-import { BookRaw, BookRawValues, BookRecord } from "./book-item.model";
+import { BookRaw, BookRawValues, BookRecord, normalizeBookIsbn } from "./book-item.model";
 import { parseSyncStatus } from "../../../../core/infrastructure/gas/gas-utils-mappers.mapper";
 
 @Injectable({ providedIn: 'root' })
@@ -9,6 +9,7 @@ export class BookGASMapper implements GASMapperInterface<BookRecord, BookRaw, Bo
     toRecord(raw: BookRaw): BookRecord {
         return {
             ...raw,
+            isbn: normalizeBookIsbn(raw.isbn),
             syncStatus: parseSyncStatus(raw.syncStatus),
         }
     }

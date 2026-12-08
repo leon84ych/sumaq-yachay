@@ -3,6 +3,13 @@ import { SyncStatus } from "../../../domain/shared/model/domain-shared-model";
 
 export type SyncState = 'synced' | 'pending' | 'error';
 
+export function normalizeBookIsbn(value: unknown): string {
+  if (value == null) return '';
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+  throw new TypeError('Invalid book ISBN: expected a string or number');
+}
+
 
 /**
  * Specific model for book with GAS Google Sheets integration
@@ -10,7 +17,7 @@ export type SyncState = 'synced' | 'pending' | 'error';
 
 export interface BookRaw extends Record<string, unknown> {
   id: string;               // Unique ID
-  isbn: string;              // ISBN of the book
+  isbn?: string | number | null; // Sheets may return a numeric ISBN
   subject: string;          // Entity schema subject
   topic: string;            // Entity schema topic
   name: string;             // Human-readable title

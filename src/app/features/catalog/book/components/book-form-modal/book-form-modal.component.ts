@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, input, output, signal } from '@ang
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { BookRecord } from '../../models/book-item.model';
+import { BookRecord, normalizeBookIsbn } from '../../models/book-item.model';
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
 import { ConfigService } from '../../../../../core/services/config/config.service';
 import { LanguageSelectorComponent } from '../../../../../shared/language/language-selector.component';
@@ -71,7 +71,7 @@ export class BookFormModalComponent {
         // 2. Map existing payload keys to the reactive controls
         this.form.patchValue({
           id: item.id,
-          isbn: item.isbn,
+          isbn: normalizeBookIsbn(item.isbn),
           name: item.name,
           subject: item.subject,
           topic: item.topic,
