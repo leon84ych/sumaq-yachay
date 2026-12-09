@@ -149,8 +149,49 @@ describe('GlossaryComponent', () => {
     expect(dataService.addDomainItem.mock.calls[0][0]).not.toHaveProperty('source');
     expect(component.rows()).toEqual([saved]);
     expect(component.newTerm()).toBe('');
-    expect(component.newLanguage()).toBe('');
+    expect(component.newLanguage()).toBe('English');
     expect(component.newAntonyms()).toBe('');
+  });
+
+  it('defaults the language for every new entry after saving or cancelling an edit', async () => {
+    const original = entry('g1', { language: 'Japanese' });
+    await create([original]);
+    dataService.addDomainItem.mockImplementation(async (record: GlossaryRecord) => record);
+
+    component.newTerm.set('First');
+    component.newDefinition.set('First definition');
+    component.newLanguage.set('Quechua');
+    await component.saveEntry();
+    expect(component.newLanguage()).toBe('English');
+
+    fixture.componentRef.setInput('isAddingEntry', true);
+    fixture.detectChanges();
+    const languageInput: HTMLInputElement = fixture.nativeElement.querySelector('#glossary-language');
+    expect(languageInput.value).toBe('English');
+
+    component.newTerm.set('Second');
+    component.newDefinition.set('Second definition');
+    await component.saveEntry();
+    expect(dataService.addDomainItem).toHaveBeenLastCalledWith(
+      expect.objectContaining({ term: 'Second', language: 'English' }),
+    );
+
+    component.editEntry(original);
+    expect(component.newLanguage()).toBe('Japanese');
+    component.resetForm();
+    expect(component.newLanguage()).toBe('English');
+  });
+
+  it('requires a language when the book has none', async () => {
+    dataService.getBookRecord.mockResolvedValue({
+      id: 'book-1', row: 8, name: 'Book One', author: 'Author One', language: '',
+    });
+    await create([]);
+    component.newTerm.set('Term');
+    component.newDefinition.set('Definition');
+    expect(component.isFormInvalid()).toBe(true);
+    component.resetForm();
+    expect(component.newLanguage()).toBe('');
   });
 
   it('displays the entry language on the glossary card', async () => {

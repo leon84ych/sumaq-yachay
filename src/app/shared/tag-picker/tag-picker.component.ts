@@ -50,7 +50,7 @@ export class TagPickerComponent {
         const tag = suggestion.name.toLocaleLowerCase();
         return !selected.has(tag) && (!query || tag.includes(query));
       })
-      .slice(0, 8);
+      .sort((left, right) => left.name.localeCompare(right.name, undefined, { sensitivity: 'base' }));
   });
 
   private readonly dbService = inject(LocalDBService);
@@ -71,9 +71,7 @@ export class TagPickerComponent {
         .toArray()
         .then((tags) => {
           if (active) {
-            this.suggestions.set(
-              tags.sort((left, right) => (right.usageCount ?? 0) - (left.usageCount ?? 0)),
-            );
+            this.suggestions.set(tags);
           }
         })
         .catch(() => {

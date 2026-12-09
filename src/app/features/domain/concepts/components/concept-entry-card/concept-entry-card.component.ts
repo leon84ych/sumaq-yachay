@@ -6,7 +6,7 @@ import { parseTagsFromArray } from '../../../../../shared/tag-picker/tag-picker.
 import { DomainEntryCardComponent } from '../../../shared/domain-entry-card/domain-entry-card.component';
 import { DomainEntryFooterComponent } from '../../../shared/domain-entry-footer/domain-entry-footer.component';
 import { DomainSyncControlsComponent } from '../../../shared/domain-sync-controls/domain-sync-controls.component';
-import { ConceptRecord, isConceptNodeCategory } from '../../model/concepts-model';
+import { ConceptRecord } from '../../model/concepts-model';
 import { ConceptQuizGeneratorComponent } from '../concept-quiz/concept-quiz.component';
 
 @Component({
@@ -41,10 +41,6 @@ export class ConceptEntryCardComponent {
   readonly editRequested = output<ConceptRecord>();
   readonly role = this.permissionService.role;
   readonly permissions = this.permissionService;
-
-  isNodeCategory(category: string): boolean {
-    return isConceptNodeCategory(category);
-  }
 
   splitTags(tags: string[]): string[] {
     return parseTagsFromArray(tags);

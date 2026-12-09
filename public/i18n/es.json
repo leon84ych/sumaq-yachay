@@ -331,16 +331,9 @@
       "SOURCE": "Fuente",
       "TAGS": "Etiquetas",
       "CHARACTERS_LEFT": "{{count}} caracteres restantes",
-      "SELECT_CATEGORY": "Selecciona la naturaleza del nodo",
+      "SELECT_CATEGORY": "Selecciona una categoría",
+      "ADD_CATEGORY": "Añadir una categoría...",
       "CUSTOM_CATEGORY": "Escribe una categoría personalizada",
-      "CATEGORY_OPTIONS": {
-        "theory-model": "Teoría / Modelo",
-        "phenomenon-process": "Fenómeno / Proceso",
-        "principle-axiom": "Principio / Axioma",
-        "paradigm-school": "Paradigma / Escuela",
-        "technical-construct": "Constructo Técnico",
-        "other": "Otro..."
-      },
       "SEARCH": "Buscar conceptos por término, categoría o etiquetas...",
       "NO_MATCHES": "Ningún concepto coincide con la búsqueda.",
       "DOWNLOAD_IMAGES": "Descargar imágenes de la cita"

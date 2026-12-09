@@ -2,6 +2,7 @@ import {
   Component,
   OnInit,
   computed,
+  DestroyRef,
   effect,
   inject,
   input,
@@ -25,10 +26,9 @@ import { ConceptEntryCardComponent } from '../components/concept-entry-card/conc
 import { ConceptEntryFormComponent } from '../components/concept-entry-form/concept-entry-form.component';
 import {
   CONCEPT_DEFINITION_MAX_LENGTH,
-  CONCEPT_NODE_CATEGORIES,
   ConceptRecord,
-  isConceptNodeCategory,
 } from '../model/concepts-model';
+import { ConceptCategoryService } from '../services/concept-category.service';
 import { ConceptDataService } from '../services/concepts.service';
 
 @Component({
@@ -51,10 +51,17 @@ export class ConceptsComponent implements OnInit {
   readonly bookRow = signal<number | null>(null);
   private readonly allowedTags = signal<ReadonlySet<string>>(new Set());
 
-  readonly nodeCategories = CONCEPT_NODE_CATEGORIES;
+  private readonly availableCategories = signal<string[]>([]);
+  readonly nodeCategories = computed(() => {
+    const categories = this.availableCategories();
+    const selected = this.newCategory();
+    return selected && !categories.includes(selected)
+      ? [...categories, selected].sort((left, right) => left.localeCompare(right))
+      : categories;
+  });
   readonly newTerm = signal('');
   readonly newDefinition = signal('');
-  readonly newCategory = signal('');
+  readonly newCategory = signal<string | null>('');
   readonly customCategory = signal('');
   readonly newSource = signal('');
   readonly newPage = signal('');
@@ -72,6 +79,8 @@ export class ConceptsComponent implements OnInit {
   );
 
   private readonly conceptDataService = inject(ConceptDataService);
+  private readonly categoryService = inject(ConceptCategoryService);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly globalMessageService = inject(GlobalMessageService);
   private readonly transloco = inject(TranslocoService);
   readonly permissionService = inject(PermissionService);
@@ -139,6 +148,14 @@ export class ConceptsComponent implements OnInit {
       this.newSource.set(this.bookName());
 
       await this.refreshAllowedTags();
+      const subscription = this.categoryService.watch(
+        this.bookId(),
+        (categories) => this.availableCategories.set(categories),
+        (error) => this.globalMessageService.showError(
+          error instanceof Error ? error.message : 'Failed to load concept categories.',
+        ),
+      );
+      this.destroyRef.onDestroy(() => subscription.unsubscribe());
       this.sync.observe();
       this.sync.initialize(await this.conceptDataService.getRecords(this.bookId()));
     } catch (error) {
@@ -178,14 +195,11 @@ export class ConceptsComponent implements OnInit {
   editEntry(row: ConceptRecord): void {
     if (!this.sync.startEdit(row)) return;
     this.submitted.set(false);
-    const category = row.category;
-    const isBuiltInCategory = isConceptNodeCategory(category);
-
     this.editingId.set(row.id);
     this.newTerm.set(row.term);
     this.newDefinition.set(row.definition);
-    this.newCategory.set(isBuiltInCategory ? category : category ? 'other' : '');
-    this.customCategory.set(isBuiltInCategory ? '' : category);
+    this.newCategory.set(row.category);
+    this.customCategory.set('');
     this.newSource.set(row.source);
     this.newPage.set(row.page ?? '');
     this.newTags.set(row.tags);
@@ -236,7 +250,7 @@ export class ConceptsComponent implements OnInit {
       itemRow: original?.itemRow ?? 0,
       term: this.newTerm().trim(),
       definition: this.newDefinition().trim(),
-      category: selectedCategory === 'other' ? this.customCategory().trim() : selectedCategory,
+      category: selectedCategory === null ? this.customCategory().trim() : selectedCategory.trim(),
       source: this.newSource().trim() || this.bookName().trim(),
       page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
@@ -248,6 +262,13 @@ export class ConceptsComponent implements OnInit {
     try {
       await this.sync.save(record, editingId);
       this.resetForm();
+      try {
+        await this.categoryService.remember(this.bookId(), record.category);
+      } catch (error) {
+        this.globalMessageService.showError(
+          `Concept saved, but its category could not be stored.${error instanceof Error ? ` ${error.message}` : ''}`,
+        );
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to save concept.';
       this.globalMessageService.showError(message);

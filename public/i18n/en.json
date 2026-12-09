@@ -360,16 +360,9 @@
       "SOURCE": "Source",
       "TAGS": "Tags",
       "CHARACTERS_LEFT": "{{count}} characters remaining",
-      "SELECT_CATEGORY": "Select node nature",
+      "SELECT_CATEGORY": "Select a category",
+      "ADD_CATEGORY": "Add a new category...",
       "CUSTOM_CATEGORY": "Enter a custom category",
-      "CATEGORY_OPTIONS": {
-        "theory-model": "Theory / Model",
-        "phenomenon-process": "Phenomenon / Process",
-        "principle-axiom": "Principle / Axiom",
-        "paradigm-school": "Paradigm / School",
-        "technical-construct": "Technical Construct",
-        "other": "Other..."
-      },
       "SEARCH": "Search concepts by term, category, or tags...",
       "NO_MATCHES": "No concepts match your search.",
       "DOWNLOAD_IMAGES": "Download quote images"

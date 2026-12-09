@@ -69,13 +69,12 @@
         (ngModelChange)="form().newCategory.set($event)"
       >
         <option value="">{{ 'DOMAINS.CONCEPTS.SELECT_CATEGORY' | transloco }}</option>
-        @for (category of form().nodeCategories; track category) {
-          <option [value]="category">
-            {{ 'DOMAINS.CONCEPTS.CATEGORY_OPTIONS.' + category | transloco }}
-          </option>
+        @for (category of form().nodeCategories(); track category) {
+          <option [ngValue]="category">{{ category }}</option>
         }
+        <option [ngValue]="null">{{ 'DOMAINS.CONCEPTS.ADD_CATEGORY' | transloco }}</option>
       </select>
-      @if (form().newCategory() === 'other') {
+      @if (form().newCategory() === null) {
         <input
           id="concept-custom-category"
           type="text"

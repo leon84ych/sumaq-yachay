@@ -9,11 +9,7 @@
   <div domain-card-badges class="concept-entry-card__badges">
     @if (row().category) {
       <span class="concept-entry-card__category">
-        @if (isNodeCategory(row().category)) {
-          {{ 'DOMAINS.CONCEPTS.CATEGORY_OPTIONS.' + row().category | transloco }}
-        } @else {
-          {{ row().category }}
-        }
+        {{ row().category }}
       </span>
     }
   </div>

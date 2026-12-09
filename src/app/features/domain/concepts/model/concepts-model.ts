@@ -35,18 +35,3 @@ export type ConceptRawValues = [
   string, //syncStatus
   string, //page
 ];
-
-export const CONCEPT_NODE_CATEGORIES = [
-  'theory-model',
-  'phenomenon-process',
-  'principle-axiom',
-  'paradigm-school',
-  'technical-construct',
-  'other',
-] as const;
-
-export type ConceptNodeCategory = (typeof CONCEPT_NODE_CATEGORIES)[number];
-
-export function isConceptNodeCategory(category: string | undefined): boolean {
-  return CONCEPT_NODE_CATEGORIES.includes(category as ConceptNodeCategory);
-}

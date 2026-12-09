@@ -87,6 +87,7 @@ export class IndexedDB extends Dexie {
   tags!: Table<TagRecord, string>;
   metadata!: Table<{ key: string; lastBookRow?: number; targetId?: string; leaseOwner?: string; leaseExpiresAt?: number }, string>;
   languages!: Table<{ key: string; name: string }, string>;
+  conceptCategories!: Table<{ bookId: string; key: string; name: string }, [string, string]>;
   pendingDomainWrites!: Table<PendingDomainWrite, [string, string, string]>;
 
   constructor(databaseName = 'LocalDB') {
@@ -113,6 +114,7 @@ export class IndexedDB extends Dexie {
           if (write.domain === 'CHARACTER') migrateCharacterSource(write.record);
         });
     });
+    this.version(9).stores({ conceptCategories: '[bookId+key], bookId' });
   }
 }
 

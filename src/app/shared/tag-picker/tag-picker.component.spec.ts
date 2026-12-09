@@ -62,8 +62,36 @@ describe('TagPickerComponent', () => {
     expect(component.value()).toEqual(['#one']);
     expect(list()).not.toBeNull();
     click(list()!.querySelector('button')!);
-    expect(component.value()).toEqual(['#one', '#two']);
+    expect(component.value()).toEqual(['#one', '#three']);
     expect(list()).not.toBeNull();
+  });
+
+  it('shows all unselected suggestions alphabetically and filters them as the user types', () => {
+    component.suggestions.set([
+      ...Array.from({ length: 10 }, (_, index) => ({
+        id: `${index}`,
+        bookId: 'book',
+        name: `#tag${9 - index}`,
+        usageCount: 10 - index,
+      })),
+      { id: 'selected', bookId: 'book', name: '#selected' },
+    ]);
+    component.value.set(['#selected']);
+    input.focus();
+    fixture.detectChanges();
+
+    const names = () => [...list()!.querySelectorAll('button span')].map((span) => span.textContent?.trim());
+    expect(names()).toEqual(Array.from({ length: 10 }, (_, index) => `#tag${index}`));
+
+    input.value = 'TAG9';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    expect(names()).toEqual(['#tag9']);
+
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    expect(names()).toHaveLength(10);
   });
 
   it('closes on an outside click even when the input retains focus', () => {

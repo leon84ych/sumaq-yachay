@@ -50,6 +50,16 @@ source values, which may contain book titles rather than character roles.
 4. For tag-using domains, define the needed tags in **Index** first; other domain forms validate tags against that taxonomy.
 5. Save and review the entry's synchronization indicator. Creating the domain alone does not populate it with learning entries or questions.
 
+Open the tag field to see available tags in alphabetical order. Scroll through them or type to
+filter the suggestions; selected tags are not repeated in the suggestions.
+
+For concepts, select a category from those used in the current book, or add your own. Categories
+from downloaded concepts and saved entries are remembered on this device for that book; other
+books have separate lists. There are no predefined category suggestions.
+
+New glossary entries default to the book's language, which you can change for an individual entry.
+If the book has no language, enter one before saving.
+
 Book and author are filled from the selected catalog book rather than entered in the form. If
 either value is missing from the catalog, it is saved empty.
 

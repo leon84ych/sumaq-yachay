@@ -46,6 +46,7 @@ export class GlossaryComponent implements OnInit {
   readonly bookName = signal('');
   readonly bookAuthor = signal('');
   readonly bookRow = signal<number | null>(null);
+  private readonly bookLanguage = signal('');
   private readonly allowedTags = signal<ReadonlySet<string>>(new Set());
 
   readonly partsOfSpeech = GLOSSARY_PARTS_OF_SPEECH;
@@ -137,7 +138,8 @@ export class GlossaryComponent implements OnInit {
       this.bookName.set(book?.name ?? '');
       this.bookAuthor.set(book?.author ?? '');
       this.bookRow.set(book?.row ?? null);
-      this.newLanguage.set(book?.language ?? '');
+      this.bookLanguage.set(book?.language ?? '');
+      this.newLanguage.set(this.bookLanguage());
       await this.refreshAllowedTags();
       this.sync.observe();
       this.sync.initialize(await this.glossaryDataService.getRecords(this.bookId()));
@@ -177,7 +179,7 @@ export class GlossaryComponent implements OnInit {
     this.submitted.set(false);
     this.editingId.set(record.id);
     this.newTerm.set(record.term);
-    this.newLanguage.set(record.language || this.newLanguage());
+    this.newLanguage.set(record.language || this.bookLanguage());
     this.newDefinition.set(record.definition);
     this.newPartOfSpeech.set(record.partOfSpeech ?? '');
     this.newEtymology.set(record.etymology ?? '');
@@ -194,7 +196,7 @@ export class GlossaryComponent implements OnInit {
     this.submitted.set(false);
     this.editingId.set(null);
     this.newTerm.set('');
-    this.newLanguage.set('');
+    this.newLanguage.set(this.bookLanguage());
     this.newDefinition.set('');
     this.newPartOfSpeech.set('');
     this.newEtymology.set('');

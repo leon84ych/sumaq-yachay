@@ -80,6 +80,10 @@
 
 .tag-picker-suggestions {
   position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.35rem;
   max-height: 14rem;
   overflow-y: auto;
   margin: 0.25rem 0 0;
@@ -92,19 +96,28 @@
 }
 
 .tag-picker-suggestions button {
-  display: flex;
-  width: 100%;
+  display: inline-flex;
+  max-width: 100%;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  border: 0;
-  border-radius: 4px;
-  padding: 0.5rem 0.65rem;
-  background: transparent;
-  color: var(--text);
+  gap: 0.35rem;
+  border: 1px solid var(--quote-tag-border);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.6rem;
+  background: var(--quote-tag-surface);
+  color: var(--quote-tag-text);
   font: inherit;
+  font-size: 0.8rem;
   text-align: left;
+  overflow-wrap: anywhere;
   cursor: pointer;
+}
+
+.tag-picker-suggestions li {
+  max-width: 100%;
+}
+
+.tag-picker-suggestions button span {
+  min-width: 0;
 }
 
 .tag-picker-suggestions button:hover,

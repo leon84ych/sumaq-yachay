@@ -9,6 +9,7 @@ import { StudySearchService } from '../../../../core/services/search/study-searc
 import { LocalDBService, PendingDomainWrite } from '../../../../shared/local-db/local-db.service';
 import { ConceptRecord } from '../model/concepts-model';
 import { ConceptDataService } from '../services/concepts.service';
+import { ConceptCategoryService } from '../services/concept-category.service';
 import { ConceptsComponent } from './concepts.component';
 
 const concept = (id: string, overrides: Partial<ConceptRecord> = {}): ConceptRecord => ({
@@ -40,6 +41,10 @@ describe('ConceptsComponent', () => {
     deleteDomainItem: vi.fn(),
   };
   const showError = vi.fn();
+  const categories = {
+    watch: vi.fn(),
+    remember: vi.fn(),
+  };
   let fixture: ComponentFixture<ConceptsComponent>;
   let component: ConceptsComponent;
 
@@ -62,6 +67,11 @@ describe('ConceptsComponent', () => {
       author: 'Author One',
     });
     dataService.getAllowedTags.mockResolvedValue(['#memory']);
+    categories.watch.mockImplementation((_bookId: string, update: (values: string[]) => void) => {
+      update([]);
+      return { unsubscribe: vi.fn() };
+    });
+    categories.remember.mockResolvedValue(undefined);
 
     TestBed.configureTestingModule({
       imports: [
@@ -72,6 +82,7 @@ describe('ConceptsComponent', () => {
       ],
       providers: [
         { provide: ConceptDataService, useValue: dataService },
+        { provide: ConceptCategoryService, useValue: categories },
 
         {
           provide: AllDomainWriteSyncService,
@@ -129,7 +140,7 @@ describe('ConceptsComponent', () => {
 
     component.newTerm.set('  New term  ');
     component.newDefinition.set(' A definition ');
-    component.newCategory.set('other');
+    component.newCategory.set(null);
     component.customCategory.set(' Custom ');
     component.newTags.set(['Memory']);
     component.newPage.set(' 12-14 ');
@@ -152,8 +163,39 @@ describe('ConceptsComponent', () => {
       }),
     );
     expect(component.rows()).toEqual([saved]);
+    expect(categories.remember).toHaveBeenCalledWith('book-1', 'Custom');
     expect(component.newTerm()).toBe('');
     expect(component.newPage()).toBe('');
+  });
+
+  it('offers book categories and allows adding a new one without treating "other" specially', async () => {
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+      value: vi.fn(),
+      configurable: true,
+    });
+    categories.watch.mockImplementation((_bookId: string, update: (values: string[]) => void) => {
+      update(['Alpha', 'other', 'Zulu']);
+      return { unsubscribe: vi.fn() };
+    });
+    await create([]);
+    fixture.componentRef.setInput('isAddingEntry', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector('#concept-category');
+    expect([...select.options].slice(1, -1).map((option) => option.textContent?.trim()))
+      .toEqual(['Alpha', 'other', 'Zulu']);
+    select.selectedIndex = 2;
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(component.newCategory()).toBe('other');
+    expect(fixture.nativeElement.querySelector('#concept-custom-category')).toBeNull();
+
+    select.selectedIndex = select.options.length - 1;
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(component.newCategory()).toBeNull();
+    expect(fixture.nativeElement.querySelector('#concept-custom-category')).not.toBeNull();
   });
 
   it('supports definitions up to 600 characters and rejects longer values', async () => {
@@ -271,8 +313,8 @@ describe('ConceptsComponent', () => {
     dataService.updateDomainItem.mockResolvedValue(updated);
 
     component.editEntry(original);
-    expect(component.newCategory()).toBe('other');
-    expect(component.customCategory()).toBe('Custom');
+    expect(component.newCategory()).toBe('Custom');
+    expect(component.customCategory()).toBe('');
     component.newTerm.set('Edited');
     await component.saveConcept();
 
@@ -324,6 +366,24 @@ describe('ConceptsComponent', () => {
     expect(showError).toHaveBeenCalledWith('GAS failed');
     expect(component.rows()).toEqual([]);
     expect(component.newTerm()).toBe('A term');
+  });
+
+  it('reports a category storage failure without treating the saved concept as unsaved', async () => {
+    await create([]);
+    dataService.addDomainItem.mockResolvedValue(concept('saved'));
+    categories.remember.mockRejectedValue(new Error('Storage unavailable'));
+    component.newTerm.set('A term');
+    component.newDefinition.set('A definition');
+    component.newCategory.set(null);
+    component.customCategory.set('New category');
+
+    await component.saveConcept();
+
+    expect(component.rows()).toHaveLength(1);
+    expect(component.newTerm()).toBe('');
+    expect(showError).toHaveBeenCalledWith(
+      'Concept saved, but its category could not be stored. Storage unavailable',
+    );
   });
 
   it('deletes the complete record after confirmation and removes it only on success', async () => {

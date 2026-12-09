@@ -50,6 +50,16 @@ valores anteriores de fuente, que pueden ser títulos de libros en vez de roles 
 4. Para los dominios que usan etiquetas, define primero las necesarias en **Índice**; los demás formularios las validan contra esa taxonomía.
 5. Guarda y revisa el indicador de sincronización de la entrada. Crear el dominio no lo llena automáticamente de contenido ni genera preguntas.
 
+Abre el campo de etiquetas para ver las disponibles en orden alfabético. Desplázate por ellas o
+escribe para filtrar las sugerencias; las etiquetas seleccionadas no se repiten en las sugerencias.
+
+Para los conceptos, selecciona una categoría usada en el libro actual o añade una propia. Las
+categorías de conceptos descargados y entradas guardadas se recuerdan en este dispositivo para ese
+libro; los demás libros tienen listas separadas. No hay categorías sugeridas de antemano.
+
+Las nuevas entradas del glosario usan por defecto el idioma del libro, que puedes cambiar para
+cada entrada. Si el libro no tiene idioma, introduce uno antes de guardar.
+
 El libro y el autor se toman del libro seleccionado en el catálogo, sin introducirlos en el
 formulario. Si falta alguno de esos valores en el catálogo, se guarda vacío.
 
