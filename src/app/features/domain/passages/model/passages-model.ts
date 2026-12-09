@@ -30,4 +30,4 @@ export type PassageRawValues = [
   string, //syncStatus
 ];
 
-export const PASSAGE_TEXT_MAX_LENGTH = 2000;
+export const PASSAGE_TEXT_MAX_LENGTH = 5000;
