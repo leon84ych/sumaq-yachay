@@ -8,7 +8,7 @@ import { normalizeTagsFromArray, parseTagsFromArray } from '../../../../shared/t
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { DomainWriteView } from '../../shared/domain-repository/domain-write-view';
 import { createDomainId } from '../../shared/model/domain-shared-model';
-import { NOTE_TYPES, NoteRecord, NoteType } from '../model/notes-model';
+import { NOTE_TYPES, NoteRecord, NOTES_TEXT_MAX_LENGTH, NoteType } from '../model/notes-model';
 import { NoteDataService } from '../services/notes.service';
 import { NotesEntryCardComponent } from '../components/notes-entry-card/notes-entry-card.component';
 import { NotesEntryFormComponent } from '../components/notes-entry-form/notes-entry-form.component';
@@ -54,7 +54,7 @@ export class NotesComponent implements OnInit {
   readonly submitted = signal(false);
   readonly isSaving = signal(false);
   readonly searchTerm = inject(StudySearchService).query;
-  readonly maxTextLength = 1000;
+  readonly maxTextLength =  NOTES_TEXT_MAX_LENGTH;
   readonly charactersRemaining = computed(() => this.maxTextLength - this.newText().length);
   readonly titleSuggestions = computed(() =>
     [...new Set(this.rows().map((row) => row.title.trim()).filter(Boolean))].sort((a, b) =>
