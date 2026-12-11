@@ -150,6 +150,7 @@
   @if (isModalOpen()) {
     <app-book-form-modal
       [editItem]="selectedItemForEdit()"
+      [existingIds]="bookService.items().map(item => item.id)"
       [isLoading]="bookService.isLoading()"
       [error]="bookService.errorMessage()"
       (save)="handleSaveItem($event)"

@@ -20,7 +20,7 @@ describe('NoteRepository refresh', () => {
     gateway.getDomain.mockReset();
     database = new IndexedDB(databaseName);
     await database.books.put({
-      id: 'book-1', row: 7, name: 'Book One', author: 'Author', isbn: '', subject: '', topic: '',
+      id: 'book-1', row: 7, name: 'Book One', author: 'Author', isbn: '', thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] },
       language: '', active: true, page: 0, pages: 0, updatedAt: '', count: 0,
     });
     TestBed.configureTestingModule({ providers: [

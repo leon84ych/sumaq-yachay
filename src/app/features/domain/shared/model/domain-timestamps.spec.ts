@@ -50,7 +50,7 @@ describe('Domain timestamps', () => {
   it('ignores malformed and missing raw timestamps', () => {
     const mapper = new IndexGASMapper();
     const record = mapper.toRecord({
-      id: 'item', bookId: 'book', bookRow: 3, itemRow: 4, chapter: '', theme: '', subtheme: '',
+      id: 'item', bookId: 'book', bookRow: 3, itemRow: 4, parentId: '', name: '',
       tags: '', contributor: '', syncStatus: 'synced', created: 'not-a-date', updated: '',
     });
     expect(record.created).toBeUndefined();

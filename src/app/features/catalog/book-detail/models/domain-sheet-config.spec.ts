@@ -27,9 +27,9 @@ describe('domain sheet configuration', () => {
     );
     expect(DOMAIN_DEFINITIONS.INDEX.headers).toEqual([
       'id',
-      'chapter',
-      'theme',
-      'subtheme',
+      'parentId',
+      'name',
+      'page',
       'tags',
       'syncStatus',
       'book',
@@ -62,7 +62,7 @@ describe('domain sheet configuration', () => {
       expect(definition.headers).toContain('updated');
     }
     for (const [domain, definition] of Object.entries(DOMAIN_DEFINITIONS)) {
-      expect(definition.headers.includes('page')).toBe(domain !== 'INDEX');
+      expect(definition.headers.includes('page')).toBe(true);
     }
     expect(DOMAIN_DEFINITIONS.BOOK_EVENTS.headers).toEqual([
       'id',

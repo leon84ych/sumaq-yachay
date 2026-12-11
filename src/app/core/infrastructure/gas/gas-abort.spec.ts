@@ -36,8 +36,8 @@ describe('abortable domain writes', () => {
     const created = new Date('2025-01-02T03:04:05.000Z');
     const updated = new Date('2025-02-02T03:04:05.000Z');
     const record: IndexRecord = {
-      id: 'item', bookId: 'book', bookRow: 7, itemRow: 8, chapter: 'Chapter', theme: 'Theme',
-      subtheme: '', tags: ['#tag'], contributor: 'reader', syncStatus: 'pending', feed: 3,
+      id: 'item', bookId: 'book', bookRow: 7, itemRow: 8, parentId: '', name: 'Node',
+      tags: ['#tag'], contributor: 'reader', syncStatus: 'pending', feed: 3,
       created, updated,
     };
     const controller = new AbortController();
@@ -120,8 +120,8 @@ describe('abortable domain writes', () => {
     ] });
     const repository = TestBed.inject(IndexGASRepository);
     const record: IndexRecord = {
-      id: 'item', bookId: 'book', bookRow: 7, itemRow: 8, chapter: 'Chapter', theme: 'Theme',
-      subtheme: '', tags: [], contributor: '', syncStatus: 'pending',
+      id: 'item', bookId: 'book', bookRow: 7, itemRow: 8, parentId: '', name: 'Node',
+      tags: [], contributor: '', syncStatus: 'pending',
     };
     await expect(repository.deleteDomainItem(record)).rejects.toThrow('BOOK_DETAIL.ERRORS.DELETE_ROW_FAILED');
   });

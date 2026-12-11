@@ -17,6 +17,9 @@ export class IndexGASMapper implements GASMapperInterface<IndexRecord, IndexRaw,
         const { feed: _legacyFeed, created: _created, updated: _updated, ...fields } = raw as IndexRaw & { feed?: unknown };
         return {
             ...fields,
+            parentId: typeof raw.parentId === 'string' ? raw.parentId.trim() : '',
+            name: String(raw.name ?? '').trim(),
+            page: raw.page == null ? '' : String(raw.page),
             tags: mapTagsToArray(raw.tags),
             syncStatus: parseSyncStatus(raw.syncStatus),
             ...domainTimestampsFromRaw(raw),
@@ -27,6 +30,9 @@ export class IndexGASMapper implements GASMapperInterface<IndexRecord, IndexRaw,
         const { feed: _legacyFeed, created: _created, updated: _updated, ...fields } = record;
         return {
             ...fields,
+            parentId: record.parentId || '',
+            name: record.name,
+            page: record.page ?? '',
             tags: mapTagsToString(record.tags),
             syncStatus: record.syncStatus,
             ...domainTimestampsToRaw(record),
@@ -37,13 +43,13 @@ export class IndexGASMapper implements GASMapperInterface<IndexRecord, IndexRaw,
     toRowValues(item: IndexRecord): IndexRawValues {
         return [
             item.id,
-            item.itemRow,
-            item.chapter,
-            item.theme,
-            item.subtheme,
+            item.parentId || '',
+            item.name,
+            item.page ?? '',
             mapTagsToString(item.tags),
-            item.contributor,
             item.syncStatus,
+            item.book ?? '',
+            item.author ?? '',
         ];
     }
 

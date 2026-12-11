@@ -1,7 +1,8 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { ThemaService } from '../../../../../shared/thema/thema.service';
 
 @Component({
   selector: 'app-book-filter',
@@ -11,6 +12,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
   styleUrls: ['./book-filter.component.css'],
 })
 export class BookFilterComponent {
+  readonly themaService = inject(ThemaService);
   // Current Filter State
   readonly selectedSubject = input<string>('ALL');
   readonly searchQuery = input<string>('');

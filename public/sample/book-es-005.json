@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Tlön, Uqbar, Orbis Tertius",
-      "theme": "Realidad",
-      "subtheme": "Construcción intelectual de mundos y transformación de lo real",
-      "syncStatus": "pending",
-      "tags": ["#realidad"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Construcción intelectual de mundos y transformación de lo real",
+      "page": "1",
+      "tags": [
+        "#realidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "Pierre Menard, autor del Quijote",
-      "theme": "Autoría",
-      "subtheme": "Contexto, interpretación y relación entre autor y texto",
-      "syncStatus": "pending",
-      "tags": ["#autoría"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Contexto, interpretación y relación entre autor y texto",
+      "page": "2",
+      "tags": [
+        "#autoría"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "La biblioteca de Babel",
-      "theme": "Infinito",
-      "subtheme": "Conocimiento, lenguaje y totalidad",
-      "syncStatus": "pending",
-      "tags": ["#infinito"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Conocimiento, lenguaje y totalidad",
+      "page": "3",
+      "tags": [
+        "#infinito"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "El jardín de senderos que se bifurcan",
-      "theme": "Tiempo",
-      "subtheme": "Posibilidades simultáneas y caminos divergentes",
-      "syncStatus": "pending",
-      "tags": ["#tiempo"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Posibilidades simultáneas y caminos divergentes",
+      "page": "4",
+      "tags": [
+        "#tiempo"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "Las ruinas circulares",
-      "theme": "Identidad",
-      "subtheme": "Creación, sueño y existencia",
-      "syncStatus": "pending",
-      "tags": ["#identidad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Creación, sueño y existencia",
+      "page": "5",
+      "tags": [
+        "#identidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Funes el memorioso",
-      "theme": "Memoria",
-      "subtheme": "Recuerdo absoluto, percepción y abstracción",
-      "syncStatus": "pending",
-      "tags": ["#memoria"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Recuerdo absoluto, percepción y abstracción",
+      "page": "6",
+      "tags": [
+        "#memoria"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "La lotería en Babilonia",
-      "theme": "Azar",
-      "subtheme": "Destino, orden y sistemas de incertidumbre",
-      "syncStatus": "pending",
-      "tags": ["#azar"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-05",
+      "name": "Destino, orden y sistemas de incertidumbre",
+      "page": "7",
+      "tags": [
+        "#azar"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "La muerte y la brújula",
-      "theme": "Interpretación",
-      "subtheme": "Patrones, razonamiento y exceso de significado",
-      "syncStatus": "pending",
-      "tags": ["#interpretación"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-06",
+      "name": "Patrones, razonamiento y exceso de significado",
+      "page": "8",
+      "tags": [
+        "#interpretación"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Tema del traidor y del héroe",
-      "theme": "Historia",
-      "subtheme": "Repetición, representación y construcción del pasado",
-      "syncStatus": "pending",
-      "tags": ["#historia"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Repetición, representación y construcción del pasado",
+      "page": "9",
+      "tags": [
+        "#historia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Panorama analítico",
-      "theme": "Laberinto",
-      "subtheme": "Conocimiento, elecciones y estructuras potencialmente infinitas",
-      "syncStatus": "pending",
-      "tags": ["#laberinto"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Conocimiento, elecciones y estructuras potencialmente infinitas",
+      "page": "10",
+      "tags": [
+        "#laberinto"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

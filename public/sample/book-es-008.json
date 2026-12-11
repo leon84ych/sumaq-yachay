@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "El dragón y la princesa",
-      "theme": "Encuentro",
-      "subtheme": "Atracción, incertidumbre y descubrimiento emocional",
-      "syncStatus": "pending",
-      "tags": ["#encuentro"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Atracción, incertidumbre y descubrimiento emocional",
+      "page": "1",
+      "tags": [
+        "#encuentro"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "Martín",
-      "theme": "Identidad",
-      "subtheme": "Soledad, inseguridad y búsqueda de sentido",
-      "syncStatus": "pending",
-      "tags": ["#identidad"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Soledad, inseguridad y búsqueda de sentido",
+      "page": "2",
+      "tags": [
+        "#identidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "Alejandra",
-      "theme": "Misterio",
-      "subtheme": "Contradicción emocional y dificultad de conocer al otro",
-      "syncStatus": "pending",
-      "tags": ["#misterio"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Contradicción emocional y dificultad de conocer al otro",
+      "page": "3",
+      "tags": [
+        "#misterio"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Los Vidal Olmos",
-      "theme": "Familia",
-      "subtheme": "Herencia, decadencia y memoria familiar",
-      "syncStatus": "pending",
-      "tags": ["#familia"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Herencia, decadencia y memoria familiar",
+      "page": "4",
+      "tags": [
+        "#familia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "Buenos Aires",
-      "theme": "Alienación",
-      "subtheme": "Soledad individual dentro de la ciudad moderna",
-      "syncStatus": "pending",
-      "tags": ["#alienación"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Soledad individual dentro de la ciudad moderna",
+      "page": "5",
+      "tags": [
+        "#alienación"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Informe sobre ciegos",
-      "theme": "Paranoia",
-      "subtheme": "Persecución, obsesión y construcción de una realidad amenazante",
-      "syncStatus": "pending",
-      "tags": ["#paranoia"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Persecución, obsesión y construcción de una realidad amenazante",
+      "page": "6",
+      "tags": [
+        "#paranoia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Fernando Vidal Olmos",
-      "theme": "Obsesión",
-      "subtheme": "Investigación compulsiva y pérdida de límites",
-      "syncStatus": "pending",
-      "tags": ["#obsesión"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Investigación compulsiva y pérdida de límites",
+      "page": "7",
+      "tags": [
+        "#obsesión"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Historia argentina",
-      "theme": "Memoria",
-      "subtheme": "Pasado nacional, violencia e identidad colectiva",
-      "syncStatus": "pending",
-      "tags": ["#historia"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Pasado nacional, violencia e identidad colectiva",
+      "page": "8",
+      "tags": [
+        "#historia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Héroes y tumbas",
-      "theme": "Pasado",
-      "subtheme": "Heroísmo, muerte y transformación de la memoria",
-      "syncStatus": "pending",
-      "tags": ["#memoria"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Heroísmo, muerte y transformación de la memoria",
+      "page": "9",
+      "tags": [
+        "#memoria"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Panorama analítico",
-      "theme": "Condición humana",
-      "subtheme": "Amor, destrucción, soledad y necesidad de sentido",
-      "syncStatus": "pending",
-      "tags": ["#condición-humana"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-06",
+      "name": "Amor, destrucción, soledad y necesidad de sentido",
+      "page": "10",
+      "tags": [
+        "#condición-humana"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

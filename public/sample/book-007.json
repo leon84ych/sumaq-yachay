@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Arrival",
-      "theme": "Time",
-      "subtheme": "Separation from ordinary temporal rhythms",
-      "syncStatus": "pending",
-      "tags": ["#time"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Separation from ordinary temporal rhythms",
+      "page": "1",
+      "tags": [
+        "#time"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "The Berghof",
-      "theme": "Illness",
-      "subtheme": "Disease as physical and cultural condition",
-      "syncStatus": "pending",
-      "tags": ["#illness"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Disease as physical and cultural condition",
+      "page": "2",
+      "tags": [
+        "#illness"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "Hans Castorp",
-      "theme": "Transformation",
-      "subtheme": "Education through experience and intellectual encounter",
-      "syncStatus": "pending",
-      "tags": ["#transformation"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Education through experience and intellectual encounter",
+      "page": "3",
+      "tags": [
+        "#transformation"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Settembrini",
-      "theme": "Humanism",
-      "subtheme": "Reason, progress, liberty, and education",
-      "syncStatus": "pending",
-      "tags": ["#humanism"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Reason, progress, liberty, and education",
+      "page": "4",
+      "tags": [
+        "#humanism"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "Naphta",
-      "theme": "Ideology",
-      "subtheme": "Authority, revolution, faith, and intellectual extremity",
-      "syncStatus": "pending",
-      "tags": ["#ideology"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Authority, revolution, faith, and intellectual extremity",
+      "page": "5",
+      "tags": [
+        "#ideology"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Clavdia Chauchat",
-      "theme": "Desire",
-      "subtheme": "Attraction, fascination, and transience",
-      "syncStatus": "pending",
-      "tags": ["#desire"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Attraction, fascination, and transience",
+      "page": "6",
+      "tags": [
+        "#desire"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Snow",
-      "theme": "Mortality",
-      "subtheme": "Human vulnerability and reflection on life",
-      "syncStatus": "pending",
-      "tags": ["#mortality"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-05",
+      "name": "Human vulnerability and reflection on life",
+      "page": "7",
+      "tags": [
+        "#mortality"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "The Sanatorium",
-      "theme": "Isolation",
-      "subtheme": "A suspended community separated from ordinary society",
-      "syncStatus": "pending",
-      "tags": ["#isolation"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-06",
+      "name": "A suspended community separated from ordinary society",
+      "page": "8",
+      "tags": [
+        "#isolation"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Intellectual Debates",
-      "theme": "Politics",
-      "subtheme": "Competing visions of European civilization",
-      "syncStatus": "pending",
-      "tags": ["#politics"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Competing visions of European civilization",
+      "page": "9",
+      "tags": [
+        "#politics"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Departure",
-      "theme": "History",
-      "subtheme": "Individual experience confronted by European catastrophe",
-      "syncStatus": "pending",
-      "tags": ["#history"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Individual experience confronted by European catastrophe",
+      "page": "10",
+      "tags": [
+        "#history"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

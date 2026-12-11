@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Introduction",
-      "theme": "Being",
-      "subtheme": "Existence and the structure of reality",
-      "syncStatus": "pending",
-      "tags": ["#being"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Existence and the structure of reality",
+      "page": "1",
+      "tags": [
+        "#being"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "The Problem of Nothingness",
-      "theme": "Nothingness",
-      "subtheme": "Negation and the activity of consciousness",
-      "syncStatus": "pending",
-      "tags": ["#nothingness"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Negation and the activity of consciousness",
+      "page": "2",
+      "tags": [
+        "#nothingness"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "Bad Faith",
-      "theme": "Self-Deception",
-      "subtheme": "Flight from freedom and responsibility",
-      "syncStatus": "pending",
-      "tags": ["#bad-faith"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Flight from freedom and responsibility",
+      "page": "3",
+      "tags": [
+        "#bad-faith"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "The For-Itself",
-      "theme": "Consciousness",
-      "subtheme": "Self-awareness and transcendence",
-      "syncStatus": "pending",
-      "tags": ["#consciousness"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Self-awareness and transcendence",
+      "page": "4",
+      "tags": [
+        "#consciousness"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "The Body",
-      "theme": "Embodiment",
-      "subtheme": "Lived experience and bodily existence",
-      "syncStatus": "pending",
-      "tags": ["#embodiment"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Lived experience and bodily existence",
+      "page": "5",
+      "tags": [
+        "#embodiment"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "The Look",
-      "theme": "Otherness",
-      "subtheme": "Being perceived by another consciousness",
-      "syncStatus": "pending",
-      "tags": ["#otherness"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Being perceived by another consciousness",
+      "page": "6",
+      "tags": [
+        "#otherness"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Concrete Relations with Others",
-      "theme": "Relationships",
-      "subtheme": "Freedom, conflict, recognition, and dependency",
-      "syncStatus": "pending",
-      "tags": ["#relationships"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Freedom, conflict, recognition, and dependency",
+      "page": "7",
+      "tags": [
+        "#relationships"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Freedom",
-      "theme": "Freedom",
-      "subtheme": "Choice and existential responsibility",
-      "syncStatus": "pending",
-      "tags": ["#freedom"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Choice and existential responsibility",
+      "page": "8",
+      "tags": [
+        "#freedom"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Action",
-      "theme": "Responsibility",
-      "subtheme": "Projects, choices, and consequences",
-      "syncStatus": "pending",
-      "tags": ["#responsibility"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Projects, choices, and consequences",
+      "page": "9",
+      "tags": [
+        "#responsibility"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Analytical Overview",
-      "theme": "Existentialism",
-      "subtheme": "Existence, identity, freedom, and meaning",
-      "syncStatus": "pending",
-      "tags": ["#existentialism"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Existence, identity, freedom, and meaning",
+      "page": "10",
+      "tags": [
+        "#existentialism"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

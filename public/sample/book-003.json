@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Combray",
-      "theme": "Memory",
-      "subtheme": "Involuntary memory and sensory experience",
-      "syncStatus": "pending",
-      "tags": ["#memory"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Involuntary memory and sensory experience",
+      "page": "1",
+      "tags": [
+        "#memory"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "Combray",
-      "theme": "Childhood",
-      "subtheme": "Family, longing, and early perception",
-      "syncStatus": "pending",
-      "tags": ["#childhood"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Family, longing, and early perception",
+      "page": "2",
+      "tags": [
+        "#childhood"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "Swann in Love",
-      "theme": "Love",
-      "subtheme": "Desire, jealousy, and obsession",
-      "syncStatus": "pending",
-      "tags": ["#love"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Desire, jealousy, and obsession",
+      "page": "3",
+      "tags": [
+        "#love"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Place-Names: The Name",
-      "theme": "Imagination",
-      "subtheme": "Anticipation and imagined places",
-      "syncStatus": "pending",
-      "tags": ["#imagination"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Anticipation and imagined places",
+      "page": "4",
+      "tags": [
+        "#imagination"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "Within a Budding Grove",
-      "theme": "Identity",
-      "subtheme": "Youth, attraction, and self-discovery",
-      "syncStatus": "pending",
-      "tags": ["#identity"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Youth, attraction, and self-discovery",
+      "page": "5",
+      "tags": [
+        "#identity"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "The Guermantes Way",
-      "theme": "Society",
-      "subtheme": "Status, prestige, and social observation",
-      "syncStatus": "pending",
-      "tags": ["#society"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Status, prestige, and social observation",
+      "page": "6",
+      "tags": [
+        "#society"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Sodom and Gomorrah",
-      "theme": "Perception",
-      "subtheme": "Observation, interpretation, and uncertainty",
-      "syncStatus": "pending",
-      "tags": ["#perception"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-05",
+      "name": "Observation, interpretation, and uncertainty",
+      "page": "7",
+      "tags": [
+        "#perception"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "The Prisoner",
-      "theme": "Jealousy",
-      "subtheme": "Possession, uncertainty, and emotional confinement",
-      "syncStatus": "pending",
-      "tags": ["#jealousy"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-06",
+      "name": "Possession, uncertainty, and emotional confinement",
+      "page": "8",
+      "tags": [
+        "#jealousy"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "The Fugitive",
-      "theme": "Loss",
-      "subtheme": "Absence, grief, and transformation of memory",
-      "syncStatus": "pending",
-      "tags": ["#loss"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Absence, grief, and transformation of memory",
+      "page": "9",
+      "tags": [
+        "#loss"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Time Regained",
-      "theme": "Art",
-      "subtheme": "Memory, time, and artistic creation",
-      "syncStatus": "pending",
-      "tags": ["#art"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Memory, time, and artistic creation",
+      "page": "10",
+      "tags": [
+        "#art"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

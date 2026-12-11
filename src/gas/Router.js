@@ -28,6 +28,9 @@ const Router = {
       [ACTIONS.CREATE_DOMAIN]: () => {
         return ModuleBook.createDomain(payload);
       },
+      [ACTIONS.DELETE_DOMAIN]: () => {
+        return ModuleBook.deleteDomain(payload);
+      },
       [ACTIONS.CREATE_ROW]: () => {
         return ModuleRow.createRow(payload);
       },

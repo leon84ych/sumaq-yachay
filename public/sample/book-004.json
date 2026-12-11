@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "The Arrest",
-      "theme": "Authority",
-      "subtheme": "Power without explanation",
-      "syncStatus": "pending",
-      "tags": ["#authority"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Power without explanation",
+      "page": "1",
+      "tags": [
+        "#authority"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "The Arrest",
-      "theme": "Guilt",
-      "subtheme": "Accusation without a known offense",
-      "syncStatus": "pending",
-      "tags": ["#guilt"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Accusation without a known offense",
+      "page": "2",
+      "tags": [
+        "#guilt"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "First Interrogation",
-      "theme": "Bureaucracy",
-      "subtheme": "Procedure and institutional confusion",
-      "syncStatus": "pending",
-      "tags": ["#bureaucracy"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Procedure and institutional confusion",
+      "page": "3",
+      "tags": [
+        "#bureaucracy"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "In the Empty Courtroom",
-      "theme": "Alienation",
-      "subtheme": "Isolation within institutional systems",
-      "syncStatus": "pending",
-      "tags": ["#alienation"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Isolation within institutional systems",
+      "page": "4",
+      "tags": [
+        "#alienation"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "The Lawyer",
-      "theme": "Dependence",
-      "subtheme": "Reliance on uncertain intermediaries",
-      "syncStatus": "pending",
-      "tags": ["#dependence"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Reliance on uncertain intermediaries",
+      "page": "5",
+      "tags": [
+        "#dependence"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "The Manufacturer",
-      "theme": "Influence",
-      "subtheme": "Informal networks surrounding authority",
-      "syncStatus": "pending",
-      "tags": ["#influence"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-05",
+      "name": "Informal networks surrounding authority",
+      "page": "6",
+      "tags": [
+        "#influence"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "The Painter",
-      "theme": "Justice",
-      "subtheme": "Ambiguous possibilities of acquittal",
-      "syncStatus": "pending",
-      "tags": ["#justice"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Ambiguous possibilities of acquittal",
+      "page": "7",
+      "tags": [
+        "#justice"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "In the Cathedral",
-      "theme": "Judgment",
-      "subtheme": "Law, interpretation, and inaccessible authority",
-      "syncStatus": "pending",
-      "tags": ["#judgment"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-07",
+      "name": "Law, interpretation, and inaccessible authority",
+      "page": "8",
+      "tags": [
+        "#judgment"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Analytical Overview",
-      "theme": "Absurdity",
-      "subtheme": "Conflict between reason and incomprehensible systems",
-      "syncStatus": "pending",
-      "tags": ["#absurdity"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-08",
+      "name": "Conflict between reason and incomprehensible systems",
+      "page": "9",
+      "tags": [
+        "#absurdity"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Analytical Overview",
-      "theme": "Existential Anxiety",
-      "subtheme": "Uncertainty, responsibility, and meaning",
-      "syncStatus": "pending",
-      "tags": ["#existentialism"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Uncertainty, responsibility, and meaning",
+      "page": "10",
+      "tags": [
+        "#existentialism"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

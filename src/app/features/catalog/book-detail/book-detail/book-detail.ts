@@ -13,6 +13,7 @@ import { ConfigService } from '../../../../core/services/config/config.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { BackgroundRetrievalService } from '../../../../core/services/sync/background-retrieval.service';
+import { DomainToolbarComponent } from '../components/domain-toolbar/domain-toolbar.component';
 
 
 @Component({
@@ -22,6 +23,7 @@ import { BackgroundRetrievalService } from '../../../../core/services/sync/backg
     CommonModule,
     TranslocoPipe,
     BookSheetTabsComponent,
+    DomainToolbarComponent,
     DomainViewResolverComponent,
   ],
   templateUrl: './book-detail.html',
@@ -52,6 +54,8 @@ export class BookDetail {
   );
 
   readonly activeDomainName = signal<string | null>(null);
+  readonly domainRecordCounts = signal<Record<string, number>>({});
+  readonly isDeletingDomain = signal(false);
 
   readonly activeDomain = computed(
     () => this.domainDataService.domainsInfo().find((s) => s.id === this.activeDomainName()) ?? null,
@@ -96,10 +100,77 @@ export class BookDetail {
         this.activeDomainName.set(names[0]);
       }
     });
+
+    effect((onCleanup) => {
+      const bookId = this.item()?.id;
+      const domainName = this.activeDomainName();
+      if (!bookId || !domainName) {
+        this.domainRecordCounts.set({});
+        return;
+      }
+      const subscription = this.domainDataService.watchLocalDomainRecords(
+        bookId,
+        domainName,
+        count => this.domainRecordCounts.update(counts => ({ ...counts, [domainName]: count })),
+      );
+      onCleanup(() => subscription?.unsubscribe());
+    });
   }
 
   selectTab(name: string): void {
     this.activeDomainName.set(name);
+  }
+
+  async closeEntry(): Promise<void> {
+    this.isAddingEntry.set(false);
+    await this.refreshActiveDomainCount();
+  }
+
+  private async refreshActiveDomainCount(): Promise<void> {
+    const bookId = this.item()?.id;
+    const domainName = this.activeDomainName();
+    if (!bookId || !domainName) return;
+    const count = await this.domainDataService.countLocalDomainRecords(bookId, domainName);
+    this.domainRecordCounts.update((counts) => ({ ...counts, [domainName]: count }));
+  }
+
+  async deleteDomain(domainName: string): Promise<void> {
+    const item = this.item();
+    if (!item || this.isDeletingDomain()) return;
+    const domainLabel = this.transloco.translate(`DOMAINS.DOMAINS.${domainName}`);
+    const count = await this.domainDataService.countLocalDomainRecords(item.id, domainName);
+    const confirmed = window.confirm(
+      this.transloco.translate(
+        this.configService.isLocalSampleDataEnabled()
+          ? 'BOOK_DETAIL.DELETE_DOMAIN.LOCAL_CONFIRM'
+          : 'BOOK_DETAIL.DELETE_DOMAIN.CONFIRM',
+        {
+        domain: domainLabel,
+        count,
+        },
+      ),
+    );
+    if (!confirmed) return;
+
+    this.isDeletingDomain.set(true);
+    try {
+      await this.domainDataService.deleteDomain(item.row, item.id, domainName);
+      if (this.activeDomainName() === domainName) {
+        this.activeDomainName.set(this.domainDataService.domainsNames()[0] ?? null);
+      }
+      this.globalMessageService.showSuccess(
+        this.transloco.translate('BOOK_DETAIL.DELETE_DOMAIN.SUCCESS', {
+          domain: domainLabel,
+          count,
+        }),
+      );
+    } catch (error: unknown) {
+      this.globalMessageService.showError(
+        error instanceof Error ? error.message : 'Failed to delete domain.',
+      );
+    } finally {
+      this.isDeletingDomain.set(false);
+    }
   }
 
 

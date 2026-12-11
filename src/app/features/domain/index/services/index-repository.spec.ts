@@ -23,8 +23,8 @@ describe('IndexRepository remote refresh', () => {
           provide: IndexGASRepository,
           useValue: {
             getDomain: vi.fn().mockResolvedValue([
-              { id: 'remote-1', bookId: 'book-1', itemRow: 2, chapter: 'Remote', theme: 'Updated', subtheme: '', tags: '#remote', contributor: 'server', syncStatus: 'synced' },
-              { id: 'local-pending', bookId: 'book-1', itemRow: 3, chapter: 'Server copy', theme: 'Server', subtheme: '', tags: '', contributor: 'server', syncStatus: 'synced' },
+              { id: 'remote-1', bookId: 'book-1', itemRow: 2, parentId: '', name: 'Updated', page: '1', tags: '#remote', contributor: 'server', syncStatus: 'synced' },
+              { id: 'local-pending', bookId: 'book-1', itemRow: 3, parentId: '', name: 'Server copy', page: '', tags: '', contributor: 'server', syncStatus: 'synced' },
             ]),
           },
         },
@@ -38,25 +38,25 @@ describe('IndexRepository remote refresh', () => {
   });
 
   it('replaces stale synced rows but preserves pending and failed local edits', async () => {
-    await database.books.add({ id: 'book-1', row: 7, name: 'Book', author: 'Author', isbn: '', language: 'English', subject: '', topic: '', active: true, page: 0, pages: 0, count: 0, updatedAt: '' });
+    await database.books.add({ id: 'book-1', row: 7, name: 'Book', author: 'Author', isbn: '', language: 'English', thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] }, active: true, page: 0, pages: 0, count: 0, updatedAt: '' });
     await database.indexes.bulkPut([
-      { id: 'stale', bookId: 'book-1', bookRow: 7, itemRow: 1, chapter: 'Stale', theme: '', subtheme: '', tags: [], contributor: '', syncStatus: 'synced' },
-      { id: 'local-pending', bookId: 'book-1', bookRow: 7, itemRow: 3, chapter: 'My edit', theme: 'Keep', subtheme: '', tags: [], contributor: '', syncStatus: 'pending' },
-      { id: 'local-error', bookId: 'book-1', bookRow: 7, itemRow: 4, chapter: 'Retry me', theme: '', subtheme: '', tags: [], contributor: '', syncStatus: 'error' },
+      { id: 'stale', bookId: 'book-1', bookRow: 7, itemRow: 1, parentId: '', name: 'Stale', tags: [], contributor: '', syncStatus: 'synced' },
+      { id: 'local-pending', bookId: 'book-1', bookRow: 7, itemRow: 3, parentId: '', name: 'My edit', tags: [], contributor: '', syncStatus: 'pending' },
+      { id: 'local-error', bookId: 'book-1', bookRow: 7, itemRow: 4, parentId: '', name: 'Retry me', tags: [], contributor: '', syncStatus: 'error' },
     ]);
 
     const refreshed = await TestBed.inject(IndexRepository).getDomain(7);
 
     expect(await database.indexes.get(['book-1', 'stale'])).toBeUndefined();
-    expect(await database.indexes.get(['book-1', 'remote-1'])).toMatchObject({ theme: 'Updated', syncStatus: 'synced' });
-    expect(await database.indexes.get(['book-1', 'local-pending'])).toMatchObject({ chapter: 'My edit', syncStatus: 'pending' });
-    expect(await database.indexes.get(['book-1', 'local-error'])).toMatchObject({ chapter: 'Retry me', syncStatus: 'error' });
+    expect(await database.indexes.get(['book-1', 'remote-1'])).toMatchObject({ name: 'Updated', syncStatus: 'synced' });
+    expect(await database.indexes.get(['book-1', 'local-pending'])).toMatchObject({ name: 'My edit', syncStatus: 'pending' });
+    expect(await database.indexes.get(['book-1', 'local-error'])).toMatchObject({ name: 'Retry me', syncStatus: 'error' });
     expect(refreshed.map((record) => record.id).sort()).toEqual(['local-error', 'local-pending', 'remote-1']);
   });
 
   it('keeps pending rows visible when the remote Index is empty', async () => {
-    await database.books.add({ id: 'book-1', row: 7, name: 'Book', author: 'Author', isbn: '', language: 'English', subject: '', topic: '', active: true, page: 0, pages: 0, count: 0, updatedAt: '' });
-    const pending = { id: 'local-pending', bookId: 'book-1', bookRow: 7, itemRow: 3, chapter: 'My edit', theme: 'Keep', subtheme: '', tags: [], contributor: '', syncStatus: 'pending' as const };
+    await database.books.add({ id: 'book-1', row: 7, name: 'Book', author: 'Author', isbn: '', language: 'English', thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] }, active: true, page: 0, pages: 0, count: 0, updatedAt: '' });
+    const pending = { id: 'local-pending', bookId: 'book-1', bookRow: 7, itemRow: 3, parentId: '', name: 'My edit', tags: [], contributor: '', syncStatus: 'pending' as const };
     await database.indexes.put(pending);
     TestBed.inject(IndexGASRepository).getDomain = vi.fn().mockResolvedValue([]);
 
@@ -65,25 +65,25 @@ describe('IndexRepository remote refresh', () => {
   });
 
   it('does not erase or overwrite a write that completes during an older remote refresh', async () => {
-    await database.books.add({ id: 'book-1', row: 7, name: 'Book', author: 'Author', isbn: '', language: 'English', subject: '', topic: '', active: true, page: 0, pages: 0, count: 0, updatedAt: '' });
-    const existing = { id: 'edited', bookId: 'book-1', bookRow: 7, itemRow: 2, chapter: 'Before', theme: 'Original', subtheme: '', tags: [], contributor: '', syncStatus: 'synced' as const };
+    await database.books.add({ id: 'book-1', row: 7, name: 'Book', author: 'Author', isbn: '', language: 'English', thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] }, active: true, page: 0, pages: 0, count: 0, updatedAt: '' });
+    const existing = { id: 'edited', bookId: 'book-1', bookRow: 7, itemRow: 2, parentId: '', name: 'Original', tags: [], contributor: '', syncStatus: 'synced' as const };
     await database.indexes.put(existing);
     let resolveRemote!: (rows: unknown[]) => void;
     const getDomain = vi.fn().mockReturnValue(new Promise(resolve => { resolveRemote = resolve; }));
     TestBed.inject(IndexGASRepository).getDomain = getDomain;
     const refresh = TestBed.inject(IndexRepository).getDomain(7);
     await vi.waitFor(() => expect(getDomain).toHaveBeenCalledOnce());
-    await database.indexes.put({ ...existing, theme: 'Edited locally' });
-    await database.indexes.put({ ...existing, id: 'new-synced', theme: 'New local write' });
-    resolveRemote([{ ...existing, theme: 'Old server data', tags: '' }]);
+    await database.indexes.put({ ...existing, name: 'Edited locally' });
+    await database.indexes.put({ ...existing, id: 'new-synced', name: 'New local write' });
+    resolveRemote([{ ...existing, name: 'Old server data', tags: '' }]);
     await refresh;
-    expect(await database.indexes.get(['book-1', 'edited'])).toMatchObject({ theme: 'Edited locally' });
-    expect(await database.indexes.get(['book-1', 'new-synced'])).toMatchObject({ theme: 'New local write' });
+    expect(await database.indexes.get(['book-1', 'edited'])).toMatchObject({ name: 'Edited locally' });
+    expect(await database.indexes.get(['book-1', 'new-synced'])).toMatchObject({ name: 'New local write' });
   });
 
   it('does not restore an item deleted while an older remote refresh is in flight', async () => {
-    await database.books.add({ id: 'book-1', row: 7, name: 'Book', author: 'Author', isbn: '', language: 'English', subject: '', topic: '', active: true, page: 0, pages: 0, count: 0, updatedAt: '' });
-    const existing = { id: 'deleted', bookId: 'book-1', bookRow: 7, itemRow: 2, chapter: 'Chapter', theme: 'Theme', subtheme: '', tags: [], contributor: '', syncStatus: 'synced' as const };
+    await database.books.add({ id: 'book-1', row: 7, name: 'Book', author: 'Author', isbn: '', language: 'English', thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] }, active: true, page: 0, pages: 0, count: 0, updatedAt: '' });
+    const existing = { id: 'deleted', bookId: 'book-1', bookRow: 7, itemRow: 2, parentId: '', name: 'Node', tags: [], contributor: '', syncStatus: 'synced' as const };
     await database.indexes.put(existing);
     let resolveRemote!: (rows: unknown[]) => void;
     const getDomain = vi.fn().mockReturnValue(new Promise(resolve => { resolveRemote = resolve; }));

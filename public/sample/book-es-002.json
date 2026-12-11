@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Del lado de allá",
-      "theme": "Búsqueda",
-      "subtheme": "La búsqueda de sentido más allá de la realidad cotidiana",
-      "syncStatus": "pending",
-      "tags": ["#búsqueda"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "La búsqueda de sentido más allá de la realidad cotidiana",
+      "page": "1",
+      "tags": [
+        "#búsqueda"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "Del lado de allá",
-      "theme": "Amor",
-      "subtheme": "Intimidad, distancia e incertidumbre emocional",
-      "syncStatus": "pending",
-      "tags": ["#amor"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Intimidad, distancia e incertidumbre emocional",
+      "page": "2",
+      "tags": [
+        "#amor"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "Del lado de allá",
-      "theme": "París",
-      "subtheme": "Recorrido urbano y experiencia intelectual",
-      "syncStatus": "pending",
-      "tags": ["#parís"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Recorrido urbano y experiencia intelectual",
+      "page": "3",
+      "tags": [
+        "#parís"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Del lado de acá",
-      "theme": "Regreso",
-      "subtheme": "Desplazamiento y readaptación en Buenos Aires",
-      "syncStatus": "pending",
-      "tags": ["#regreso"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Desplazamiento y readaptación en Buenos Aires",
+      "page": "4",
+      "tags": [
+        "#regreso"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "Del lado de acá",
-      "theme": "Identidad",
-      "subtheme": "Duplicidad, reconocimiento y percepción inestable",
-      "syncStatus": "pending",
-      "tags": ["#identidad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Duplicidad, reconocimiento y percepción inestable",
+      "page": "5",
+      "tags": [
+        "#identidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "De otros lados",
-      "theme": "Experimentación",
-      "subtheme": "Órdenes alternativos de lectura y estructura fragmentaria",
-      "syncStatus": "pending",
-      "tags": ["#experimentación"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-05",
+      "name": "Órdenes alternativos de lectura y estructura fragmentaria",
+      "page": "6",
+      "tags": [
+        "#experimentación"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "El Club de la Serpiente",
-      "theme": "Arte",
-      "subtheme": "Jazz, literatura, filosofía y conversación",
-      "syncStatus": "pending",
-      "tags": ["#arte"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Jazz, literatura, filosofía y conversación",
+      "page": "7",
+      "tags": [
+        "#arte"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Horacio Oliveira",
-      "theme": "Alienación",
-      "subtheme": "Distancia intelectual frente a la experiencia",
-      "syncStatus": "pending",
-      "tags": ["#alienación"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-07",
+      "name": "Distancia intelectual frente a la experiencia",
+      "page": "8",
+      "tags": [
+        "#alienación"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "La Maga",
-      "theme": "Intuición",
-      "subtheme": "La experiencia frente a la abstracción intelectual",
-      "syncStatus": "pending",
-      "tags": ["#intuición"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-08",
+      "name": "La experiencia frente a la abstracción intelectual",
+      "page": "9",
+      "tags": [
+        "#intuición"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Panorama analítico",
-      "theme": "Lectura",
-      "subtheme": "Participación del lector e interpretación no lineal",
-      "syncStatus": "pending",
-      "tags": ["#lectura"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Participación del lector e interpretación no lineal",
+      "page": "10",
+      "tags": [
+        "#lectura"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

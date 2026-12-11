@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Formación",
-      "theme": "Infancia",
-      "subtheme": "Familia, sensibilidad y construcción de la conciencia",
-      "syncStatus": "pending",
-      "tags": ["#infancia"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Familia, sensibilidad y construcción de la conciencia",
+      "page": "1",
+      "tags": [
+        "#infancia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "José Cemí",
-      "theme": "Identidad",
-      "subtheme": "Formación intelectual, afectiva y poética",
-      "syncStatus": "pending",
-      "tags": ["#identidad"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Formación intelectual, afectiva y poética",
+      "page": "2",
+      "tags": [
+        "#identidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "La familia",
-      "theme": "Memoria",
-      "subtheme": "Herencia familiar y reconstrucción del pasado",
-      "syncStatus": "pending",
-      "tags": ["#memoria"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Herencia familiar y reconstrucción del pasado",
+      "page": "3",
+      "tags": [
+        "#memoria"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "La enfermedad",
-      "theme": "Cuerpo",
-      "subtheme": "Fragilidad física y experiencia interior",
-      "syncStatus": "pending",
-      "tags": ["#cuerpo"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Fragilidad física y experiencia interior",
+      "page": "4",
+      "tags": [
+        "#cuerpo"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "La amistad",
-      "theme": "Conocimiento",
-      "subtheme": "Conversación, aprendizaje y descubrimiento intelectual",
-      "syncStatus": "pending",
-      "tags": ["#conocimiento"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Conversación, aprendizaje y descubrimiento intelectual",
+      "page": "5",
+      "tags": [
+        "#conocimiento"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Universidad",
-      "theme": "Formación",
-      "subtheme": "Ideas, literatura y desarrollo intelectual",
-      "syncStatus": "pending",
-      "tags": ["#formación"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Ideas, literatura y desarrollo intelectual",
+      "page": "6",
+      "tags": [
+        "#formación"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Lenguaje",
-      "theme": "Poesía",
-      "subtheme": "Metáfora, imagen y conocimiento poético",
-      "syncStatus": "pending",
-      "tags": ["#poesía"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-05",
+      "name": "Metáfora, imagen y conocimiento poético",
+      "page": "7",
+      "tags": [
+        "#poesía"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "La Habana",
-      "theme": "Ciudad",
-      "subtheme": "Experiencia urbana, cultura y memoria",
-      "syncStatus": "pending",
-      "tags": ["#la-habana"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-06",
+      "name": "Experiencia urbana, cultura y memoria",
+      "page": "8",
+      "tags": [
+        "#la-habana"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Imaginación",
-      "theme": "Imagen",
-      "subtheme": "Relaciones inesperadas entre objetos, ideas y tradiciones",
-      "syncStatus": "pending",
-      "tags": ["#imagen"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Relaciones inesperadas entre objetos, ideas y tradiciones",
+      "page": "9",
+      "tags": [
+        "#imagen"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Panorama analítico",
-      "theme": "Barroco",
-      "subtheme": "Densidad verbal, referencias culturales y expansión metafórica",
-      "syncStatus": "pending",
-      "tags": ["#barroco"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Densidad verbal, referencias culturales y expansión metafórica",
+      "page": "10",
+      "tags": [
+        "#barroco"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

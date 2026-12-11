@@ -38,7 +38,7 @@
           [class.active]="selectedSubject() === subject.key"
           (click)="subjectChange.emit(subject.key)"
         >
-          <span>{{ subject.key }}</span>
+          <span>{{ themaService.description(subject.key) }}</span>
           <span class="count-badge">{{ subject.value }}</span>
         </button>
       }

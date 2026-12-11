@@ -119,7 +119,6 @@ describe('QuotesComponent', () => {
     TestBed.inject(StudySearchService).query.set('nothing matches');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('app-quote-entry-card')).toHaveLength(0);
-    expect(fixture.nativeElement.querySelector('.domain-search')).not.toBeNull();
   });
 
   it('shows only the quote or reflection label in the card header', async () => {

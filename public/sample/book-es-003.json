@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "El Viejo Mundo",
-      "theme": "Historia",
-      "subtheme": "Reinterpretación del pasado y construcción de la identidad",
-      "syncStatus": "pending",
-      "tags": ["#historia"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Reinterpretación del pasado y construcción de la identidad",
+      "page": "1",
+      "tags": [
+        "#historia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "El Nuevo Mundo",
-      "theme": "Encuentro",
-      "subtheme": "Confrontación entre culturas, mitos y visiones del mundo",
-      "syncStatus": "pending",
-      "tags": ["#encuentro"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Confrontación entre culturas, mitos y visiones del mundo",
+      "page": "2",
+      "tags": [
+        "#encuentro"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "El Otro Mundo",
-      "theme": "Tiempo",
-      "subtheme": "Superposición del pasado, presente y futuro",
-      "syncStatus": "pending",
-      "tags": ["#tiempo"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Superposición del pasado, presente y futuro",
+      "page": "3",
+      "tags": [
+        "#tiempo"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "La corte",
-      "theme": "Poder",
-      "subtheme": "Autoridad, religión y orden político",
-      "syncStatus": "pending",
-      "tags": ["#poder"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Autoridad, religión y orden político",
+      "page": "4",
+      "tags": [
+        "#poder"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "La monarquía",
-      "theme": "Imperio",
-      "subtheme": "Unidad política, expansión y contradicciones imperiales",
-      "syncStatus": "pending",
-      "tags": ["#imperio"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Unidad política, expansión y contradicciones imperiales",
+      "page": "5",
+      "tags": [
+        "#imperio"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Memoria hispánica",
-      "theme": "Identidad",
-      "subtheme": "Herencia cultural y multiplicidad del mundo hispánico",
-      "syncStatus": "pending",
-      "tags": ["#identidad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Herencia cultural y multiplicidad del mundo hispánico",
+      "page": "6",
+      "tags": [
+        "#identidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Religión y mito",
-      "theme": "Fe",
-      "subtheme": "Cristianismo, mito y conflicto espiritual",
-      "syncStatus": "pending",
-      "tags": ["#religión"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Cristianismo, mito y conflicto espiritual",
+      "page": "7",
+      "tags": [
+        "#religión"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Conquista",
-      "theme": "Violencia",
-      "subtheme": "Dominación, resistencia y transformación cultural",
-      "syncStatus": "pending",
-      "tags": ["#conquista"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Dominación, resistencia y transformación cultural",
+      "page": "8",
+      "tags": [
+        "#conquista"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Memoria y repetición",
-      "theme": "Destino",
-      "subtheme": "Persistencia y transformación de patrones históricos",
-      "syncStatus": "pending",
-      "tags": ["#destino"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Persistencia y transformación de patrones históricos",
+      "page": "9",
+      "tags": [
+        "#destino"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Panorama analítico",
-      "theme": "Literatura",
-      "subtheme": "Ficción como relectura de la historia y el mito",
-      "syncStatus": "pending",
-      "tags": ["#literatura"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Ficción como relectura de la historia y el mito",
+      "page": "10",
+      "tags": [
+        "#literatura"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

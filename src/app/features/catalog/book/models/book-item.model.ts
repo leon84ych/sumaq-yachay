@@ -2,6 +2,15 @@ import { SyncStatus } from "../../../domain/shared/model/domain-shared-model";
 
 
 export type SyncState = 'synced' | 'pending' | 'error';
+export const THEMA_VERSION = '1.7' as const;
+export const THEMA_STANDARD_URL = 'https://www.editeur.org/151/Thema-current-version-1.7/';
+
+export interface BookThema {
+  version: typeof THEMA_VERSION;
+  mainSubject: string;
+  additionalSubjects: string[];
+  qualifiers: string[];
+}
 
 export function normalizeBookIsbn(value: unknown): string {
   if (value == null) return '';
@@ -10,24 +19,79 @@ export function normalizeBookIsbn(value: unknown): string {
   throw new TypeError('Invalid book ISBN: expected a string or number');
 }
 
+export function normalizeBookYear(value: unknown): number | undefined {
+  if (value == null || value === '') return undefined;
+  const year = typeof value === 'number' ? value : Number(value);
+  return Number.isInteger(year) && year > 0 && year <= 9999 ? year : undefined;
+}
+
+export function normalizeThema(value: unknown): BookThema {
+  if (!value) {
+    return { version: THEMA_VERSION, mainSubject: '', additionalSubjects: [], qualifiers: [] };
+  }
+  let parsed: unknown = value;
+  if (typeof value === 'string') {
+    try {
+      parsed = JSON.parse(value);
+    } catch {
+      throw new TypeError('Invalid Thema classification JSON');
+    }
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    throw new TypeError('Invalid Thema classification');
+  }
+  const compact = parsed as Record<string, unknown>;
+  const version = compact['version'] ?? compact['v'];
+  if (version !== THEMA_VERSION) throw new TypeError(`Unsupported Thema version: ${String(version)}`);
+  const mainSubject = String(compact['mainSubject'] ?? compact['m'] ?? '').trim().toUpperCase();
+  const additionalSubjects = normalizeCodeArray(compact['additionalSubjects'] ?? compact['a'])
+    .filter(code => code !== mainSubject);
+  const qualifiers = normalizeCodeArray(compact['qualifiers'] ?? compact['q']);
+  return { version: THEMA_VERSION, mainSubject, additionalSubjects, qualifiers };
+}
+
+export function getBookThema(book: Pick<BookRecord, 'thema'> | Record<string, unknown>): BookThema {
+  return normalizeThema(book['thema']);
+}
+
+export function serializeThema(value: BookThema): string {
+  return JSON.stringify({
+    v: value.version,
+    m: value.mainSubject,
+    ...(value.additionalSubjects.length ? { a: value.additionalSubjects } : {}),
+    ...(value.qualifiers.length ? { q: value.qualifiers } : {}),
+  });
+}
+
+function normalizeCodeArray(value: unknown): string[] {
+  return Array.isArray(value)
+    ? [...new Set(value
+      .filter((code): code is string => typeof code === 'string')
+      .map(code => code.trim().toUpperCase())
+      .filter(Boolean))]
+    : [];
+}
+
 
 /**
  * Specific model for book with GAS Google Sheets integration
  */
 
 export interface BookRaw extends Record<string, unknown> {
-  id: string;               // Unique ID
+  id: string;               // Permanent unique catalog ID; cannot be changed
   isbn?: string | number | null; // Sheets may return a numeric ISBN
-  subject: string;          // Entity schema subject
-  topic: string;            // Entity schema topic
+  thema?: string | null;    // Compact Thema JSON sent to/from GAS
   name: string;             // Human-readable title
   author: string;           // Entity schema author
-  language: string;          // Language of the book
+  language: string;         // Primary language of the book
+  language2?: string;       // Optional secondary language of the book
+  year?: number | string | null; // Sheets may return a numeric year
+  country?: string;           // Optional country of publication
   description?: string;     // Optional context
   source?: string;          // Optional source URL
   active: boolean;          // Active flag in Master Index
-  page: number;             // Current page number
-  pages: number;            // Total number of pages
+  page: number;             // Last page read; updated manually by the user
+  pages: number;            // Total number of pages in the book
   updatedAt: string;        // ISO-8601 timestamp
   count: number;            // Count of related items
   syncStatus?: string;      // Local sync tracking flag
@@ -40,11 +104,13 @@ export interface BookRaw extends Record<string, unknown> {
 export type BookRawValues = [
   string,   //id
   string,   //isbn
-  string,   //subject
-  string,   //topic
+  string,   //thema JSON
   string,   //name
   string,   //author     
   string,   //language
+  string,   //language2
+  number | '', //year
+  string,   //country
   string,   //description
   string,   //source
   boolean,  //active
@@ -61,18 +127,20 @@ export type BookRawValues = [
  * Specific record model for book
  */
 export interface BookRecord {
-  id: string;               // Unique ID
+  id: string;               // Permanent unique catalog ID; cannot be changed
   isbn: string;              // ISBN of the book
-  subject: string;          // Entity schema subject
-  topic: string;            // Entity schema topic
+  thema: BookThema;          // Thema 1.7 classification
   name: string;             // Human-readable title
   author: string;           // Entity schema author
-  language: string;          // Language of the book
+  language: string;          // Primary language of the book
+  language2?: string;        // Optional secondary language of the book
+  year?: number;             // Optional publication year
+  country?: string;          // ISO 3166-1 alpha-3 country code
   description?: string;     // Optional context
   source?: string;          // Optional source URL
   active: boolean;          // Active flag in Master Index
-  page: number;             // Current page number
-  pages: number;            // Total number of pages
+  page: number;             // Last page read; updated manually by the user
+  pages: number;            // Total number of pages in the book
   updatedAt: string;        // ISO-8601 timestamp
   count: number;            // Count of related items
   syncStatus?: SyncStatus;   // Local sync tracking flag

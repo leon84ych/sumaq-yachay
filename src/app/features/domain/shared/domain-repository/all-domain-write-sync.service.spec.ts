@@ -118,7 +118,7 @@ describe('AllDomainWriteSyncService', () => {
   it.each(cases)('queues %s locally and syncs it after reconnecting', async (domain, table) => {
     await database.books.put({
       id: 'book', row: 3, name: 'Catalog book', author: 'Catalog author',
-      isbn: '', subject: '', topic: '', language: '', active: true,
+      isbn: '', thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] }, language: '', active: true,
       page: 0, pages: 0, updatedAt: '', count: 0,
     });
     const service = TestBed.inject(AllDomainWriteSyncService);

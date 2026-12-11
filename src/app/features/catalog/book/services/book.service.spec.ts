@@ -168,8 +168,7 @@ describe('BookService', () => {
     await service.saveItem(
       {
         id: 'local-book-entry',
-        subject: 'Knowledge',
-        topic: 'Local',
+        thema: { version: '1.7' as const, mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] },
         name: 'Local entry',
         author: 'Local user',
         isbn: '',
@@ -209,8 +208,9 @@ describe('BookService', () => {
     await service.loadFromLocal();
     idToken.set('valid-token');
     const existing = {
-      id: 'existing', row: 1, isbn: '', name: 'Existing Book', author: 'Owner', language: 'English', subject: 'Literature',
-      topic: 'Memory', active: true, page: 0, pages: 100, count: 0, updatedAt: '',
+      id: 'existing', row: 1, isbn: '', name: 'Existing Book', author: 'Owner', language: 'English',
+      thema: { version: '1.7' as const, mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] },
+      active: true, page: 0, pages: 100, count: 0, updatedAt: '',
     };
     const cloned = { ...existing, id: 'cloned', row: 2, name: 'Cloned Book' };
     service.items.set([existing]);
@@ -301,8 +301,7 @@ describe('BookService', () => {
     service.items.set([
       {
         id: 'existing',
-        subject: 'Knowledge',
-        topic: 'Existing',
+        thema: { version: '1.7' as const, mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] },
         name: 'Existing book',
         author: 'Owner',
         isbn: '',

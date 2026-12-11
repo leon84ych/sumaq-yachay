@@ -129,6 +129,43 @@ export class GASDomainAPI<TRaw, TRowValues> extends GASAPI {
         return data as GASResponseRaw<CreateDomainResponseRaw>;
       }
 
+      async deleteDomain(row: number, domain: string): Promise<GASResponseRaw<Record<string, unknown>>> {
+        const webAppUrl = this.getWebAppUrl();
+        if (!webAppUrl) {
+          throw new Error(this.transloco.translate('BOOK_DETAIL.ERRORS.WEB_APP_URL_NOT_CONFIGURED'));
+        }
+
+        const idToken = localStorage.getItem(TOKEN_KEY);
+        if (!idToken) {
+          throw new Error(this.transloco.translate('BOOK_DETAIL.ERRORS.AUTHENTICATION_REQUIRED_DELETE_DOMAIN'));
+        }
+
+        const response = await fetch(webAppUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'DELETE_DOMAIN', row, domain, idToken }),
+        });
+        if (!response.ok) {
+          throw new Error(
+            this.transloco.translate('BOOK_DETAIL.ERRORS.HTTP_REQUEST_FAILED', {
+              status: response.status,
+            }),
+          );
+        }
+
+        const data: unknown = await response.json();
+        this.captureRole(data);
+        const record = this.asRecord(data);
+        if (record?.['status'] !== 'success') {
+          throw new Error(
+            typeof record?.['message'] === 'string'
+              ? record['message']
+              : this.transloco.translate('BOOK_DETAIL.ERRORS.DELETE_DOMAIN_FAILED'),
+          );
+        }
+        return data as GASResponseRaw<Record<string, unknown>>;
+      }
+
 
 
 

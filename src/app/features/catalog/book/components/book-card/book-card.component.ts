@@ -5,7 +5,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { BookSyncBadgeComponent } from '../book-sync-badge/book-sync-badge.component';
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
-import { BookRecord } from '../../models/book-item.model';
+import { BookRecord, getBookThema } from '../../models/book-item.model';
+import { ThemaService } from '../../../../../shared/thema/thema.service';
 
 @Component({
   selector: 'app-book-card',
@@ -17,6 +18,8 @@ import { BookRecord } from '../../models/book-item.model';
 export class BookCardComponent {
   readonly permissionService = inject(PermissionService);
   readonly role = this.permissionService.role;
+  readonly themaService = inject(ThemaService);
+  readonly thema = computed(() => getBookThema(this.item()));
   readonly item = input.required<BookRecord>();
   readonly highlighted = input(false);
   readonly progress = computed(() => {

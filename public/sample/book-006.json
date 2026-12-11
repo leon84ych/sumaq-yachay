@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Introduction",
-      "theme": "Identity",
-      "subtheme": "Possibility and the absence of fixed qualities",
-      "syncStatus": "pending",
-      "tags": ["#identity"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Possibility and the absence of fixed qualities",
+      "page": "1",
+      "tags": [
+        "#identity"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "The Parallel Campaign",
-      "theme": "Politics",
-      "subtheme": "Symbolic action and political idealism",
-      "syncStatus": "pending",
-      "tags": ["#politics"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Symbolic action and political idealism",
+      "page": "2",
+      "tags": [
+        "#politics"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "The Parallel Campaign",
-      "theme": "Society",
-      "subtheme": "Institutions, prestige, and social performance",
-      "syncStatus": "pending",
-      "tags": ["#society"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Institutions, prestige, and social performance",
+      "page": "3",
+      "tags": [
+        "#society"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Ulrich",
-      "theme": "Possibility",
-      "subtheme": "Alternative ways of understanding reality",
-      "syncStatus": "pending",
-      "tags": ["#possibility"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Alternative ways of understanding reality",
+      "page": "4",
+      "tags": [
+        "#possibility"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "Diotima",
-      "theme": "Idealism",
-      "subtheme": "Intellectual ambition and social contradiction",
-      "syncStatus": "pending",
-      "tags": ["#idealism"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Intellectual ambition and social contradiction",
+      "page": "5",
+      "tags": [
+        "#idealism"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Moosbrugger",
-      "theme": "Reason",
-      "subtheme": "Psychology, judgment, and social interpretation",
-      "syncStatus": "pending",
-      "tags": ["#reason"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Psychology, judgment, and social interpretation",
+      "page": "6",
+      "tags": [
+        "#reason"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Walter and Clarisse",
-      "theme": "Art",
-      "subtheme": "Creativity, ambition, and instability",
-      "syncStatus": "pending",
-      "tags": ["#art"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Creativity, ambition, and instability",
+      "page": "7",
+      "tags": [
+        "#art"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Agathe",
-      "theme": "Relationship",
-      "subtheme": "Intimacy and alternative forms of existence",
-      "syncStatus": "pending",
-      "tags": ["#relationship"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Intimacy and alternative forms of existence",
+      "page": "8",
+      "tags": [
+        "#relationship"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Analytical Overview",
-      "theme": "Modernity",
-      "subtheme": "Rationalization, specialization, and uncertainty",
-      "syncStatus": "pending",
-      "tags": ["#modernity"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Rationalization, specialization, and uncertainty",
+      "page": "9",
+      "tags": [
+        "#modernity"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Analytical Overview",
-      "theme": "Philosophy",
-      "subtheme": "The tension between reality and possibility",
-      "syncStatus": "pending",
-      "tags": ["#philosophy"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-06",
+      "name": "The tension between reality and possibility",
+      "page": "10",
+      "tags": [
+        "#philosophy"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

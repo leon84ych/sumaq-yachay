@@ -94,7 +94,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
       }
       if (existing?.ownerEmail && this.currentEmail() && !this.matchesAccount(existing)) {
         throw new Error(this.transloco.translate(this.messageKey('SYNC_ACCOUNT'), {
-          bookId: pending.bookId, chapter: pending['chapter'], theme: pending['theme'], title: pending['title'],
+          bookId: pending.bookId, name: pending['name'], title: pending['title'],
           id: pending.id, ownerEmail: existing.ownerEmail,
         }));
       }
@@ -139,7 +139,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
       const existing = await queue.get(key);
       if (existing?.ownerEmail && this.currentEmail() && !this.matchesAccount(existing)) {
         throw new Error(this.transloco.translate(this.messageKey('SYNC_ACCOUNT'), {
-          bookId: current.bookId, chapter: current['chapter'], theme: current['theme'], title: current['title'],
+          bookId: current.bookId, name: current['name'], title: current['title'],
           id: current.id, ownerEmail: existing.ownerEmail,
         }));
       }
@@ -637,7 +637,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
 
   private notify(record: T, key: string, reason = '', ownerEmail = ''): void {
     this.messages.showError(this.transloco.translate(this.messageKey(key), {
-      bookId: record.bookId, chapter: record['chapter'], theme: record['theme'], title: record['title'], id: record.id, reason, ownerEmail,
+      bookId: record.bookId, name: record['name'], title: record['title'], id: record.id, reason, ownerEmail,
     }));
   }
 

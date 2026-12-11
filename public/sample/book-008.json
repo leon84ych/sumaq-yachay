@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "From the Other Side",
-      "theme": "Search",
-      "subtheme": "The pursuit of meaning beyond ordinary reality",
-      "syncStatus": "pending",
-      "tags": ["#search"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "The pursuit of meaning beyond ordinary reality",
+      "page": "1",
+      "tags": [
+        "#search"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "From the Other Side",
-      "theme": "Love",
-      "subtheme": "Intimacy, distance, and emotional uncertainty",
-      "syncStatus": "pending",
-      "tags": ["#love"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Intimacy, distance, and emotional uncertainty",
+      "page": "2",
+      "tags": [
+        "#love"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "From the Other Side",
-      "theme": "Paris",
-      "subtheme": "Urban wandering and intellectual experience",
-      "syncStatus": "pending",
-      "tags": ["#paris"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Urban wandering and intellectual experience",
+      "page": "3",
+      "tags": [
+        "#paris"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "From This Side",
-      "theme": "Return",
-      "subtheme": "Displacement and readjustment in Buenos Aires",
-      "syncStatus": "pending",
-      "tags": ["#return"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Displacement and readjustment in Buenos Aires",
+      "page": "4",
+      "tags": [
+        "#return"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "From This Side",
-      "theme": "Identity",
-      "subtheme": "Doubling, recognition, and unstable perception",
-      "syncStatus": "pending",
-      "tags": ["#identity"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Doubling, recognition, and unstable perception",
+      "page": "5",
+      "tags": [
+        "#identity"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "From Diverse Sides",
-      "theme": "Experimentation",
-      "subtheme": "Alternative reading orders and fragmented structure",
-      "syncStatus": "pending",
-      "tags": ["#experimentation"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-05",
+      "name": "Alternative reading orders and fragmented structure",
+      "page": "6",
+      "tags": [
+        "#experimentation"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "The Serpent Club",
-      "theme": "Art",
-      "subtheme": "Jazz, literature, philosophy, and conversation",
-      "syncStatus": "pending",
-      "tags": ["#art"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Jazz, literature, philosophy, and conversation",
+      "page": "7",
+      "tags": [
+        "#art"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Horacio Oliveira",
-      "theme": "Alienation",
-      "subtheme": "Intellectual distance from experience",
-      "syncStatus": "pending",
-      "tags": ["#alienation"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-07",
+      "name": "Intellectual distance from experience",
+      "page": "8",
+      "tags": [
+        "#alienation"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "La Maga",
-      "theme": "Intuition",
-      "subtheme": "Experience contrasted with intellectual abstraction",
-      "syncStatus": "pending",
-      "tags": ["#intuition"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-08",
+      "name": "Experience contrasted with intellectual abstraction",
+      "page": "9",
+      "tags": [
+        "#intuition"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Analytical Overview",
-      "theme": "Reading",
-      "subtheme": "Reader participation and nonlinear interpretation",
-      "syncStatus": "pending",
-      "tags": ["#reading"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Reader participation and nonlinear interpretation",
+      "page": "10",
+      "tags": [
+        "#reading"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

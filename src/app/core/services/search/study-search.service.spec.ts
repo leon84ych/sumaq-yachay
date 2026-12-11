@@ -115,8 +115,9 @@ describe('StudySearchService', () => {
     const book = TestBed.inject(BookService);
     await book.loadFromLocal();
     const entry = {
-      id: 'book-1', row: 1, name: 'Book One', author: 'Author One', subject: 'Science',
-      topic: 'Physics', active: true, count: 1, updatedAt: '', isbn: '', language: 'en', page: 0, pages: 0,
+      id: 'book-1', row: 1, name: 'Book One', author: 'Author One',
+      thema: { version: '1.7', mainSubject: 'P', additionalSubjects: ['PFB'], qualifiers: [] },
+      active: true, count: 1, updatedAt: '', isbn: '', language: 'en', page: 0, pages: 0,
     };
     book.items.set([entry]);
     const search = TestBed.inject(StudySearchService);
@@ -265,10 +266,12 @@ describe('StudySearchService', () => {
     await Promise.resolve();
     await book.loadFromLocal();
     book.items.set([
-      { id: 'one', row: 1, name: 'Book One', author: 'Author', subject: 'Science',
-        topic: 'Physics', active: true, count: 1, updatedAt: '', isbn: '', language: 'en', page: 0, pages: 0 },
-      { id: 'two', row: 2, name: 'Book Two', author: 'Author', subject: 'Science',
-        topic: 'Biology', active: true, count: 1, updatedAt: '', isbn: '', language: 'en', page: 0, pages: 0 },
+      { id: 'one', row: 1, name: 'Book One', author: 'Author',
+        thema: { version: '1.7', mainSubject: 'P', additionalSubjects: ['PFB'], qualifiers: [] },
+        active: true, count: 1, updatedAt: '', isbn: '', language: 'en', page: 0, pages: 0 },
+      { id: 'two', row: 2, name: 'Book Two', author: 'Author',
+        thema: { version: '1.7', mainSubject: 'P', additionalSubjects: ['PS'], qualifiers: [] },
+        active: true, count: 1, updatedAt: '', isbn: '', language: 'en', page: 0, pages: 0 },
     ]);
     relatedRows = [{ id: 'concept', bookId: 'one', bookRow: 1, term: 'Entropy', tags: ['#study-tag'], contributor: 'leon84ych@gmail.com' }];
     const search = TestBed.inject(StudySearchService);

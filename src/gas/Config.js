@@ -5,8 +5,9 @@ const MASTER_CATALOG = {
   ID: null,  //This allow use of shared catalog among different GAS deployments. 
   INDEX: 'INDEX',
   HEADERS: [
-    'sheetId', 'id', 'isbn', 'subject', 'topic', 'name',
-    'author', 'language', 'description', 'source', 'active',
+    'sheetId', 'id', 'isbn', 'thema', 'name',
+    'author', 'language', 'language2', 'year', 'country',
+    'description', 'source', 'active',
     'page', 'pages', 'updatedAt', 'count', 'syncStatus'
   ],
   COLUMN_ID: 'sheetId',
@@ -36,6 +37,7 @@ const ACTIONS = {
   CREATE_BOOK: 'CREATE_BOOK',
   UPDATE_BOOK: 'UPDATE_BOOK',
   CREATE_DOMAIN: 'CREATE_DOMAIN',
+  DELETE_DOMAIN: 'DELETE_DOMAIN',
   CREATE_ROW: 'CREATE_ROW',
   UPDATE_ROW: 'UPDATE_ROW',
   DELETE_ROW: 'DELETE_ROW'
@@ -56,6 +58,7 @@ const OPERATION_ROLE_MAP = new Map([
   [ACTIONS.CREATE_BOOK, ["admin"]],
   [ACTIONS.UPDATE_BOOK, ["admin"]],
   [ACTIONS.CREATE_DOMAIN, ["admin"]],
+  [ACTIONS.DELETE_DOMAIN, ["admin"]],
   [ACTIONS.CREATE_ROW, ["admin"]],
   [ACTIONS.UPDATE_ROW, ["admin"]],
   [ACTIONS.DELETE_ROW, ["admin"]]
