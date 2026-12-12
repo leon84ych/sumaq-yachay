@@ -1,12 +1,15 @@
 import { Injectable, signal } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 
 const WEB_APP_URL_KEY = 'sumaq_yachay_web_app_url';
+const PERSISTENCE_PROVIDER_KEY = 'sumaq_yachay_persistence_provider';
 const LOCAL_SAMPLE_DATA_KEY = 'sumaq_yachay_local_sample_data_enabled';
 const FEED_MAX_INTERVAL_DAYS_KEY = 'sumaq_yachay_feed_max_interval_days';
 const DEFAULT_GAS_TIMEOUT_MS = 60_000;
 export const DEFAULT_FEED_MAX_INTERVAL_DAYS = 256;
 const PREVIOUS_DEFAULT_WEB_APP_URL =
   'https://script.google.com/macros/s/AKfycbyQ541zFbZU4FEbXJM0ppG1cVdX35DGFToUzRBwH_m9OoDASUaHoZgN5KTECqZ7C_zjpg/exec';
+export type PersistenceProvider = 'gas' | 'google-drive';
 
 @Injectable({
   providedIn: 'root',
@@ -16,11 +19,26 @@ export class ConfigService {
   private timeoutSignal = signal(DEFAULT_GAS_TIMEOUT_MS);
   private localSampleDataSignal = signal<boolean>(this.loadStoredLocalSampleDataEnabled());
   private feedMaxIntervalDaysSignal = signal<number>(this.loadStoredFeedMaxIntervalDays());
+  private persistenceProviderSignal = signal<PersistenceProvider>(this.loadPersistenceProvider());
 
   readonly webAppUrl = this.urlSignal.asReadonly();
   readonly gasRequestTimeoutMs = this.timeoutSignal.asReadonly();
   readonly localSampleDataEnabled = this.localSampleDataSignal.asReadonly();
   readonly feedMaxIntervalDays = this.feedMaxIntervalDaysSignal.asReadonly();
+  readonly persistenceProvider = this.persistenceProviderSignal.asReadonly();
+
+  isGoogleDriveProvider(): boolean {
+    return this.persistenceProvider() === 'google-drive';
+  }
+
+  getPersistenceProvider(): PersistenceProvider {
+    return this.persistenceProvider();
+  }
+
+  setPersistenceProvider(provider: PersistenceProvider): void {
+    this.persistenceProviderSignal.set(provider);
+    localStorage.setItem(PERSISTENCE_PROVIDER_KEY, provider);
+  }
 
   getWebAppUrl(): string {
     return this.urlSignal();
@@ -120,6 +138,16 @@ export class ConfigService {
     } catch {
       return DEFAULT_FEED_MAX_INTERVAL_DAYS;
     }
+  }
+
+  private loadPersistenceProvider(): PersistenceProvider {
+    try {
+      const stored = localStorage.getItem(PERSISTENCE_PROVIDER_KEY);
+      if (stored === 'gas' || stored === 'google-drive') return stored;
+    } catch {
+      // Fall back to the deployment default.
+    }
+    return environment.persistenceProvider;
   }
 
   private isPowerOfTwo(value: number): boolean {

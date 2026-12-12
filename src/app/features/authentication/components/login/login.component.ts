@@ -2,6 +2,7 @@ import { Component, AfterViewInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { GoogleAuthService } from '../../services/google-auth-service';
+import { ConfigService } from '../../../../core/services/config/config.service';
 
 declare const google: any;
 
@@ -119,8 +120,7 @@ declare const google: any;
 })
 export class LoginComponent implements AfterViewInit {
   readonly authService = inject(GoogleAuthService);
-
-  private readonly CLIENT_ID = '893818536709-k4m6pqgihkr146oteca8p3vr7b8auh55.apps.googleusercontent.com';
+  private readonly configService = inject(ConfigService);
 
   ngAfterViewInit(): void {
     if (!this.authService.isSignedIn()) {
@@ -133,8 +133,12 @@ export class LoginComponent implements AfterViewInit {
   private initializeGoogleIdentity(): void {
     if (this.authService.isSignedIn()) return;
 
-    if (typeof google !== 'undefined' && google.accounts?.id) {
-      this.authService.initializeGoogleIdentity(this.CLIENT_ID);
+    const accounts = typeof google !== 'undefined' ? google.accounts : null;
+    const ready = this.configService.isGoogleDriveProvider()
+      ? Boolean(accounts?.oauth2)
+      : Boolean(accounts?.id);
+    if (ready) {
+      this.authService.initializeGoogleIdentity();
     } else {
       setTimeout(() => this.initializeGoogleIdentity(), 100);
     }

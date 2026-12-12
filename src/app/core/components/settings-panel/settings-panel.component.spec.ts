@@ -48,6 +48,20 @@ describe('SettingsPanelComponent', () => {
     expect(localStorage.getItem('sumaq_yachay_web_app_url')).toBe('https://script.google.com/macros/s/old/exec');
   });
 
+  it('shows GAS settings only when GAS is selected', async () => {
+    const fixture = TestBed.createComponent(SettingsPanelComponent);
+    TestBed.inject(ConfigService).setPersistenceProvider('google-drive');
+    fixture.componentInstance.showSettings.set(true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#settings-api-url')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.btn-test')).toBeNull();
+
+    TestBed.inject(ConfigService).setPersistenceProvider('gas');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#settings-api-url')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.btn-test')).not.toBeNull();
+  });
+
   it('does not clear local tables for the same Web App URL', async () => {
     const url = 'https://script.google.com/macros/s/same/exec';
     localStorage.setItem('sumaq_yachay_web_app_url', url);

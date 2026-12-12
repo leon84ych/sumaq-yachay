@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { PermissionService } from '../../../core/services/permission/permission.service';
 import { environment } from '../../../../environments/environment';
 import { TOKEN_KEY } from '../../../core/infrastructure/gas/gas-constants.constants';
+import { ConfigService } from '../../../core/services/config/config.service';
 
 export interface UserProfile {
   name: string;
@@ -59,16 +60,17 @@ const GOOGLE_SCOPES = [
 export class GoogleAuthService {
   private readonly router = inject(Router);
   private readonly permissionService = inject(PermissionService);
+  private readonly configService = inject(ConfigService);
   private tokenClient: GoogleTokenClient | null = null;
   private googleIdInitialized = false;
   private accessTokenExpiresAt = 0;
 
   // Keep idToken as the public compatibility name; it now contains an in-memory OAuth access token.
   readonly idToken = signal<string | null>(
-    environment.persistenceProvider === 'gas' ? this.getStoredIdToken() : null,
+    this.configService.getPersistenceProvider() === 'gas' ? this.getStoredIdToken() : null,
   );
   readonly currentUser = signal<UserProfile | null>(
-    environment.persistenceProvider === 'gas'
+    this.configService.getPersistenceProvider() === 'gas'
       ? this.decodeUserFromToken(this.getStoredIdToken())
       : null,
   );
@@ -76,7 +78,7 @@ export class GoogleAuthService {
   readonly authError = signal<string | null>(null);
 
   initializeGoogleIdentity(_ignoredClientId?: string): void {
-    if (environment.persistenceProvider === 'gas') {
+    if (this.configService.getPersistenceProvider() === 'gas') {
       if (this.googleIdInitialized || !environment.googleClientId) return;
       if (typeof google === 'undefined' || !google.accounts?.id) return;
       google.accounts.id.initialize({
@@ -103,7 +105,7 @@ export class GoogleAuthService {
 
   signIn(): void {
     this.initializeGoogleIdentity();
-    if (environment.persistenceProvider === 'gas') {
+    if (this.configService.getPersistenceProvider() === 'gas') {
       if (!this.googleIdInitialized || typeof google === 'undefined' || !google.accounts?.id) {
         this.authError.set('Google Identity Services is not ready.');
         return;
@@ -122,13 +124,13 @@ export class GoogleAuthService {
   }
 
   isSignedIn(): boolean {
-    return environment.persistenceProvider === 'gas'
+    return this.configService.getPersistenceProvider() === 'gas'
       ? Boolean(this.idToken() && this.currentUser())
       : Boolean(this.idToken() && this.accessTokenExpiresAt > Date.now());
   }
 
   async getAccessToken(): Promise<string> {
-    if (environment.persistenceProvider === 'gas') {
+    if (this.configService.getPersistenceProvider() === 'gas') {
       const token = this.idToken();
       if (token && !this.isIdTokenExpired(token)) return token;
       throw new Error('Google Apps Script authorization is required.');
@@ -142,7 +144,7 @@ export class GoogleAuthService {
   handleUnauthorized(): void {
     this.clearToken();
     this.reconnectRequired.set(true);
-    if (environment.persistenceProvider === 'google-drive') {
+    if (this.configService.getPersistenceProvider() === 'google-drive') {
       this.tokenClient?.requestAccessToken({ prompt: '' });
     }
   }
@@ -153,7 +155,7 @@ export class GoogleAuthService {
       google.accounts.oauth2.revoke(token);
     }
     this.clearToken();
-    if (environment.persistenceProvider === 'gas') localStorage.removeItem(TOKEN_KEY);
+    if (this.configService.getPersistenceProvider() === 'gas') localStorage.removeItem(TOKEN_KEY);
   }
 
   logout(): void {

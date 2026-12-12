@@ -6,6 +6,7 @@ import { ConfigService } from '../../services/config/config.service';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
 import { PermissionService } from '../../services/permission/permission.service';
 import { TOKEN_KEY } from '../../infrastructure/gas/gas-constants.constants';
+import { PersistenceProvider } from '../../services/config/config.service';
 
 const THEME_KEY = 'sumaq_yachay_theme';
 const FONT_SCALE_KEY = 'sumaq_yachay_font_scale';
@@ -31,6 +32,7 @@ export class SettingsPanelComponent {
     readonly showSettings = signal(false);
     readonly apiUrlInput = signal(this.configService.getWebAppUrl());
     readonly localSampleDataEnabled = this.configService.localSampleDataEnabled;
+    readonly persistenceProvider = this.configService.persistenceProvider;
     readonly isClearing = signal(false);
     readonly clearStatus = signal<string | null>(null);
     readonly isSavingApiUrl = signal(false);
@@ -74,6 +76,20 @@ export class SettingsPanelComponent {
 
     getActiveLang(): string {
         return this.translocoService.getActiveLang();
+    }
+
+    async setPersistenceProvider(provider: PersistenceProvider): Promise<void> {
+        if (provider === this.persistenceProvider()) return;
+        const confirmation = this.translocoService.translate(
+            'NAV.SETTINGS.PERSISTENCE_PROVIDER_CHANGED',
+        );
+        if (!window.confirm(confirmation)) return;
+
+        this.configService.setPersistenceProvider(provider);
+        localStorage.removeItem(TOKEN_KEY);
+        this.permissionService.setRole('guest');
+        await this.router.navigateByUrl('/catalog', { replaceUrl: true });
+        window.setTimeout(() => window.location.reload(), 100);
     }
 
     async saveApiConfig(): Promise<void> {
@@ -130,6 +146,7 @@ export class SettingsPanelComponent {
     }
 
     testGasHealth(): void {
+        if (this.persistenceProvider() !== 'gas') return;
         const normalized = this.configService.normalizeWebAppUrl(this.apiUrlInput());
         if (normalized === null) {
             this.apiUrlStatus.set('error');

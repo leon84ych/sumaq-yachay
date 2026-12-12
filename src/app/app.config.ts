@@ -1,6 +1,7 @@
 import {
   ApplicationConfig,
   ErrorHandler,
+  Injector,
   isDevMode,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
@@ -16,16 +17,27 @@ import { GASBookAPI } from './core/infrastructure/gas/gas-book-api.service';
 import { GASDomainAPI } from './core/infrastructure/gas/gas-domain-api.service';
 import { GoogleDriveBookApiService } from './core/infrastructure/google-drive/google-book-api.service';
 import { GoogleDriveDomainApiService } from './core/infrastructure/google-drive/google-domain-api.service';
-import { environment } from '../environments/environment';
+import { ConfigService } from './core/services/config/config.service';
 
-const bookApiProvider =
-  environment.persistenceProvider === 'google-drive'
-    ? GoogleDriveBookApiService
-    : GASBookAPI;
-const domainApiProvider =
-  environment.persistenceProvider === 'google-drive'
-    ? GoogleDriveDomainApiService
-    : GASDomainAPI;
+function bookApiFactory(
+  config: ConfigService,
+  injector: Injector,
+) {
+  return config.isGoogleDriveProvider()
+    ? Injector.create({ providers: [GoogleDriveBookApiService], parent: injector })
+      .get(GoogleDriveBookApiService)
+    : Injector.create({ providers: [GASBookAPI], parent: injector }).get(GASBookAPI);
+}
+
+function domainApiFactory(
+  config: ConfigService,
+  injector: Injector,
+) {
+  return config.isGoogleDriveProvider()
+    ? Injector.create({ providers: [GoogleDriveDomainApiService], parent: injector })
+      .get(GoogleDriveDomainApiService)
+    : Injector.create({ providers: [GASDomainAPI], parent: injector }).get(GASDomainAPI);
+}
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -35,8 +47,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withInterceptors([errorInterceptor]) 
     ),
-    { provide: GASBookAPI, useClass: bookApiProvider },
-    { provide: GASDomainAPI, useClass: domainApiProvider },
+    { provide: GASBookAPI, useFactory: bookApiFactory, deps: [ConfigService, Injector] },
+    { provide: GASDomainAPI, useFactory: domainApiFactory, deps: [ConfigService, Injector] },
     provideTransloco({
       config: {
         availableLangs: ['en', 'es'],

@@ -53,6 +53,10 @@
     },
     "SETTINGS": {
       "TITLE": "Configuración",
+      "PERSISTENCE_PROVIDER": "Proveedor de persistencia",
+      "PROVIDER_DRIVE": "Google Drive",
+      "PROVIDER_GAS": "Google Apps Script",
+      "PERSISTENCE_PROVIDER_CHANGED": "¿Cambiar el proveedor de persistencia? Se conservarán los datos locales en caché, pero deberás iniciar sesión de nuevo y la aplicación se recargará.",
       "LOGIN": "Entrar",
       "LOGOUT": "Salir",
       "SOURCE_URL": "URL de Google Apps Script Web App",

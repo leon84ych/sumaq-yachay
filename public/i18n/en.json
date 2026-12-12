@@ -82,6 +82,10 @@
     },
     "SETTINGS": {
       "TITLE": "Settings",
+      "PERSISTENCE_PROVIDER": "Persistence provider",
+      "PROVIDER_DRIVE": "Google Drive",
+      "PROVIDER_GAS": "Google Apps Script",
+      "PERSISTENCE_PROVIDER_CHANGED": "Change persistence provider? Local cached data will remain, but you must sign in again and the application will reload.",
       "LOGIN": "Login",
       "LOGOUT": "Logout",
       "SOURCE_URL": "Google Apps Script Web App URL",

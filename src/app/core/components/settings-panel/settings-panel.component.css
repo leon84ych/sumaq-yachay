@@ -77,6 +77,38 @@
   gap: 0.5rem;
 }
 
+.provider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.provider-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.provider-switch button {
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: #cfe0e3;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.provider-switch button.active {
+  background: var(--accent);
+  color: var(--on-accent, #2b210b);
+}
+
 .local-first-row {
   display: flex;
   align-items: center;
