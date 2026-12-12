@@ -9,6 +9,7 @@ import { IndexRepository } from '../../domain/index/services/index-repository';
 import { ConceptRepository } from '../../domain/concepts/services/concepts-repository';
 import { QuestionRepository } from '../../domain/questions/services/questions-repository';
 import { LearnFeedService, type LearnFeedEntry } from './learn-feed.service';
+import { AllDomainWriteSyncService } from '../../domain/shared/domain-repository/all-domain-write-sync.service';
 
 describe('LearnFeedService', () => {
   let quoteRows: Record<string, unknown>[];
@@ -30,12 +31,15 @@ describe('LearnFeedService', () => {
       changes: { lastSeen: Date; interval: number },
     ) => Promise<number>
   >;
+  let saveDomain: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     TestBed.resetTestingModule();
     quoteRows = Array.from({ length: 21 }, (_, index) => ({
       id: `quote-${index + 1}`,
-      bookId: 'book-001', bookRow: 1, itemRow: index + 2,
+      bookId: 'book-001',
+      bookRow: 1,
+      itemRow: index + 2,
       quote: `Quote ${index + 1}`,
       analysis: `Analysis ${index + 1}`,
       tags: ['#sample'],
@@ -58,11 +62,13 @@ describe('LearnFeedService', () => {
       return [];
     });
     updateDomainRow = vi.fn(async (_name, _key, _changes) => 1);
+    saveDomain = vi.fn(async (_domain, record) => record);
 
     const emptyTable = { toArray: vi.fn().mockResolvedValue([]) };
     TestBed.configureTestingModule({
       providers: [
         LearnFeedService,
+        { provide: AllDomainWriteSyncService, useValue: { save: saveDomain } },
         {
           provide: LocalDBService,
           useValue: {
@@ -76,16 +82,16 @@ describe('LearnFeedService', () => {
               },
               indexes: { toArray: vi.fn(async () => indexRows) },
               table: (name: string) => ({
-                update: (
-                  key: [string, string],
-                  changes: { lastSeen: Date; interval: number },
-                ) =>
+                update: (key: [string, string], changes: { lastSeen: Date; interval: number }) =>
                   updateDomainRow(name, key, changes),
-                where: () => ({ equals: () => ({
-                  filter: (predicate: (row: Record<string, unknown>) => boolean) => ({
-                    count: async () => name === 'concepts' ? conceptRows.filter(predicate).length : 0,
+                where: () => ({
+                  equals: () => ({
+                    filter: (predicate: (row: Record<string, unknown>) => boolean) => ({
+                      count: async () =>
+                        name === 'concepts' ? conceptRows.filter(predicate).length : 0,
+                    }),
                   }),
-                }) }),
+                }),
               }),
               bookEvents: emptyTable,
               concepts: { toArray: vi.fn().mockImplementation(async () => conceptRows) },
@@ -112,7 +118,10 @@ describe('LearnFeedService', () => {
             getFeedMaxIntervalDays: () => 32,
           },
         },
-        { provide: GoogleAuthService, useValue: { idToken: () => remoteEnabled ? 'token' : null } },
+        {
+          provide: GoogleAuthService,
+          useValue: { idToken: () => (remoteEnabled ? 'token' : null) },
+        },
         { provide: IndexRepository, useValue: { getDomain: fetchIndex } },
         { provide: QuestionRepository, useValue: { getDomain: fetchQuestion } },
         { provide: ConceptRepository, useValue: { getDomain: fetchConcept } },
@@ -133,15 +142,26 @@ describe('LearnFeedService', () => {
 
   it('includes notes in the feed and searches their text and tags', async () => {
     quoteRows = [];
-    noteRows = [{
-      id: 'note-1', bookId: 'book-001', title: 'Thought', type: 'Idea', text: 'New insight',
-      color: '#123456', tags: ['#memory'],
-    }];
+    noteRows = [
+      {
+        id: 'note-1',
+        bookId: 'book-001',
+        title: 'Thought',
+        type: 'Idea',
+        text: 'New insight',
+        color: '#123456',
+        tags: ['#memory'],
+      },
+    ];
     const service = TestBed.inject(LearnFeedService);
     const notes = await service.loadRandomBatch(new Set(), 20, '#memory');
     expect(notes).toHaveLength(1);
     expect(notes[0]).toMatchObject({
-      domain: 'NOTES', title: 'Thought', body: 'New insight', note: 'Idea', accentColor: '#123456',
+      domain: 'NOTES',
+      title: 'Thought',
+      body: 'New insight',
+      note: 'Idea',
+      accentColor: '#123456',
     });
     expect(await service.loadRandomBatch(new Set(), 20, 'insight')).toHaveLength(1);
   });
@@ -163,10 +183,11 @@ describe('LearnFeedService', () => {
     const lastSeen = entry.sourceRow['lastSeen'];
     expect(lastSeen).toBeInstanceOf(Date);
     expect(entry.sourceRow['interval']).toBe(1);
-    expect(updateDomainRow).toHaveBeenCalledWith('quotes', ['book-001', 'quote-1'], {
-      lastSeen,
-      interval: 1,
-    });
+    expect(saveDomain).toHaveBeenCalledWith(
+      'QUOTES',
+      expect.objectContaining({ id: 'quote-1', lastSeen, interval: 1 }),
+      true,
+    );
   });
 
   it('doubles an overdue interval when the item was not reviewed since it was last shown', async () => {
@@ -189,10 +210,10 @@ describe('LearnFeedService', () => {
     await TestBed.inject(LearnFeedService).markAsShown([entry]);
 
     expect(entry.sourceRow['interval']).toBe(8);
-    expect(updateDomainRow).toHaveBeenCalledWith(
-      'quotes',
-      ['book-001', 'quote-1'],
-      expect.objectContaining({ interval: 8, lastSeen: expect.any(Date) }),
+    expect(saveDomain).toHaveBeenCalledWith(
+      'QUOTES',
+      expect.objectContaining({ id: 'quote-1', interval: 8, lastSeen: expect.any(Date) }),
+      true,
     );
   });
 
@@ -218,10 +239,10 @@ describe('LearnFeedService', () => {
     await TestBed.inject(LearnFeedService).markAsShown([entry]);
 
     expect(entry.sourceRow['interval']).toBe(4);
-    expect(updateDomainRow).toHaveBeenCalledWith(
-      'quotes',
-      ['book-001', 'quote-1'],
-      expect.objectContaining({ interval: 4, lastSeen: expect.any(Date) }),
+    expect(saveDomain).toHaveBeenCalledWith(
+      'QUOTES',
+      expect.objectContaining({ id: 'quote-1', interval: 4, lastSeen: expect.any(Date) }),
+      true,
     );
   });
 
@@ -312,10 +333,11 @@ describe('LearnFeedService', () => {
 
   it('does not refresh a domain with pending local changes', async () => {
     quoteRows = [];
-    conceptRows = [{ id: 'pending', bookId: 'book-001', term: 'Local edit', syncStatus: 'pending' }];
+    conceptRows = [
+      { id: 'pending', bookId: 'book-001', term: 'Local edit', syncStatus: 'pending' },
+    ];
     remoteEnabled = true;
     await TestBed.inject(LearnFeedService).loadRemoteBatch(new Set(), 1, 'not found');
     expect(fetchConcept).not.toHaveBeenCalled();
   });
-
 });

@@ -12,9 +12,9 @@ interface DomainWriteGateway<TRecord> {
   deleteDomainItem(record: TRecord): Promise<void>;
 }
 
-export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
-  implements DomainRepositoryInterface<TRecord>
-{
+export abstract class LocalDomainRepositoryAbstract<
+  TRecord extends Domain,
+> implements DomainRepositoryInterface<TRecord> {
   protected readonly configService = inject(ConfigService);
   protected readonly localDBService = inject(LocalDBService);
 
@@ -38,12 +38,17 @@ export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
   ): Promise<TRecord[]> {
     const book = await this.localDBService.indexedDB.books.where('row').equals(bookRow).first();
     const unsynced = book
-      ? await this.localTable.where('bookId').equals(book.id)
-        .filter((record) => record.syncStatus !== 'synced').toArray()
+      ? await this.localTable
+          .where('bookId')
+          .equals(book.id)
+          .filter((record) => record.syncStatus !== 'synced')
+          .toArray()
       : [];
     // Unsynced records are protected by the regular merge, so release them before refreshing.
     if (unsynced.length > 0) {
-      await this.localTable.bulkPut(unsynced.map((record) => ({ ...record, syncStatus: 'synced' })));
+      await this.localTable.bulkPut(
+        unsynced.map((record) => ({ ...record, syncStatus: 'synced' })),
+      );
     }
 
     let records: TRecord[];
@@ -57,8 +62,11 @@ export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
     const bookId = book?.id ?? records[0]?.bookId;
     if (bookId) {
       const serverIds = new Set(records.map((record) => record.id));
-      await this.localTable.where('bookId').equals(bookId)
-        .filter((record) => !serverIds.has(record.id)).delete();
+      await this.localTable
+        .where('bookId')
+        .equals(bookId)
+        .filter((record) => !serverIds.has(record.id))
+        .delete();
     }
     return records;
   }
@@ -83,14 +91,18 @@ export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
     let merged: TRecord[] = [];
     await database.transaction('rw', this.localTable, async () => {
       const local = await this.localTable.where('bookId').equals(bookId).toArray();
-      const protectedRecords = local.filter((record) =>
-        record.syncStatus === 'pending' || record.syncStatus === 'error' ||
-        snapshot.records.get(record.id) !== JSON.stringify(record),
+      const protectedRecords = local.filter(
+        (record) =>
+          record.syncStatus === 'pending' ||
+          record.syncStatus === 'error' ||
+          snapshot.records.get(record.id) !== JSON.stringify(record),
       );
       const protectedIds = new Set(protectedRecords.map((record) => record.id));
       const currentIds = new Set(local.map((record) => record.id));
       const deleted = new Set([...snapshot.records.keys()].filter((id) => !currentIds.has(id)));
-      const remote = records.filter((record) => !protectedIds.has(record.id) && !deleted.has(record.id));
+      const remote = records.filter(
+        (record) => !protectedIds.has(record.id) && !deleted.has(record.id),
+      );
       await this.preserveLocalFeedState(remote);
       await this.localTable.bulkPut(remote);
       merged = [...remote, ...protectedRecords];
@@ -114,17 +126,19 @@ export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
       const localRecord = existingRecords[index];
       for (const dateField of ['lastSeen', 'lastReview'] as const) {
         const value = localRecord?.[dateField];
-        if (value instanceof Date) {
+        if (!(dateField in record) && value instanceof Date) {
           record[dateField] = value;
         }
       }
       for (const numericField of ['interval', 'forgotten', 'recalled'] as const) {
         const value = localRecord?.[numericField];
-        if (typeof value === 'number' && Number.isFinite(value)) {
+        if (!(numericField in record) && typeof value === 'number' && Number.isFinite(value)) {
           record[numericField] = value;
         }
-        for (const field of ['affinity', 'easeFactor', 'complexity', 'repetitions', 'history']) {
-          if (localRecord && field in localRecord) Object.assign(record, { [field]: localRecord[field] });
+      }
+      for (const field of ['affinity', 'easeFactor', 'complexity', 'repetitions', 'history']) {
+        if (!(field in record) && localRecord && field in localRecord) {
+          Object.assign(record, { [field]: localRecord[field] });
         }
       }
     });
@@ -142,7 +156,10 @@ export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
     const table = this.localTable;
     const now = new Date();
     const pendingRecord: TRecord = {
-      ...await this.withBookContext(record), created: now, updated: now, syncStatus: 'pending',
+      ...(await this.withBookContext(record)),
+      created: now,
+      updated: now,
+      syncStatus: 'pending',
     };
 
     if (this.configService.isLocalSampleDataEnabled()) {
@@ -171,7 +188,7 @@ export abstract class LocalDomainRepositoryAbstract<TRecord extends Domain>
     const table = this.localTable;
     const existing = await table.get([record.bookId, record.id]);
     const pendingRecord: TRecord = {
-      ...await this.withBookContext(record),
+      ...(await this.withBookContext(record)),
       created: existing?.created ?? record.created ?? new Date(),
       updated: new Date(),
       syncStatus: 'pending',

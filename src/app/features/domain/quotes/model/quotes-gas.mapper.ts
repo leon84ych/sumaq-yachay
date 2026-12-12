@@ -2,7 +2,12 @@ import { Injectable } from '@angular/core';
 import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
-import { domainTimestampsFromRaw, domainTimestampsToRaw } from '../../shared/model/domain-shared-model';
+import {
+  domainTimestampsFromRaw,
+  domainTimestampsToRaw,
+  feedStateFromRaw,
+  feedStateToRaw,
+} from '../../shared/model/domain-shared-model';
 import { QuoteRaw, QuoteRawValues, QuoteRecord } from './quotes-model';
 
 @Injectable({
@@ -15,6 +20,7 @@ export class QuoteGASMapper implements GASMapperInterface<QuoteRecord, QuoteRaw,
       bookId: raw.bookId,
       bookRow: Number(raw.bookRow ?? 0),
       itemRow: Number(raw.itemRow ?? 0),
+      title: raw.title?.trim() || '',
       quote: raw.quote ?? '',
       analysis: raw.analysis ?? '',
       book: raw.book ?? '',
@@ -25,6 +31,7 @@ export class QuoteGASMapper implements GASMapperInterface<QuoteRecord, QuoteRaw,
       syncStatus: parseSyncStatus(raw.syncStatus),
       contributor: raw.contributor ?? '',
       ...domainTimestampsFromRaw(raw),
+      ...feedStateFromRaw(raw),
     };
   }
 
@@ -34,6 +41,7 @@ export class QuoteGASMapper implements GASMapperInterface<QuoteRecord, QuoteRaw,
       bookId: record.bookId,
       bookRow: record.bookRow,
       itemRow: record.itemRow,
+      title: record.title?.trim() || '',
       quote: record.quote,
       analysis: record.analysis,
       book: record.book,
@@ -43,6 +51,7 @@ export class QuoteGASMapper implements GASMapperInterface<QuoteRecord, QuoteRaw,
       syncStatus: record.syncStatus,
       contributor: record.contributor,
       ...domainTimestampsToRaw(record),
+      ...feedStateToRaw(record),
     };
   }
 
@@ -50,6 +59,7 @@ export class QuoteGASMapper implements GASMapperInterface<QuoteRecord, QuoteRaw,
     return [
       record.id,
       record.itemRow,
+      record.title?.trim() || '',
       record.quote,
       record.analysis,
       record.book ?? '',

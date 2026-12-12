@@ -351,7 +351,8 @@
   "DOMAINS": {
     "FORM": {
       "EXPAND": "Expand form to full screen",
-      "RESTORE": "Restore form size"
+      "RESTORE": "Restore form size",
+      "UNSAVED_CHANGES": "Discard unsaved changes? Choose Cancel to keep editing, or OK to close and lose the changes."
     },
     "PAGE": "Page",
     "PAGE_SHORT": "p.",
@@ -438,7 +439,6 @@
       "DEFINITION_REQUIRED": "Definition is required.",
       "DEFINITION_TOO_LONG": "Definition must be {{max}} characters or fewer.",
       "CATEGORY": "Category",
-      "SOURCE": "Source",
       "TAGS": "Tags",
       "CHARACTERS_LEFT": "{{count}} characters remaining",
       "SELECT_CATEGORY": "Select a category",
@@ -587,6 +587,8 @@
       }
     },
     "QUOTE": {
+      "TITLE": "Title (Optional)",
+      "TITLE_TOO_LONG": "The quote title must be no more than {{max}} characters.",
       "NEW_ENTRY_TITLE": "Add New Quote",
       "SEARCH": "Search quotes by text, author, book, page, or tags...",
       "NO_MATCHES": "No quotes match your search.",
@@ -719,7 +721,6 @@
       "NATURE_REQUIRED": "Choose a character nature.",
       "COLOR": "Character Color",
       "DESCRIPTION": "Description / Profile",
-      "ARCHETYPE": "Archetype",
       "TAGS": "Tags (#hashtags)",
       "CHARACTERS_LEFT": "{{count}} characters remaining",
       "SEARCH": "Search characters...",

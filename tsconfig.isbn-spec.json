@@ -4,6 +4,19 @@
     "src/**/*.d.ts",
     "src/app/shared/book-lookup/**/*.spec.ts",
     "src/app/features/catalog/book/components/book-form-modal/book-form-modal.component.spec.ts",
-    "src/app/core/infrastructure/google-drive/google-drive-adapter.service.spec.ts"
+    "src/app/core/infrastructure/google-drive/google-drive-adapter.service.spec.ts",
+    "src/app/features/domain/quotes/**/*.spec.ts",
+    "src/app/features/domain/characters/model/characters-gas.mapper.spec.ts",
+    "src/app/features/domain/characters/services/characters-gas-repository.spec.ts",
+    "src/app/core/services/storage/local-sample-data.spec.ts",
+    "src/app/features/domain/shared/domain-entry-form-overlay/domain-entry-form-overlay.component.spec.ts",
+    "src/app/features/catalog/book/components/add-book-modal/add-book-modal.component.spec.ts",
+    "src/app/features/catalog/book/services/book-entry-count.service.spec.ts",
+    "src/app/features/domain/shared/domain-repository/domain-write-sync.service.spec.ts",
+    "src/app/features/domain/shared/model/feed-state.spec.ts",
+    "src/app/features/catalog/book-detail/models/domain-sheet-config.spec.ts",
+    "src/app/features/domain/concepts/model/concepts-gas.mapper.spec.ts",
+    "src/app/features/domain/shared/domain-entry-footer/domain-entry-review.service.spec.ts",
+    "src/app/features/learn/services/learn-feed.service.spec.ts"
   ]
 }

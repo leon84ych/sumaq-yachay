@@ -54,10 +54,9 @@ export class CharactersComponent implements OnInit {
   readonly characterNatures = CHARACTER_NATURES;
   readonly newName = signal('');
   readonly newRoleType = signal<CharacterRoleType>('protagonist');
+  readonly newRole = signal('');
   readonly newNature = signal<CharacterNature>('historical');
   readonly newDescription = signal('');
-  readonly newArchetype = signal('');
-  readonly newRole = signal('');
   readonly newPage = signal('');
   readonly newColor = signal('#3b82f6');
   readonly newTags = signal<string[]>([]);
@@ -111,7 +110,6 @@ export class CharactersComponent implements OnInit {
             row.nature ?? '',
             row.color ?? '',
             row.description ?? '',
-            row.archetype ?? '',
             row.role ?? '',
             row.contributor,
             ...row.tags,
@@ -176,10 +174,9 @@ export class CharactersComponent implements OnInit {
     this.editingId.set(record.id);
     this.newName.set(record.name);
     this.newRoleType.set(record.roleType);
+    this.newRole.set(record.role ?? '');
     this.newNature.set(record.nature ?? 'historical');
     this.newDescription.set(record.description ?? '');
-    this.newArchetype.set(record.archetype ?? '');
-    this.newRole.set(record.role ?? '');
     this.newPage.set(record.page ?? '');
     this.newColor.set(record.color ?? '#3b82f6');
     this.newTags.set(record.tags);
@@ -192,10 +189,9 @@ export class CharactersComponent implements OnInit {
     this.editingId.set(null);
     this.newName.set('');
     this.newRoleType.set('protagonist');
+    this.newRole.set('');
     this.newNature.set('historical');
     this.newDescription.set('');
-    this.newArchetype.set('');
-    this.newRole.set('');
     this.newPage.set('');
     this.newColor.set('#3b82f6');
     this.newTags.set([]);
@@ -228,11 +224,10 @@ export class CharactersComponent implements OnInit {
       itemRow: original?.itemRow ?? 0,
       name: this.newName().trim(),
       roleType: this.newRoleType(),
+      role: this.newRole().trim() || undefined,
       nature: this.newNature(),
       description: this.newDescription().trim() || undefined,
-      archetype: this.newArchetype().trim() || undefined,
       color: this.newColor(),
-      role: this.newRole().trim() || undefined,
       page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
       contributor: original?.contributor ?? '',

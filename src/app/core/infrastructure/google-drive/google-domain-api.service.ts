@@ -7,11 +7,7 @@ import {
 } from '../gas/gas-model.model';
 import { GoogleApiClientService } from './google-api-client.service';
 import { GoogleDriveBootstrapService } from './google-drive-bootstrap.service';
-import {
-  CATALOG_SHEET_NAME,
-  headersForDomain,
-  quoteSheetTitle,
-} from './google-drive-schema';
+import { CATALOG_SHEET_NAME, headersForDomain, quoteSheetTitle } from './google-drive-schema';
 import { GoogleSpreadsheet, GoogleValueRange } from './google-drive-models';
 import { DomainApiPort } from '../persistence-api.port';
 
@@ -24,8 +20,9 @@ interface ResolvedBook {
 }
 
 @Injectable({ providedIn: 'root' })
-export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
-  implements DomainApiPort<TRaw> {
+export class GoogleDriveDomainApiService<
+  TRaw = Record<string, unknown>,
+> implements DomainApiPort<TRaw> {
   private readonly api = inject(GoogleApiClientService);
   private readonly bootstrap = inject(GoogleDriveBootstrapService);
   private readonly auth = inject(GoogleAuthService);
@@ -42,7 +39,7 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
       return this.success(this.paginated(book, domain, page, pageSize ?? PAGE_SIZE, [], 0));
     }
     const table = await this.readTable(book.spreadsheetId, domain);
-    const records = table.map(row => ({
+    const records = table.map((row) => ({
       ...row.record,
       itemRow: row.row,
       bookId: book.id,
@@ -98,15 +95,11 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
     signal?: AbortSignal,
   ): Promise<string> {
     const book = await this.resolveBook(bookRow);
-    const headers = await this.ensureDomain(
-      book.spreadsheetId,
-      domain,
-      headersForDomain(domain),
-    );
+    const headers = await this.ensureDomain(book.spreadsheetId, domain, headersForDomain(domain));
     const table = await this.readTable(book.spreadsheetId, domain);
     const id = String(rowData['id'] ?? '').trim();
     if (!id) throw new Error('A domain row id is required.');
-    const existing = table.find(row => String(row.record['id'] ?? '') === id);
+    const existing = table.find((row) => String(row.record['id'] ?? '') === id);
     if (existing) {
       await this.updateDomainItem(bookRow, book.id, domain, rowData, signal);
       return id;
@@ -119,7 +112,7 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         ...(signal ? { signal } : {}),
-        body: JSON.stringify({ values: [headers.map(header => row[header] ?? '')] }),
+        body: JSON.stringify({ values: [headers.map((header) => row[header] ?? '')] }),
       },
     );
     return id;
@@ -133,9 +126,10 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
     signal?: AbortSignal,
   ): Promise<void> {
     const book = await this.resolveBook(bookRow);
+    await this.ensureDomain(book.spreadsheetId, domain, headersForDomain(domain));
     const { headers, rows } = await this.readTableWithHeaders(book.spreadsheetId, domain);
     const id = String(rowData['id'] ?? '').trim();
-    const current = rows.find(row => String(row.record['id'] ?? '') === id);
+    const current = rows.find((row) => String(row.record['id'] ?? '') === id);
     if (!current) throw new Error(`Record "${id}" was not found in ${domain}.`);
     const row = {
       ...current.record,
@@ -149,7 +143,7 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         ...(signal ? { signal } : {}),
-        body: JSON.stringify({ values: [headers.map(header => row[header] ?? '')] }),
+        body: JSON.stringify({ values: [headers.map((header) => row[header] ?? '')] }),
       },
     );
   }
@@ -166,33 +160,37 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
     const sheet = await this.getSheet(book.spreadsheetId, domain);
     if (!sheet) throw new Error(`Sheet "${domain}" was not found.`);
     const table = await this.readTable(book.spreadsheetId, domain);
-    const current = table.find(row => String(row.record['id'] ?? '') === itemId);
+    const current = table.find((row) => String(row.record['id'] ?? '') === itemId);
     if (!current) throw new Error(`Record "${itemId}" was not found in ${domain}.`);
     await this.api.sheets(book.spreadsheetId, ':batchUpdate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       ...(signal ? { signal } : {}),
       body: JSON.stringify({
-        requests: [{
-          deleteDimension: {
-            range: {
-              sheetId: sheet.sheetId,
-              dimension: 'ROWS',
-              startIndex: current.row - 1,
-              endIndex: current.row,
+        requests: [
+          {
+            deleteDimension: {
+              range: {
+                sheetId: sheet.sheetId,
+                dimension: 'ROWS',
+                startIndex: current.row - 1,
+                endIndex: current.row,
+              },
             },
           },
-        }],
+        ],
       }),
     });
   }
 
-  async getSheetNames(bookRow: number): Promise<GASResponseRaw<{ sheets: Array<{ index: number; name: string }> }>> {
+  async getSheetNames(
+    bookRow: number,
+  ): Promise<GASResponseRaw<{ sheets: Array<{ index: number; name: string }> }>> {
     const book = await this.resolveBook(bookRow);
     const spreadsheet = await this.api.sheets<GoogleSpreadsheet>(book.spreadsheetId, '');
     return this.success({
       sheets: (spreadsheet.sheets ?? [])
-        .filter(sheet => sheet.properties.title !== '_meta')
+        .filter((sheet) => sheet.properties.title !== '_meta')
         .map((sheet, index) => ({
           name: sheet.properties.title,
           index: sheet.properties.index ?? index,
@@ -241,7 +239,7 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
 
   private async getSheet(spreadsheetId: string, title: string) {
     const spreadsheet = await this.api.sheets<GoogleSpreadsheet>(spreadsheetId, '');
-    return spreadsheet.sheets?.find(sheet => sheet.properties.title === title)?.properties;
+    return spreadsheet.sheets?.find((sheet) => sheet.properties.title === title)?.properties;
   }
 
   private async readHeaders(spreadsheetId: string, domain: string): Promise<string[]> {
@@ -275,7 +273,7 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
   }
 
   private async readTableWithHeaders(spreadsheetId: string, domain: string) {
-    const range = `${quoteSheetTitle(domain)}!A:Z`;
+    const range = `${quoteSheetTitle(domain)}!A:ZZ`;
     const response = await this.api.sheets<GoogleValueRange>(
       spreadsheetId,
       `/values/${encodeURIComponent(range)}`,
@@ -296,7 +294,9 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
   ): Record<string, unknown> {
     const email = this.auth.currentUser()?.email ?? '';
     const data: Record<string, unknown> = { ...rowData, contributor: email, syncStatus: 'synced' };
-    return Object.fromEntries(headers.map(header => [header, data[header] ?? data[header.toLowerCase()] ?? '']));
+    return Object.fromEntries(
+      headers.map((header) => [header, data[header] ?? data[header.toLowerCase()] ?? '']),
+    );
   }
 
   private paginated<T>(
@@ -318,10 +318,7 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
     };
   }
 
-  private recordFromValues(
-    headers: string[],
-    values: unknown[],
-  ): Record<string, unknown> {
+  private recordFromValues(headers: string[], values: unknown[]): Record<string, unknown> {
     return Object.fromEntries(headers.map((header, index) => [header, values[index] ?? '']));
   }
 
@@ -330,7 +327,7 @@ export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
     let result = '';
     while (value > 0) {
       value--;
-      result = String.fromCharCode(65 + value % 26) + result;
+      result = String.fromCharCode(65 + (value % 26)) + result;
       value = Math.floor(value / 26);
     }
     return result;

@@ -62,6 +62,7 @@ export class BookFormModalComponent {
   readonly suggestions = signal<ThemaSuggestion[]>([]);
   private lastAutoLookupIsbn = '';
   private rawCategories: string[] = [];
+  private initialFormStates = { manual: '', url: '' };
 
   readonly save = output<{
     item: Omit<BookRecord, 'updatedAt' | 'syncStatus'>;
@@ -179,6 +180,10 @@ export class BookFormModalComponent {
           active: true,
         });
       }
+      this.initialFormStates = {
+        manual: JSON.stringify(this.form.getRawValue()),
+        url: JSON.stringify(this.urlForm.getRawValue()),
+      };
     });
   }
 
@@ -313,8 +318,19 @@ export class BookFormModalComponent {
   onBackdropClick(event: MouseEvent): void {
     if (this.isLoading()) return;
     if ((event.target as HTMLElement).classList.contains('modal-overlay')) {
-      this.close.emit();
+      this.requestClose();
     }
+  }
+
+  requestClose(): void {
+    if (this.isLoading()) return;
+    if (
+      (this.initialFormStates.manual !== JSON.stringify(this.form.getRawValue()) ||
+        this.initialFormStates.url !== JSON.stringify(this.urlForm.getRawValue())) &&
+      !window.confirm(this.transloco.translate('DOMAINS.FORM.UNSAVED_CHANGES'))
+    )
+      return;
+    this.close.emit();
   }
 
   private applyLookup(result: BookLookupResult, overwrite: boolean): void {

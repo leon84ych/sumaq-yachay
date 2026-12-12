@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
-import { domainTimestampsFromRaw, domainTimestampsToRaw } from '../../shared/model/domain-shared-model';
 import {
-  ConceptRaw,
-  ConceptRawValues,
-  ConceptRecord,
-} from './concepts-model';
+  domainTimestampsFromRaw,
+  domainTimestampsToRaw,
+  feedStateFromRaw,
+  feedStateToRaw,
+} from '../../shared/model/domain-shared-model';
+import { ConceptRaw, ConceptRawValues, ConceptRecord } from './concepts-model';
 
 @Injectable({
   providedIn: 'root',
@@ -28,12 +29,12 @@ export class ConceptGASMapper implements GASMapperInterface<
       term: raw.term ?? '',
       definition: raw.definition ?? '',
       category: raw.category ?? '',
-      source: raw.source ?? '',
       page: String(raw.page ?? ''),
       tags: mapTagsToArray(raw.tags),
       syncStatus: parseSyncStatus(raw.syncStatus),
       contributor: raw.contributor ?? '',
       ...domainTimestampsFromRaw(raw),
+      ...feedStateFromRaw(raw),
     };
   }
 
@@ -48,12 +49,12 @@ export class ConceptGASMapper implements GASMapperInterface<
       term: record.term,
       definition: record.definition,
       category: record.category,
-      source: record.source,
       page: record.page ?? '',
       tags: mapTagsToString(record.tags),
       syncStatus: record.syncStatus,
       contributor: record.contributor,
       ...domainTimestampsToRaw(record),
+      ...feedStateToRaw(record),
     };
   }
 
@@ -64,7 +65,6 @@ export class ConceptGASMapper implements GASMapperInterface<
       record.term,
       record.definition,
       record.category,
-      record.source,
       mapTagsToString(record.tags),
       record.contributor,
       record.syncStatus,

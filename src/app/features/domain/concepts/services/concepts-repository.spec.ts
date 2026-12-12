@@ -58,7 +58,6 @@ const record: ConceptRecord = {
   term: 'Term',
   definition: 'Definition',
   category: '',
-  source: 'Book',
   tags: ['#one'],
   syncStatus: 'pending',
   contributor: '',
@@ -158,21 +157,33 @@ describe('ConceptRepository', () => {
     await concepts.put(original);
     await concepts.put(deleted);
     let finish!: (raws: ConceptRaw[]) => void;
-    gasRepository.getDomain.mockReturnValue(new Promise<ConceptRaw[]>((resolve) => { finish = resolve; }));
+    gasRepository.getDomain.mockReturnValue(
+      new Promise<ConceptRaw[]>((resolve) => {
+        finish = resolve;
+      }),
+    );
     const refresh = repository.getDomain(7);
     await vi.waitFor(() => expect(gasRepository.getDomain).toHaveBeenCalledOnce());
     await concepts.put({ ...original, term: 'Local edit', syncStatus: 'pending' });
     await concepts.delete(['book-1', 'deleted']);
     finish([new ConceptGASMapper().toRaw(original), new ConceptGASMapper().toRaw(deleted)]);
 
-    expect(await refresh).toEqual([expect.objectContaining({ id: 'existing', term: 'Local edit' })]);
+    expect(await refresh).toEqual([
+      expect.objectContaining({ id: 'existing', term: 'Local edit' }),
+    ]);
     expect(concepts.rows.get(storageKey('book-1', 'deleted'))).toBeUndefined();
   });
 
   it('overwrites unsynced edits and removes local-only rows while keeping study progress', async () => {
     const lastSeen = new Date('2026-01-02T03:04:05.000Z');
     const serverRow = { ...record, id: 'c-1', term: 'Server', syncStatus: 'synced' as const };
-    await concepts.put({ ...serverRow, term: 'Local edit', syncStatus: 'pending', lastSeen, interval: 8 });
+    await concepts.put({
+      ...serverRow,
+      term: 'Local edit',
+      syncStatus: 'pending',
+      lastSeen,
+      interval: 8,
+    });
     await concepts.put({ ...record, id: 'local-only', syncStatus: 'error' });
     await concepts.put({ ...record, id: 'removed-on-server', syncStatus: 'synced' });
     gasRepository.getDomain.mockResolvedValue([new ConceptGASMapper().toRaw(serverRow)]);

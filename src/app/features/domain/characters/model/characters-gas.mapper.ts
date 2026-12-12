@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
-import { domainTimestampsFromRaw, domainTimestampsToRaw } from '../../shared/model/domain-shared-model';
 import {
-  CharacterRaw,
-  CharacterRawValues,
-  CharacterRecord,
-} from './characters-model';
+  domainTimestampsFromRaw,
+  domainTimestampsToRaw,
+  feedStateFromRaw,
+  feedStateToRaw,
+} from '../../shared/model/domain-shared-model';
+import { CharacterRaw, CharacterRawValues, CharacterRecord } from './characters-model';
 
 @Injectable({ providedIn: 'root' })
 export class CharacterGASMapper implements GASMapperInterface<
@@ -25,16 +26,16 @@ export class CharacterGASMapper implements GASMapperInterface<
       itemRow: Number(raw.itemRow ?? 0),
       name: raw.name ?? '',
       roleType: raw.roleType ?? 'supporting',
+      role: raw.role,
       nature: raw.nature,
       description: raw.description,
-      archetype: raw.archetype,
       color: raw.color,
-      role: raw.role,
       page: String(raw.page ?? ''),
       tags: mapTagsToArray(raw.tags),
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
       ...domainTimestampsFromRaw(raw),
+      ...feedStateFromRaw(raw),
     };
   }
 
@@ -48,16 +49,16 @@ export class CharacterGASMapper implements GASMapperInterface<
       itemRow: record.itemRow,
       name: record.name,
       roleType: record.roleType,
+      role: record.role ?? '',
       nature: record.nature,
       description: record.description,
-      archetype: record.archetype,
       color: record.color,
-      role: record.role ?? '',
       page: record.page ?? '',
       tags: mapTagsToString(record.tags),
       contributor: record.contributor,
       syncStatus: record.syncStatus,
       ...domainTimestampsToRaw(record),
+      ...feedStateToRaw(record),
     };
   }
 
@@ -67,11 +68,10 @@ export class CharacterGASMapper implements GASMapperInterface<
       record.itemRow,
       record.name,
       record.roleType,
+      record.role ?? '',
       record.nature ?? '',
       record.description ?? '',
-      record.archetype ?? '',
       record.color ?? '',
-      record.role ?? '',
       mapTagsToString(record.tags),
       record.contributor,
       record.syncStatus,

@@ -28,6 +28,7 @@ import { QuestionRepository } from '../../../domain/questions/services/questions
 import { NoteRepository } from '../../../domain/notes/services/notes-repository';
 import type { Table } from 'dexie';
 import { liveQuery } from 'dexie';
+import { BookEntryCountService } from '../../book/services/book-entry-count.service';
 
 const DOMAIN_REPOSITORIES: Record<string, Type<LocalDomainRepositoryAbstract<Domain>>> = {
   INDEX: IndexRepository,
@@ -70,6 +71,7 @@ export class DomainDataService {
   private configService = inject(ConfigService);
   private transloco = inject(TranslocoService);
   private loadRequestId = 0;
+  private readonly entryCounts = inject(BookEntryCountService);
 
   readonly domainsInfo = signal<DomainInfo[]>([]);
   readonly domainsNames = computed(() =>
@@ -140,6 +142,14 @@ export class DomainDataService {
       if (requestId !== this.loadRequestId) return;
 
       this.applyRemoteDomains(domains, localBook, row);
+      const count = await this.entryCounts
+        .recalculate(row)
+        .catch((error) =>
+          console.warn(`Could not recalculate entry count for catalog row ${row}:`, error),
+        );
+      if (typeof count === 'number') {
+        this.bookInfo.update(book => book ? { ...book, count } : book);
+      }
       await this.retrieveDomains(row);
     } catch (error: unknown) {
       if (requestId !== this.loadRequestId) return;
@@ -238,27 +248,20 @@ export class DomainDataService {
   async countLocalDomainRecords(bookId: string, domainName: string): Promise<number> {
     const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domainName];
     if (!tableName) return 0;
-    return this.localDBService.indexedDB
-      .table(tableName)
-      .where('bookId')
-      .equals(bookId)
-      .count();
+    return this.localDBService.indexedDB.table(tableName).where('bookId').equals(bookId).count();
   }
 
-  watchLocalDomainRecords(
-    bookId: string,
-    domainName: string,
-    update: (count: number) => void,
-  ) {
+  watchLocalDomainRecords(bookId: string, domainName: string, update: (count: number) => void) {
     const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domainName];
     if (!tableName) return null;
     return liveQuery(() =>
       this.localDBService.indexedDB.table(tableName).where('bookId').equals(bookId).count(),
     ).subscribe({
       next: update,
-      error: error => this.globalMessageService.showError(
-        error instanceof Error ? error.message : 'Failed to watch local domain records.',
-      ),
+      error: (error) =>
+        this.globalMessageService.showError(
+          error instanceof Error ? error.message : 'Failed to watch local domain records.',
+        ),
     });
   }
 
@@ -281,8 +284,11 @@ export class DomainDataService {
 
     await database.transaction('rw', tables, async () => {
       await database.table(tableName).where('bookId').equals(bookId).delete();
-      await database.pendingDomainWrites.where('bookId').equals(bookId)
-        .filter((write) => write.domain === domainName).delete();
+      await database.pendingDomainWrites
+        .where('bookId')
+        .equals(bookId)
+        .filter((write) => write.domain === domainName)
+        .delete();
 
       if (domainName === 'INDEX') {
         await database.tags.where('bookId').equals(bookId).delete();
@@ -293,9 +299,7 @@ export class DomainDataService {
       }
     });
 
-    this.domainsInfo.update((domains) =>
-      domains.filter((domain) => domain.id !== domainName),
-    );
+    this.domainsInfo.update((domains) => domains.filter((domain) => domain.id !== domainName));
   }
 
   async retrieveDomains(row: number): Promise<void> {

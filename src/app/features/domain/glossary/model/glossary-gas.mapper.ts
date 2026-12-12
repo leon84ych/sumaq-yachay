@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
-import { domainTimestampsFromRaw, domainTimestampsToRaw } from '../../shared/model/domain-shared-model';
 import {
-  GlossaryRaw,
-  GlossaryRawValues,
-  GlossaryRecord,
-} from './glossary-model';
+  domainTimestampsFromRaw,
+  domainTimestampsToRaw,
+  feedStateFromRaw,
+  feedStateToRaw,
+} from '../../shared/model/domain-shared-model';
+import { GlossaryRaw, GlossaryRawValues, GlossaryRecord } from './glossary-model';
 
 @Injectable({ providedIn: 'root' })
 export class GlossaryGASMapper implements GASMapperInterface<
@@ -39,6 +40,7 @@ export class GlossaryGASMapper implements GASMapperInterface<
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
       ...domainTimestampsFromRaw(raw),
+      ...feedStateFromRaw(raw),
     };
   }
 
@@ -63,6 +65,7 @@ export class GlossaryGASMapper implements GASMapperInterface<
       contributor: record.contributor,
       syncStatus: record.syncStatus,
       ...domainTimestampsToRaw(record),
+      ...feedStateToRaw(record),
     };
   }
 

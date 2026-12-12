@@ -198,6 +198,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
       thema_secondary: JSON.stringify(thema.additionalSubjects.slice(0, 2)),
       raw_categories: JSON.stringify(rawCategories),
       schema_ver: CURRENT_SCHEMA_VERSION,
+      syncStatus: 'synced',
       work_key: rowData['workKey'] ?? rowData['work_key'] ?? '',
       cover_url: rowData['coverUrl'] ?? rowData['cover_url'] ?? '',
       book_folder_id: folderId,

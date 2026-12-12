@@ -1,466 +1,546 @@
-[
-  {
-    "id": "book-001",
-    "isbn": "9781114813991",
-    "language": "English",
-    "language2": "Spanish",
-    "name": "Ulysses",
-    "author": "James Joyce",
-    "year": 1922,
-    "country": "FRA",
-    "description": "Highly experimental modernist novel known for stream of consciousness, linguistic complexity, and extensive literary references.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 0,
-    "pages": 100,
-    "count": 100,
-    "row": 1,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
+﻿[
+    {
+        "id":  "book-001",
+        "isbn":  "9781114813991",
+        "language":  "English",
+        "language2":  "Spanish",
+        "name":  "Ulysses",
+        "author":  "James Joyce",
+        "year":  1922,
+        "country":  "FRA",
+        "description":  "Highly experimental modernist novel known for stream of consciousness, linguistic complexity, and extensive literary references.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  0,
+        "pages":  100,
+        "count":  100,
+        "row":  1,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-002",
+        "isbn":  "9780576931328",
+        "language":  "English",
+        "language2":  "Spanish",
+        "name":  "The Sound and the Fury",
+        "author":  "William Faulkner",
+        "year":  1929,
+        "country":  "USA",
+        "description":  "Fragmented narrative told through multiple perspectives, with nonlinear chronology and stream-of-consciousness techniques.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  0,
+        "pages":  100,
+        "count":  100,
+        "row":  2,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-003",
+        "isbn":  "9784524125319",
+        "language":  "English",
+        "name":  "In Search of Lost Time",
+        "author":  "Marcel Proust",
+        "year":  1913,
+        "country":  "FRA",
+        "description":  "Dense and introspective exploration of memory, time, identity, art, and society.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  0,
+        "pages":  100,
+        "count":  100,
+        "row":  3,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-004",
+        "isbn":  "9781327106194",
+        "language":  "English",
+        "name":  "The Trial",
+        "author":  "Franz Kafka",
+        "year":  1925,
+        "country":  "DEU",
+        "description":  "Absurdist and existential novel exploring bureaucracy, guilt, alienation, and incomprehensible systems of authority.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  0,
+        "pages":  0,
+        "count":  100,
+        "row":  4,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-005",
+        "isbn":  "9783593888347",
+        "language":  "English",
+        "name":  "The Brothers Karamazov",
+        "author":  "Fyodor Dostoevsky",
+        "year":  1880,
+        "country":  "RUS",
+        "description":  "Philosophically rich novel examining morality, faith, free will, responsibility, guilt, and the existence of God.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  0,
+        "pages":  100,
+        "count":  100,
+        "row":  5,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-006",
+        "isbn":  "9787928170817",
+        "language":  "English",
+        "name":  "The Man Without Qualities",
+        "author":  "Robert Musil",
+        "year":  1930,
+        "country":  "AUT",
+        "description":  "Intellectually demanding novel combining psychology, philosophy, social criticism, and political reflection.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  0,
+        "pages":  50,
+        "count":  100,
+        "row":  6,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-007",
+        "isbn":  "9781411279087",
+        "language":  "English",
+        "name":  "The Magic Mountain",
+        "author":  "Thomas Mann",
+        "year":  1924,
+        "country":  "DEU",
+        "description":  "A philosophical novel exploring time, illness, mortality, politics, culture, and competing European intellectual traditions.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  7,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-008",
+        "isbn":  "9780506760936",
+        "language":  "English",
+        "name":  "Hopscotch",
+        "author":  "Julio CortÃ¡zar",
+        "year":  1963,
+        "country":  "ARG",
+        "description":  "Experimental novel with unconventional reading structures, philosophical discussions, wordplay, and literary references.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  8,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-009",
+        "isbn":  "9787979491824",
+        "language":  "English",
+        "name":  "Being and Nothingness",
+        "author":  "Jean-Paul Sartre",
+        "year":  1943,
+        "country":  "FRA",
+        "description":  "Dense philosophical investigation of consciousness, freedom, existence, identity, and human responsibility.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  9,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "QDTN",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-010",
+        "isbn":  "9782746889026",
+        "language":  "English",
+        "name":  "Critique of Pure Reason",
+        "author":  "Immanuel Kant",
+        "year":  1781,
+        "country":  "DEU",
+        "description":  "Highly technical philosophical work examining the limits and structure of human knowledge and reason.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  10,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "QDTK",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-es-001",
+        "isbn":  "9785503133561",
+        "language":  "Spanish",
+        "language2":  "English",
+        "name":  "Cien aÃ±os de soledad",
+        "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+        "year":  1967,
+        "country":  "ARG",
+        "description":  "Novela emblemÃ¡tica del realismo mÃ¡gico que explora la memoria, la soledad, el destino y los ciclos de la historia a travÃ©s de la familia BuendÃ­a.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  1,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-es-002",
+        "isbn":  "9786031177423",
+        "language":  "Spanish",
+        "language2":  "English",
+        "name":  "Rayuela",
+        "author":  "Julio CortÃ¡zar",
+        "year":  1963,
+        "country":  "ARG",
+        "description":  "Novela experimental de estructura no convencional que combina introspecciÃ³n, filosofÃ­a, juegos lingÃ¼Ã­sticos y mÃºltiples posibilidades de lectura.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  2,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-es-003",
+        "isbn":  "9786752829229",
+        "language":  "Spanish",
+        "name":  "Terra Nostra",
+        "author":  "Carlos Fuentes",
+        "year":  1975,
+        "country":  "MEX",
+        "description":  "Novela monumental y compleja que mezcla historia, mitologÃ­a, religiÃ³n y ficciÃ³n para explorar la identidad del mundo hispÃ¡nico.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  3,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-es-004",
+        "isbn":  "9782986922835",
+        "language":  "Spanish",
+        "name":  "ConversaciÃ³n en La Catedral",
+        "author":  "Mario Vargas Llosa",
+        "year":  1969,
+        "country":  "PER",
+        "description":  "Novela de estructura narrativa compleja que entrelaza mÃºltiples voces y tiempos mientras examina el poder, la corrupciÃ³n y la sociedad peruana.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  4,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-es-005",
+        "isbn":  "9782358124096",
+        "language":  "Spanish",
+        "name":  "Ficciones",
+        "author":  "Jorge Luis Borges",
+        "year":  1944,
+        "country":  "ARG",
+        "description":  "ColecciÃ³n de relatos intelectualmente densos sobre infinitos, laberintos, identidad, realidad, conocimiento, tiempo y literatura.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  5,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-es-006",
+        "isbn":  "9780389512158",
+        "language":  "Spanish",
+        "name":  "La muerte de Artemio Cruz",
+        "author":  "Carlos Fuentes",
+        "year":  1962,
+        "country":  "MEX",
+        "description":  "Novela de estructura fragmentada que combina distintas perspectivas narrativas para explorar memoria, poder, revoluciÃ³n y mortalidad.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  6,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-es-007",
+        "isbn":  "9782073024510",
+        "language":  "Spanish",
+        "name":  "El tÃºnel",
+        "author":  "Ernesto Sabato",
+        "year":  1948,
+        "country":  "ARG",
+        "description":  "Novela psicolÃ³gica y existencial centrada en la obsesiÃ³n, el aislamiento, la percepciÃ³n de la realidad y la dificultad de la comunicaciÃ³n humana.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  7,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-es-008",
+        "isbn":  "9783816572862",
+        "language":  "Spanish",
+        "name":  "Sobre hÃ©roes y tumbas",
+        "author":  "Ernesto Sabato",
+        "year":  1961,
+        "country":  "ARG",
+        "description":  "Novela extensa y oscura que combina conflicto psicolÃ³gico, historia argentina, simbolismo y reflexiones filosÃ³ficas sobre la condiciÃ³n humana.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  8,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-es-009",
+        "isbn":  "9784966305690",
+        "language":  "Spanish",
+        "name":  "Paradiso",
+        "author":  "JosÃ© Lezama Lima",
+        "year":  1966,
+        "country":  "CUB",
+        "description":  "Novela caracterizada por una prosa barroca y altamente metafÃ³rica, con abundantes referencias culturales, filosÃ³ficas y literarias.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  9,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
+    },
+    {
+        "id":  "book-es-010",
+        "isbn":  "9783348816984",
+        "language":  "Spanish",
+        "name":  "Los rÃ­os profundos",
+        "author":  "JosÃ© MarÃ­a Arguedas",
+        "year":  1958,
+        "country":  "PER",
+        "description":  "Novela que integra el espaÃ±ol con la sensibilidad cultural quechua para explorar identidad, conflicto cultural y la realidad social andina.",
+        "active":  true,
+        "updatedAt":  "2026-10-17T18:52:00-05:00",
+        "page":  52,
+        "pages":  250,
+        "count":  100,
+        "row":  10,
+        "syncStatus":  "pending",
+        "thema":  {
+                      "version":  "1.7",
+                      "mainSubject":  "FBA",
+                      "additionalSubjects":  [
+
+                                             ],
+                      "qualifiers":  [
+
+                                     ]
+                  }
     }
-  },
-  {
-    "id": "book-002",
-    "isbn": "9780576931328",
-    "language": "English",
-    "language2": "Spanish",
-    "name": "The Sound and the Fury",
-    "author": "William Faulkner",
-    "year": 1929,
-    "country": "USA",
-    "description": "Fragmented narrative told through multiple perspectives, with nonlinear chronology and stream-of-consciousness techniques.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 0,
-    "pages": 100,
-    "count": 100,
-    "row": 2,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-003",
-    "isbn": "9784524125319",
-    "language": "English",
-    "name": "In Search of Lost Time",
-    "author": "Marcel Proust",
-    "year": 1913,
-    "country": "FRA",
-    "description": "Dense and introspective exploration of memory, time, identity, art, and society.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 0,
-    "pages": 100,
-    "count": 100,
-    "row": 3,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-004",
-    "isbn": "9781327106194",
-    "language": "English",
-    "name": "The Trial",
-    "author": "Franz Kafka",
-    "year": 1925,
-    "country": "DEU",
-    "description": "Absurdist and existential novel exploring bureaucracy, guilt, alienation, and incomprehensible systems of authority.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 0,
-    "pages": 0,
-    "count": 100,
-    "row": 4,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-005",
-    "isbn": "9783593888347",
-    "language": "English",
-    "name": "The Brothers Karamazov",
-    "author": "Fyodor Dostoevsky",
-    "year": 1880,
-    "country": "RUS",
-    "description": "Philosophically rich novel examining morality, faith, free will, responsibility, guilt, and the existence of God.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 0,
-    "pages": 100,
-    "count": 100,
-    "row": 5,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-006",
-    "isbn": "9787928170817",
-    "language": "English",
-    "name": "The Man Without Qualities",
-    "author": "Robert Musil",
-    "year": 1930,
-    "country": "AUT",
-    "description": "Intellectually demanding novel combining psychology, philosophy, social criticism, and political reflection.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 0,
-    "pages": 50,
-    "count": 100,
-    "row": 6,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-007",
-    "isbn": "9781411279087",
-    "language": "English",
-    "name": "The Magic Mountain",
-    "author": "Thomas Mann",
-    "year": 1924,
-    "country": "DEU",
-    "description": "A philosophical novel exploring time, illness, mortality, politics, culture, and competing European intellectual traditions.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 7,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-008",
-    "isbn": "9780506760936",
-    "language": "English",
-    "name": "Hopscotch",
-    "author": "Julio Cortázar",
-    "year": 1963,
-    "country": "ARG",
-    "description": "Experimental novel with unconventional reading structures, philosophical discussions, wordplay, and literary references.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 8,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-009",
-    "isbn": "9787979491824",
-    "language": "English",
-    "name": "Being and Nothingness",
-    "author": "Jean-Paul Sartre",
-    "year": 1943,
-    "country": "FRA",
-    "description": "Dense philosophical investigation of consciousness, freedom, existence, identity, and human responsibility.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 9,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "QDTN",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-010",
-    "isbn": "9782746889026",
-    "language": "English",
-    "name": "Critique of Pure Reason",
-    "author": "Immanuel Kant",
-    "year": 1781,
-    "country": "DEU",
-    "description": "Highly technical philosophical work examining the limits and structure of human knowledge and reason.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 10,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "QDTK",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-es-001",
-    "isbn": "9785503133561",
-    "language": "Spanish",
-    "language2": "English",
-    "name": "Cien años de soledad",
-    "author": "Gabriel García Márquez",
-    "year": 1967,
-    "country": "ARG",
-    "description": "Novela emblemática del realismo mágico que explora la memoria, la soledad, el destino y los ciclos de la historia a través de la familia Buendía.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 1,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-es-002",
-    "isbn": "9786031177423",
-    "language": "Spanish",
-    "language2": "English",
-    "name": "Rayuela",
-    "author": "Julio Cortázar",
-    "year": 1963,
-    "country": "ARG",
-    "description": "Novela experimental de estructura no convencional que combina introspección, filosofía, juegos lingüísticos y múltiples posibilidades de lectura.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 2,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-es-003",
-    "isbn": "9786752829229",
-    "language": "Spanish",
-    "name": "Terra Nostra",
-    "author": "Carlos Fuentes",
-    "year": 1975,
-    "country": "MEX",
-    "description": "Novela monumental y compleja que mezcla historia, mitología, religión y ficción para explorar la identidad del mundo hispánico.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 3,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-es-004",
-    "isbn": "9782986922835",
-    "language": "Spanish",
-    "name": "Conversación en La Catedral",
-    "author": "Mario Vargas Llosa",
-    "year": 1969,
-    "country": "PER",
-    "description": "Novela de estructura narrativa compleja que entrelaza múltiples voces y tiempos mientras examina el poder, la corrupción y la sociedad peruana.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 4,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-es-005",
-    "isbn": "9782358124096",
-    "language": "Spanish",
-    "name": "Ficciones",
-    "author": "Jorge Luis Borges",
-    "year": 1944,
-    "country": "ARG",
-    "description": "Colección de relatos intelectualmente densos sobre infinitos, laberintos, identidad, realidad, conocimiento, tiempo y literatura.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 5,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-es-006",
-    "isbn": "9780389512158",
-    "language": "Spanish",
-    "name": "La muerte de Artemio Cruz",
-    "author": "Carlos Fuentes",
-    "year": 1962,
-    "country": "MEX",
-    "description": "Novela de estructura fragmentada que combina distintas perspectivas narrativas para explorar memoria, poder, revolución y mortalidad.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 6,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-es-007",
-    "isbn": "9782073024510",
-    "language": "Spanish",
-    "name": "El túnel",
-    "author": "Ernesto Sabato",
-    "year": 1948,
-    "country": "ARG",
-    "description": "Novela psicológica y existencial centrada en la obsesión, el aislamiento, la percepción de la realidad y la dificultad de la comunicación humana.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 7,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-es-008",
-    "isbn": "9783816572862",
-    "language": "Spanish",
-    "name": "Sobre héroes y tumbas",
-    "author": "Ernesto Sabato",
-    "year": 1961,
-    "country": "ARG",
-    "description": "Novela extensa y oscura que combina conflicto psicológico, historia argentina, simbolismo y reflexiones filosóficas sobre la condición humana.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 8,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-es-009",
-    "isbn": "9784966305690",
-    "language": "Spanish",
-    "name": "Paradiso",
-    "author": "José Lezama Lima",
-    "year": 1966,
-    "country": "CUB",
-    "description": "Novela caracterizada por una prosa barroca y altamente metafórica, con abundantes referencias culturales, filosóficas y literarias.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 9,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  },
-  {
-    "id": "book-es-010",
-    "isbn": "9783348816984",
-    "language": "Spanish",
-    "name": "Los ríos profundos",
-    "author": "José María Arguedas",
-    "year": 1958,
-    "country": "PER",
-    "description": "Novela que integra el español con la sensibilidad cultural quechua para explorar identidad, conflicto cultural y la realidad social andina.",
-    "active": true,
-    "updatedAt": "2026-10-17T18:52:00-05:00",
-    "page": 52,
-    "pages": 250,
-    "count": 100,
-    "row": 10,
-    "syncStatus": "pending",
-    "thema": {
-      "version": "1.7",
-      "mainSubject": "FBA",
-      "additionalSubjects": [],
-      "qualifiers": []
-    }
-  }
 ]

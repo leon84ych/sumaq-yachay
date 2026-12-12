@@ -10,7 +10,6 @@ export interface ConceptRaw extends DomainPageRaw {
   term: string;
   definition: string;
   category: string;
-  source: string;
 }
 
 /**
@@ -20,7 +19,6 @@ export interface ConceptRecord extends Feed {
   term: string;
   definition: string;
   category: string;
-  source: string;
 }
 
 export type ConceptRawValues = [
@@ -29,7 +27,6 @@ export type ConceptRawValues = [
   string, //term
   string, //definition
   string, //category
-  string, //source
   string, //tags
   string, //contributor
   string, //syncStatus

@@ -14,7 +14,6 @@ const raw: ConceptRaw = {
   term: 'Eternal return',
   definition: 'The same life repeats infinitely.',
   category: 'principle-axiom',
-  source: 'Zaratustra',
   page: '12-14',
   tags: '#one|#two',
   syncStatus: 'synced',
@@ -35,7 +34,6 @@ describe('ConceptGASMapper', () => {
       term: 'Eternal return',
       definition: 'The same life repeats infinitely.',
       category: 'principle-axiom',
-      source: 'Zaratustra',
       page: '12-14',
       tags: ['#one', '#two'],
       syncStatus: 'synced',
@@ -51,13 +49,11 @@ describe('ConceptGASMapper', () => {
       syncStatus: 'unknown',
       tags: '',
       category: undefined as unknown as string,
-      source: undefined as unknown as string,
     });
 
     expect(record.syncStatus).toBe('pending');
     expect(record.tags).toEqual([]);
     expect(record.category).toBe('');
-    expect(record.source).toBe('');
   });
 
   it('serializes tags and preserves row metadata in toRaw', () => {
@@ -79,11 +75,23 @@ describe('ConceptGASMapper', () => {
       'Eternal return',
       'The same life repeats infinitely.',
       'principle-axiom',
-      'Zaratustra',
       '#one|#two',
       'admin@example.com',
       'synced',
       '12-14',
     ]);
+  });
+
+  it('round-trips persisted Feed state', () => {
+    const record: ConceptRecord = {
+      ...mapper.toRecord(raw),
+      interval: 8,
+      forgotten: 2,
+      recalled: 3,
+      lastSeen: new Date('2026-12-12T10:00:00.000Z'),
+      lastReview: new Date('2026-12-12T11:00:00.000Z'),
+    };
+
+    expect(mapper.toRecord(mapper.toRaw(record))).toEqual(record);
   });
 });

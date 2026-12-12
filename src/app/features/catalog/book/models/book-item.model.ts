@@ -104,7 +104,7 @@ export interface BookRaw extends Record<string, unknown> {
   page: number; // Last page read; updated manually by the user
   pages: number; // Total number of pages in the book
   updatedAt: string; // ISO-8601 timestamp
-  count: number; // Count of related items
+  count?: number; // Cached count of related items; not authoritative
   syncStatus?: string; // Local sync tracking flag
   row: number; // Row number in Master Index (1-based, for display only)
 }
@@ -156,7 +156,7 @@ export interface BookRecord {
   page: number; // Last page read; updated manually by the user
   pages: number; // Total number of pages in the book
   updatedAt: string; // ISO-8601 timestamp
-  count: number; // Count of related items
+  count?: number; // Cached count of related items; not authoritative
   syncStatus?: SyncStatus; // Local sync tracking flag
   row: number; // Row number in Master Index (1-based, for display only)
 }

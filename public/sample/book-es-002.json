@@ -1,1376 +1,1758 @@
-{
-  "NOTES": [
-    { "id": "sample-note-01", "title": "Búsqueda de sentido", "type": "Idea", "text": "Seguir las preguntas que llevan a los personajes más allá de sus rutinas cotidianas.", "color": "#52796f", "page": "1", "tags": ["#búsqueda"], "contributor": "leon84ych", "syncStatus": "pending" },
-    { "id": "sample-note-02", "title": "Intimidad y distancia", "type": "Critic", "text": "Comparar el deseo de cercanía con la dificultad de comprender al otro.", "color": "#a44a3f", "page": "2", "tags": ["#amor"], "contributor": "leon84ych", "syncStatus": "pending" },
-    {"id": "sample-note-03", "title": "Nota de ejemplo", "type": "Idea", "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vitae justo id nibh consectetur blandit. Integer feugiat, neque vitae tincidunt pretium, erat lectus volutpat metus, at feugiat sapien lacus sit amet nisl.\n\nMauris interdum, augue vitae vulputate facilisis, lorem nibh dignissim neque, sed aliquet quam velit et felis. Suspendisse potenti. Aenean vel nisi non justo convallis tempor.\n\nPraesent commodo, sapien non posuere pharetra, lacus urna malesuada erat, eget tincidunt mauris nibh eget justo. Nulla facilisi. Curabitur a lectus vitae augue volutpat posuere. Donec sed ante quis libero consequat ullamcorper.", "color": "#52796f", "page": "3", "tags": ["#búsqueda"], "contributor": "leon84ych", "syncStatus": "pending"}
-  ],
-  "INDEX": [
-    {
-      "id": "sample-index-01",
-      "parentId": "",
-      "name": "La búsqueda de sentido más allá de la realidad cotidiana",
-      "page": "1",
-      "tags": [
-        "#búsqueda"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-02",
-      "parentId": "",
-      "name": "Intimidad, distancia e incertidumbre emocional",
-      "page": "2",
-      "tags": [
-        "#amor"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-03",
-      "parentId": "sample-index-01",
-      "name": "Recorrido urbano y experiencia intelectual",
-      "page": "3",
-      "tags": [
-        "#parís"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-04",
-      "parentId": "sample-index-03",
-      "name": "Desplazamiento y readaptación en Buenos Aires",
-      "page": "4",
-      "tags": [
-        "#regreso"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-05",
-      "parentId": "sample-index-04",
-      "name": "Duplicidad, reconocimiento y percepción inestable",
-      "page": "5",
-      "tags": [
-        "#identidad"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-06",
-      "parentId": "sample-index-05",
-      "name": "Órdenes alternativos de lectura y estructura fragmentaria",
-      "page": "6",
-      "tags": [
-        "#experimentación"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-07",
-      "parentId": "sample-index-02",
-      "name": "Jazz, literatura, filosofía y conversación",
-      "page": "7",
-      "tags": [
-        "#arte"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-08",
-      "parentId": "sample-index-07",
-      "name": "Distancia intelectual frente a la experiencia",
-      "page": "8",
-      "tags": [
-        "#alienación"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-09",
-      "parentId": "sample-index-08",
-      "name": "La experiencia frente a la abstracción intelectual",
-      "page": "9",
-      "tags": [
-        "#intuición"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-10",
-      "parentId": "sample-index-04",
-      "name": "Participación del lector e interpretación no lineal",
-      "page": "10",
-      "tags": [
-        "#lectura"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "CHARACTER": [
-    {
-      "id": "sample-character-01",
-      "name": "Horacio Oliveira",
-      "roleType": "protagonist",
-      "nature": "fictitious",
-      "description": "Intelectual argentino cuyas experiencias en París y Buenos Aires articulan la exploración de la alienación, el sentido, el amor y la incertidumbre intelectual.",
-      "archetype": "Intelectual errante",
-      "role": "",
-      "page": "173",
-      "tags": ["#oliveira", "#búsqueda", "#alienación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#3A7D44"
-    },
-    {
-      "id": "sample-character-02",
-      "name": "La Maga",
-      "roleType": "protagonist",
-      "nature": "fictitious",
-      "description": "Compañera uruguaya de Oliveira en París, asociada con la intuición, la espontaneidad y una manera de experimentar el mundo que contrasta con el intelectualismo de Oliveira.",
-      "archetype": "Buscadora intuitiva",
-      "role": "",
-      "page": "145",
-      "tags": ["#la-maga", "#intuición", "#amor"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#B56576"
-    },
-    {
-      "id": "sample-character-03",
-      "name": "Traveler",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Amigo de Oliveira en Buenos Aires cuya relación con él adquiere importancia después del regreso de Oliveira desde París.",
-      "archetype": "Amigo y doble",
-      "role": "Amigo",
-      "page": "114",
-      "tags": ["#traveler", "#amistad", "#identidad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#6A994E"
-    },
-    {
-      "id": "sample-character-04",
-      "name": "Talita",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Compañera de Traveler cuya presencia se entrelaza con los recuerdos, percepciones y asociaciones emocionales de Oliveira.",
-      "archetype": "Contrapunto reflexivo",
-      "role": "",
-      "page": "245",
-      "tags": ["#talita", "#traveler", "#percepción"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#2F6690"
-    },
-    {
-      "id": "sample-character-05",
-      "name": "Morelli",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Escritor cuyas ideas sobre la literatura y la lectura se relacionan con la experimentación narrativa y la participación activa del lector.",
-      "archetype": "Teórico experimental",
-      "role": "",
-      "page": "24",
-      "tags": ["#morelli", "#literatura", "#experimentación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#D17B49"
-    },
-    {
-      "id": "sample-character-06",
-      "name": "Étienne",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Miembro del Club de la Serpiente cuyas conversaciones contribuyen al ambiente artístico e intelectual de las secciones parisinas.",
-      "archetype": "Compañero intelectual",
-      "role": "",
-      "page": "101",
-      "tags": ["#étienne", "#club-de-la-serpiente", "#arte"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#4F6D7A"
-    },
-    {
-      "id": "sample-character-07",
-      "name": "Ronald",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Miembro del Club de la Serpiente asociado con las conversaciones, la música y el ambiente bohemio del grupo.",
-      "archetype": "Intelectual bohemio",
-      "role": "",
-      "page": "121",
-      "tags": ["#ronald", "#club-de-la-serpiente", "#jazz"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#A44A3F"
-    },
-    {
-      "id": "sample-character-08",
-      "name": "Babs",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Miembro del Club de la Serpiente y parte del círculo social e intelectual que rodea a Oliveira y La Maga.",
-      "archetype": "Compañera bohemia",
-      "role": "",
-      "page": "178",
-      "tags": ["#babs", "#club-de-la-serpiente", "#parís"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#5C4D7D"
-    },
-    {
-      "id": "sample-character-09",
-      "name": "Ossip Gregorovius",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Miembro del Club de la Serpiente cuyas relaciones y conversaciones forman parte de las tensiones filosóficas y emocionales de las secciones parisinas.",
-      "archetype": "Compañero intelectual",
-      "role": "",
-      "page": "207",
-      "tags": ["#gregorovius", "#club-de-la-serpiente", "#filosofía"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#735D78"
-    },
-    {
-      "id": "sample-character-10",
-      "name": "Rocamadour",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Hijo pequeño de La Maga cuya presencia se vincula con importantes tensiones emocionales de la novela.",
-      "archetype": "Niño vulnerable",
-      "role": "Niño",
-      "page": "225",
-      "tags": ["#rocamadour", "#la-maga", "#vulnerabilidad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#C49A3A"
-    }
-  ],
-  "CONCEPTS": [
-    {
-      "id": "sample-concept-01",
-      "term": "Lectura no lineal",
-      "definition": "Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresión secuencial convencional.",
-      "category": "Técnica narrativa",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "180",
-      "tags": ["#estructura", "#experimentación", "#lectura-no-lineal"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-02",
-      "term": "Participación del lector",
-      "definition": "Idea según la cual el lector construye activamente conexiones y significados en lugar de recibir una secuencia narrativa completamente predeterminada.",
-      "category": "Concepto literario",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "166",
-      "tags": ["#lectura", "#interpretación", "#participación-del-lector"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-03",
-      "term": "Búsqueda existencial",
-      "definition": "Búsqueda de sentido, autenticidad, conexión o una realidad situada más allá de las formas habituales de experiencia.",
-      "category": "Tema filosófico",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "27",
-      "tags": ["#sentido", "#identidad", "#búsqueda-existencial"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-04",
-      "term": "Alienación",
-      "definition": "Condición de distancia emocional, intelectual o social respecto de otras personas y de la experiencia cotidiana.",
-      "category": "Tema",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "73",
-      "tags": ["#aislamiento", "#identidad", "#alienación"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-05",
-      "term": "Intuición e intelecto",
-      "definition": "Tensión entre una comprensión inmediata surgida de la experiencia y una comprensión basada en el análisis y la abstracción.",
-      "category": "Tema filosófico",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "110",
-      "tags": ["#intuición", "#razón", "#intuición-intelecto"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-06",
-      "term": "Metaficción",
-      "definition": "Ficción que llama la atención sobre su propia construcción, sus convenciones narrativas y la actividad de leer o escribir.",
-      "category": "Técnica narrativa",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "233",
-      "tags": ["#literatura", "#experimentación", "#metaficción"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-07",
-      "term": "Fragmentación",
-      "definition": "Organización de la narración mediante episodios, referencias, voces y materiales discontinuos en lugar de una progresión única y continua.",
-      "category": "Estructura narrativa",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "47",
-      "tags": ["#estructura", "#narrativa", "#fragmentación"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-08",
-      "term": "Juego",
-      "definition": "Uso deliberado de la estructura, el lenguaje, el humor y las posibilidades de elección para cuestionar las convenciones narrativas.",
-      "category": "Concepto literario",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "145",
-      "tags": ["#lenguaje", "#experimentación", "#juego"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-09",
-      "term": "Improvisación jazzística",
-      "definition": "Modelo analítico para comprender la espontaneidad, la variación, el ritmo y la libertad estructural dentro de la experiencia artística.",
-      "category": "Concepto analítico",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "79",
-      "tags": ["#jazz", "#arte", "#improvisación-jazzística"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-10",
-      "term": "El otro lado",
-      "definition": "Idea analítica asociada con el deseo de alcanzar una forma de comprensión más allá de los hábitos, categorías y estructuras racionales ordinarias.",
-      "category": "Concepto filosófico",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "152",
-      "tags": ["#búsqueda", "#sentido", "#otro-lado"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    }
-  ],
-  "GLOSARY": [
-    {
-      "id": "sample-glosary-01",
-      "term": "no lineal",
-      "definition": "Que no está organizado según una única progresión continua o secuencial.",
-      "partOfSpeech": "locución adjetiva",
-      "etymology": "Formado por la negación no y lineal, derivado del latín linea.",
-      "synonyms": ["no secuencial", "fragmentario"],
-      "contextSentence": "Una lectura no lineal permite descubrir relaciones inesperadas entre capítulos distantes.",
-      "page": "205",
-      "tags": ["#estructura", "#lectura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-02",
-      "term": "metaficción",
-      "definition": "Ficción que examina conscientemente su propia condición de construcción literaria.",
-      "partOfSpeech": "Noun",
-      "etymology": "Formado por meta-, elemento que indica reflexión sobre sí mismo, y ficción.",
-      "synonyms": ["ficción autorreflexiva"],
-      "contextSentence": "La metaficción invita al lector a pensar en la construcción de la novela mientras participa en su lectura.",
-      "page": "127",
-      "tags": ["#metaficción", "#literatura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-03",
-      "term": "fragmentación",
-      "definition": "División de una narración o experiencia en elementos discontinuos.",
-      "partOfSpeech": "Noun",
-      "etymology": "Derivado del latín fragmentum, relacionado con una pieza separada o rota.",
-      "synonyms": ["discontinuidad", "división"],
-      "contextSentence": "La fragmentación obliga al lector a establecer conexiones entre distintas partes de la narración.",
-      "page": "17",
-      "tags": ["#fragmentación", "#estructura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-04",
-      "term": "alienación",
-      "definition": "Estado de extrañamiento respecto de otras personas, de la sociedad, de la experiencia o de uno mismo.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del latín alienare, relacionado con separar o hacer ajeno.",
-      "synonyms": ["extrañamiento", "aislamiento"],
-      "contextSentence": "El exceso de análisis puede intensificar la alienación cuando reemplaza el contacto directo con la experiencia.",
-      "page": "188",
-      "tags": ["#alienación", "#identidad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-05",
-      "term": "intuición",
-      "definition": "Comprensión o percepción inmediata sin necesidad de un razonamiento analítico deliberado.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del latín intueri, relacionado con mirar o contemplar.",
-      "synonyms": ["percepción inmediata", "presentimiento"],
-      "contextSentence": "La intuición puede alcanzar una comprensión que el pensamiento analítico todavía intenta formular.",
-      "page": "22",
-      "tags": ["#intuición", "#percepción"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-06",
-      "term": "improvisación",
-      "definition": "Creación o ejecución realizada sin una forma completamente determinada de antemano.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del latín improvisus, relacionado con aquello que no ha sido previsto.",
-      "synonyms": ["espontaneidad", "creación espontánea"],
-      "contextSentence": "La improvisación sirve como analogía para una narración abierta a variaciones y conexiones inesperadas.",
-      "page": "39",
-      "tags": ["#jazz", "#experimentación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-07",
-      "term": "bohemio",
-      "definition": "Relacionado con estilos de vida artísticos, intelectuales o sociales alejados de ciertas convenciones establecidas.",
-      "partOfSpeech": "Adjective",
-      "etymology": "Derivado históricamente de Bohemia y posteriormente aplicado a comunidades artísticas de vida no convencional.",
-      "synonyms": ["artístico", "no convencional"],
-      "contextSentence": "El ambiente bohemio favorece largas conversaciones sobre música, literatura, filosofía y experiencia.",
-      "page": "155",
-      "tags": ["#parís", "#arte"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-08",
-      "term": "intertextualidad",
-      "definition": "Conjunto de relaciones y referencias que conectan un texto con otros textos y manifestaciones culturales.",
-      "partOfSpeech": "Noun",
-      "etymology": "Formado por inter-, que indica relación entre elementos, y textualidad.",
-      "synonyms": ["relación textual", "referencia literaria"],
-      "contextSentence": "La intertextualidad amplía la interpretación al relacionar una obra con otros textos y tradiciones.",
-      "page": "2",
-      "tags": ["#referencias", "#literatura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-09",
-      "term": "absurdo",
-      "definition": "Aquello que se aparta de las expectativas habituales de lógica, coherencia o sentido.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del latín absurdus, relacionado con lo incongruente o contrario a la razón.",
-      "synonyms": ["incongruencia", "irracionalidad"],
-      "contextSentence": "El absurdo puede revelar que ciertas costumbres consideradas naturales dependen de convenciones poco examinadas.",
-      "page": "197",
-      "tags": ["#absurdo", "#sentido"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-10",
-      "term": "experimental",
-      "definition": "Caracterizado por la búsqueda deliberada de formas, métodos o estructuras no convencionales.",
-      "partOfSpeech": "Adjective",
-      "etymology": "Derivado del latín experimentum, relacionado con prueba o ensayo.",
-      "synonyms": ["innovador", "no convencional"],
-      "contextSentence": "Una novela experimental puede obligar al lector a reconsiderar sus expectativas sobre la secuencia y la autoridad narrativa.",
-      "page": "132",
-      "tags": ["#experimental", "#literatura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    }
-  ],
-  "PASSAGES": [
-    {
-      "id": "sample-passage-01",
-      "title": "Cruzar París",
-      "passageText": "Caminó por la ciudad sin decidir si el recorrido necesitaba un destino. Cada esquina ofrecía otra posibilidad y la casualidad parecía una forma más honesta de orientación que cualquier mapa.",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "108",
-      "tags": ["#muestra", "#parís", "#búsqueda"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-02",
-      "title": "El intelectual",
-      "passageText": "Podía explicar una emoción desde varias teorías y todavía dudaba de haberla vivido realmente. El análisis había construido un puente perfecto sin garantizar que alguien llegara al otro lado.",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "61",
-      "tags": ["#muestra", "#intelecto", "#alienación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-03",
-      "title": "Improvisación",
-      "passageText": "La música descubría su dirección mientras avanzaba. Una frase contradecía a la anterior, luego regresaba transformada, y la conversación alrededor parecía aprender la misma libertad.",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "198",
-      "tags": ["#muestra", "#jazz", "#improvisación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-04",
-      "title": "Dos maneras de comprender",
-      "passageText": "Él buscaba la explicación correcta mientras ella observaba lo que estaba ocurriendo. Cuando la teoría estuvo completa, el momento ya había cambiado y ella había cambiado con él.",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "152",
-      "tags": ["#muestra", "#intuición", "#razón"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-05",
-      "title": "Otro orden",
-      "passageText": "Las piezas se resistían a permanecer en el lugar que se les había asignado. Al moverlas aparecían nuevos ecos, como si la secuencia fuera otra forma de interpretación.",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "51",
-      "tags": ["#muestra", "#estructura", "#lectura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-06",
-      "title": "El regreso",
-      "passageText": "La ciudad conocida no produjo la sensación esperada de llegada. Regresar modificaba las coordenadas del cuerpo, pero no resolvía la distancia que seguía acompañándolo.",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "207",
-      "tags": ["#muestra", "#buenos-aires", "#alienación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-07",
-      "title": "El parecido",
-      "passageText": "La memoria colocó un rostro sobre otro hasta volver incierto el reconocimiento. La razón insistía en la diferencia mientras la emoción continuaba buscando una semejanza.",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "182",
-      "tags": ["#muestra", "#identidad", "#memoria"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-08",
-      "title": "El club",
-      "passageText": "Libros, discos, humo, discusiones y teorías incompletas llenaban la habitación. Nadie poseía la respuesta definitiva y precisamente por eso la conversación podía continuar.",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "77",
-      "tags": ["#muestra", "#club-de-la-serpiente", "#ideas"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-09",
-      "title": "El movimiento del lector",
-      "passageText": "Terminaba un capítulo, pero el siguiente paso no estaba completamente decidido. Elegir por dónde continuar convertía la lectura en una sucesión de cruces y posibilidades.",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "152",
-      "tags": ["#muestra", "#lectura", "#elección"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-10",
-      "title": "El otro lado",
-      "passageText": "Seguía buscando un paso fuera de las categorías habituales, sospechando que las herramientas utilizadas para encontrarlo podían formar parte de las paredes que impedían llegar.",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "168",
-      "tags": ["#muestra", "#búsqueda", "#sentido"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "PLACES": [
-    {
-      "id": "sample-place-01",
-      "name": "París",
-      "type": "city",
-      "nature": "real",
-      "coordinates": "48.8566,2.3522",
-      "color": "#5B6D92",
-      "description": "Escenario principal de la primera gran sección de la novela, asociado con Oliveira, La Maga, la vida intelectual, el jazz y el Club de la Serpiente.",
-      "source": "Rayuela",
-      "page": "228",
-      "tags": ["#parís", "#francia", "#oliveira"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-02",
-      "name": "Buenos Aires",
-      "type": "city",
-      "nature": "real",
-      "coordinates": "-34.6037,-58.3816",
-      "color": "#5F7D68",
-      "description": "Ciudad argentina asociada con el regreso de Oliveira y sus relaciones con Traveler y Talita.",
-      "source": "Rayuela",
-      "page": "83",
-      "tags": ["#buenos-aires", "#argentina", "#regreso"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-03",
-      "name": "Francia",
-      "type": "country",
-      "nature": "real",
-      "coordinates": "46.2276,2.2137",
-      "color": "#526D82",
-      "description": "País que contiene el escenario parisino de una parte fundamental de las experiencias de Oliveira.",
-      "source": "Rayuela",
-      "page": "56",
-      "tags": ["#francia", "#parís", "#europa"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-04",
-      "name": "Argentina",
-      "type": "country",
-      "nature": "real",
-      "coordinates": "-38.4161,-63.6167",
-      "color": "#75AADB",
-      "description": "País asociado con el regreso de Oliveira a Buenos Aires.",
-      "source": "Rayuela",
-      "page": "176",
-      "tags": ["#argentina", "#buenos-aires", "#regreso"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-05",
-      "name": "Sena",
-      "type": "region",
-      "nature": "real",
-      "coordinates": "48.8566,2.3522",
-      "color": "#4D8FAC",
-      "description": "Río asociado con la geografía parisina y con los recorridos urbanos de los personajes.",
-      "source": "Contexto de estudio para Rayuela",
-      "page": "199",
-      "tags": ["#sena", "#parís", "#río"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-06",
-      "name": "Espacio del Club de la Serpiente",
-      "type": "institution",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#735D78",
-      "description": "Entrada analítica de muestra que representa los ambientes de reunión asociados con las conversaciones, la música y los intereses literarios del Club de la Serpiente.",
-      "source": "Contexto analítico de muestra para Rayuela",
-      "page": "105",
-      "tags": ["#muestra-analítica", "#club-de-la-serpiente", "#jazz"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-07",
-      "name": "Calles de París",
-      "type": "region",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#7D8491",
-      "description": "Entrada analítica de muestra que representa las calles y barrios atravesados durante los recorridos y encuentros de Oliveira.",
-      "source": "Contexto analítico de muestra para Rayuela",
-      "page": "178",
-      "tags": ["#muestra-analítica", "#parís", "#recorrido"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-08",
-      "name": "Circo de Buenos Aires",
-      "type": "institution",
-      "nature": "fictional",
-      "coordinates": "",
-      "color": "#C97B63",
-      "description": "Designación analítica del entorno circense asociado con Oliveira, Traveler y Talita después del regreso de Oliveira a Argentina.",
-      "source": "Contexto analítico de muestra para Rayuela",
-      "page": "181",
-      "tags": ["#muestra-analítica", "#circo", "#buenos-aires"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-09",
-      "name": "Clínica psiquiátrica de Buenos Aires",
-      "type": "institution",
-      "nature": "fictional",
-      "coordinates": "",
-      "color": "#6C757D",
-      "description": "Designación analítica del entorno institucional relacionado con acontecimientos posteriores que involucran a Oliveira, Traveler y Talita.",
-      "source": "Contexto analítico de muestra para Rayuela",
-      "page": "168",
-      "tags": ["#muestra-analítica", "#clínica", "#buenos-aires"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-10",
-      "name": "El tablero de rayuela",
-      "type": "region",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#D9A441",
-      "description": "Entrada explícitamente analítica que representa la metáfora estructural del movimiento, la secuencia, la elección y la búsqueda de otra forma de comprensión.",
-      "source": "Contexto analítico de muestra para Rayuela",
-      "page": "175",
-      "tags": ["#muestra-analítica", "#rayuela", "#estructura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "QUOTES": [
-    {
-      "id": "sample-quote-01",
-      "quote": "Un orden diferente de lectura puede producir un mapa distinto de la misma incertidumbre.",
-      "analysis": "Reflexión original sobre la estructura no lineal y la participación del lector.",
-      "author": "Sumaq Yachay Sample",
-      "page": "168",
-      "tags": ["#muestra", "#lectura", "#estructura"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-02",
-      "quote": "La mente puede buscar tanto el sentido que termina alejándose de la experiencia que intentaba comprender.",
-      "analysis": "Reflexión original sobre intelectualismo, alienación y experiencia inmediata.",
-      "author": "Sumaq Yachay Sample",
-      "page": "65",
-      "tags": ["#muestra", "#sentido", "#alienación"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-03",
-      "quote": "Algunos viajes empiezan cuando dejamos de exigir que el próximo paso tenga un destino previsto.",
-      "analysis": "Reflexión original sobre recorrido, posibilidad y progresión narrativa no convencional.",
-      "author": "Sumaq Yachay Sample",
-      "page": "91",
-      "tags": ["#muestra", "#viaje", "#posibilidad"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-04",
-      "quote": "La intuición puede entrar en la habitación mientras el intelecto todavía estudia el mapa.",
-      "analysis": "Reflexión original sobre el contraste entre las formas intuitivas y analíticas de comprender.",
-      "author": "Sumaq Yachay Sample",
-      "page": "26",
-      "tags": ["#muestra", "#intuición", "#intelecto"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-05",
-      "quote": "Improvisar es construir un orden sin exigir que ese orden exista antes de comenzar.",
-      "analysis": "Reflexión original sobre el jazz como modelo analítico de experimentación artística y narrativa.",
-      "author": "Sumaq Yachay Sample",
-      "page": "169",
-      "tags": ["#muestra", "#jazz", "#improvisación"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-06",
-      "quote": "Regresar a casa cambia la geografía con mayor facilidad que a la persona que regresa.",
-      "analysis": "Reflexión original sobre desplazamiento, identidad y regreso.",
-      "author": "Sumaq Yachay Sample",
-      "page": "242",
-      "tags": ["#muestra", "#regreso", "#identidad"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-07",
-      "quote": "Una conversación sin conclusión todavía puede transformar a quienes participan en ella.",
-      "analysis": "Reflexión original sobre las conversaciones intelectuales y artísticas que rodean a los personajes.",
-      "author": "Sumaq Yachay Sample",
-      "page": "105",
-      "tags": ["#muestra", "#conversación", "#ideas"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-08",
-      "quote": "El lector entra en el experimento cuando pasar a la página siguiente deja de ser una decisión automática.",
-      "analysis": "Reflexión original sobre la participación del lector dentro de una estructura narrativa no convencional.",
-      "author": "Sumaq Yachay Sample",
-      "page": "166",
-      "tags": ["#muestra", "#lector", "#experimentación"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-09",
-      "quote": "Un doble inquieta porque la semejanza formula preguntas que la diferencia por sí sola no puede formular.",
-      "analysis": "Reflexión original sobre identidad, proyección y semejanza percibida.",
-      "author": "Sumaq Yachay Sample",
-      "page": "211",
-      "tags": ["#muestra", "#identidad", "#duplicidad"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-10",
-      "quote": "El otro lado puede permanecer inaccesible si todo camino hacia él debe convertirse primero en una teoría.",
-      "analysis": "Reflexión original sobre la tensión entre búsqueda intelectual y experiencia directa.",
-      "author": "Sumaq Yachay Sample",
-      "page": "88",
-      "tags": ["#muestra", "#búsqueda", "#sentido"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    }
-  ],
-  "QUESTIONS": [
-    {
-      "id": "sample-question-01",
-      "question": "Verdadero o falso: el índice relaciona el capítulo «Del lado de allá» con el tema «Búsqueda».",
-      "answer": "Verdadero. El índice relaciona «Del lado de allá» con «Búsqueda». La búsqueda de sentido más allá de la realidad cotidiana",
-      "type": "true-false",
-      "options": [
-        { "id": "true", "text": "true", "isCorrect": true },
-        { "id": "false", "text": "false", "isCorrect": false }
-      ],
-      "sourceDomain": "INDEX",
-      "sourceRowId": "sample-index-01",
-      "sourceTerm": "Del lado de allá",
-      "bookRow": 12,
-      "bookName": "Rayuela",
-      "difficulty": "easy",
-      "aiGenerated": false,
-      "page": "204",
-      "tags": ["#búsqueda"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-02",
-      "question": "¿Qué concepto se define así: «Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresión secuencial convencional.»?",
-      "answer": "Lectura no lineal: Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresión secuencial convencional.",
-      "type": "multiple-choice",
-      "options": [
-        { "id": "option-1", "text": "Participación del lector", "isCorrect": false },
-        { "id": "option-2", "text": "Búsqueda existencial", "isCorrect": false },
-        { "id": "option-3", "text": "Lectura no lineal", "isCorrect": true },
-        { "id": "option-4", "text": "Alienación", "isCorrect": false }
-      ],
-      "sourceDomain": "CONCEPTS",
-      "sourceRowId": "sample-concept-01",
-      "sourceTerm": "Lectura no lineal",
-      "bookRow": 12,
-      "bookName": "Rayuela",
-      "difficulty": "easy",
-      "aiGenerated": false,
-      "page": "180",
-      "tags": ["#estructura", "#experimentación", "#lectura-no-lineal"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-03",
-      "question": "¿Qué personaje se describe así: «Intelectual argentino cuyas experiencias en París y Buenos Aires articulan la exploración de la alienación, el sentido, el amor y »?",
-      "answer": "Horacio Oliveira",
-      "type": "multiple-choice",
-      "options": [
-        { "id": "option-1", "text": "La Maga", "isCorrect": false },
-        { "id": "option-2", "text": "Traveler", "isCorrect": false },
-        { "id": "option-3", "text": "Talita", "isCorrect": false },
-        { "id": "option-4", "text": "Horacio Oliveira", "isCorrect": true }
-      ],
-      "sourceDomain": "CHARACTER",
-      "sourceRowId": "sample-character-01",
-      "sourceTerm": "Horacio Oliveira",
-      "bookRow": 12,
-      "bookName": "Rayuela",
-      "difficulty": "easy",
-      "aiGenerated": false,
-      "page": "173",
-      "tags": ["#oliveira", "#búsqueda", "#alienación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-04",
-      "question": "¿Qué lugar se describe así: «Escenario principal de la primera gran sección de la novela, asociado con Oliveira, La Maga, la vida intelectual, el jazz y el Clu»?",
-      "answer": "París",
-      "type": "multiple-choice",
-      "options": [
-        { "id": "option-1", "text": "París", "isCorrect": true },
-        { "id": "option-2", "text": "Buenos Aires", "isCorrect": false },
-        { "id": "option-3", "text": "Francia", "isCorrect": false },
-        { "id": "option-4", "text": "Argentina", "isCorrect": false }
-      ],
-      "sourceDomain": "PLACES",
-      "sourceRowId": "sample-place-01",
-      "sourceTerm": "París",
-      "bookRow": 12,
-      "bookName": "Rayuela",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "page": "228",
-      "tags": ["#parís", "#francia", "#oliveira"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-05",
-      "question": "¿Qué interpretación ofrece esta cita: «Un orden diferente de lectura puede producir un mapa distinto de la misma incertidumbre.»?",
-      "answer": "Reflexión original sobre la estructura no lineal y la participación del lector.",
-      "type": "open",
-      "sourceDomain": "QUOTES",
-      "sourceRowId": "sample-quote-01",
-      "sourceTerm": "Un orden diferente de lectura puede producir un mapa distinto de la misma incertidumbre.",
-      "bookRow": 12,
-      "bookName": "Rayuela",
-      "page": "168",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "tags": ["#muestra", "#lectura", "#estructura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-06",
-      "question": "¿Qué idea se desarrolla en el pasaje «Cruzar París»?",
-      "answer": "Caminó por la ciudad sin decidir si el recorrido necesitaba un destino. Cada esquina ofrecía otra posibilidad y la casualidad parecía una forma más honesta de orientación que cualquier mapa.",
-      "type": "open",
-      "sourceDomain": "PASSAGES",
-      "sourceRowId": "sample-passage-01",
-      "sourceTerm": "Cruzar París",
-      "bookRow": 12,
-      "bookName": "Rayuela",
-      "page": "108",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "tags": ["#muestra", "#parís", "#búsqueda"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-07",
-      "question": "¿Qué describe el evento de estudio «Evento de estudio 1: Del lado de allá / Búsqueda»?",
-      "answer": "Síntesis de estudio para «Del lado de allá»: el índice destaca Búsqueda (La búsqueda de sentido más allá de la realidad cotidiana). La descripción de Horacio Oliveira («Intelectual argentino cuyas experiencias en París y Buenos Aires articulan la exploración de la alienación, el sentido, el amor y la incertidumbre intelectual.») se relaciona aquí con el concepto Lectura no lineal («Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresión secuencial convencional.»). París y el pasaje «Cruzar París» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "type": "open",
-      "sourceDomain": "BOOK_EVENTS",
-      "sourceRowId": "sample-book-event-01",
-      "sourceTerm": "Evento de estudio 1: Del lado de allá / Búsqueda",
-      "bookRow": 12,
-      "bookName": "Rayuela",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "page": "220",
-      "tags": [
-        "#búsqueda",
-        "#oliveira",
-        "#alienación",
-        "#lectura-no-lineal",
-        "#estructura",
-        "#experimentación",
-        "#parís",
-        "#francia"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-08",
-      "question": "¿Qué relación se registra entre Horacio Oliveira y La Maga?",
-      "answer": "comparación temática. Esta asociación de lectura vincula Horacio Oliveira (Intelectual argentino cuyas experiencias en París y Buenos Aires articulan la exploración de la alienación, el sentido, el amor y la incertidumbre intelectual.) con La Maga (Compañera uruguaya de Oliveira en París, asociada con la intuición, la espontaneidad y una manera de experimentar el mundo que contrasta con el intelectualismo de Oliveira.). El tema «Búsqueda» y el subtema «La búsqueda de sentido más allá de la realidad cotidiana» orientan la comparación; el pasaje «Cruzar París» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "type": "open",
-      "sourceDomain": "RELATIONS",
-      "sourceRowId": "sample-character-relation-01",
-      "bookRow": 12,
-      "bookName": "Rayuela",
-      "difficulty": "hard",
-      "aiGenerated": false,
-      "page": "79",
-      "tags": ["#oliveira", "#búsqueda", "#alienación", "#la-maga", "#intuición", "#amor"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-09",
-      "question": "¿Cómo se relacionan «Lectura no lineal» y «Participación del lector» en el catálogo?",
-      "answer": "da contexto a. La definición de «Lectura no lineal» («Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresión secuencial convencional.») puede leerse en relación con «Participación del lector» («Idea según la cual el lector construye activamente conexiones y significados en lugar de recibir una secuencia narrativa completamente predeterminada.»). El tema Búsqueda y el subtema La búsqueda de sentido más allá de la realidad cotidiana, junto con el pasaje «Cruzar París», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "type": "open",
-      "sourceDomain": "ASSOCIATIONS",
-      "sourceRowId": "sample-concept-relation-01",
-      "bookRow": 12,
-      "bookName": "Rayuela",
-      "difficulty": "hard",
-      "aiGenerated": false,
-      "page": "107",
-      "tags": [
-        "#lectura-no-lineal",
-        "#estructura",
-        "#experimentación",
-        "#participación-del-lector",
-        "#lectura",
-        "#interpretación",
-        "#búsqueda"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-10",
-      "question": "Define «no lineal» según el glosario del libro.",
-      "answer": "Que no está organizado según una única progresión continua o secuencial.",
-      "type": "flashcard",
-      "sourceDomain": "GLOSARY",
-      "sourceRowId": "sample-glosary-01",
-      "sourceTerm": "no lineal",
-      "bookRow": 12,
-      "bookName": "Rayuela",
-      "page": "205",
-      "difficulty": "hard",
-      "aiGenerated": false,
-      "tags": ["#estructura", "#lectura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "BOOK_EVENTS": [
-    {
-      "id": "sample-book-event-01",
-      "displayRow": 1,
-      "mainCharacterId": "book-es-002-sample-character-01",
-      "secondaryCharacterIds": [
-        "book-es-002-sample-character-02",
-        "book-es-002-sample-character-03"
-      ],
-      "placeId": "book-es-002-sample-place-01",
-      "dateLabel": "Del lado de allá",
-      "eventOrder": 1,
-      "event": "Evento de estudio 1: Del lado de allá / Búsqueda",
-      "description": "Síntesis de estudio para «Del lado de allá»: el índice destaca Búsqueda (La búsqueda de sentido más allá de la realidad cotidiana). La descripción de Horacio Oliveira («Intelectual argentino cuyas experiencias en París y Buenos Aires articulan la exploración de la alienación, el sentido, el amor y la incertidumbre intelectual.») se relaciona aquí con el concepto Lectura no lineal («Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresión secuencial convencional.»). París y el pasaje «Cruzar París» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#3A7D44",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "220",
-      "tags": [
-        "#búsqueda",
-        "#oliveira",
-        "#alienación",
-        "#lectura-no-lineal",
-        "#estructura",
-        "#experimentación",
-        "#parís",
-        "#francia"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-book-event-02",
-      "displayRow": 2,
-      "mainCharacterId": "book-es-002-sample-character-03",
-      "secondaryCharacterIds": [
-        "book-es-002-sample-character-04",
-        "book-es-002-sample-character-05"
-      ],
-      "placeId": "book-es-002-sample-place-02",
-      "dateLabel": "Del lado de allá",
-      "eventOrder": 2,
-      "event": "Evento de estudio 2: Del lado de allá / Amor",
-      "description": "Síntesis de estudio para «Del lado de allá»: el índice destaca Amor (Intimidad, distancia e incertidumbre emocional). La descripción de Traveler («Amigo de Oliveira en Buenos Aires cuya relación con él adquiere importancia después del regreso de Oliveira desde París.») se relaciona aquí con el concepto Búsqueda existencial («Búsqueda de sentido, autenticidad, conexión o una realidad situada más allá de las formas habituales de experiencia.»). Buenos Aires y el pasaje «El intelectual» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#6A994E",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "135",
-      "tags": [
-        "#amor",
-        "#traveler",
-        "#amistad",
-        "#identidad",
-        "#búsqueda-existencial",
-        "#sentido",
-        "#buenos-aires",
-        "#argentina",
-        "#regreso"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-book-event-03",
-      "displayRow": 3,
-      "mainCharacterId": "book-es-002-sample-character-05",
-      "secondaryCharacterIds": [
-        "book-es-002-sample-character-06",
-        "book-es-002-sample-character-07"
-      ],
-      "placeId": "book-es-002-sample-place-03",
-      "dateLabel": "Del lado de allá",
-      "eventOrder": 3,
-      "event": "Evento de estudio 3: Del lado de allá / París",
-      "description": "Síntesis de estudio para «Del lado de allá»: el índice destaca París (Recorrido urbano y experiencia intelectual). La descripción de Morelli («Escritor cuyas ideas sobre la literatura y la lectura se relacionan con la experimentación narrativa y la participación activa del lector.») se relaciona aquí con el concepto Intuición e intelecto («Tensión entre una comprensión inmediata surgida de la experiencia y una comprensión basada en el análisis y la abstracción.»). Francia y el pasaje «Improvisación» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#D17B49",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "25",
-      "tags": [
-        "#parís",
-        "#morelli",
-        "#literatura",
-        "#experimentación",
-        "#intuición-intelecto",
-        "#intuición",
-        "#razón",
-        "#francia",
-        "#europa"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-book-event-04",
-      "displayRow": 4,
-      "mainCharacterId": "book-es-002-sample-character-07",
-      "secondaryCharacterIds": [
-        "book-es-002-sample-character-08",
-        "book-es-002-sample-character-09"
-      ],
-      "placeId": "book-es-002-sample-place-04",
-      "dateLabel": "Del lado de acá",
-      "eventOrder": 4,
-      "event": "Evento de estudio 4: Del lado de acá / Regreso",
-      "description": "Síntesis de estudio para «Del lado de acá»: el índice destaca Regreso (Desplazamiento y readaptación en Buenos Aires). La descripción de Ronald («Miembro del Club de la Serpiente asociado con las conversaciones, la música y el ambiente bohemio del grupo.») se relaciona aquí con el concepto Fragmentación («Organización de la narración mediante episodios, referencias, voces y materiales discontinuos en lugar de una progresión única y continua.»). Argentina y el pasaje «Dos maneras de comprender» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#A44A3F",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "25",
-      "tags": [
-        "#regreso",
-        "#ronald",
-        "#club-de-la-serpiente",
-        "#jazz",
-        "#fragmentación",
-        "#estructura",
-        "#narrativa",
-        "#argentina",
-        "#buenos-aires"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "RELATIONS": [
-    {
-      "id": "sample-character-relation-01",
-      "displayRow": 1,
-      "sourceCharacterId": "book-es-002-sample-character-01",
-      "targetCharacterId": "book-es-002-sample-character-02",
-      "relationType": "comparación temática",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula Horacio Oliveira (Intelectual argentino cuyas experiencias en París y Buenos Aires articulan la exploración de la alienación, el sentido, el amor y la incertidumbre intelectual.) con La Maga (Compañera uruguaya de Oliveira en París, asociada con la intuición, la espontaneidad y una manera de experimentar el mundo que contrasta con el intelectualismo de Oliveira.). El tema «Búsqueda» y el subtema «La búsqueda de sentido más allá de la realidad cotidiana» orientan la comparación; el pasaje «Cruzar París» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#3A7D44",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "79",
-      "tags": ["#oliveira", "#búsqueda", "#alienación", "#la-maga", "#intuición", "#amor"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-character-relation-02",
-      "displayRow": 2,
-      "sourceCharacterId": "book-es-002-sample-character-03",
-      "targetCharacterId": "book-es-002-sample-character-04",
-      "relationType": "perspectivas en contraste",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula Traveler (Amigo de Oliveira en Buenos Aires cuya relación con él adquiere importancia después del regreso de Oliveira desde París.) con Talita (Compañera de Traveler cuya presencia se entrelaza con los recuerdos, percepciones y asociaciones emocionales de Oliveira.). El tema «Amor» y el subtema «Intimidad, distancia e incertidumbre emocional» orientan la comparación; el pasaje «El intelectual» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#6A994E",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "52",
-      "tags": ["#traveler", "#amistad", "#identidad", "#talita", "#percepción", "#amor"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-character-relation-03",
-      "displayRow": 3,
-      "sourceCharacterId": "book-es-002-sample-character-05",
-      "targetCharacterId": "book-es-002-sample-character-06",
-      "relationType": "contexto narrativo compartido",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula Morelli (Escritor cuyas ideas sobre la literatura y la lectura se relacionan con la experimentación narrativa y la participación activa del lector.) con Étienne (Miembro del Club de la Serpiente cuyas conversaciones contribuyen al ambiente artístico e intelectual de las secciones parisinas.). El tema «París» y el subtema «Recorrido urbano y experiencia intelectual» orientan la comparación; el pasaje «Improvisación» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#D17B49",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "16",
-      "tags": [
-        "#morelli",
-        "#literatura",
-        "#experimentación",
-        "#étienne",
-        "#club-de-la-serpiente",
-        "#arte",
-        "#parís"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-character-relation-04",
-      "displayRow": 4,
-      "sourceCharacterId": "book-es-002-sample-character-07",
-      "targetCharacterId": "book-es-002-sample-character-08",
-      "relationType": "asociación interpretativa",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula Ronald (Miembro del Club de la Serpiente asociado con las conversaciones, la música y el ambiente bohemio del grupo.) con Babs (Miembro del Club de la Serpiente y parte del círculo social e intelectual que rodea a Oliveira y La Maga.). El tema «Regreso» y el subtema «Desplazamiento y readaptación en Buenos Aires» orientan la comparación; el pasaje «Dos maneras de comprender» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#A44A3F",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "144",
-      "tags": ["#ronald", "#club-de-la-serpiente", "#jazz", "#babs", "#parís", "#regreso"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "ASSOCIATIONS": [
-    {
-      "id": "sample-concept-relation-01",
-      "displayRow": 1,
-      "sourceConceptId": "book-es-002-sample-concept-01",
-      "targetConceptId": "book-es-002-sample-concept-02",
-      "relationType": "da contexto a",
-      "directed": true,
-      "description": "La definición de «Lectura no lineal» («Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresión secuencial convencional.») puede leerse en relación con «Participación del lector» («Idea según la cual el lector construye activamente conexiones y significados en lugar de recibir una secuencia narrativa completamente predeterminada.»). El tema Búsqueda y el subtema La búsqueda de sentido más allá de la realidad cotidiana, junto con el pasaje «Cruzar París», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#735D78",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "107",
-      "tags": [
-        "#lectura-no-lineal",
-        "#estructura",
-        "#experimentación",
-        "#participación-del-lector",
-        "#lectura",
-        "#interpretación",
-        "#búsqueda"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-concept-relation-02",
-      "displayRow": 2,
-      "sourceConceptId": "book-es-002-sample-concept-03",
-      "targetConceptId": "book-es-002-sample-concept-04",
-      "relationType": "ofrece una perspectiva sobre",
-      "directed": false,
-      "description": "La definición de «Búsqueda existencial» («Búsqueda de sentido, autenticidad, conexión o una realidad situada más allá de las formas habituales de experiencia.») puede leerse en relación con «Alienación» («Condición de distancia emocional, intelectual o social respecto de otras personas y de la experiencia cotidiana.»). El tema Amor y el subtema Intimidad, distancia e incertidumbre emocional, junto con el pasaje «El intelectual», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#2F6690",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "129",
-      "tags": [
-        "#búsqueda-existencial",
-        "#sentido",
-        "#identidad",
-        "#alienación",
-        "#aislamiento",
-        "#amor"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-concept-relation-03",
-      "displayRow": 3,
-      "sourceConceptId": "book-es-002-sample-concept-05",
-      "targetConceptId": "book-es-002-sample-concept-06",
-      "relationType": "contrasta con",
-      "directed": false,
-      "description": "La definición de «Intuición e intelecto» («Tensión entre una comprensión inmediata surgida de la experiencia y una comprensión basada en el análisis y la abstracción.») puede leerse en relación con «Metaficción» («Ficción que llama la atención sobre su propia construcción, sus convenciones narrativas y la actividad de leer o escribir.»). El tema París y el subtema Recorrido urbano y experiencia intelectual, junto con el pasaje «Improvisación», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#A44A3F",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "158",
-      "tags": [
-        "#intuición-intelecto",
-        "#intuición",
-        "#razón",
-        "#metaficción",
-        "#literatura",
-        "#experimentación",
-        "#parís"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-concept-relation-04",
-      "displayRow": 4,
-      "sourceConceptId": "book-es-002-sample-concept-07",
-      "targetConceptId": "book-es-002-sample-concept-08",
-      "relationType": "complementa",
-      "directed": true,
-      "description": "La definición de «Fragmentación» («Organización de la narración mediante episodios, referencias, voces y materiales discontinuos en lugar de una progresión única y continua.») puede leerse en relación con «Juego» («Uso deliberado de la estructura, el lenguaje, el humor y las posibilidades de elección para cuestionar las convenciones narrativas.»). El tema Regreso y el subtema Desplazamiento y readaptación en Buenos Aires, junto con el pasaje «Dos maneras de comprender», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#5C4D7D",
-      "book": "Rayuela",
-      "author": "Julio Cortázar",
-      "page": "134",
-      "tags": [
-        "#fragmentación",
-        "#estructura",
-        "#narrativa",
-        "#juego",
-        "#lenguaje",
-        "#experimentación",
-        "#regreso"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ]
+﻿{
+    "NOTES":  [
+                  {
+                      "id":  "sample-note-01",
+                      "title":  "BÃºsqueda de sentido",
+                      "type":  "Idea",
+                      "text":  "Seguir las preguntas que llevan a los personajes mÃ¡s allÃ¡ de sus rutinas cotidianas.",
+                      "color":  "#52796f",
+                      "page":  "1",
+                      "tags":  [
+                                   "#bÃºsqueda"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-note-02",
+                      "title":  "Intimidad y distancia",
+                      "type":  "Critic",
+                      "text":  "Comparar el deseo de cercanÃ­a con la dificultad de comprender al otro.",
+                      "color":  "#a44a3f",
+                      "page":  "2",
+                      "tags":  [
+                                   "#amor"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-note-03",
+                      "title":  "Nota de ejemplo",
+                      "type":  "Idea",
+                      "text":  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vitae justo id nibh consectetur blandit. Integer feugiat, neque vitae tincidunt pretium, erat lectus volutpat metus, at feugiat sapien lacus sit amet nisl.\n\nMauris interdum, augue vitae vulputate facilisis, lorem nibh dignissim neque, sed aliquet quam velit et felis. Suspendisse potenti. Aenean vel nisi non justo convallis tempor.\n\nPraesent commodo, sapien non posuere pharetra, lacus urna malesuada erat, eget tincidunt mauris nibh eget justo. Nulla facilisi. Curabitur a lectus vitae augue volutpat posuere. Donec sed ante quis libero consequat ullamcorper.",
+                      "color":  "#52796f",
+                      "page":  "3",
+                      "tags":  [
+                                   "#bÃºsqueda"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  }
+              ],
+    "INDEX":  [
+                  {
+                      "id":  "sample-index-01",
+                      "parentId":  "",
+                      "name":  "La bÃºsqueda de sentido mÃ¡s allÃ¡ de la realidad cotidiana",
+                      "page":  "1",
+                      "tags":  [
+                                   "#bÃºsqueda"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-02",
+                      "parentId":  "",
+                      "name":  "Intimidad, distancia e incertidumbre emocional",
+                      "page":  "2",
+                      "tags":  [
+                                   "#amor"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-03",
+                      "parentId":  "sample-index-01",
+                      "name":  "Recorrido urbano y experiencia intelectual",
+                      "page":  "3",
+                      "tags":  [
+                                   "#parÃ­s"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-04",
+                      "parentId":  "sample-index-03",
+                      "name":  "Desplazamiento y readaptaciÃ³n en Buenos Aires",
+                      "page":  "4",
+                      "tags":  [
+                                   "#regreso"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-05",
+                      "parentId":  "sample-index-04",
+                      "name":  "Duplicidad, reconocimiento y percepciÃ³n inestable",
+                      "page":  "5",
+                      "tags":  [
+                                   "#identidad"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-06",
+                      "parentId":  "sample-index-05",
+                      "name":  "Ã“rdenes alternativos de lectura y estructura fragmentaria",
+                      "page":  "6",
+                      "tags":  [
+                                   "#experimentaciÃ³n"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-07",
+                      "parentId":  "sample-index-02",
+                      "name":  "Jazz, literatura, filosofÃ­a y conversaciÃ³n",
+                      "page":  "7",
+                      "tags":  [
+                                   "#arte"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-08",
+                      "parentId":  "sample-index-07",
+                      "name":  "Distancia intelectual frente a la experiencia",
+                      "page":  "8",
+                      "tags":  [
+                                   "#alienaciÃ³n"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-09",
+                      "parentId":  "sample-index-08",
+                      "name":  "La experiencia frente a la abstracciÃ³n intelectual",
+                      "page":  "9",
+                      "tags":  [
+                                   "#intuiciÃ³n"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-10",
+                      "parentId":  "sample-index-04",
+                      "name":  "ParticipaciÃ³n del lector e interpretaciÃ³n no lineal",
+                      "page":  "10",
+                      "tags":  [
+                                   "#lectura"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  }
+              ],
+    "CHARACTER":  [
+                      {
+                          "id":  "sample-character-01",
+                          "name":  "Horacio Oliveira",
+                          "roleType":  "protagonist",
+                          "nature":  "fictitious",
+                          "description":  "Intelectual argentino cuyas experiencias en ParÃ­s y Buenos Aires articulan la exploraciÃ³n de la alienaciÃ³n, el sentido, el amor y la incertidumbre intelectual.",
+                          "role":  "",
+                          "page":  "173",
+                          "tags":  [
+                                       "#oliveira",
+                                       "#bÃºsqueda",
+                                       "#alienaciÃ³n"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#3A7D44"
+                      },
+                      {
+                          "id":  "sample-character-02",
+                          "name":  "La Maga",
+                          "roleType":  "protagonist",
+                          "nature":  "fictitious",
+                          "description":  "CompaÃ±era uruguaya de Oliveira en ParÃ­s, asociada con la intuiciÃ³n, la espontaneidad y una manera de experimentar el mundo que contrasta con el intelectualismo de Oliveira.",
+                          "role":  "",
+                          "page":  "145",
+                          "tags":  [
+                                       "#la-maga",
+                                       "#intuiciÃ³n",
+                                       "#amor"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#B56576"
+                      },
+                      {
+                          "id":  "sample-character-03",
+                          "name":  "Traveler",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Amigo de Oliveira en Buenos Aires cuya relaciÃ³n con Ã©l adquiere importancia despuÃ©s del regreso de Oliveira desde ParÃ­s.",
+                          "role":  "Amigo",
+                          "page":  "114",
+                          "tags":  [
+                                       "#traveler",
+                                       "#amistad",
+                                       "#identidad"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#6A994E"
+                      },
+                      {
+                          "id":  "sample-character-04",
+                          "name":  "Talita",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "CompaÃ±era de Traveler cuya presencia se entrelaza con los recuerdos, percepciones y asociaciones emocionales de Oliveira.",
+                          "role":  "",
+                          "page":  "245",
+                          "tags":  [
+                                       "#talita",
+                                       "#traveler",
+                                       "#percepciÃ³n"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#2F6690"
+                      },
+                      {
+                          "id":  "sample-character-05",
+                          "name":  "Morelli",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Escritor cuyas ideas sobre la literatura y la lectura se relacionan con la experimentaciÃ³n narrativa y la participaciÃ³n activa del lector.",
+                          "role":  "",
+                          "page":  "24",
+                          "tags":  [
+                                       "#morelli",
+                                       "#literatura",
+                                       "#experimentaciÃ³n"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#D17B49"
+                      },
+                      {
+                          "id":  "sample-character-06",
+                          "name":  "Ã‰tienne",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Miembro del Club de la Serpiente cuyas conversaciones contribuyen al ambiente artÃ­stico e intelectual de las secciones parisinas.",
+                          "role":  "",
+                          "page":  "101",
+                          "tags":  [
+                                       "#Ã©tienne",
+                                       "#club-de-la-serpiente",
+                                       "#arte"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#4F6D7A"
+                      },
+                      {
+                          "id":  "sample-character-07",
+                          "name":  "Ronald",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Miembro del Club de la Serpiente asociado con las conversaciones, la mÃºsica y el ambiente bohemio del grupo.",
+                          "role":  "",
+                          "page":  "121",
+                          "tags":  [
+                                       "#ronald",
+                                       "#club-de-la-serpiente",
+                                       "#jazz"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#A44A3F"
+                      },
+                      {
+                          "id":  "sample-character-08",
+                          "name":  "Babs",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Miembro del Club de la Serpiente y parte del cÃ­rculo social e intelectual que rodea a Oliveira y La Maga.",
+                          "role":  "",
+                          "page":  "178",
+                          "tags":  [
+                                       "#babs",
+                                       "#club-de-la-serpiente",
+                                       "#parÃ­s"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#5C4D7D"
+                      },
+                      {
+                          "id":  "sample-character-09",
+                          "name":  "Ossip Gregorovius",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Miembro del Club de la Serpiente cuyas relaciones y conversaciones forman parte de las tensiones filosÃ³ficas y emocionales de las secciones parisinas.",
+                          "role":  "",
+                          "page":  "207",
+                          "tags":  [
+                                       "#gregorovius",
+                                       "#club-de-la-serpiente",
+                                       "#filosofÃ­a"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#735D78"
+                      },
+                      {
+                          "id":  "sample-character-10",
+                          "name":  "Rocamadour",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Hijo pequeÃ±o de La Maga cuya presencia se vincula con importantes tensiones emocionales de la novela.",
+                          "role":  "NiÃ±o",
+                          "page":  "225",
+                          "tags":  [
+                                       "#rocamadour",
+                                       "#la-maga",
+                                       "#vulnerabilidad"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#C49A3A"
+                      }
+                  ],
+    "CONCEPTS":  [
+                     {
+                         "id":  "sample-concept-01",
+                         "term":  "Lectura no lineal",
+                         "definition":  "Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresiÃ³n secuencial convencional.",
+                         "category":  "TÃ©cnica narrativa",
+                         "page":  "180",
+                         "tags":  [
+                                      "#estructura",
+                                      "#experimentaciÃ³n",
+                                      "#lectura-no-lineal"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-02",
+                         "term":  "ParticipaciÃ³n del lector",
+                         "definition":  "Idea segÃºn la cual el lector construye activamente conexiones y significados en lugar de recibir una secuencia narrativa completamente predeterminada.",
+                         "category":  "Concepto literario",
+                         "page":  "166",
+                         "tags":  [
+                                      "#lectura",
+                                      "#interpretaciÃ³n",
+                                      "#participaciÃ³n-del-lector"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-03",
+                         "term":  "BÃºsqueda existencial",
+                         "definition":  "BÃºsqueda de sentido, autenticidad, conexiÃ³n o una realidad situada mÃ¡s allÃ¡ de las formas habituales de experiencia.",
+                         "category":  "Tema filosÃ³fico",
+                         "page":  "27",
+                         "tags":  [
+                                      "#sentido",
+                                      "#identidad",
+                                      "#bÃºsqueda-existencial"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-04",
+                         "term":  "AlienaciÃ³n",
+                         "definition":  "CondiciÃ³n de distancia emocional, intelectual o social respecto de otras personas y de la experiencia cotidiana.",
+                         "category":  "Tema",
+                         "page":  "73",
+                         "tags":  [
+                                      "#aislamiento",
+                                      "#identidad",
+                                      "#alienaciÃ³n"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-05",
+                         "term":  "IntuiciÃ³n e intelecto",
+                         "definition":  "TensiÃ³n entre una comprensiÃ³n inmediata surgida de la experiencia y una comprensiÃ³n basada en el anÃ¡lisis y la abstracciÃ³n.",
+                         "category":  "Tema filosÃ³fico",
+                         "page":  "110",
+                         "tags":  [
+                                      "#intuiciÃ³n",
+                                      "#razÃ³n",
+                                      "#intuiciÃ³n-intelecto"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-06",
+                         "term":  "MetaficciÃ³n",
+                         "definition":  "FicciÃ³n que llama la atenciÃ³n sobre su propia construcciÃ³n, sus convenciones narrativas y la actividad de leer o escribir.",
+                         "category":  "TÃ©cnica narrativa",
+                         "page":  "233",
+                         "tags":  [
+                                      "#literatura",
+                                      "#experimentaciÃ³n",
+                                      "#metaficciÃ³n"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-07",
+                         "term":  "FragmentaciÃ³n",
+                         "definition":  "OrganizaciÃ³n de la narraciÃ³n mediante episodios, referencias, voces y materiales discontinuos en lugar de una progresiÃ³n Ãºnica y continua.",
+                         "category":  "Estructura narrativa",
+                         "page":  "47",
+                         "tags":  [
+                                      "#estructura",
+                                      "#narrativa",
+                                      "#fragmentaciÃ³n"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-08",
+                         "term":  "Juego",
+                         "definition":  "Uso deliberado de la estructura, el lenguaje, el humor y las posibilidades de elecciÃ³n para cuestionar las convenciones narrativas.",
+                         "category":  "Concepto literario",
+                         "page":  "145",
+                         "tags":  [
+                                      "#lenguaje",
+                                      "#experimentaciÃ³n",
+                                      "#juego"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-09",
+                         "term":  "ImprovisaciÃ³n jazzÃ­stica",
+                         "definition":  "Modelo analÃ­tico para comprender la espontaneidad, la variaciÃ³n, el ritmo y la libertad estructural dentro de la experiencia artÃ­stica.",
+                         "category":  "Concepto analÃ­tico",
+                         "page":  "79",
+                         "tags":  [
+                                      "#jazz",
+                                      "#arte",
+                                      "#improvisaciÃ³n-jazzÃ­stica"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-10",
+                         "term":  "El otro lado",
+                         "definition":  "Idea analÃ­tica asociada con el deseo de alcanzar una forma de comprensiÃ³n mÃ¡s allÃ¡ de los hÃ¡bitos, categorÃ­as y estructuras racionales ordinarias.",
+                         "category":  "Concepto filosÃ³fico",
+                         "page":  "152",
+                         "tags":  [
+                                      "#bÃºsqueda",
+                                      "#sentido",
+                                      "#otro-lado"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     }
+                 ],
+    "GLOSARY":  [
+                    {
+                        "id":  "sample-glosary-01",
+                        "term":  "no lineal",
+                        "definition":  "Que no estÃ¡ organizado segÃºn una Ãºnica progresiÃ³n continua o secuencial.",
+                        "partOfSpeech":  "locuciÃ³n adjetiva",
+                        "etymology":  "Formado por la negaciÃ³n no y lineal, derivado del latÃ­n linea.",
+                        "synonyms":  [
+                                         "no secuencial",
+                                         "fragmentario"
+                                     ],
+                        "contextSentence":  "Una lectura no lineal permite descubrir relaciones inesperadas entre capÃ­tulos distantes.",
+                        "page":  "205",
+                        "tags":  [
+                                     "#estructura",
+                                     "#lectura"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-02",
+                        "term":  "metaficciÃ³n",
+                        "definition":  "FicciÃ³n que examina conscientemente su propia condiciÃ³n de construcciÃ³n literaria.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Formado por meta-, elemento que indica reflexiÃ³n sobre sÃ­ mismo, y ficciÃ³n.",
+                        "synonyms":  [
+                                         "ficciÃ³n autorreflexiva"
+                                     ],
+                        "contextSentence":  "La metaficciÃ³n invita al lector a pensar en la construcciÃ³n de la novela mientras participa en su lectura.",
+                        "page":  "127",
+                        "tags":  [
+                                     "#metaficciÃ³n",
+                                     "#literatura"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-03",
+                        "term":  "fragmentaciÃ³n",
+                        "definition":  "DivisiÃ³n de una narraciÃ³n o experiencia en elementos discontinuos.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Derivado del latÃ­n fragmentum, relacionado con una pieza separada o rota.",
+                        "synonyms":  [
+                                         "discontinuidad",
+                                         "divisiÃ³n"
+                                     ],
+                        "contextSentence":  "La fragmentaciÃ³n obliga al lector a establecer conexiones entre distintas partes de la narraciÃ³n.",
+                        "page":  "17",
+                        "tags":  [
+                                     "#fragmentaciÃ³n",
+                                     "#estructura"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-04",
+                        "term":  "alienaciÃ³n",
+                        "definition":  "Estado de extraÃ±amiento respecto de otras personas, de la sociedad, de la experiencia o de uno mismo.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del latÃ­n alienare, relacionado con separar o hacer ajeno.",
+                        "synonyms":  [
+                                         "extraÃ±amiento",
+                                         "aislamiento"
+                                     ],
+                        "contextSentence":  "El exceso de anÃ¡lisis puede intensificar la alienaciÃ³n cuando reemplaza el contacto directo con la experiencia.",
+                        "page":  "188",
+                        "tags":  [
+                                     "#alienaciÃ³n",
+                                     "#identidad"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-05",
+                        "term":  "intuiciÃ³n",
+                        "definition":  "ComprensiÃ³n o percepciÃ³n inmediata sin necesidad de un razonamiento analÃ­tico deliberado.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del latÃ­n intueri, relacionado con mirar o contemplar.",
+                        "synonyms":  [
+                                         "percepciÃ³n inmediata",
+                                         "presentimiento"
+                                     ],
+                        "contextSentence":  "La intuiciÃ³n puede alcanzar una comprensiÃ³n que el pensamiento analÃ­tico todavÃ­a intenta formular.",
+                        "page":  "22",
+                        "tags":  [
+                                     "#intuiciÃ³n",
+                                     "#percepciÃ³n"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-06",
+                        "term":  "improvisaciÃ³n",
+                        "definition":  "CreaciÃ³n o ejecuciÃ³n realizada sin una forma completamente determinada de antemano.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del latÃ­n improvisus, relacionado con aquello que no ha sido previsto.",
+                        "synonyms":  [
+                                         "espontaneidad",
+                                         "creaciÃ³n espontÃ¡nea"
+                                     ],
+                        "contextSentence":  "La improvisaciÃ³n sirve como analogÃ­a para una narraciÃ³n abierta a variaciones y conexiones inesperadas.",
+                        "page":  "39",
+                        "tags":  [
+                                     "#jazz",
+                                     "#experimentaciÃ³n"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-07",
+                        "term":  "bohemio",
+                        "definition":  "Relacionado con estilos de vida artÃ­sticos, intelectuales o sociales alejados de ciertas convenciones establecidas.",
+                        "partOfSpeech":  "Adjective",
+                        "etymology":  "Derivado histÃ³ricamente de Bohemia y posteriormente aplicado a comunidades artÃ­sticas de vida no convencional.",
+                        "synonyms":  [
+                                         "artÃ­stico",
+                                         "no convencional"
+                                     ],
+                        "contextSentence":  "El ambiente bohemio favorece largas conversaciones sobre mÃºsica, literatura, filosofÃ­a y experiencia.",
+                        "page":  "155",
+                        "tags":  [
+                                     "#parÃ­s",
+                                     "#arte"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-08",
+                        "term":  "intertextualidad",
+                        "definition":  "Conjunto de relaciones y referencias que conectan un texto con otros textos y manifestaciones culturales.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Formado por inter-, que indica relaciÃ³n entre elementos, y textualidad.",
+                        "synonyms":  [
+                                         "relaciÃ³n textual",
+                                         "referencia literaria"
+                                     ],
+                        "contextSentence":  "La intertextualidad amplÃ­a la interpretaciÃ³n al relacionar una obra con otros textos y tradiciones.",
+                        "page":  "2",
+                        "tags":  [
+                                     "#referencias",
+                                     "#literatura"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-09",
+                        "term":  "absurdo",
+                        "definition":  "Aquello que se aparta de las expectativas habituales de lÃ³gica, coherencia o sentido.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del latÃ­n absurdus, relacionado con lo incongruente o contrario a la razÃ³n.",
+                        "synonyms":  [
+                                         "incongruencia",
+                                         "irracionalidad"
+                                     ],
+                        "contextSentence":  "El absurdo puede revelar que ciertas costumbres consideradas naturales dependen de convenciones poco examinadas.",
+                        "page":  "197",
+                        "tags":  [
+                                     "#absurdo",
+                                     "#sentido"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-10",
+                        "term":  "experimental",
+                        "definition":  "Caracterizado por la bÃºsqueda deliberada de formas, mÃ©todos o estructuras no convencionales.",
+                        "partOfSpeech":  "Adjective",
+                        "etymology":  "Derivado del latÃ­n experimentum, relacionado con prueba o ensayo.",
+                        "synonyms":  [
+                                         "innovador",
+                                         "no convencional"
+                                     ],
+                        "contextSentence":  "Una novela experimental puede obligar al lector a reconsiderar sus expectativas sobre la secuencia y la autoridad narrativa.",
+                        "page":  "132",
+                        "tags":  [
+                                     "#experimental",
+                                     "#literatura"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    }
+                ],
+    "PASSAGES":  [
+                     {
+                         "id":  "sample-passage-01",
+                         "title":  "Cruzar ParÃ­s",
+                         "passageText":  "CaminÃ³ por la ciudad sin decidir si el recorrido necesitaba un destino. Cada esquina ofrecÃ­a otra posibilidad y la casualidad parecÃ­a una forma mÃ¡s honesta de orientaciÃ³n que cualquier mapa.",
+                         "book":  "Rayuela",
+                         "author":  "Julio CortÃ¡zar",
+                         "page":  "108",
+                         "tags":  [
+                                      "#muestra",
+                                      "#parÃ­s",
+                                      "#bÃºsqueda"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-02",
+                         "title":  "El intelectual",
+                         "passageText":  "PodÃ­a explicar una emociÃ³n desde varias teorÃ­as y todavÃ­a dudaba de haberla vivido realmente. El anÃ¡lisis habÃ­a construido un puente perfecto sin garantizar que alguien llegara al otro lado.",
+                         "book":  "Rayuela",
+                         "author":  "Julio CortÃ¡zar",
+                         "page":  "61",
+                         "tags":  [
+                                      "#muestra",
+                                      "#intelecto",
+                                      "#alienaciÃ³n"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-03",
+                         "title":  "ImprovisaciÃ³n",
+                         "passageText":  "La mÃºsica descubrÃ­a su direcciÃ³n mientras avanzaba. Una frase contradecÃ­a a la anterior, luego regresaba transformada, y la conversaciÃ³n alrededor parecÃ­a aprender la misma libertad.",
+                         "book":  "Rayuela",
+                         "author":  "Julio CortÃ¡zar",
+                         "page":  "198",
+                         "tags":  [
+                                      "#muestra",
+                                      "#jazz",
+                                      "#improvisaciÃ³n"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-04",
+                         "title":  "Dos maneras de comprender",
+                         "passageText":  "Ã‰l buscaba la explicaciÃ³n correcta mientras ella observaba lo que estaba ocurriendo. Cuando la teorÃ­a estuvo completa, el momento ya habÃ­a cambiado y ella habÃ­a cambiado con Ã©l.",
+                         "book":  "Rayuela",
+                         "author":  "Julio CortÃ¡zar",
+                         "page":  "152",
+                         "tags":  [
+                                      "#muestra",
+                                      "#intuiciÃ³n",
+                                      "#razÃ³n"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-05",
+                         "title":  "Otro orden",
+                         "passageText":  "Las piezas se resistÃ­an a permanecer en el lugar que se les habÃ­a asignado. Al moverlas aparecÃ­an nuevos ecos, como si la secuencia fuera otra forma de interpretaciÃ³n.",
+                         "book":  "Rayuela",
+                         "author":  "Julio CortÃ¡zar",
+                         "page":  "51",
+                         "tags":  [
+                                      "#muestra",
+                                      "#estructura",
+                                      "#lectura"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-06",
+                         "title":  "El regreso",
+                         "passageText":  "La ciudad conocida no produjo la sensaciÃ³n esperada de llegada. Regresar modificaba las coordenadas del cuerpo, pero no resolvÃ­a la distancia que seguÃ­a acompaÃ±Ã¡ndolo.",
+                         "book":  "Rayuela",
+                         "author":  "Julio CortÃ¡zar",
+                         "page":  "207",
+                         "tags":  [
+                                      "#muestra",
+                                      "#buenos-aires",
+                                      "#alienaciÃ³n"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-07",
+                         "title":  "El parecido",
+                         "passageText":  "La memoria colocÃ³ un rostro sobre otro hasta volver incierto el reconocimiento. La razÃ³n insistÃ­a en la diferencia mientras la emociÃ³n continuaba buscando una semejanza.",
+                         "book":  "Rayuela",
+                         "author":  "Julio CortÃ¡zar",
+                         "page":  "182",
+                         "tags":  [
+                                      "#muestra",
+                                      "#identidad",
+                                      "#memoria"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-08",
+                         "title":  "El club",
+                         "passageText":  "Libros, discos, humo, discusiones y teorÃ­as incompletas llenaban la habitaciÃ³n. Nadie poseÃ­a la respuesta definitiva y precisamente por eso la conversaciÃ³n podÃ­a continuar.",
+                         "book":  "Rayuela",
+                         "author":  "Julio CortÃ¡zar",
+                         "page":  "77",
+                         "tags":  [
+                                      "#muestra",
+                                      "#club-de-la-serpiente",
+                                      "#ideas"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-09",
+                         "title":  "El movimiento del lector",
+                         "passageText":  "Terminaba un capÃ­tulo, pero el siguiente paso no estaba completamente decidido. Elegir por dÃ³nde continuar convertÃ­a la lectura en una sucesiÃ³n de cruces y posibilidades.",
+                         "book":  "Rayuela",
+                         "author":  "Julio CortÃ¡zar",
+                         "page":  "152",
+                         "tags":  [
+                                      "#muestra",
+                                      "#lectura",
+                                      "#elecciÃ³n"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-10",
+                         "title":  "El otro lado",
+                         "passageText":  "SeguÃ­a buscando un paso fuera de las categorÃ­as habituales, sospechando que las herramientas utilizadas para encontrarlo podÃ­an formar parte de las paredes que impedÃ­an llegar.",
+                         "book":  "Rayuela",
+                         "author":  "Julio CortÃ¡zar",
+                         "page":  "168",
+                         "tags":  [
+                                      "#muestra",
+                                      "#bÃºsqueda",
+                                      "#sentido"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     }
+                 ],
+    "PLACES":  [
+                   {
+                       "id":  "sample-place-01",
+                       "name":  "ParÃ­s",
+                       "type":  "city",
+                       "nature":  "real",
+                       "coordinates":  "48.8566,2.3522",
+                       "color":  "#5B6D92",
+                       "description":  "Escenario principal de la primera gran secciÃ³n de la novela, asociado con Oliveira, La Maga, la vida intelectual, el jazz y el Club de la Serpiente.",
+                       "source":  "Rayuela",
+                       "page":  "228",
+                       "tags":  [
+                                    "#parÃ­s",
+                                    "#francia",
+                                    "#oliveira"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-02",
+                       "name":  "Buenos Aires",
+                       "type":  "city",
+                       "nature":  "real",
+                       "coordinates":  "-34.6037,-58.3816",
+                       "color":  "#5F7D68",
+                       "description":  "Ciudad argentina asociada con el regreso de Oliveira y sus relaciones con Traveler y Talita.",
+                       "source":  "Rayuela",
+                       "page":  "83",
+                       "tags":  [
+                                    "#buenos-aires",
+                                    "#argentina",
+                                    "#regreso"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-03",
+                       "name":  "Francia",
+                       "type":  "country",
+                       "nature":  "real",
+                       "coordinates":  "46.2276,2.2137",
+                       "color":  "#526D82",
+                       "description":  "PaÃ­s que contiene el escenario parisino de una parte fundamental de las experiencias de Oliveira.",
+                       "source":  "Rayuela",
+                       "page":  "56",
+                       "tags":  [
+                                    "#francia",
+                                    "#parÃ­s",
+                                    "#europa"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-04",
+                       "name":  "Argentina",
+                       "type":  "country",
+                       "nature":  "real",
+                       "coordinates":  "-38.4161,-63.6167",
+                       "color":  "#75AADB",
+                       "description":  "PaÃ­s asociado con el regreso de Oliveira a Buenos Aires.",
+                       "source":  "Rayuela",
+                       "page":  "176",
+                       "tags":  [
+                                    "#argentina",
+                                    "#buenos-aires",
+                                    "#regreso"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-05",
+                       "name":  "Sena",
+                       "type":  "region",
+                       "nature":  "real",
+                       "coordinates":  "48.8566,2.3522",
+                       "color":  "#4D8FAC",
+                       "description":  "RÃ­o asociado con la geografÃ­a parisina y con los recorridos urbanos de los personajes.",
+                       "source":  "Contexto de estudio para Rayuela",
+                       "page":  "199",
+                       "tags":  [
+                                    "#sena",
+                                    "#parÃ­s",
+                                    "#rÃ­o"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-06",
+                       "name":  "Espacio del Club de la Serpiente",
+                       "type":  "institution",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#735D78",
+                       "description":  "Entrada analÃ­tica de muestra que representa los ambientes de reuniÃ³n asociados con las conversaciones, la mÃºsica y los intereses literarios del Club de la Serpiente.",
+                       "source":  "Contexto analÃ­tico de muestra para Rayuela",
+                       "page":  "105",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#club-de-la-serpiente",
+                                    "#jazz"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-07",
+                       "name":  "Calles de ParÃ­s",
+                       "type":  "region",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#7D8491",
+                       "description":  "Entrada analÃ­tica de muestra que representa las calles y barrios atravesados durante los recorridos y encuentros de Oliveira.",
+                       "source":  "Contexto analÃ­tico de muestra para Rayuela",
+                       "page":  "178",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#parÃ­s",
+                                    "#recorrido"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-08",
+                       "name":  "Circo de Buenos Aires",
+                       "type":  "institution",
+                       "nature":  "fictional",
+                       "coordinates":  "",
+                       "color":  "#C97B63",
+                       "description":  "DesignaciÃ³n analÃ­tica del entorno circense asociado con Oliveira, Traveler y Talita despuÃ©s del regreso de Oliveira a Argentina.",
+                       "source":  "Contexto analÃ­tico de muestra para Rayuela",
+                       "page":  "181",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#circo",
+                                    "#buenos-aires"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-09",
+                       "name":  "ClÃ­nica psiquiÃ¡trica de Buenos Aires",
+                       "type":  "institution",
+                       "nature":  "fictional",
+                       "coordinates":  "",
+                       "color":  "#6C757D",
+                       "description":  "DesignaciÃ³n analÃ­tica del entorno institucional relacionado con acontecimientos posteriores que involucran a Oliveira, Traveler y Talita.",
+                       "source":  "Contexto analÃ­tico de muestra para Rayuela",
+                       "page":  "168",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#clÃ­nica",
+                                    "#buenos-aires"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-10",
+                       "name":  "El tablero de rayuela",
+                       "type":  "region",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#D9A441",
+                       "description":  "Entrada explÃ­citamente analÃ­tica que representa la metÃ¡fora estructural del movimiento, la secuencia, la elecciÃ³n y la bÃºsqueda de otra forma de comprensiÃ³n.",
+                       "source":  "Contexto analÃ­tico de muestra para Rayuela",
+                       "page":  "175",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#rayuela",
+                                    "#estructura"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   }
+               ],
+    "QUOTES":  [
+                   {
+                       "id":  "sample-quote-01",
+                       "quote":  "Un orden diferente de lectura puede producir un mapa distinto de la misma incertidumbre.",
+                       "analysis":  "ReflexiÃ³n original sobre la estructura no lineal y la participaciÃ³n del lector.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "168",
+                       "tags":  [
+                                    "#muestra",
+                                    "#lectura",
+                                    "#estructura"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Un orden diferente de lectura puede producir un mapa distinto de la misma incertidumbre"
+                   },
+                   {
+                       "id":  "sample-quote-02",
+                       "quote":  "La mente puede buscar tanto el sentido que termina alejÃ¡ndose de la experiencia que intentaba comprender.",
+                       "analysis":  "ReflexiÃ³n original sobre intelectualismo, alienaciÃ³n y experiencia inmediata.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "65",
+                       "tags":  [
+                                    "#muestra",
+                                    "#sentido",
+                                    "#alienaciÃ³n"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "La mente puede buscar tanto el sentido que termina alejÃ¡ndose de la experiencia que intentaba compr…"
+                   },
+                   {
+                       "id":  "sample-quote-03",
+                       "quote":  "Algunos viajes empiezan cuando dejamos de exigir que el prÃ³ximo paso tenga un destino previsto.",
+                       "analysis":  "ReflexiÃ³n original sobre recorrido, posibilidad y progresiÃ³n narrativa no convencional.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "91",
+                       "tags":  [
+                                    "#muestra",
+                                    "#viaje",
+                                    "#posibilidad"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Algunos viajes empiezan cuando dejamos de exigir que el prÃ³ximo paso tenga un destino previsto"
+                   },
+                   {
+                       "id":  "sample-quote-04",
+                       "quote":  "La intuiciÃ³n puede entrar en la habitaciÃ³n mientras el intelecto todavÃ­a estudia el mapa.",
+                       "analysis":  "ReflexiÃ³n original sobre el contraste entre las formas intuitivas y analÃ­ticas de comprender.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "26",
+                       "tags":  [
+                                    "#muestra",
+                                    "#intuiciÃ³n",
+                                    "#intelecto"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "La intuiciÃ³n puede entrar en la habitaciÃ³n mientras el intelecto todavÃ­a estudia el mapa"
+                   },
+                   {
+                       "id":  "sample-quote-05",
+                       "quote":  "Improvisar es construir un orden sin exigir que ese orden exista antes de comenzar.",
+                       "analysis":  "ReflexiÃ³n original sobre el jazz como modelo analÃ­tico de experimentaciÃ³n artÃ­stica y narrativa.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "169",
+                       "tags":  [
+                                    "#muestra",
+                                    "#jazz",
+                                    "#improvisaciÃ³n"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Improvisar es construir un orden sin exigir que ese orden exista antes de comenzar"
+                   },
+                   {
+                       "id":  "sample-quote-06",
+                       "quote":  "Regresar a casa cambia la geografÃ­a con mayor facilidad que a la persona que regresa.",
+                       "analysis":  "ReflexiÃ³n original sobre desplazamiento, identidad y regreso.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "242",
+                       "tags":  [
+                                    "#muestra",
+                                    "#regreso",
+                                    "#identidad"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Regresar a casa cambia la geografÃ­a con mayor facilidad que a la persona que regresa"
+                   },
+                   {
+                       "id":  "sample-quote-07",
+                       "quote":  "Una conversaciÃ³n sin conclusiÃ³n todavÃ­a puede transformar a quienes participan en ella.",
+                       "analysis":  "ReflexiÃ³n original sobre las conversaciones intelectuales y artÃ­sticas que rodean a los personajes.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "105",
+                       "tags":  [
+                                    "#muestra",
+                                    "#conversaciÃ³n",
+                                    "#ideas"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Una conversaciÃ³n sin conclusiÃ³n todavÃ­a puede transformar a quienes participan en ella"
+                   },
+                   {
+                       "id":  "sample-quote-08",
+                       "quote":  "El lector entra en el experimento cuando pasar a la pÃ¡gina siguiente deja de ser una decisiÃ³n automÃ¡tica.",
+                       "analysis":  "ReflexiÃ³n original sobre la participaciÃ³n del lector dentro de una estructura narrativa no convencional.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "166",
+                       "tags":  [
+                                    "#muestra",
+                                    "#lector",
+                                    "#experimentaciÃ³n"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "El lector entra en el experimento cuando pasar a la pÃ¡gina siguiente deja de ser una decisiÃ³n auto…"
+                   },
+                   {
+                       "id":  "sample-quote-09",
+                       "quote":  "Un doble inquieta porque la semejanza formula preguntas que la diferencia por sÃ­ sola no puede formular.",
+                       "analysis":  "ReflexiÃ³n original sobre identidad, proyecciÃ³n y semejanza percibida.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "211",
+                       "tags":  [
+                                    "#muestra",
+                                    "#identidad",
+                                    "#duplicidad"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Un doble inquieta porque la semejanza formula preguntas que la diferencia por sÃ­ sola no puede form…"
+                   },
+                   {
+                       "id":  "sample-quote-10",
+                       "quote":  "El otro lado puede permanecer inaccesible si todo camino hacia Ã©l debe convertirse primero en una teorÃ­a.",
+                       "analysis":  "ReflexiÃ³n original sobre la tensiÃ³n entre bÃºsqueda intelectual y experiencia directa.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "88",
+                       "tags":  [
+                                    "#muestra",
+                                    "#bÃºsqueda",
+                                    "#sentido"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "El otro lado puede permanecer inaccesible si todo camino hacia Ã©l debe convertirse primero en una t…"
+                   }
+               ],
+    "QUESTIONS":  [
+                      {
+                          "id":  "sample-question-01",
+                          "question":  "Verdadero o falso: el Ã­ndice relaciona el capÃ­tulo Â«Del lado de allÃ¡Â» con el tema Â«BÃºsquedaÂ».",
+                          "answer":  "Verdadero. El Ã­ndice relaciona Â«Del lado de allÃ¡Â» con Â«BÃºsquedaÂ». La bÃºsqueda de sentido mÃ¡s allÃ¡ de la realidad cotidiana",
+                          "type":  "true-false",
+                          "options":  [
+                                          {
+                                              "id":  "true",
+                                              "text":  "true",
+                                              "isCorrect":  true
+                                          },
+                                          {
+                                              "id":  "false",
+                                              "text":  "false",
+                                              "isCorrect":  false
+                                          }
+                                      ],
+                          "sourceDomain":  "INDEX",
+                          "sourceRowId":  "sample-index-01",
+                          "sourceTerm":  "Del lado de allÃ¡",
+                          "bookRow":  12,
+                          "bookName":  "Rayuela",
+                          "difficulty":  "easy",
+                          "aiGenerated":  false,
+                          "page":  "204",
+                          "tags":  [
+                                       "#bÃºsqueda"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-02",
+                          "question":  "Â¿QuÃ© concepto se define asÃ­: Â«Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresiÃ³n secuencial convencional.Â»?",
+                          "answer":  "Lectura no lineal: Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresiÃ³n secuencial convencional.",
+                          "type":  "multiple-choice",
+                          "options":  [
+                                          {
+                                              "id":  "option-1",
+                                              "text":  "ParticipaciÃ³n del lector",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-2",
+                                              "text":  "BÃºsqueda existencial",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-3",
+                                              "text":  "Lectura no lineal",
+                                              "isCorrect":  true
+                                          },
+                                          {
+                                              "id":  "option-4",
+                                              "text":  "AlienaciÃ³n",
+                                              "isCorrect":  false
+                                          }
+                                      ],
+                          "sourceDomain":  "CONCEPTS",
+                          "sourceRowId":  "sample-concept-01",
+                          "sourceTerm":  "Lectura no lineal",
+                          "bookRow":  12,
+                          "bookName":  "Rayuela",
+                          "difficulty":  "easy",
+                          "aiGenerated":  false,
+                          "page":  "180",
+                          "tags":  [
+                                       "#estructura",
+                                       "#experimentaciÃ³n",
+                                       "#lectura-no-lineal"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-03",
+                          "question":  "Â¿QuÃ© personaje se describe asÃ­: Â«Intelectual argentino cuyas experiencias en ParÃ­s y Buenos Aires articulan la exploraciÃ³n de la alienaciÃ³n, el sentido, el amor y Â»?",
+                          "answer":  "Horacio Oliveira",
+                          "type":  "multiple-choice",
+                          "options":  [
+                                          {
+                                              "id":  "option-1",
+                                              "text":  "La Maga",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-2",
+                                              "text":  "Traveler",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-3",
+                                              "text":  "Talita",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-4",
+                                              "text":  "Horacio Oliveira",
+                                              "isCorrect":  true
+                                          }
+                                      ],
+                          "sourceDomain":  "CHARACTER",
+                          "sourceRowId":  "sample-character-01",
+                          "sourceTerm":  "Horacio Oliveira",
+                          "bookRow":  12,
+                          "bookName":  "Rayuela",
+                          "difficulty":  "easy",
+                          "aiGenerated":  false,
+                          "page":  "173",
+                          "tags":  [
+                                       "#oliveira",
+                                       "#bÃºsqueda",
+                                       "#alienaciÃ³n"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-04",
+                          "question":  "Â¿QuÃ© lugar se describe asÃ­: Â«Escenario principal de la primera gran secciÃ³n de la novela, asociado con Oliveira, La Maga, la vida intelectual, el jazz y el CluÂ»?",
+                          "answer":  "ParÃ­s",
+                          "type":  "multiple-choice",
+                          "options":  [
+                                          {
+                                              "id":  "option-1",
+                                              "text":  "ParÃ­s",
+                                              "isCorrect":  true
+                                          },
+                                          {
+                                              "id":  "option-2",
+                                              "text":  "Buenos Aires",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-3",
+                                              "text":  "Francia",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-4",
+                                              "text":  "Argentina",
+                                              "isCorrect":  false
+                                          }
+                                      ],
+                          "sourceDomain":  "PLACES",
+                          "sourceRowId":  "sample-place-01",
+                          "sourceTerm":  "ParÃ­s",
+                          "bookRow":  12,
+                          "bookName":  "Rayuela",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "page":  "228",
+                          "tags":  [
+                                       "#parÃ­s",
+                                       "#francia",
+                                       "#oliveira"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-05",
+                          "question":  "Â¿QuÃ© interpretaciÃ³n ofrece esta cita: Â«Un orden diferente de lectura puede producir un mapa distinto de la misma incertidumbre.Â»?",
+                          "answer":  "ReflexiÃ³n original sobre la estructura no lineal y la participaciÃ³n del lector.",
+                          "type":  "open",
+                          "sourceDomain":  "QUOTES",
+                          "sourceRowId":  "sample-quote-01",
+                          "sourceTerm":  "Un orden diferente de lectura puede producir un mapa distinto de la misma incertidumbre.",
+                          "bookRow":  12,
+                          "bookName":  "Rayuela",
+                          "page":  "168",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "tags":  [
+                                       "#muestra",
+                                       "#lectura",
+                                       "#estructura"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-06",
+                          "question":  "Â¿QuÃ© idea se desarrolla en el pasaje Â«Cruzar ParÃ­sÂ»?",
+                          "answer":  "CaminÃ³ por la ciudad sin decidir si el recorrido necesitaba un destino. Cada esquina ofrecÃ­a otra posibilidad y la casualidad parecÃ­a una forma mÃ¡s honesta de orientaciÃ³n que cualquier mapa.",
+                          "type":  "open",
+                          "sourceDomain":  "PASSAGES",
+                          "sourceRowId":  "sample-passage-01",
+                          "sourceTerm":  "Cruzar ParÃ­s",
+                          "bookRow":  12,
+                          "bookName":  "Rayuela",
+                          "page":  "108",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "tags":  [
+                                       "#muestra",
+                                       "#parÃ­s",
+                                       "#bÃºsqueda"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-07",
+                          "question":  "Â¿QuÃ© describe el evento de estudio Â«Evento de estudio 1: Del lado de allÃ¡ / BÃºsquedaÂ»?",
+                          "answer":  "SÃ­ntesis de estudio para Â«Del lado de allÃ¡Â»: el Ã­ndice destaca BÃºsqueda (La bÃºsqueda de sentido mÃ¡s allÃ¡ de la realidad cotidiana). La descripciÃ³n de Horacio Oliveira (Â«Intelectual argentino cuyas experiencias en ParÃ­s y Buenos Aires articulan la exploraciÃ³n de la alienaciÃ³n, el sentido, el amor y la incertidumbre intelectual.Â») se relaciona aquÃ­ con el concepto Lectura no lineal (Â«Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresiÃ³n secuencial convencional.Â»). ParÃ­s y el pasaje Â«Cruzar ParÃ­sÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                          "type":  "open",
+                          "sourceDomain":  "BOOK_EVENTS",
+                          "sourceRowId":  "sample-book-event-01",
+                          "sourceTerm":  "Evento de estudio 1: Del lado de allÃ¡ / BÃºsqueda",
+                          "bookRow":  12,
+                          "bookName":  "Rayuela",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "page":  "220",
+                          "tags":  [
+                                       "#bÃºsqueda",
+                                       "#oliveira",
+                                       "#alienaciÃ³n",
+                                       "#lectura-no-lineal",
+                                       "#estructura",
+                                       "#experimentaciÃ³n",
+                                       "#parÃ­s",
+                                       "#francia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-08",
+                          "question":  "Â¿QuÃ© relaciÃ³n se registra entre Horacio Oliveira y La Maga?",
+                          "answer":  "comparaciÃ³n temÃ¡tica. Esta asociaciÃ³n de lectura vincula Horacio Oliveira (Intelectual argentino cuyas experiencias en ParÃ­s y Buenos Aires articulan la exploraciÃ³n de la alienaciÃ³n, el sentido, el amor y la incertidumbre intelectual.) con La Maga (CompaÃ±era uruguaya de Oliveira en ParÃ­s, asociada con la intuiciÃ³n, la espontaneidad y una manera de experimentar el mundo que contrasta con el intelectualismo de Oliveira.). El tema Â«BÃºsquedaÂ» y el subtema Â«La bÃºsqueda de sentido mÃ¡s allÃ¡ de la realidad cotidianaÂ» orientan la comparaciÃ³n; el pasaje Â«Cruzar ParÃ­sÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "type":  "open",
+                          "sourceDomain":  "RELATIONS",
+                          "sourceRowId":  "sample-character-relation-01",
+                          "bookRow":  12,
+                          "bookName":  "Rayuela",
+                          "difficulty":  "hard",
+                          "aiGenerated":  false,
+                          "page":  "79",
+                          "tags":  [
+                                       "#oliveira",
+                                       "#bÃºsqueda",
+                                       "#alienaciÃ³n",
+                                       "#la-maga",
+                                       "#intuiciÃ³n",
+                                       "#amor"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-09",
+                          "question":  "Â¿CÃ³mo se relacionan Â«Lectura no linealÂ» y Â«ParticipaciÃ³n del lectorÂ» en el catÃ¡logo?",
+                          "answer":  "da contexto a. La definiciÃ³n de Â«Lectura no linealÂ» (Â«Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresiÃ³n secuencial convencional.Â») puede leerse en relaciÃ³n con Â«ParticipaciÃ³n del lectorÂ» (Â«Idea segÃºn la cual el lector construye activamente conexiones y significados en lugar de recibir una secuencia narrativa completamente predeterminada.Â»). El tema BÃºsqueda y el subtema La bÃºsqueda de sentido mÃ¡s allÃ¡ de la realidad cotidiana, junto con el pasaje Â«Cruzar ParÃ­sÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                          "type":  "open",
+                          "sourceDomain":  "ASSOCIATIONS",
+                          "sourceRowId":  "sample-concept-relation-01",
+                          "bookRow":  12,
+                          "bookName":  "Rayuela",
+                          "difficulty":  "hard",
+                          "aiGenerated":  false,
+                          "page":  "107",
+                          "tags":  [
+                                       "#lectura-no-lineal",
+                                       "#estructura",
+                                       "#experimentaciÃ³n",
+                                       "#participaciÃ³n-del-lector",
+                                       "#lectura",
+                                       "#interpretaciÃ³n",
+                                       "#bÃºsqueda"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-10",
+                          "question":  "Define Â«no linealÂ» segÃºn el glosario del libro.",
+                          "answer":  "Que no estÃ¡ organizado segÃºn una Ãºnica progresiÃ³n continua o secuencial.",
+                          "type":  "flashcard",
+                          "sourceDomain":  "GLOSARY",
+                          "sourceRowId":  "sample-glosary-01",
+                          "sourceTerm":  "no lineal",
+                          "bookRow":  12,
+                          "bookName":  "Rayuela",
+                          "page":  "205",
+                          "difficulty":  "hard",
+                          "aiGenerated":  false,
+                          "tags":  [
+                                       "#estructura",
+                                       "#lectura"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      }
+                  ],
+    "BOOK_EVENTS":  [
+                        {
+                            "id":  "sample-book-event-01",
+                            "mainCharacterId":  "book-es-002-sample-character-01",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-002-sample-character-02",
+                                                          "book-es-002-sample-character-03"
+                                                      ],
+                            "placeId":  "book-es-002-sample-place-01",
+                            "dateLabel":  "Del lado de allÃ¡",
+                            "eventOrder":  1,
+                            "event":  "Evento de estudio 1: Del lado de allÃ¡ / BÃºsqueda",
+                            "description":  "SÃ­ntesis de estudio para Â«Del lado de allÃ¡Â»: el Ã­ndice destaca BÃºsqueda (La bÃºsqueda de sentido mÃ¡s allÃ¡ de la realidad cotidiana). La descripciÃ³n de Horacio Oliveira (Â«Intelectual argentino cuyas experiencias en ParÃ­s y Buenos Aires articulan la exploraciÃ³n de la alienaciÃ³n, el sentido, el amor y la incertidumbre intelectual.Â») se relaciona aquÃ­ con el concepto Lectura no lineal (Â«Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresiÃ³n secuencial convencional.Â»). ParÃ­s y el pasaje Â«Cruzar ParÃ­sÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#3A7D44",
+                            "book":  "Rayuela",
+                            "author":  "Julio CortÃ¡zar",
+                            "page":  "220",
+                            "tags":  [
+                                         "#bÃºsqueda",
+                                         "#oliveira",
+                                         "#alienaciÃ³n",
+                                         "#lectura-no-lineal",
+                                         "#estructura",
+                                         "#experimentaciÃ³n",
+                                         "#parÃ­s",
+                                         "#francia"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        },
+                        {
+                            "id":  "sample-book-event-02",
+                            "mainCharacterId":  "book-es-002-sample-character-03",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-002-sample-character-04",
+                                                          "book-es-002-sample-character-05"
+                                                      ],
+                            "placeId":  "book-es-002-sample-place-02",
+                            "dateLabel":  "Del lado de allÃ¡",
+                            "eventOrder":  2,
+                            "event":  "Evento de estudio 2: Del lado de allÃ¡ / Amor",
+                            "description":  "SÃ­ntesis de estudio para Â«Del lado de allÃ¡Â»: el Ã­ndice destaca Amor (Intimidad, distancia e incertidumbre emocional). La descripciÃ³n de Traveler (Â«Amigo de Oliveira en Buenos Aires cuya relaciÃ³n con Ã©l adquiere importancia despuÃ©s del regreso de Oliveira desde ParÃ­s.Â») se relaciona aquÃ­ con el concepto BÃºsqueda existencial (Â«BÃºsqueda de sentido, autenticidad, conexiÃ³n o una realidad situada mÃ¡s allÃ¡ de las formas habituales de experiencia.Â»). Buenos Aires y el pasaje Â«El intelectualÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#6A994E",
+                            "book":  "Rayuela",
+                            "author":  "Julio CortÃ¡zar",
+                            "page":  "135",
+                            "tags":  [
+                                         "#amor",
+                                         "#traveler",
+                                         "#amistad",
+                                         "#identidad",
+                                         "#bÃºsqueda-existencial",
+                                         "#sentido",
+                                         "#buenos-aires",
+                                         "#argentina",
+                                         "#regreso"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        },
+                        {
+                            "id":  "sample-book-event-03",
+                            "mainCharacterId":  "book-es-002-sample-character-05",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-002-sample-character-06",
+                                                          "book-es-002-sample-character-07"
+                                                      ],
+                            "placeId":  "book-es-002-sample-place-03",
+                            "dateLabel":  "Del lado de allÃ¡",
+                            "eventOrder":  3,
+                            "event":  "Evento de estudio 3: Del lado de allÃ¡ / ParÃ­s",
+                            "description":  "SÃ­ntesis de estudio para Â«Del lado de allÃ¡Â»: el Ã­ndice destaca ParÃ­s (Recorrido urbano y experiencia intelectual). La descripciÃ³n de Morelli (Â«Escritor cuyas ideas sobre la literatura y la lectura se relacionan con la experimentaciÃ³n narrativa y la participaciÃ³n activa del lector.Â») se relaciona aquÃ­ con el concepto IntuiciÃ³n e intelecto (Â«TensiÃ³n entre una comprensiÃ³n inmediata surgida de la experiencia y una comprensiÃ³n basada en el anÃ¡lisis y la abstracciÃ³n.Â»). Francia y el pasaje Â«ImprovisaciÃ³nÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#D17B49",
+                            "book":  "Rayuela",
+                            "author":  "Julio CortÃ¡zar",
+                            "page":  "25",
+                            "tags":  [
+                                         "#parÃ­s",
+                                         "#morelli",
+                                         "#literatura",
+                                         "#experimentaciÃ³n",
+                                         "#intuiciÃ³n-intelecto",
+                                         "#intuiciÃ³n",
+                                         "#razÃ³n",
+                                         "#francia",
+                                         "#europa"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        },
+                        {
+                            "id":  "sample-book-event-04",
+                            "mainCharacterId":  "book-es-002-sample-character-07",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-002-sample-character-08",
+                                                          "book-es-002-sample-character-09"
+                                                      ],
+                            "placeId":  "book-es-002-sample-place-04",
+                            "dateLabel":  "Del lado de acÃ¡",
+                            "eventOrder":  4,
+                            "event":  "Evento de estudio 4: Del lado de acÃ¡ / Regreso",
+                            "description":  "SÃ­ntesis de estudio para Â«Del lado de acÃ¡Â»: el Ã­ndice destaca Regreso (Desplazamiento y readaptaciÃ³n en Buenos Aires). La descripciÃ³n de Ronald (Â«Miembro del Club de la Serpiente asociado con las conversaciones, la mÃºsica y el ambiente bohemio del grupo.Â») se relaciona aquÃ­ con el concepto FragmentaciÃ³n (Â«OrganizaciÃ³n de la narraciÃ³n mediante episodios, referencias, voces y materiales discontinuos en lugar de una progresiÃ³n Ãºnica y continua.Â»). Argentina y el pasaje Â«Dos maneras de comprenderÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#A44A3F",
+                            "book":  "Rayuela",
+                            "author":  "Julio CortÃ¡zar",
+                            "page":  "25",
+                            "tags":  [
+                                         "#regreso",
+                                         "#ronald",
+                                         "#club-de-la-serpiente",
+                                         "#jazz",
+                                         "#fragmentaciÃ³n",
+                                         "#estructura",
+                                         "#narrativa",
+                                         "#argentina",
+                                         "#buenos-aires"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        }
+                    ],
+    "RELATIONS":  [
+                      {
+                          "id":  "sample-character-relation-01",
+                          "sourceCharacterId":  "book-es-002-sample-character-01",
+                          "targetCharacterId":  "book-es-002-sample-character-02",
+                          "relationType":  "comparaciÃ³n temÃ¡tica",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula Horacio Oliveira (Intelectual argentino cuyas experiencias en ParÃ­s y Buenos Aires articulan la exploraciÃ³n de la alienaciÃ³n, el sentido, el amor y la incertidumbre intelectual.) con La Maga (CompaÃ±era uruguaya de Oliveira en ParÃ­s, asociada con la intuiciÃ³n, la espontaneidad y una manera de experimentar el mundo que contrasta con el intelectualismo de Oliveira.). El tema Â«BÃºsquedaÂ» y el subtema Â«La bÃºsqueda de sentido mÃ¡s allÃ¡ de la realidad cotidianaÂ» orientan la comparaciÃ³n; el pasaje Â«Cruzar ParÃ­sÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#3A7D44",
+                          "book":  "Rayuela",
+                          "author":  "Julio CortÃ¡zar",
+                          "page":  "79",
+                          "tags":  [
+                                       "#oliveira",
+                                       "#bÃºsqueda",
+                                       "#alienaciÃ³n",
+                                       "#la-maga",
+                                       "#intuiciÃ³n",
+                                       "#amor"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-character-relation-02",
+                          "sourceCharacterId":  "book-es-002-sample-character-03",
+                          "targetCharacterId":  "book-es-002-sample-character-04",
+                          "relationType":  "perspectivas en contraste",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula Traveler (Amigo de Oliveira en Buenos Aires cuya relaciÃ³n con Ã©l adquiere importancia despuÃ©s del regreso de Oliveira desde ParÃ­s.) con Talita (CompaÃ±era de Traveler cuya presencia se entrelaza con los recuerdos, percepciones y asociaciones emocionales de Oliveira.). El tema Â«AmorÂ» y el subtema Â«Intimidad, distancia e incertidumbre emocionalÂ» orientan la comparaciÃ³n; el pasaje Â«El intelectualÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#6A994E",
+                          "book":  "Rayuela",
+                          "author":  "Julio CortÃ¡zar",
+                          "page":  "52",
+                          "tags":  [
+                                       "#traveler",
+                                       "#amistad",
+                                       "#identidad",
+                                       "#talita",
+                                       "#percepciÃ³n",
+                                       "#amor"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-character-relation-03",
+                          "sourceCharacterId":  "book-es-002-sample-character-05",
+                          "targetCharacterId":  "book-es-002-sample-character-06",
+                          "relationType":  "contexto narrativo compartido",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula Morelli (Escritor cuyas ideas sobre la literatura y la lectura se relacionan con la experimentaciÃ³n narrativa y la participaciÃ³n activa del lector.) con Ã‰tienne (Miembro del Club de la Serpiente cuyas conversaciones contribuyen al ambiente artÃ­stico e intelectual de las secciones parisinas.). El tema Â«ParÃ­sÂ» y el subtema Â«Recorrido urbano y experiencia intelectualÂ» orientan la comparaciÃ³n; el pasaje Â«ImprovisaciÃ³nÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#D17B49",
+                          "book":  "Rayuela",
+                          "author":  "Julio CortÃ¡zar",
+                          "page":  "16",
+                          "tags":  [
+                                       "#morelli",
+                                       "#literatura",
+                                       "#experimentaciÃ³n",
+                                       "#Ã©tienne",
+                                       "#club-de-la-serpiente",
+                                       "#arte",
+                                       "#parÃ­s"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-character-relation-04",
+                          "sourceCharacterId":  "book-es-002-sample-character-07",
+                          "targetCharacterId":  "book-es-002-sample-character-08",
+                          "relationType":  "asociaciÃ³n interpretativa",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula Ronald (Miembro del Club de la Serpiente asociado con las conversaciones, la mÃºsica y el ambiente bohemio del grupo.) con Babs (Miembro del Club de la Serpiente y parte del cÃ­rculo social e intelectual que rodea a Oliveira y La Maga.). El tema Â«RegresoÂ» y el subtema Â«Desplazamiento y readaptaciÃ³n en Buenos AiresÂ» orientan la comparaciÃ³n; el pasaje Â«Dos maneras de comprenderÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#A44A3F",
+                          "book":  "Rayuela",
+                          "author":  "Julio CortÃ¡zar",
+                          "page":  "144",
+                          "tags":  [
+                                       "#ronald",
+                                       "#club-de-la-serpiente",
+                                       "#jazz",
+                                       "#babs",
+                                       "#parÃ­s",
+                                       "#regreso"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      }
+                  ],
+    "ASSOCIATIONS":  [
+                         {
+                             "id":  "sample-concept-relation-01",
+                             "sourceConceptId":  "book-es-002-sample-concept-01",
+                             "targetConceptId":  "book-es-002-sample-concept-02",
+                             "relationType":  "da contexto a",
+                             "directed":  true,
+                             "description":  "La definiciÃ³n de Â«Lectura no linealÂ» (Â«Forma de lectura en la que las secciones narrativas pueden abordarse siguiendo un orden distinto de la progresiÃ³n secuencial convencional.Â») puede leerse en relaciÃ³n con Â«ParticipaciÃ³n del lectorÂ» (Â«Idea segÃºn la cual el lector construye activamente conexiones y significados en lugar de recibir una secuencia narrativa completamente predeterminada.Â»). El tema BÃºsqueda y el subtema La bÃºsqueda de sentido mÃ¡s allÃ¡ de la realidad cotidiana, junto con el pasaje Â«Cruzar ParÃ­sÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#735D78",
+                             "book":  "Rayuela",
+                             "author":  "Julio CortÃ¡zar",
+                             "page":  "107",
+                             "tags":  [
+                                          "#lectura-no-lineal",
+                                          "#estructura",
+                                          "#experimentaciÃ³n",
+                                          "#participaciÃ³n-del-lector",
+                                          "#lectura",
+                                          "#interpretaciÃ³n",
+                                          "#bÃºsqueda"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         },
+                         {
+                             "id":  "sample-concept-relation-02",
+                             "sourceConceptId":  "book-es-002-sample-concept-03",
+                             "targetConceptId":  "book-es-002-sample-concept-04",
+                             "relationType":  "ofrece una perspectiva sobre",
+                             "directed":  false,
+                             "description":  "La definiciÃ³n de Â«BÃºsqueda existencialÂ» (Â«BÃºsqueda de sentido, autenticidad, conexiÃ³n o una realidad situada mÃ¡s allÃ¡ de las formas habituales de experiencia.Â») puede leerse en relaciÃ³n con Â«AlienaciÃ³nÂ» (Â«CondiciÃ³n de distancia emocional, intelectual o social respecto de otras personas y de la experiencia cotidiana.Â»). El tema Amor y el subtema Intimidad, distancia e incertidumbre emocional, junto con el pasaje Â«El intelectualÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#2F6690",
+                             "book":  "Rayuela",
+                             "author":  "Julio CortÃ¡zar",
+                             "page":  "129",
+                             "tags":  [
+                                          "#bÃºsqueda-existencial",
+                                          "#sentido",
+                                          "#identidad",
+                                          "#alienaciÃ³n",
+                                          "#aislamiento",
+                                          "#amor"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         },
+                         {
+                             "id":  "sample-concept-relation-03",
+                             "sourceConceptId":  "book-es-002-sample-concept-05",
+                             "targetConceptId":  "book-es-002-sample-concept-06",
+                             "relationType":  "contrasta con",
+                             "directed":  false,
+                             "description":  "La definiciÃ³n de Â«IntuiciÃ³n e intelectoÂ» (Â«TensiÃ³n entre una comprensiÃ³n inmediata surgida de la experiencia y una comprensiÃ³n basada en el anÃ¡lisis y la abstracciÃ³n.Â») puede leerse en relaciÃ³n con Â«MetaficciÃ³nÂ» (Â«FicciÃ³n que llama la atenciÃ³n sobre su propia construcciÃ³n, sus convenciones narrativas y la actividad de leer o escribir.Â»). El tema ParÃ­s y el subtema Recorrido urbano y experiencia intelectual, junto con el pasaje Â«ImprovisaciÃ³nÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#A44A3F",
+                             "book":  "Rayuela",
+                             "author":  "Julio CortÃ¡zar",
+                             "page":  "158",
+                             "tags":  [
+                                          "#intuiciÃ³n-intelecto",
+                                          "#intuiciÃ³n",
+                                          "#razÃ³n",
+                                          "#metaficciÃ³n",
+                                          "#literatura",
+                                          "#experimentaciÃ³n",
+                                          "#parÃ­s"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         },
+                         {
+                             "id":  "sample-concept-relation-04",
+                             "sourceConceptId":  "book-es-002-sample-concept-07",
+                             "targetConceptId":  "book-es-002-sample-concept-08",
+                             "relationType":  "complementa",
+                             "directed":  true,
+                             "description":  "La definiciÃ³n de Â«FragmentaciÃ³nÂ» (Â«OrganizaciÃ³n de la narraciÃ³n mediante episodios, referencias, voces y materiales discontinuos en lugar de una progresiÃ³n Ãºnica y continua.Â») puede leerse en relaciÃ³n con Â«JuegoÂ» (Â«Uso deliberado de la estructura, el lenguaje, el humor y las posibilidades de elecciÃ³n para cuestionar las convenciones narrativas.Â»). El tema Regreso y el subtema Desplazamiento y readaptaciÃ³n en Buenos Aires, junto con el pasaje Â«Dos maneras de comprenderÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#5C4D7D",
+                             "book":  "Rayuela",
+                             "author":  "Julio CortÃ¡zar",
+                             "page":  "134",
+                             "tags":  [
+                                          "#fragmentaciÃ³n",
+                                          "#estructura",
+                                          "#narrativa",
+                                          "#juego",
+                                          "#lenguaje",
+                                          "#experimentaciÃ³n",
+                                          "#regreso"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         }
+                     ]
 }

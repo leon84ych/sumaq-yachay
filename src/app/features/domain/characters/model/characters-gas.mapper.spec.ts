@@ -69,7 +69,7 @@ describe('CharacterGASMapper', () => {
     });
     expect(mapper.toRaw(record)).not.toHaveProperty('source');
     expect(mapper.toRowValues(record)[3]).toBe('protagonist');
-    expect(mapper.toRowValues(record)[8]).toBe('Landlord');
+    expect(mapper.toRowValues(record)[4]).toBe('Landlord');
     expect(mapper.toRaw({ ...record, role: undefined }).role).toBe('');
   });
 });

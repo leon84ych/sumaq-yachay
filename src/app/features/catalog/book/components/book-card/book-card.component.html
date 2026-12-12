@@ -10,9 +10,11 @@
       <span class="type-badge topic-badge"> #{{ item().row }} </span>
       <!-- Subject Badge (Dynamic) -->
       <span class="category-badge subject-badge">
-        {{ thema().mainSubject
-          ? themaService.description(thema().mainSubject)
-          : ('BOOK.THEMA.UNCLASSIFIED' | transloco) }}
+        {{
+          thema().mainSubject
+            ? themaService.description(thema().mainSubject)
+            : ('BOOK.THEMA.UNCLASSIFIED' | transloco)
+        }}
       </span>
       @for (subject of thema().additionalSubjects; track subject) {
         <span class="type-badge topic-badge">{{ themaService.description(subject) }}</span>
@@ -87,7 +89,7 @@
 
     <div class="entry-count">
       <span>{{ 'BOOK.CARD.ENTRIES' | transloco }}</span>
-      <strong>{{ item().count }}</strong>
+      <strong>{{ item().count ?? 0 }}</strong>
     </div>
 
     <!-- Metadata Grid (Sheet ID & Source URL) -->

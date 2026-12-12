@@ -28,7 +28,6 @@ const record: ConceptRecord = {
   term: 'Eternal return',
   definition: 'The same life repeats.',
   category: 'principle-axiom',
-  source: 'Book',
   tags: ['#one'],
   syncStatus: 'synced',
   contributor: 'admin@example.com',

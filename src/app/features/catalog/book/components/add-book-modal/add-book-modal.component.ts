@@ -1,6 +1,6 @@
 import { Component, inject, input, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 export interface AddBookEvent {
   sheetUrl: string;
@@ -15,6 +15,7 @@ export interface AddBookEvent {
 })
 export class AddBookModalComponent {
   private readonly fb = inject(FormBuilder);
+  private readonly transloco = inject(TranslocoService);
 
   readonly isLoading = input(false);
   readonly error = input<string | null>(null);
@@ -46,7 +47,17 @@ export class AddBookModalComponent {
   onBackdropClick(event: MouseEvent): void {
     if (this.isLoading()) return;
     if ((event.target as HTMLElement).classList.contains('modal-overlay')) {
-      this.close.emit();
+      this.requestClose();
     }
+  }
+
+  requestClose(): void {
+    if (this.isLoading()) return;
+    if (
+      this.form.dirty &&
+      !window.confirm(this.transloco.translate('DOMAINS.FORM.UNSAVED_CHANGES'))
+    )
+      return;
+    this.close.emit();
   }
 }

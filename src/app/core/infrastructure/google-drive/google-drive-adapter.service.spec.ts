@@ -124,6 +124,7 @@ describe('Google Drive adapters', () => {
         'https://example.test/cover.jpg',
         'book-folder',
         'book-sheet',
+        'synced',
       ]),
     );
     expect(catalogValues).toHaveLength(2);
@@ -178,6 +179,73 @@ describe('Google Drive adapters', () => {
         'cover_url',
       ]),
     );
+  });
+
+  it('writes synced status after successful domain create and update operations', async () => {
+    const writes: unknown[][] = [];
+    const rows = new Map<string, unknown[]>([['row-1', ['row-1', 'pending', 'book-1', 2, 'Old']]]);
+    const headers = ['id', 'syncStatus', 'bookId', 'bookRow', 'term'];
+    const api = {
+      sheets: vi.fn(async (_spreadsheetId: string, path: string, init?: RequestInit) => {
+        if (path.includes("'books'")) {
+          return {
+            values: [
+              ['id', 'book_sheet_id'],
+              ['book-1', 'sheet-1'],
+              ['book-1', 'sheet-1'],
+            ],
+          };
+        }
+        if (path.includes(':append')) {
+          writes.push(JSON.parse(String(init?.body)).values[0]);
+          return {};
+        }
+        if (init?.method === 'PUT') {
+          const values = JSON.parse(String(init.body)).values[0] as unknown[];
+          if (values[0] !== 'id') writes.push(values);
+          return {};
+        }
+        if (!path) {
+          return {
+            sheets: [{ properties: { title: 'CONCEPTS', sheetId: 3, index: 1 } }],
+          };
+        }
+        if (path.includes('A%3AZ')) return { values: [headers, ...rows.values()] };
+        if (path.includes("'CONCEPTS'!A1:")) return { values: [headers] };
+        return {};
+      }),
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: GoogleApiClientService, useValue: api },
+        {
+          provide: GoogleDriveBootstrapService,
+          useValue: { ensureLayout: vi.fn().mockResolvedValue(layout) },
+        },
+        {
+          provide: GoogleAuthService,
+          useValue: {
+            currentUser: signal({ email: 'reader@example.com', name: 'Reader', picture: '' }),
+          },
+        },
+      ],
+    });
+    const service = TestBed.inject(GoogleDriveDomainApiService);
+
+    await service.addDomainItem(2, 'book-1', 'CONCEPTS', {
+      id: 'row-2',
+      term: 'New',
+      syncStatus: 'pending',
+    });
+    await service.updateDomainItem(2, 'book-1', 'CONCEPTS', {
+      id: 'row-1',
+      term: 'Updated',
+      syncStatus: 'pending',
+    });
+
+    expect(writes).toHaveLength(2);
+    expect(writes[0]).toContain('synced');
+    expect(writes[1]).toContain('synced');
   });
 
   it('reads all book tabs with one batchGet call', async () => {

@@ -16,7 +16,6 @@ const record: ConceptRecord = {
   term: 'Eternal return',
   definition: 'The same life repeats infinitely.',
   category: 'principle-axiom',
-  source: 'Zaratustra',
   tags: ['#one', '#two'],
   syncStatus: 'pending',
   contributor: 'admin@example.com',
@@ -34,7 +33,19 @@ describe('ConceptGASRepository', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     TestBed.configureTestingModule({
-      providers: [{ provide: DOMAIN_API, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: record.book ?? '', author: record.author ?? '' }) } } } }],
+      providers: [
+        { provide: DOMAIN_API, useValue: api },
+        {
+          provide: LocalDBService,
+          useValue: {
+            indexedDB: {
+              books: {
+                get: async () => ({ name: record.book ?? '', author: record.author ?? '' }),
+              },
+            },
+          },
+        },
+      ],
     });
     repository = TestBed.inject(ConceptGASRepository);
   });
@@ -53,21 +64,25 @@ describe('ConceptGASRepository', () => {
 
     const created = await repository.addDomainItem(record);
 
-    expect(api.addDomainItem).toHaveBeenCalledWith(7, 'book-1', 'CONCEPTS', expect.objectContaining({
-      id: 'concept-1',
-      book: '',
-      author: '',
-      bookId: 'book-1',
-      bookRow: 7,
-      itemRow: 15,
-      term: 'Eternal return',
-      definition: 'The same life repeats infinitely.',
-      category: 'principle-axiom',
-      source: 'Zaratustra',
-      tags: '#one|#two',
-      syncStatus: 'pending',
-      contributor: 'admin@example.com',
-    }));
+    expect(api.addDomainItem).toHaveBeenCalledWith(
+      7,
+      'book-1',
+      'CONCEPTS',
+      expect.objectContaining({
+        id: 'concept-1',
+        book: '',
+        author: '',
+        bookId: 'book-1',
+        bookRow: 7,
+        itemRow: 15,
+        term: 'Eternal return',
+        definition: 'The same life repeats infinitely.',
+        category: 'principle-axiom',
+        tags: '#one|#two',
+        syncStatus: 'pending',
+        contributor: 'admin@example.com',
+      }),
+    );
     expect(created).toMatchObject({ id: 'gas-id', syncStatus: 'synced', tags: ['#one', '#two'] });
   });
 
@@ -76,19 +91,23 @@ describe('ConceptGASRepository', () => {
 
     const updated = await repository.updateDomainItem(record);
 
-    expect(api.updateDomainItem).toHaveBeenCalledWith(7, 'book-1', 'CONCEPTS', expect.objectContaining({
-      id: 'concept-1',
-      bookId: 'book-1',
-      bookRow: 7,
-      itemRow: 15,
-      term: 'Eternal return',
-      definition: 'The same life repeats infinitely.',
-      category: 'principle-axiom',
-      source: 'Zaratustra',
-      tags: '#one|#two',
-      syncStatus: 'pending',
-      contributor: 'admin@example.com',
-    }));
+    expect(api.updateDomainItem).toHaveBeenCalledWith(
+      7,
+      'book-1',
+      'CONCEPTS',
+      expect.objectContaining({
+        id: 'concept-1',
+        bookId: 'book-1',
+        bookRow: 7,
+        itemRow: 15,
+        term: 'Eternal return',
+        definition: 'The same life repeats infinitely.',
+        category: 'principle-axiom',
+        tags: '#one|#two',
+        syncStatus: 'pending',
+        contributor: 'admin@example.com',
+      }),
+    );
     expect(updated.syncStatus).toBe('synced');
   });
 
@@ -139,7 +158,6 @@ describe('ConceptGASRepository request bodies', () => {
       id: 'concept-1',
       term: 'Eternal return',
       category: 'principle-axiom',
-      source: 'Zaratustra',
       tags: '#one|#two',
       syncStatus: 'pending',
       contributor: 'admin@example.com',

@@ -10,13 +10,14 @@ const record: QuoteRecord = {
   bookId: 'book-1',
   bookRow: 7,
   itemRow: 15,
+  title: '',
   quote: 'A quote',
   analysis: 'An analysis',
   book: 'A book',
   author: 'An author',
   page: '42',
   tags: ['#one', '#two'],
-  syncStatus: 'pending',
+  syncStatus: 'synced',
   contributor: 'admin@example.com',
 };
 
@@ -62,7 +63,7 @@ describe('QuoteGASRepository', () => {
       author: 'An author',
       page: '42',
       tags: '#one|#two',
-      syncStatus: 'pending',
+      syncStatus: 'synced',
       contributor: 'admin@example.com',
     }));
     expect(created).toMatchObject({ id: 'gas-id', syncStatus: 'synced', tags: ['#one', '#two'] });
@@ -77,7 +78,13 @@ describe('QuoteGASRepository', () => {
       7,
       'book-1',
       'QUOTES',
-      expect.objectContaining({ quote: 'A quote', tags: '#one|#two', itemRow: 15 }),
+      expect.objectContaining({
+        quote: 'A quote',
+        title: '',
+        tags: '#one|#two',
+        itemRow: 15,
+        syncStatus: 'synced',
+      }),
     );
     expect(updated.syncStatus).toBe('synced');
   });

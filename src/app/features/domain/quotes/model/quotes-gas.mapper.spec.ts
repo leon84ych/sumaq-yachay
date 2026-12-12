@@ -9,6 +9,7 @@ const raw: QuoteRaw = {
   bookId: 'book-1',
   bookRow: 7,
   itemRow: 15,
+  title: 'A title',
   quote: 'A quote',
   analysis: 'An analysis',
   book: 'A book',
@@ -28,6 +29,7 @@ describe('QuoteGASMapper', () => {
       bookId: 'book-1',
       bookRow: 7,
       itemRow: 15,
+      title: 'A title',
       quote: 'A quote',
       analysis: 'An analysis',
       book: 'A book',
@@ -74,6 +76,7 @@ describe('QuoteGASMapper', () => {
     expect(mapper.toRowValues(mapper.toRecord(raw))).toEqual([
       'quote-1',
       15,
+      'A title',
       'A quote',
       'An analysis',
       'A book',

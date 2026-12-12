@@ -2,7 +2,10 @@ import { Injectable } from '@angular/core';
 import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
-import { domainTimestampsFromRaw, domainTimestampsToRaw } from '../../shared/model/domain-shared-model';
+import {
+  domainTimestampsFromRaw,
+  domainTimestampsToRaw,
+} from '../../shared/model/domain-shared-model';
 import {
   QuestionDifficulty,
   QuestionOption,

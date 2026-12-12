@@ -18,7 +18,7 @@
         class="btn-close"
         [disabled]="isLoading()"
         [attr.aria-label]="'COMMON.CLOSE' | transloco"
-        (click)="close.emit()"
+        (click)="requestClose()"
       >
         ✕
       </button>
@@ -463,7 +463,7 @@
           type="button"
           class="btn btn-secondary"
           [disabled]="isLoading()"
-          (click)="close.emit()"
+          (click)="requestClose()"
         >
           {{ 'BOOK.MODAL.CANCEL' | transloco }}
         </button>

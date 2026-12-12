@@ -1,1385 +1,1760 @@
-{
-  "NOTES": [
-    { "id": "sample-note-01", "title": "Infancia y conciencia", "type": "Idea", "text": "Observar cómo la vida familiar y las experiencias infantiles forman la sensibilidad del personaje.", "color": "#52796f", "page": "1", "tags": ["#infancia"], "contributor": "leon84ych", "syncStatus": "pending" },
-    { "id": "sample-note-02", "title": "Formación de la identidad", "type": "Critic", "text": "Relacionar el desarrollo intelectual y afectivo con la formación de una voz poética.", "color": "#a44a3f", "page": "2", "tags": ["#identidad"], "contributor": "leon84ych", "syncStatus": "pending" },
-    {"id": "sample-note-03", "title": "Nota de ejemplo", "type": "Idea", "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vitae justo id nibh consectetur blandit. Integer feugiat, neque vitae tincidunt pretium, erat lectus volutpat metus, at feugiat sapien lacus sit amet nisl.\n\nVestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae. Maecenas elementum augue a sem tincidunt, in luctus risus laoreet. Vivamus at libero at purus consequat molestie.\n\nMauris interdum, augue vitae vulputate facilisis, lorem nibh dignissim neque, sed aliquet quam velit et felis. Suspendisse potenti. Aenean vel nisi non justo convallis tempor.", "color": "#52796f", "page": "3", "tags": ["#infancia"], "contributor": "leon84ych", "syncStatus": "pending"}
-  ],
-  "INDEX": [
-    {
-      "id": "sample-index-01",
-      "parentId": "",
-      "name": "Familia, sensibilidad y construcción de la conciencia",
-      "page": "1",
-      "tags": [
-        "#infancia"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-02",
-      "parentId": "",
-      "name": "Formación intelectual, afectiva y poética",
-      "page": "2",
-      "tags": [
-        "#identidad"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-03",
-      "parentId": "sample-index-01",
-      "name": "Herencia familiar y reconstrucción del pasado",
-      "page": "3",
-      "tags": [
-        "#memoria"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-04",
-      "parentId": "sample-index-03",
-      "name": "Fragilidad física y experiencia interior",
-      "page": "4",
-      "tags": [
-        "#cuerpo"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-05",
-      "parentId": "sample-index-04",
-      "name": "Conversación, aprendizaje y descubrimiento intelectual",
-      "page": "5",
-      "tags": [
-        "#conocimiento"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-06",
-      "parentId": "sample-index-02",
-      "name": "Ideas, literatura y desarrollo intelectual",
-      "page": "6",
-      "tags": [
-        "#formación"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-07",
-      "parentId": "sample-index-05",
-      "name": "Metáfora, imagen y conocimiento poético",
-      "page": "7",
-      "tags": [
-        "#poesía"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-08",
-      "parentId": "sample-index-06",
-      "name": "Experiencia urbana, cultura y memoria",
-      "page": "8",
-      "tags": [
-        "#la-habana"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-09",
-      "parentId": "sample-index-03",
-      "name": "Relaciones inesperadas entre objetos, ideas y tradiciones",
-      "page": "9",
-      "tags": [
-        "#imagen"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-10",
-      "parentId": "sample-index-01",
-      "name": "Densidad verbal, referencias culturales y expansión metafórica",
-      "page": "10",
-      "tags": [
-        "#barroco"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "CHARACTER": [
-    {
-      "id": "sample-character-01",
-      "name": "José Cemí",
-      "roleType": "protagonist",
-      "nature": "fictitious",
-      "description": "Figura central cuya infancia, familia, formación intelectual y descubrimiento de la poesía articulan buena parte de la novela.",
-      "archetype": "Aprendiz poético",
-      "role": "",
-      "page": "120",
-      "tags": ["#josé-cemí", "#poesía", "#formación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#5C4D7D"
-    },
-    {
-      "id": "sample-character-02",
-      "name": "Oppiano Licario",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Figura vinculada con el horizonte intelectual y poético de Cemí y con una concepción del conocimiento basada en la imagen y la creación.",
-      "archetype": "Mentor poético",
-      "role": "Mentor",
-      "page": "219",
-      "tags": ["#oppiano-licario", "#poesía", "#conocimiento"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#A44A3F"
-    },
-    {
-      "id": "sample-character-03",
-      "name": "Ricardo Fronesis",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Amigo de Cemí asociado con su formación universitaria, sus conversaciones intelectuales y el desarrollo de nuevas perspectivas sobre la experiencia.",
-      "archetype": "Compañero intelectual",
-      "role": "",
-      "page": "215",
-      "tags": ["#fronesis", "#amistad", "#universidad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#D17B49"
-    },
-    {
-      "id": "sample-character-04",
-      "name": "Eugenio Foción",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Personaje relacionado con Cemí y Fronesis dentro del complejo entramado de amistad, deseo, pensamiento y formación intelectual.",
-      "archetype": "Intelectual conflictivo",
-      "role": "",
-      "page": "85",
-      "tags": ["#foción", "#amistad", "#ideas"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#735D78"
-    },
-    {
-      "id": "sample-character-05",
-      "name": "José Eugenio Cemí",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Padre de José Cemí y figura importante dentro de su memoria familiar y de su proceso de formación.",
-      "archetype": "Figura paterna",
-      "role": "",
-      "page": "75",
-      "tags": ["#familia-cemí", "#padre", "#memoria"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#C49A3A"
-    },
-    {
-      "id": "sample-character-06",
-      "name": "Rialta",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Madre de José Cemí y figura decisiva en el espacio familiar, afectivo y formativo del protagonista.",
-      "archetype": "Figura materna",
-      "role": "Madre",
-      "page": "46",
-      "tags": ["#rialta", "#familia", "#memoria"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#B56576"
-    },
-    {
-      "id": "sample-character-07",
-      "name": "Baldovina",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Personaje relacionado con el entorno doméstico de la infancia de Cemí y con los cuidados que rodean sus primeras experiencias.",
-      "archetype": "Cuidadora",
-      "role": "",
-      "page": "17",
-      "tags": ["#baldovina", "#infancia", "#casa"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#6A994E"
-    },
-    {
-      "id": "sample-character-08",
-      "name": "Alberto Olaya",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Figura vinculada con la familia y con acontecimientos que amplían la dimensión genealógica y memorial de la novela.",
-      "archetype": "Figura familiar",
-      "role": "",
-      "page": "60",
-      "tags": ["#alberto-olaya", "#familia", "#pasado"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#2F6690"
-    },
-    {
-      "id": "sample-character-09",
-      "name": "El aprendiz de la imagen",
-      "roleType": "supporting",
-      "nature": "inspired",
-      "description": "Figura analítica de muestra que representa al lector o creador que aprende a relacionar imágenes, referencias y metáforas como formas de conocimiento.",
-      "archetype": "Intérprete poético",
-      "role": "",
-      "page": "222",
-      "tags": ["#muestra-analítica", "#imagen", "#poesía"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#3A7D44"
-    },
-    {
-      "id": "sample-character-10",
-      "name": "El lector barroco",
-      "roleType": "supporting",
-      "nature": "inspired",
-      "description": "Figura analítica de muestra que representa al lector enfrentado a una prosa de gran densidad metafórica, cultural y conceptual.",
-      "archetype": "Lector interpretativo",
-      "role": "",
-      "page": "219",
-      "tags": ["#muestra-analítica", "#barroco", "#lectura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#4F6D7A"
-    }
-  ],
-  "CONCEPTS": [
-    {
-      "id": "sample-concept-01",
-      "term": "Barroco",
-      "definition": "Estética caracterizada por la elaboración formal, la abundancia de imágenes, la complejidad expresiva y la proliferación de relaciones culturales.",
-      "category": "Estética",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "83",
-      "tags": ["#lenguaje", "#estilo", "#barroco"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-02",
-      "term": "Imagen poética",
-      "definition": "Construcción verbal capaz de establecer relaciones imaginativas entre elementos y producir nuevas posibilidades de sentido.",
-      "category": "Poética",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "232",
-      "tags": ["#poesía", "#metáfora", "#imagen-poética"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-03",
-      "term": "Metáfora",
-      "definition": "Procedimiento mediante el cual un elemento es comprendido o expresado a través de una relación imaginativa con otro.",
-      "category": "Recurso literario",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "61",
-      "tags": ["#lenguaje", "#imagen", "#metáfora"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-04",
-      "term": "Formación",
-      "definition": "Proceso mediante el cual una persona desarrolla sensibilidad, pensamiento, identidad y comprensión a través de experiencias y relaciones.",
-      "category": "Tema",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "233",
-      "tags": ["#identidad", "#conocimiento", "#formación"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-05",
-      "term": "Memoria familiar",
-      "definition": "Conjunto de recuerdos, relatos y experiencias mediante los cuales una familia transmite y reconstruye su pasado.",
-      "category": "Tema",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "194",
-      "tags": ["#familia", "#pasado", "#memoria-familiar"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-06",
-      "term": "Intertextualidad",
-      "definition": "Red de relaciones entre una obra y otros textos, autores, mitologías, filosofías y tradiciones culturales.",
-      "category": "Técnica literaria",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "80",
-      "tags": ["#referencias", "#literatura", "#intertextualidad"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-07",
-      "term": "Conocimiento poético",
-      "definition": "Forma de comprensión que utiliza imágenes, asociaciones, intuiciones y relaciones simbólicas además del razonamiento discursivo.",
-      "category": "Concepto filosófico",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "45",
-      "tags": ["#poesía", "#conocimiento", "#conocimiento-poético"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-08",
-      "term": "Cuerpo y enfermedad",
-      "definition": "Relación entre experiencia corporal, vulnerabilidad, percepción y formación de la conciencia individual.",
-      "category": "Tema",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "162",
-      "tags": ["#cuerpo", "#experiencia", "#cuerpo-enfermedad"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-09",
-      "term": "Genealogía",
-      "definition": "Relación entre generaciones mediante la cual experiencias familiares anteriores participan en la formación del presente.",
-      "category": "Tema",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "21",
-      "tags": ["#familia", "#memoria", "#genealogía"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-10",
-      "term": "Prosa experimental",
-      "definition": "Escritura que modifica expectativas convencionales mediante sintaxis compleja, asociaciones inesperadas y una alta densidad de referencias.",
-      "category": "Técnica narrativa",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "8",
-      "tags": ["#experimentación", "#lenguaje", "#prosa-experimental"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    }
-  ],
-  "GLOSARY": [
-    {
-      "id": "sample-glosary-01",
-      "term": "barroco",
-      "definition": "Estilo caracterizado por abundancia, complejidad formal, ornamentación y densidad expresiva.",
-      "partOfSpeech": "Adjective",
-      "etymology": "Término de historia compleja, asociado en lenguas europeas con formas irregulares y posteriormente con un estilo artístico y cultural.",
-      "synonyms": ["ornamentado", "elaborado"],
-      "contextSentence": "El lenguaje barroco multiplica asociaciones y obliga al lector a detenerse en la construcción de cada imagen.",
-      "page": "21",
-      "tags": ["#barroco", "#estilo"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-02",
-      "term": "metáfora",
-      "definition": "Figura que establece una relación de semejanza o asociación entre realidades distintas.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego metaphora, relacionado con trasladar o transferir.",
-      "synonyms": ["imagen", "comparación implícita"],
-      "contextSentence": "Una metáfora puede conectar una experiencia corporal con una imagen histórica o mitológica.",
-      "page": "34",
-      "tags": ["#metáfora", "#imagen"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-03",
-      "term": "erudición",
-      "definition": "Conocimiento amplio y profundo adquirido mediante estudio y familiaridad con múltiples tradiciones.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del latín eruditio, relacionado con instrucción y aprendizaje.",
-      "synonyms": ["sabiduría", "conocimiento"],
-      "contextSentence": "La erudición amplía el campo de asociaciones disponibles para una escritura cargada de referencias.",
-      "page": "180",
-      "tags": ["#erudición", "#cultura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-04",
-      "term": "intertextualidad",
-      "definition": "Relación mediante la cual un texto dialoga con otros textos, autores o tradiciones culturales.",
-      "partOfSpeech": "Noun",
-      "etymology": "Formado por inter-, que indica relación entre elementos, y textualidad.",
-      "synonyms": ["relación textual", "referencia literaria"],
-      "contextSentence": "La intertextualidad permite que una escena cotidiana dialogue con siglos de literatura y pensamiento.",
-      "page": "183",
-      "tags": ["#intertextualidad", "#literatura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-05",
-      "term": "genealogía",
-      "definition": "Estudio o representación de las relaciones de ascendencia y descendencia dentro de una familia.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego genea, generación, y logos, estudio.",
-      "synonyms": ["linaje", "ascendencia"],
-      "contextSentence": "La genealogía convierte la memoria individual en parte de una historia familiar más extensa.",
-      "page": "166",
-      "tags": ["#genealogía", "#familia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-06",
-      "term": "cosmogonía",
-      "definition": "Relato o sistema de ideas acerca del origen y organización del universo.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego kosmos, mundo, y goneia, generación u origen.",
-      "synonyms": ["relato de origen", "visión del cosmos"],
-      "contextSentence": "Una imagen poética puede adquirir una dimensión cosmogónica cuando intenta relacionar una experiencia particular con un orden universal.",
-      "page": "105",
-      "tags": ["#cosmogonía", "#mitología"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-07",
-      "term": "analogía",
-      "definition": "Relación de semejanza establecida entre elementos diferentes.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego analogia, relacionado con proporción o correspondencia.",
-      "synonyms": ["semejanza", "correspondencia"],
-      "contextSentence": "La analogía permite unir objetos distantes dentro de una misma estructura imaginativa.",
-      "page": "70",
-      "tags": ["#analogía", "#imagen"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-08",
-      "term": "hermetismo",
-      "definition": "Cualidad de un discurso difícil de interpretar debido a su densidad, complejidad o carácter reservado.",
-      "partOfSpeech": "Noun",
-      "etymology": "Relacionado históricamente con Hermes Trismegisto y con tradiciones consideradas secretas o esotéricas.",
-      "synonyms": ["oscuridad", "dificultad interpretativa"],
-      "contextSentence": "El hermetismo puede exigir múltiples lecturas antes de que una red de imágenes comience a adquirir sentido.",
-      "page": "105",
-      "tags": ["#hermetismo", "#lectura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-09",
-      "term": "poética",
-      "definition": "Conjunto de principios, ideas o procedimientos relacionados con la creación y comprensión de la literatura.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego poietike, relacionado con creación o producción.",
-      "synonyms": ["teoría poética", "estética literaria"],
-      "contextSentence": "Una poética puede entender la imagen no solo como ornamentación sino como instrumento de conocimiento.",
-      "page": "163",
-      "tags": ["#poética", "#literatura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-10",
-      "term": "imagen",
-      "definition": "Representación verbal o mental capaz de relacionar sensaciones, objetos, recuerdos e ideas.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del latín imago, relacionado con representación o figura.",
-      "synonyms": ["representación", "figura"],
-      "contextSentence": "La imagen puede establecer una relación inesperada entre memoria familiar, mito y experiencia presente.",
-      "page": "187",
-      "tags": ["#imagen", "#poesía"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    }
-  ],
-  "PASSAGES": [
-    {
-      "id": "sample-passage-01",
-      "title": "La respiración",
-      "passageText": "El niño descubría su cuerpo a través de sus límites. Cada respiración difícil parecía multiplicar la atención y convertir el aire, normalmente invisible, en una presencia capaz de ordenar toda la habitación.",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "200",
-      "tags": ["#muestra", "#cuerpo", "#infancia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-02",
-      "title": "La mesa familiar",
-      "passageText": "Alrededor de la mesa, una anécdota convocaba otra y los vivos parecían conversar también con quienes ya pertenecían al recuerdo. La familia construía su historia mientras la contaba.",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "156",
-      "tags": ["#muestra", "#familia", "#memoria"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-03",
-      "title": "Una imagen",
-      "passageText": "La luz sobre un vaso dejó de ser solamente un fenómeno doméstico cuando la imaginación la relacionó con otras formas, otros tiempos y otras historias. El objeto permaneció inmóvil mientras su significado comenzaba a viajar.",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "19",
-      "tags": ["#muestra", "#imagen", "#imaginación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-04",
-      "title": "La conversación",
-      "passageText": "Los amigos comenzaron hablando de una experiencia inmediata y terminaron discutiendo una antigua doctrina, una pintura y un poema. Las ideas parecían crecer por correspondencias antes que por una línea recta.",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "34",
-      "tags": ["#muestra", "#amistad", "#conocimiento"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-05",
-      "title": "La ciudad",
-      "passageText": "La calle conocida podía abrirse hacia muchos tiempos. Una fachada, un olor o una conversación bastaban para que la ciudad presente se mezclara con recuerdos familiares y asociaciones culturales.",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "55",
-      "tags": ["#muestra", "#la-habana", "#memoria"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-06",
-      "title": "El aprendizaje",
-      "passageText": "Aprender no consistía solamente en acumular información. Una idea adquiría verdadera fuerza cuando podía encontrar relaciones inesperadas con experiencias que hasta entonces parecían completamente separadas.",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "130",
-      "tags": ["#muestra", "#formación", "#conocimiento"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-07",
-      "title": "La metáfora",
-      "passageText": "Dos realidades distantes se aproximaron mediante una frase y ninguna quedó intacta. La metáfora no servía solamente para decorar el pensamiento; alteraba el modo en que ambas podían ser comprendidas.",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "69",
-      "tags": ["#muestra", "#metáfora", "#poesía"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-08",
-      "title": "Los libros",
-      "passageText": "Una referencia conducía a otra con la naturalidad de una conversación antigua. Leer significaba ingresar en una red donde autores separados por siglos podían responderse dentro de una misma página.",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "71",
-      "tags": ["#muestra", "#intertextualidad", "#lectura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-09",
-      "title": "La herencia",
-      "passageText": "El pasado familiar no era una colección de fechas sino una materia todavía activa. Gestos, relatos y ausencias llegaban al presente transformados, pero conservaban suficiente fuerza para orientar nuevas decisiones.",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "163",
-      "tags": ["#muestra", "#genealogía", "#familia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-10",
-      "title": "El lector",
-      "passageText": "La frase se extendía, abría una imagen dentro de otra y obligaba a regresar. Comprenderla no consistía en desmontarla rápidamente, sino en mantener durante un momento varias asociaciones simultáneas.",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "42",
-      "tags": ["#muestra", "#barroco", "#lectura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "PLACES": [
-    {
-      "id": "sample-place-01",
-      "name": "La Habana",
-      "type": "city",
-      "nature": "real",
-      "coordinates": "23.1136,-82.3666",
-      "color": "#4F7F8C",
-      "description": "Ciudad fundamental para el entorno familiar, cultural e intelectual asociado con José Cemí.",
-      "source": "Paradiso",
-      "page": "73",
-      "tags": ["#la-habana", "#cuba", "#ciudad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-02",
-      "name": "Cuba",
-      "type": "country",
-      "nature": "real",
-      "coordinates": "21.5218,-77.7812",
-      "color": "#5B86A3",
-      "description": "Contexto nacional y cultural dentro del cual se desarrollan la historia familiar y la formación intelectual presentes en la novela.",
-      "source": "Paradiso",
-      "page": "109",
-      "tags": ["#cuba", "#cultura", "#identidad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-03",
-      "name": "Casa de la familia Cemí",
-      "type": "building",
-      "nature": "fictional",
-      "coordinates": "",
-      "color": "#A27B61",
-      "description": "Entrada analítica de muestra para el espacio doméstico de la infancia, la memoria y las relaciones familiares de José Cemí.",
-      "source": "Contexto analítico de muestra para Paradiso",
-      "page": "74",
-      "tags": ["#muestra-analítica", "#familia-cemí", "#memoria"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-04",
-      "name": "Universidad de La Habana",
-      "type": "institution",
-      "nature": "real",
-      "coordinates": "23.1353,-82.3817",
-      "color": "#7A6C8C",
-      "description": "Institución asociada con el contexto universitario e intelectual de la formación de Cemí y sus amigos.",
-      "source": "Contexto de estudio para Paradiso",
-      "page": "249",
-      "tags": ["#universidad", "#la-habana", "#formación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-05",
-      "name": "Habana familiar",
-      "type": "region",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#92765C",
-      "description": "Entrada analítica que representa los espacios domésticos, recuerdos y recorridos vinculados con la memoria familiar del protagonista.",
-      "source": "Contexto analítico de muestra para Paradiso",
-      "page": "138",
-      "tags": ["#muestra-analítica", "#la-habana", "#familia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-06",
-      "name": "Habana intelectual",
-      "type": "region",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#677487",
-      "description": "Entrada analítica que representa los espacios de conversación, lectura, amistad y formación intelectual de los personajes.",
-      "source": "Contexto analítico de muestra para Paradiso",
-      "page": "206",
-      "tags": ["#muestra-analítica", "#la-habana", "#conocimiento"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-07",
-      "name": "Biblioteca poética",
-      "type": "institution",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#756580",
-      "description": "Entrada explícitamente analítica que representa el conjunto de libros, autores, mitologías y tradiciones culturales convocados por la novela.",
-      "source": "Contexto analítico de muestra para Paradiso",
-      "page": "244",
-      "tags": ["#muestra-analítica", "#literatura", "#intertextualidad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-08",
-      "name": "Espacio de la imagen",
-      "type": "region",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#6B6588",
-      "description": "Entrada analítica que representa el territorio imaginativo en el que objetos y experiencias distantes establecen nuevas relaciones poéticas.",
-      "source": "Contexto analítico de muestra para Paradiso",
-      "page": "174",
-      "tags": ["#muestra-analítica", "#imagen", "#poesía"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-09",
-      "name": "Memoria genealógica",
-      "type": "region",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#886F61",
-      "description": "Entrada analítica que representa la acumulación de experiencias, relatos y figuras familiares que participan en la formación de Cemí.",
-      "source": "Contexto analítico de muestra para Paradiso",
-      "page": "130",
-      "tags": ["#muestra-analítica", "#genealogía", "#memoria"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-10",
-      "name": "Laberinto barroco",
-      "type": "region",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#594F6A",
-      "description": "Entrada explícitamente analítica que representa la compleja red de metáforas, referencias y asociaciones que debe recorrer el lector.",
-      "source": "Contexto analítico de muestra para Paradiso",
-      "page": "174",
-      "tags": ["#muestra-analítica", "#barroco", "#lectura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "QUOTES": [
-    {
-      "id": "sample-quote-01",
-      "quote": "Una imagen poética comienza donde dos realidades distantes descubren que pueden iluminarse mutuamente.",
-      "analysis": "Reflexión original sobre imagen, metáfora y conocimiento poético.",
-      "author": "Sumaq Yachay Sample",
-      "page": "48",
-      "tags": ["#muestra", "#imagen", "#poesía"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-02",
-      "quote": "La memoria familiar transforma una casa en un territorio donde varias generaciones siguen hablando.",
-      "analysis": "Reflexión original sobre familia, genealogía y memoria.",
-      "author": "Sumaq Yachay Sample",
-      "page": "21",
-      "tags": ["#muestra", "#familia", "#memoria"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-03",
-      "quote": "La dificultad de una frase puede ser una invitación a permanecer dentro de ella el tiempo suficiente para descubrir sus relaciones.",
-      "analysis": "Reflexión original sobre lectura de una prosa densa y experimental.",
-      "author": "Sumaq Yachay Sample",
-      "page": "28",
-      "tags": ["#muestra", "#lectura", "#barroco"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-04",
-      "quote": "El conocimiento poético no elimina el misterio; aprende a producir sentido sin agotarlo.",
-      "analysis": "Reflexión original sobre poesía, conocimiento y misterio.",
-      "author": "Sumaq Yachay Sample",
-      "page": "42",
-      "tags": ["#muestra", "#conocimiento", "#poesía"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-05",
-      "quote": "Una referencia antigua puede transformar una escena cotidiana cuando ambas quedan unidas por la imaginación.",
-      "analysis": "Reflexión original sobre intertextualidad y asociación cultural.",
-      "author": "Sumaq Yachay Sample",
-      "page": "88",
-      "tags": ["#muestra", "#intertextualidad", "#imaginación"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-06",
-      "quote": "El cuerpo puede convertirse en el primer maestro cuando obliga a la conciencia a reconocer su fragilidad.",
-      "analysis": "Reflexión original sobre corporalidad, enfermedad y formación personal.",
-      "author": "Sumaq Yachay Sample",
-      "page": "159",
-      "tags": ["#muestra", "#cuerpo", "#formación"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-07",
-      "quote": "Una conversación intelectual vale menos por terminar una pregunta que por descubrir preguntas que antes parecían imposibles.",
-      "analysis": "Reflexión original sobre amistad, diálogo y aprendizaje.",
-      "author": "Sumaq Yachay Sample",
-      "page": "59",
-      "tags": ["#muestra", "#amistad", "#conocimiento"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-08",
-      "quote": "La erudición cobra vida cuando una referencia deja de ser un dato y encuentra una relación inesperada con la experiencia.",
-      "analysis": "Reflexión original sobre conocimiento cultural e imaginación.",
-      "author": "Sumaq Yachay Sample",
-      "page": "152",
-      "tags": ["#muestra", "#erudición", "#experiencia"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-09",
-      "quote": "La formación de una persona también ocurre en los relatos que recibe de quienes vivieron antes que ella.",
-      "analysis": "Reflexión original sobre genealogía, memoria y desarrollo de la identidad.",
-      "author": "Sumaq Yachay Sample",
-      "page": "49",
-      "tags": ["#muestra", "#formación", "#genealogía"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-10",
-      "quote": "El barroco no siempre añade para ocultar; a veces multiplica caminos para que ninguna imagen tenga una sola entrada.",
-      "analysis": "Reflexión original sobre complejidad estética, metáfora y multiplicidad interpretativa.",
-      "author": "Sumaq Yachay Sample",
-      "page": "208",
-      "tags": ["#muestra", "#barroco", "#interpretación"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    }
-  ],
-  "QUESTIONS": [
-    {
-      "id": "sample-question-01",
-      "question": "Verdadero o falso: el índice relaciona el capítulo «Formación» con el tema «Infancia».",
-      "answer": "Verdadero. El índice relaciona «Formación» con «Infancia». Familia, sensibilidad y construcción de la conciencia",
-      "type": "true-false",
-      "options": [
-        { "id": "true", "text": "true", "isCorrect": true },
-        { "id": "false", "text": "false", "isCorrect": false }
-      ],
-      "sourceDomain": "INDEX",
-      "sourceRowId": "sample-index-01",
-      "sourceTerm": "Formación",
-      "bookRow": 19,
-      "bookName": "Paradiso",
-      "difficulty": "easy",
-      "aiGenerated": false,
-      "page": "202",
-      "tags": ["#infancia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-02",
-      "question": "¿Qué concepto se define así: «Estética caracterizada por la elaboración formal, la abundancia de imágenes, la complejidad expresiva y la proliferación de relaciones culturales.»?",
-      "answer": "Barroco: Estética caracterizada por la elaboración formal, la abundancia de imágenes, la complejidad expresiva y la proliferación de relaciones culturales.",
-      "type": "multiple-choice",
-      "options": [
-        { "id": "option-1", "text": "Imagen poética", "isCorrect": false },
-        { "id": "option-2", "text": "Barroco", "isCorrect": true },
-        { "id": "option-3", "text": "Metáfora", "isCorrect": false },
-        { "id": "option-4", "text": "Formación", "isCorrect": false }
-      ],
-      "sourceDomain": "CONCEPTS",
-      "sourceRowId": "sample-concept-01",
-      "sourceTerm": "Barroco",
-      "bookRow": 19,
-      "bookName": "Paradiso",
-      "difficulty": "easy",
-      "aiGenerated": false,
-      "page": "83",
-      "tags": ["#lenguaje", "#estilo", "#barroco"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-03",
-      "question": "¿Qué personaje se describe así: «Figura central cuya infancia, familia, formación intelectual y descubrimiento de la poesía articulan buena parte de la novela.»?",
-      "answer": "José Cemí",
-      "type": "multiple-choice",
-      "options": [
-        { "id": "option-1", "text": "Oppiano Licario", "isCorrect": false },
-        { "id": "option-2", "text": "Ricardo Fronesis", "isCorrect": false },
-        { "id": "option-3", "text": "José Cemí", "isCorrect": true },
-        { "id": "option-4", "text": "Eugenio Foción", "isCorrect": false }
-      ],
-      "sourceDomain": "CHARACTER",
-      "sourceRowId": "sample-character-01",
-      "sourceTerm": "José Cemí",
-      "bookRow": 19,
-      "bookName": "Paradiso",
-      "difficulty": "easy",
-      "aiGenerated": false,
-      "page": "120",
-      "tags": ["#josé-cemí", "#poesía", "#formación"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-04",
-      "question": "¿Qué lugar se describe así: «Ciudad fundamental para el entorno familiar, cultural e intelectual asociado con José Cemí.»?",
-      "answer": "La Habana",
-      "type": "multiple-choice",
-      "options": [
-        { "id": "option-1", "text": "Cuba", "isCorrect": false },
-        { "id": "option-2", "text": "Casa de la familia Cemí", "isCorrect": false },
-        { "id": "option-3", "text": "Universidad de La Habana", "isCorrect": false },
-        { "id": "option-4", "text": "La Habana", "isCorrect": true }
-      ],
-      "sourceDomain": "PLACES",
-      "sourceRowId": "sample-place-01",
-      "sourceTerm": "La Habana",
-      "bookRow": 19,
-      "bookName": "Paradiso",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "page": "73",
-      "tags": ["#la-habana", "#cuba", "#ciudad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-05",
-      "question": "¿Qué interpretación ofrece esta cita: «Una imagen poética comienza donde dos realidades distantes descubren que pueden iluminarse mutuamente.»?",
-      "answer": "Reflexión original sobre imagen, metáfora y conocimiento poético.",
-      "type": "open",
-      "sourceDomain": "QUOTES",
-      "sourceRowId": "sample-quote-01",
-      "sourceTerm": "Una imagen poética comienza donde dos realidades distantes descubren que pueden iluminarse mutuamente.",
-      "bookRow": 19,
-      "bookName": "Paradiso",
-      "page": "48",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "tags": ["#muestra", "#imagen", "#poesía"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-06",
-      "question": "¿Qué idea se desarrolla en el pasaje «La respiración»?",
-      "answer": "El niño descubría su cuerpo a través de sus límites. Cada respiración difícil parecía multiplicar la atención y convertir el aire, normalmente invisible, en una presencia capaz de ordenar toda la habitación.",
-      "type": "open",
-      "sourceDomain": "PASSAGES",
-      "sourceRowId": "sample-passage-01",
-      "sourceTerm": "La respiración",
-      "bookRow": 19,
-      "bookName": "Paradiso",
-      "page": "200",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "tags": ["#muestra", "#cuerpo", "#infancia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-07",
-      "question": "¿Qué describe el evento de estudio «Evento de estudio 1: Formación / Infancia»?",
-      "answer": "Síntesis de estudio para «Formación»: el índice destaca Infancia (Familia, sensibilidad y construcción de la conciencia). La descripción de José Cemí («Figura central cuya infancia, familia, formación intelectual y descubrimiento de la poesía articulan buena parte de la novela.») se relaciona aquí con el concepto Barroco («Estética caracterizada por la elaboración formal, la abundancia de imágenes, la complejidad expresiva y la proliferación de relaciones culturales.»). La Habana y el pasaje «La respiración» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "type": "open",
-      "sourceDomain": "BOOK_EVENTS",
-      "sourceRowId": "sample-book-event-01",
-      "sourceTerm": "Evento de estudio 1: Formación / Infancia",
-      "bookRow": 19,
-      "bookName": "Paradiso",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "page": "207",
-      "tags": [
-        "#infancia",
-        "#josé-cemí",
-        "#poesía",
-        "#formación",
-        "#barroco",
-        "#lenguaje",
-        "#estilo",
-        "#la-habana",
-        "#cuba",
-        "#ciudad"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-08",
-      "question": "¿Qué relación se registra entre José Cemí y Oppiano Licario?",
-      "answer": "comparación temática. Esta asociación de lectura vincula José Cemí (Figura central cuya infancia, familia, formación intelectual y descubrimiento de la poesía articulan buena parte de la novela.) con Oppiano Licario (Figura vinculada con el horizonte intelectual y poético de Cemí y con una concepción del conocimiento basada en la imagen y la creación.). El tema «Infancia» y el subtema «Familia, sensibilidad y construcción de la conciencia» orientan la comparación; el pasaje «La respiración» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "type": "open",
-      "sourceDomain": "RELATIONS",
-      "sourceRowId": "sample-character-relation-01",
-      "bookRow": 19,
-      "bookName": "Paradiso",
-      "difficulty": "hard",
-      "aiGenerated": false,
-      "page": "200",
-      "tags": [
-        "#josé-cemí",
-        "#poesía",
-        "#formación",
-        "#oppiano-licario",
-        "#conocimiento",
-        "#infancia"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-09",
-      "question": "¿Cómo se relacionan «Barroco» y «Imagen poética» en el catálogo?",
-      "answer": "da contexto a. La definición de «Barroco» («Estética caracterizada por la elaboración formal, la abundancia de imágenes, la complejidad expresiva y la proliferación de relaciones culturales.») puede leerse en relación con «Imagen poética» («Construcción verbal capaz de establecer relaciones imaginativas entre elementos y producir nuevas posibilidades de sentido.»). El tema Infancia y el subtema Familia, sensibilidad y construcción de la conciencia, junto con el pasaje «La respiración», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "type": "open",
-      "sourceDomain": "ASSOCIATIONS",
-      "sourceRowId": "sample-concept-relation-01",
-      "bookRow": 19,
-      "bookName": "Paradiso",
-      "difficulty": "hard",
-      "aiGenerated": false,
-      "page": "82",
-      "tags": [
-        "#barroco",
-        "#lenguaje",
-        "#estilo",
-        "#imagen-poética",
-        "#poesía",
-        "#metáfora",
-        "#infancia"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-10",
-      "question": "Define «barroco» según el glosario del libro.",
-      "answer": "Estilo caracterizado por abundancia, complejidad formal, ornamentación y densidad expresiva.",
-      "type": "flashcard",
-      "sourceDomain": "GLOSARY",
-      "sourceRowId": "sample-glosary-01",
-      "sourceTerm": "barroco",
-      "bookRow": 19,
-      "bookName": "Paradiso",
-      "page": "21",
-      "difficulty": "hard",
-      "aiGenerated": false,
-      "tags": ["#barroco", "#estilo"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "BOOK_EVENTS": [
-    {
-      "id": "sample-book-event-01",
-      "displayRow": 1,
-      "mainCharacterId": "book-es-009-sample-character-01",
-      "secondaryCharacterIds": [
-        "book-es-009-sample-character-02",
-        "book-es-009-sample-character-03"
-      ],
-      "placeId": "book-es-009-sample-place-01",
-      "dateLabel": "Formación",
-      "eventOrder": 1,
-      "event": "Evento de estudio 1: Formación / Infancia",
-      "description": "Síntesis de estudio para «Formación»: el índice destaca Infancia (Familia, sensibilidad y construcción de la conciencia). La descripción de José Cemí («Figura central cuya infancia, familia, formación intelectual y descubrimiento de la poesía articulan buena parte de la novela.») se relaciona aquí con el concepto Barroco («Estética caracterizada por la elaboración formal, la abundancia de imágenes, la complejidad expresiva y la proliferación de relaciones culturales.»). La Habana y el pasaje «La respiración» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#5C4D7D",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "207",
-      "tags": [
-        "#infancia",
-        "#josé-cemí",
-        "#poesía",
-        "#formación",
-        "#barroco",
-        "#lenguaje",
-        "#estilo",
-        "#la-habana",
-        "#cuba",
-        "#ciudad"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-book-event-02",
-      "displayRow": 2,
-      "mainCharacterId": "book-es-009-sample-character-03",
-      "secondaryCharacterIds": [
-        "book-es-009-sample-character-04",
-        "book-es-009-sample-character-05"
-      ],
-      "placeId": "book-es-009-sample-place-02",
-      "dateLabel": "José Cemí",
-      "eventOrder": 2,
-      "event": "Evento de estudio 2: José Cemí / Identidad",
-      "description": "Síntesis de estudio para «José Cemí»: el índice destaca Identidad (Formación intelectual, afectiva y poética). La descripción de Ricardo Fronesis («Amigo de Cemí asociado con su formación universitaria, sus conversaciones intelectuales y el desarrollo de nuevas perspectivas sobre la experiencia.») se relaciona aquí con el concepto Metáfora («Procedimiento mediante el cual un elemento es comprendido o expresado a través de una relación imaginativa con otro.»). Cuba y el pasaje «La mesa familiar» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#D17B49",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "242",
-      "tags": [
-        "#identidad",
-        "#fronesis",
-        "#amistad",
-        "#universidad",
-        "#metáfora",
-        "#lenguaje",
-        "#imagen",
-        "#cuba",
-        "#cultura"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-book-event-03",
-      "displayRow": 3,
-      "mainCharacterId": "book-es-009-sample-character-05",
-      "secondaryCharacterIds": [
-        "book-es-009-sample-character-06",
-        "book-es-009-sample-character-07"
-      ],
-      "placeId": "book-es-009-sample-place-03",
-      "dateLabel": "La familia",
-      "eventOrder": 3,
-      "event": "Evento de estudio 3: La familia / Memoria",
-      "description": "Síntesis de estudio para «La familia»: el índice destaca Memoria (Herencia familiar y reconstrucción del pasado). La descripción de José Eugenio Cemí («Padre de José Cemí y figura importante dentro de su memoria familiar y de su proceso de formación.») se relaciona aquí con el concepto Memoria familiar («Conjunto de recuerdos, relatos y experiencias mediante los cuales una familia transmite y reconstruye su pasado.»). Casa de la familia Cemí y el pasaje «Una imagen» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#C49A3A",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "167",
-      "tags": [
-        "#memoria",
-        "#familia-cemí",
-        "#padre",
-        "#memoria-familiar",
-        "#familia",
-        "#pasado",
-        "#muestra-analítica"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-book-event-04",
-      "displayRow": 4,
-      "mainCharacterId": "book-es-009-sample-character-07",
-      "secondaryCharacterIds": [
-        "book-es-009-sample-character-08",
-        "book-es-009-sample-character-09"
-      ],
-      "placeId": "book-es-009-sample-place-04",
-      "dateLabel": "La enfermedad",
-      "eventOrder": 4,
-      "event": "Evento de estudio 4: La enfermedad / Cuerpo",
-      "description": "Síntesis de estudio para «La enfermedad»: el índice destaca Cuerpo (Fragilidad física y experiencia interior). La descripción de Baldovina («Personaje relacionado con el entorno doméstico de la infancia de Cemí y con los cuidados que rodean sus primeras experiencias.») se relaciona aquí con el concepto Conocimiento poético («Forma de comprensión que utiliza imágenes, asociaciones, intuiciones y relaciones simbólicas además del razonamiento discursivo.»). Universidad de La Habana y el pasaje «La conversación» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#6A994E",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "12",
-      "tags": [
-        "#cuerpo",
-        "#baldovina",
-        "#infancia",
-        "#casa",
-        "#conocimiento-poético",
-        "#poesía",
-        "#conocimiento",
-        "#universidad",
-        "#la-habana",
-        "#formación"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "RELATIONS": [
-    {
-      "id": "sample-character-relation-01",
-      "displayRow": 1,
-      "sourceCharacterId": "book-es-009-sample-character-01",
-      "targetCharacterId": "book-es-009-sample-character-02",
-      "relationType": "comparación temática",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula José Cemí (Figura central cuya infancia, familia, formación intelectual y descubrimiento de la poesía articulan buena parte de la novela.) con Oppiano Licario (Figura vinculada con el horizonte intelectual y poético de Cemí y con una concepción del conocimiento basada en la imagen y la creación.). El tema «Infancia» y el subtema «Familia, sensibilidad y construcción de la conciencia» orientan la comparación; el pasaje «La respiración» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#5C4D7D",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "200",
-      "tags": [
-        "#josé-cemí",
-        "#poesía",
-        "#formación",
-        "#oppiano-licario",
-        "#conocimiento",
-        "#infancia"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-character-relation-02",
-      "displayRow": 2,
-      "sourceCharacterId": "book-es-009-sample-character-03",
-      "targetCharacterId": "book-es-009-sample-character-04",
-      "relationType": "perspectivas en contraste",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula Ricardo Fronesis (Amigo de Cemí asociado con su formación universitaria, sus conversaciones intelectuales y el desarrollo de nuevas perspectivas sobre la experiencia.) con Eugenio Foción (Personaje relacionado con Cemí y Fronesis dentro del complejo entramado de amistad, deseo, pensamiento y formación intelectual.). El tema «Identidad» y el subtema «Formación intelectual, afectiva y poética» orientan la comparación; el pasaje «La mesa familiar» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#D17B49",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "175",
-      "tags": ["#fronesis", "#amistad", "#universidad", "#foción", "#ideas", "#identidad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-character-relation-03",
-      "displayRow": 3,
-      "sourceCharacterId": "book-es-009-sample-character-05",
-      "targetCharacterId": "book-es-009-sample-character-06",
-      "relationType": "contexto narrativo compartido",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula José Eugenio Cemí (Padre de José Cemí y figura importante dentro de su memoria familiar y de su proceso de formación.) con Rialta (Madre de José Cemí y figura decisiva en el espacio familiar, afectivo y formativo del protagonista.). El tema «Memoria» y el subtema «Herencia familiar y reconstrucción del pasado» orientan la comparación; el pasaje «Una imagen» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#C49A3A",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "30",
-      "tags": ["#familia-cemí", "#padre", "#memoria", "#rialta", "#familia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-character-relation-04",
-      "displayRow": 4,
-      "sourceCharacterId": "book-es-009-sample-character-07",
-      "targetCharacterId": "book-es-009-sample-character-08",
-      "relationType": "asociación interpretativa",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula Baldovina (Personaje relacionado con el entorno doméstico de la infancia de Cemí y con los cuidados que rodean sus primeras experiencias.) con Alberto Olaya (Figura vinculada con la familia y con acontecimientos que amplían la dimensión genealógica y memorial de la novela.). El tema «Cuerpo» y el subtema «Fragilidad física y experiencia interior» orientan la comparación; el pasaje «La conversación» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#6A994E",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "203",
-      "tags": [
-        "#baldovina",
-        "#infancia",
-        "#casa",
-        "#alberto-olaya",
-        "#familia",
-        "#pasado",
-        "#cuerpo"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "ASSOCIATIONS": [
-    {
-      "id": "sample-concept-relation-01",
-      "displayRow": 1,
-      "sourceConceptId": "book-es-009-sample-concept-01",
-      "targetConceptId": "book-es-009-sample-concept-02",
-      "relationType": "da contexto a",
-      "directed": true,
-      "description": "La definición de «Barroco» («Estética caracterizada por la elaboración formal, la abundancia de imágenes, la complejidad expresiva y la proliferación de relaciones culturales.») puede leerse en relación con «Imagen poética» («Construcción verbal capaz de establecer relaciones imaginativas entre elementos y producir nuevas posibilidades de sentido.»). El tema Infancia y el subtema Familia, sensibilidad y construcción de la conciencia, junto con el pasaje «La respiración», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#735D78",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "82",
-      "tags": [
-        "#barroco",
-        "#lenguaje",
-        "#estilo",
-        "#imagen-poética",
-        "#poesía",
-        "#metáfora",
-        "#infancia"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-concept-relation-02",
-      "displayRow": 2,
-      "sourceConceptId": "book-es-009-sample-concept-03",
-      "targetConceptId": "book-es-009-sample-concept-04",
-      "relationType": "ofrece una perspectiva sobre",
-      "directed": false,
-      "description": "La definición de «Metáfora» («Procedimiento mediante el cual un elemento es comprendido o expresado a través de una relación imaginativa con otro.») puede leerse en relación con «Formación» («Proceso mediante el cual una persona desarrolla sensibilidad, pensamiento, identidad y comprensión a través de experiencias y relaciones.»). El tema Identidad y el subtema Formación intelectual, afectiva y poética, junto con el pasaje «La mesa familiar», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#2F6690",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "119",
-      "tags": ["#metáfora", "#lenguaje", "#imagen", "#formación", "#identidad", "#conocimiento"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-concept-relation-03",
-      "displayRow": 3,
-      "sourceConceptId": "book-es-009-sample-concept-05",
-      "targetConceptId": "book-es-009-sample-concept-06",
-      "relationType": "contrasta con",
-      "directed": false,
-      "description": "La definición de «Memoria familiar» («Conjunto de recuerdos, relatos y experiencias mediante los cuales una familia transmite y reconstruye su pasado.») puede leerse en relación con «Intertextualidad» («Red de relaciones entre una obra y otros textos, autores, mitologías, filosofías y tradiciones culturales.»). El tema Memoria y el subtema Herencia familiar y reconstrucción del pasado, junto con el pasaje «Una imagen», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#A44A3F",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "23",
-      "tags": [
-        "#memoria-familiar",
-        "#familia",
-        "#pasado",
-        "#intertextualidad",
-        "#referencias",
-        "#literatura",
-        "#memoria"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-concept-relation-04",
-      "displayRow": 4,
-      "sourceConceptId": "book-es-009-sample-concept-07",
-      "targetConceptId": "book-es-009-sample-concept-08",
-      "relationType": "complementa",
-      "directed": true,
-      "description": "La definición de «Conocimiento poético» («Forma de comprensión que utiliza imágenes, asociaciones, intuiciones y relaciones simbólicas además del razonamiento discursivo.») puede leerse en relación con «Cuerpo y enfermedad» («Relación entre experiencia corporal, vulnerabilidad, percepción y formación de la conciencia individual.»). El tema Cuerpo y el subtema Fragilidad física y experiencia interior, junto con el pasaje «La conversación», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#5C4D7D",
-      "book": "Paradiso",
-      "author": "José Lezama Lima",
-      "page": "62",
-      "tags": [
-        "#conocimiento-poético",
-        "#poesía",
-        "#conocimiento",
-        "#cuerpo-enfermedad",
-        "#cuerpo",
-        "#experiencia"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ]
+﻿{
+    "NOTES":  [
+                  {
+                      "id":  "sample-note-01",
+                      "title":  "Infancia y conciencia",
+                      "type":  "Idea",
+                      "text":  "Observar cÃ³mo la vida familiar y las experiencias infantiles forman la sensibilidad del personaje.",
+                      "color":  "#52796f",
+                      "page":  "1",
+                      "tags":  [
+                                   "#infancia"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-note-02",
+                      "title":  "FormaciÃ³n de la identidad",
+                      "type":  "Critic",
+                      "text":  "Relacionar el desarrollo intelectual y afectivo con la formaciÃ³n de una voz poÃ©tica.",
+                      "color":  "#a44a3f",
+                      "page":  "2",
+                      "tags":  [
+                                   "#identidad"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-note-03",
+                      "title":  "Nota de ejemplo",
+                      "type":  "Idea",
+                      "text":  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vitae justo id nibh consectetur blandit. Integer feugiat, neque vitae tincidunt pretium, erat lectus volutpat metus, at feugiat sapien lacus sit amet nisl.\n\nVestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae. Maecenas elementum augue a sem tincidunt, in luctus risus laoreet. Vivamus at libero at purus consequat molestie.\n\nMauris interdum, augue vitae vulputate facilisis, lorem nibh dignissim neque, sed aliquet quam velit et felis. Suspendisse potenti. Aenean vel nisi non justo convallis tempor.",
+                      "color":  "#52796f",
+                      "page":  "3",
+                      "tags":  [
+                                   "#infancia"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  }
+              ],
+    "INDEX":  [
+                  {
+                      "id":  "sample-index-01",
+                      "parentId":  "",
+                      "name":  "Familia, sensibilidad y construcciÃ³n de la conciencia",
+                      "page":  "1",
+                      "tags":  [
+                                   "#infancia"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-02",
+                      "parentId":  "",
+                      "name":  "FormaciÃ³n intelectual, afectiva y poÃ©tica",
+                      "page":  "2",
+                      "tags":  [
+                                   "#identidad"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-03",
+                      "parentId":  "sample-index-01",
+                      "name":  "Herencia familiar y reconstrucciÃ³n del pasado",
+                      "page":  "3",
+                      "tags":  [
+                                   "#memoria"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-04",
+                      "parentId":  "sample-index-03",
+                      "name":  "Fragilidad fÃ­sica y experiencia interior",
+                      "page":  "4",
+                      "tags":  [
+                                   "#cuerpo"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-05",
+                      "parentId":  "sample-index-04",
+                      "name":  "ConversaciÃ³n, aprendizaje y descubrimiento intelectual",
+                      "page":  "5",
+                      "tags":  [
+                                   "#conocimiento"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-06",
+                      "parentId":  "sample-index-02",
+                      "name":  "Ideas, literatura y desarrollo intelectual",
+                      "page":  "6",
+                      "tags":  [
+                                   "#formaciÃ³n"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-07",
+                      "parentId":  "sample-index-05",
+                      "name":  "MetÃ¡fora, imagen y conocimiento poÃ©tico",
+                      "page":  "7",
+                      "tags":  [
+                                   "#poesÃ­a"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-08",
+                      "parentId":  "sample-index-06",
+                      "name":  "Experiencia urbana, cultura y memoria",
+                      "page":  "8",
+                      "tags":  [
+                                   "#la-habana"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-09",
+                      "parentId":  "sample-index-03",
+                      "name":  "Relaciones inesperadas entre objetos, ideas y tradiciones",
+                      "page":  "9",
+                      "tags":  [
+                                   "#imagen"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-10",
+                      "parentId":  "sample-index-01",
+                      "name":  "Densidad verbal, referencias culturales y expansiÃ³n metafÃ³rica",
+                      "page":  "10",
+                      "tags":  [
+                                   "#barroco"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  }
+              ],
+    "CHARACTER":  [
+                      {
+                          "id":  "sample-character-01",
+                          "name":  "JosÃ© CemÃ­",
+                          "roleType":  "protagonist",
+                          "nature":  "fictitious",
+                          "description":  "Figura central cuya infancia, familia, formaciÃ³n intelectual y descubrimiento de la poesÃ­a articulan buena parte de la novela.",
+                          "role":  "",
+                          "page":  "120",
+                          "tags":  [
+                                       "#josÃ©-cemÃ­",
+                                       "#poesÃ­a",
+                                       "#formaciÃ³n"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#5C4D7D"
+                      },
+                      {
+                          "id":  "sample-character-02",
+                          "name":  "Oppiano Licario",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Figura vinculada con el horizonte intelectual y poÃ©tico de CemÃ­ y con una concepciÃ³n del conocimiento basada en la imagen y la creaciÃ³n.",
+                          "role":  "Mentor",
+                          "page":  "219",
+                          "tags":  [
+                                       "#oppiano-licario",
+                                       "#poesÃ­a",
+                                       "#conocimiento"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#A44A3F"
+                      },
+                      {
+                          "id":  "sample-character-03",
+                          "name":  "Ricardo Fronesis",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Amigo de CemÃ­ asociado con su formaciÃ³n universitaria, sus conversaciones intelectuales y el desarrollo de nuevas perspectivas sobre la experiencia.",
+                          "role":  "",
+                          "page":  "215",
+                          "tags":  [
+                                       "#fronesis",
+                                       "#amistad",
+                                       "#universidad"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#D17B49"
+                      },
+                      {
+                          "id":  "sample-character-04",
+                          "name":  "Eugenio FociÃ³n",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Personaje relacionado con CemÃ­ y Fronesis dentro del complejo entramado de amistad, deseo, pensamiento y formaciÃ³n intelectual.",
+                          "role":  "",
+                          "page":  "85",
+                          "tags":  [
+                                       "#fociÃ³n",
+                                       "#amistad",
+                                       "#ideas"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#735D78"
+                      },
+                      {
+                          "id":  "sample-character-05",
+                          "name":  "JosÃ© Eugenio CemÃ­",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Padre de JosÃ© CemÃ­ y figura importante dentro de su memoria familiar y de su proceso de formaciÃ³n.",
+                          "role":  "",
+                          "page":  "75",
+                          "tags":  [
+                                       "#familia-cemÃ­",
+                                       "#padre",
+                                       "#memoria"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#C49A3A"
+                      },
+                      {
+                          "id":  "sample-character-06",
+                          "name":  "Rialta",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Madre de JosÃ© CemÃ­ y figura decisiva en el espacio familiar, afectivo y formativo del protagonista.",
+                          "role":  "Madre",
+                          "page":  "46",
+                          "tags":  [
+                                       "#rialta",
+                                       "#familia",
+                                       "#memoria"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#B56576"
+                      },
+                      {
+                          "id":  "sample-character-07",
+                          "name":  "Baldovina",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Personaje relacionado con el entorno domÃ©stico de la infancia de CemÃ­ y con los cuidados que rodean sus primeras experiencias.",
+                          "role":  "",
+                          "page":  "17",
+                          "tags":  [
+                                       "#baldovina",
+                                       "#infancia",
+                                       "#casa"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#6A994E"
+                      },
+                      {
+                          "id":  "sample-character-08",
+                          "name":  "Alberto Olaya",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Figura vinculada con la familia y con acontecimientos que amplÃ­an la dimensiÃ³n genealÃ³gica y memorial de la novela.",
+                          "role":  "",
+                          "page":  "60",
+                          "tags":  [
+                                       "#alberto-olaya",
+                                       "#familia",
+                                       "#pasado"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#2F6690"
+                      },
+                      {
+                          "id":  "sample-character-09",
+                          "name":  "El aprendiz de la imagen",
+                          "roleType":  "supporting",
+                          "nature":  "inspired",
+                          "description":  "Figura analÃ­tica de muestra que representa al lector o creador que aprende a relacionar imÃ¡genes, referencias y metÃ¡foras como formas de conocimiento.",
+                          "role":  "",
+                          "page":  "222",
+                          "tags":  [
+                                       "#muestra-analÃ­tica",
+                                       "#imagen",
+                                       "#poesÃ­a"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#3A7D44"
+                      },
+                      {
+                          "id":  "sample-character-10",
+                          "name":  "El lector barroco",
+                          "roleType":  "supporting",
+                          "nature":  "inspired",
+                          "description":  "Figura analÃ­tica de muestra que representa al lector enfrentado a una prosa de gran densidad metafÃ³rica, cultural y conceptual.",
+                          "role":  "",
+                          "page":  "219",
+                          "tags":  [
+                                       "#muestra-analÃ­tica",
+                                       "#barroco",
+                                       "#lectura"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#4F6D7A"
+                      }
+                  ],
+    "CONCEPTS":  [
+                     {
+                         "id":  "sample-concept-01",
+                         "term":  "Barroco",
+                         "definition":  "EstÃ©tica caracterizada por la elaboraciÃ³n formal, la abundancia de imÃ¡genes, la complejidad expresiva y la proliferaciÃ³n de relaciones culturales.",
+                         "category":  "EstÃ©tica",
+                         "page":  "83",
+                         "tags":  [
+                                      "#lenguaje",
+                                      "#estilo",
+                                      "#barroco"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-02",
+                         "term":  "Imagen poÃ©tica",
+                         "definition":  "ConstrucciÃ³n verbal capaz de establecer relaciones imaginativas entre elementos y producir nuevas posibilidades de sentido.",
+                         "category":  "PoÃ©tica",
+                         "page":  "232",
+                         "tags":  [
+                                      "#poesÃ­a",
+                                      "#metÃ¡fora",
+                                      "#imagen-poÃ©tica"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-03",
+                         "term":  "MetÃ¡fora",
+                         "definition":  "Procedimiento mediante el cual un elemento es comprendido o expresado a travÃ©s de una relaciÃ³n imaginativa con otro.",
+                         "category":  "Recurso literario",
+                         "page":  "61",
+                         "tags":  [
+                                      "#lenguaje",
+                                      "#imagen",
+                                      "#metÃ¡fora"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-04",
+                         "term":  "FormaciÃ³n",
+                         "definition":  "Proceso mediante el cual una persona desarrolla sensibilidad, pensamiento, identidad y comprensiÃ³n a travÃ©s de experiencias y relaciones.",
+                         "category":  "Tema",
+                         "page":  "233",
+                         "tags":  [
+                                      "#identidad",
+                                      "#conocimiento",
+                                      "#formaciÃ³n"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-05",
+                         "term":  "Memoria familiar",
+                         "definition":  "Conjunto de recuerdos, relatos y experiencias mediante los cuales una familia transmite y reconstruye su pasado.",
+                         "category":  "Tema",
+                         "page":  "194",
+                         "tags":  [
+                                      "#familia",
+                                      "#pasado",
+                                      "#memoria-familiar"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-06",
+                         "term":  "Intertextualidad",
+                         "definition":  "Red de relaciones entre una obra y otros textos, autores, mitologÃ­as, filosofÃ­as y tradiciones culturales.",
+                         "category":  "TÃ©cnica literaria",
+                         "page":  "80",
+                         "tags":  [
+                                      "#referencias",
+                                      "#literatura",
+                                      "#intertextualidad"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-07",
+                         "term":  "Conocimiento poÃ©tico",
+                         "definition":  "Forma de comprensiÃ³n que utiliza imÃ¡genes, asociaciones, intuiciones y relaciones simbÃ³licas ademÃ¡s del razonamiento discursivo.",
+                         "category":  "Concepto filosÃ³fico",
+                         "page":  "45",
+                         "tags":  [
+                                      "#poesÃ­a",
+                                      "#conocimiento",
+                                      "#conocimiento-poÃ©tico"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-08",
+                         "term":  "Cuerpo y enfermedad",
+                         "definition":  "RelaciÃ³n entre experiencia corporal, vulnerabilidad, percepciÃ³n y formaciÃ³n de la conciencia individual.",
+                         "category":  "Tema",
+                         "page":  "162",
+                         "tags":  [
+                                      "#cuerpo",
+                                      "#experiencia",
+                                      "#cuerpo-enfermedad"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-09",
+                         "term":  "GenealogÃ­a",
+                         "definition":  "RelaciÃ³n entre generaciones mediante la cual experiencias familiares anteriores participan en la formaciÃ³n del presente.",
+                         "category":  "Tema",
+                         "page":  "21",
+                         "tags":  [
+                                      "#familia",
+                                      "#memoria",
+                                      "#genealogÃ­a"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-10",
+                         "term":  "Prosa experimental",
+                         "definition":  "Escritura que modifica expectativas convencionales mediante sintaxis compleja, asociaciones inesperadas y una alta densidad de referencias.",
+                         "category":  "TÃ©cnica narrativa",
+                         "page":  "8",
+                         "tags":  [
+                                      "#experimentaciÃ³n",
+                                      "#lenguaje",
+                                      "#prosa-experimental"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     }
+                 ],
+    "GLOSARY":  [
+                    {
+                        "id":  "sample-glosary-01",
+                        "term":  "barroco",
+                        "definition":  "Estilo caracterizado por abundancia, complejidad formal, ornamentaciÃ³n y densidad expresiva.",
+                        "partOfSpeech":  "Adjective",
+                        "etymology":  "TÃ©rmino de historia compleja, asociado en lenguas europeas con formas irregulares y posteriormente con un estilo artÃ­stico y cultural.",
+                        "synonyms":  [
+                                         "ornamentado",
+                                         "elaborado"
+                                     ],
+                        "contextSentence":  "El lenguaje barroco multiplica asociaciones y obliga al lector a detenerse en la construcciÃ³n de cada imagen.",
+                        "page":  "21",
+                        "tags":  [
+                                     "#barroco",
+                                     "#estilo"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-02",
+                        "term":  "metÃ¡fora",
+                        "definition":  "Figura que establece una relaciÃ³n de semejanza o asociaciÃ³n entre realidades distintas.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego metaphora, relacionado con trasladar o transferir.",
+                        "synonyms":  [
+                                         "imagen",
+                                         "comparaciÃ³n implÃ­cita"
+                                     ],
+                        "contextSentence":  "Una metÃ¡fora puede conectar una experiencia corporal con una imagen histÃ³rica o mitolÃ³gica.",
+                        "page":  "34",
+                        "tags":  [
+                                     "#metÃ¡fora",
+                                     "#imagen"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-03",
+                        "term":  "erudiciÃ³n",
+                        "definition":  "Conocimiento amplio y profundo adquirido mediante estudio y familiaridad con mÃºltiples tradiciones.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del latÃ­n eruditio, relacionado con instrucciÃ³n y aprendizaje.",
+                        "synonyms":  [
+                                         "sabidurÃ­a",
+                                         "conocimiento"
+                                     ],
+                        "contextSentence":  "La erudiciÃ³n amplÃ­a el campo de asociaciones disponibles para una escritura cargada de referencias.",
+                        "page":  "180",
+                        "tags":  [
+                                     "#erudiciÃ³n",
+                                     "#cultura"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-04",
+                        "term":  "intertextualidad",
+                        "definition":  "RelaciÃ³n mediante la cual un texto dialoga con otros textos, autores o tradiciones culturales.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Formado por inter-, que indica relaciÃ³n entre elementos, y textualidad.",
+                        "synonyms":  [
+                                         "relaciÃ³n textual",
+                                         "referencia literaria"
+                                     ],
+                        "contextSentence":  "La intertextualidad permite que una escena cotidiana dialogue con siglos de literatura y pensamiento.",
+                        "page":  "183",
+                        "tags":  [
+                                     "#intertextualidad",
+                                     "#literatura"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-05",
+                        "term":  "genealogÃ­a",
+                        "definition":  "Estudio o representaciÃ³n de las relaciones de ascendencia y descendencia dentro de una familia.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego genea, generaciÃ³n, y logos, estudio.",
+                        "synonyms":  [
+                                         "linaje",
+                                         "ascendencia"
+                                     ],
+                        "contextSentence":  "La genealogÃ­a convierte la memoria individual en parte de una historia familiar mÃ¡s extensa.",
+                        "page":  "166",
+                        "tags":  [
+                                     "#genealogÃ­a",
+                                     "#familia"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-06",
+                        "term":  "cosmogonÃ­a",
+                        "definition":  "Relato o sistema de ideas acerca del origen y organizaciÃ³n del universo.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego kosmos, mundo, y goneia, generaciÃ³n u origen.",
+                        "synonyms":  [
+                                         "relato de origen",
+                                         "visiÃ³n del cosmos"
+                                     ],
+                        "contextSentence":  "Una imagen poÃ©tica puede adquirir una dimensiÃ³n cosmogÃ³nica cuando intenta relacionar una experiencia particular con un orden universal.",
+                        "page":  "105",
+                        "tags":  [
+                                     "#cosmogonÃ­a",
+                                     "#mitologÃ­a"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-07",
+                        "term":  "analogÃ­a",
+                        "definition":  "RelaciÃ³n de semejanza establecida entre elementos diferentes.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego analogia, relacionado con proporciÃ³n o correspondencia.",
+                        "synonyms":  [
+                                         "semejanza",
+                                         "correspondencia"
+                                     ],
+                        "contextSentence":  "La analogÃ­a permite unir objetos distantes dentro de una misma estructura imaginativa.",
+                        "page":  "70",
+                        "tags":  [
+                                     "#analogÃ­a",
+                                     "#imagen"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-08",
+                        "term":  "hermetismo",
+                        "definition":  "Cualidad de un discurso difÃ­cil de interpretar debido a su densidad, complejidad o carÃ¡cter reservado.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Relacionado histÃ³ricamente con Hermes Trismegisto y con tradiciones consideradas secretas o esotÃ©ricas.",
+                        "synonyms":  [
+                                         "oscuridad",
+                                         "dificultad interpretativa"
+                                     ],
+                        "contextSentence":  "El hermetismo puede exigir mÃºltiples lecturas antes de que una red de imÃ¡genes comience a adquirir sentido.",
+                        "page":  "105",
+                        "tags":  [
+                                     "#hermetismo",
+                                     "#lectura"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-09",
+                        "term":  "poÃ©tica",
+                        "definition":  "Conjunto de principios, ideas o procedimientos relacionados con la creaciÃ³n y comprensiÃ³n de la literatura.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego poietike, relacionado con creaciÃ³n o producciÃ³n.",
+                        "synonyms":  [
+                                         "teorÃ­a poÃ©tica",
+                                         "estÃ©tica literaria"
+                                     ],
+                        "contextSentence":  "Una poÃ©tica puede entender la imagen no solo como ornamentaciÃ³n sino como instrumento de conocimiento.",
+                        "page":  "163",
+                        "tags":  [
+                                     "#poÃ©tica",
+                                     "#literatura"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-10",
+                        "term":  "imagen",
+                        "definition":  "RepresentaciÃ³n verbal o mental capaz de relacionar sensaciones, objetos, recuerdos e ideas.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del latÃ­n imago, relacionado con representaciÃ³n o figura.",
+                        "synonyms":  [
+                                         "representaciÃ³n",
+                                         "figura"
+                                     ],
+                        "contextSentence":  "La imagen puede establecer una relaciÃ³n inesperada entre memoria familiar, mito y experiencia presente.",
+                        "page":  "187",
+                        "tags":  [
+                                     "#imagen",
+                                     "#poesÃ­a"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    }
+                ],
+    "PASSAGES":  [
+                     {
+                         "id":  "sample-passage-01",
+                         "title":  "La respiraciÃ³n",
+                         "passageText":  "El niÃ±o descubrÃ­a su cuerpo a travÃ©s de sus lÃ­mites. Cada respiraciÃ³n difÃ­cil parecÃ­a multiplicar la atenciÃ³n y convertir el aire, normalmente invisible, en una presencia capaz de ordenar toda la habitaciÃ³n.",
+                         "book":  "Paradiso",
+                         "author":  "JosÃ© Lezama Lima",
+                         "page":  "200",
+                         "tags":  [
+                                      "#muestra",
+                                      "#cuerpo",
+                                      "#infancia"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-02",
+                         "title":  "La mesa familiar",
+                         "passageText":  "Alrededor de la mesa, una anÃ©cdota convocaba otra y los vivos parecÃ­an conversar tambiÃ©n con quienes ya pertenecÃ­an al recuerdo. La familia construÃ­a su historia mientras la contaba.",
+                         "book":  "Paradiso",
+                         "author":  "JosÃ© Lezama Lima",
+                         "page":  "156",
+                         "tags":  [
+                                      "#muestra",
+                                      "#familia",
+                                      "#memoria"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-03",
+                         "title":  "Una imagen",
+                         "passageText":  "La luz sobre un vaso dejÃ³ de ser solamente un fenÃ³meno domÃ©stico cuando la imaginaciÃ³n la relacionÃ³ con otras formas, otros tiempos y otras historias. El objeto permaneciÃ³ inmÃ³vil mientras su significado comenzaba a viajar.",
+                         "book":  "Paradiso",
+                         "author":  "JosÃ© Lezama Lima",
+                         "page":  "19",
+                         "tags":  [
+                                      "#muestra",
+                                      "#imagen",
+                                      "#imaginaciÃ³n"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-04",
+                         "title":  "La conversaciÃ³n",
+                         "passageText":  "Los amigos comenzaron hablando de una experiencia inmediata y terminaron discutiendo una antigua doctrina, una pintura y un poema. Las ideas parecÃ­an crecer por correspondencias antes que por una lÃ­nea recta.",
+                         "book":  "Paradiso",
+                         "author":  "JosÃ© Lezama Lima",
+                         "page":  "34",
+                         "tags":  [
+                                      "#muestra",
+                                      "#amistad",
+                                      "#conocimiento"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-05",
+                         "title":  "La ciudad",
+                         "passageText":  "La calle conocida podÃ­a abrirse hacia muchos tiempos. Una fachada, un olor o una conversaciÃ³n bastaban para que la ciudad presente se mezclara con recuerdos familiares y asociaciones culturales.",
+                         "book":  "Paradiso",
+                         "author":  "JosÃ© Lezama Lima",
+                         "page":  "55",
+                         "tags":  [
+                                      "#muestra",
+                                      "#la-habana",
+                                      "#memoria"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-06",
+                         "title":  "El aprendizaje",
+                         "passageText":  "Aprender no consistÃ­a solamente en acumular informaciÃ³n. Una idea adquirÃ­a verdadera fuerza cuando podÃ­a encontrar relaciones inesperadas con experiencias que hasta entonces parecÃ­an completamente separadas.",
+                         "book":  "Paradiso",
+                         "author":  "JosÃ© Lezama Lima",
+                         "page":  "130",
+                         "tags":  [
+                                      "#muestra",
+                                      "#formaciÃ³n",
+                                      "#conocimiento"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-07",
+                         "title":  "La metÃ¡fora",
+                         "passageText":  "Dos realidades distantes se aproximaron mediante una frase y ninguna quedÃ³ intacta. La metÃ¡fora no servÃ­a solamente para decorar el pensamiento; alteraba el modo en que ambas podÃ­an ser comprendidas.",
+                         "book":  "Paradiso",
+                         "author":  "JosÃ© Lezama Lima",
+                         "page":  "69",
+                         "tags":  [
+                                      "#muestra",
+                                      "#metÃ¡fora",
+                                      "#poesÃ­a"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-08",
+                         "title":  "Los libros",
+                         "passageText":  "Una referencia conducÃ­a a otra con la naturalidad de una conversaciÃ³n antigua. Leer significaba ingresar en una red donde autores separados por siglos podÃ­an responderse dentro de una misma pÃ¡gina.",
+                         "book":  "Paradiso",
+                         "author":  "JosÃ© Lezama Lima",
+                         "page":  "71",
+                         "tags":  [
+                                      "#muestra",
+                                      "#intertextualidad",
+                                      "#lectura"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-09",
+                         "title":  "La herencia",
+                         "passageText":  "El pasado familiar no era una colecciÃ³n de fechas sino una materia todavÃ­a activa. Gestos, relatos y ausencias llegaban al presente transformados, pero conservaban suficiente fuerza para orientar nuevas decisiones.",
+                         "book":  "Paradiso",
+                         "author":  "JosÃ© Lezama Lima",
+                         "page":  "163",
+                         "tags":  [
+                                      "#muestra",
+                                      "#genealogÃ­a",
+                                      "#familia"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-10",
+                         "title":  "El lector",
+                         "passageText":  "La frase se extendÃ­a, abrÃ­a una imagen dentro de otra y obligaba a regresar. Comprenderla no consistÃ­a en desmontarla rÃ¡pidamente, sino en mantener durante un momento varias asociaciones simultÃ¡neas.",
+                         "book":  "Paradiso",
+                         "author":  "JosÃ© Lezama Lima",
+                         "page":  "42",
+                         "tags":  [
+                                      "#muestra",
+                                      "#barroco",
+                                      "#lectura"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     }
+                 ],
+    "PLACES":  [
+                   {
+                       "id":  "sample-place-01",
+                       "name":  "La Habana",
+                       "type":  "city",
+                       "nature":  "real",
+                       "coordinates":  "23.1136,-82.3666",
+                       "color":  "#4F7F8C",
+                       "description":  "Ciudad fundamental para el entorno familiar, cultural e intelectual asociado con JosÃ© CemÃ­.",
+                       "source":  "Paradiso",
+                       "page":  "73",
+                       "tags":  [
+                                    "#la-habana",
+                                    "#cuba",
+                                    "#ciudad"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-02",
+                       "name":  "Cuba",
+                       "type":  "country",
+                       "nature":  "real",
+                       "coordinates":  "21.5218,-77.7812",
+                       "color":  "#5B86A3",
+                       "description":  "Contexto nacional y cultural dentro del cual se desarrollan la historia familiar y la formaciÃ³n intelectual presentes en la novela.",
+                       "source":  "Paradiso",
+                       "page":  "109",
+                       "tags":  [
+                                    "#cuba",
+                                    "#cultura",
+                                    "#identidad"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-03",
+                       "name":  "Casa de la familia CemÃ­",
+                       "type":  "building",
+                       "nature":  "fictional",
+                       "coordinates":  "",
+                       "color":  "#A27B61",
+                       "description":  "Entrada analÃ­tica de muestra para el espacio domÃ©stico de la infancia, la memoria y las relaciones familiares de JosÃ© CemÃ­.",
+                       "source":  "Contexto analÃ­tico de muestra para Paradiso",
+                       "page":  "74",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#familia-cemÃ­",
+                                    "#memoria"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-04",
+                       "name":  "Universidad de La Habana",
+                       "type":  "institution",
+                       "nature":  "real",
+                       "coordinates":  "23.1353,-82.3817",
+                       "color":  "#7A6C8C",
+                       "description":  "InstituciÃ³n asociada con el contexto universitario e intelectual de la formaciÃ³n de CemÃ­ y sus amigos.",
+                       "source":  "Contexto de estudio para Paradiso",
+                       "page":  "249",
+                       "tags":  [
+                                    "#universidad",
+                                    "#la-habana",
+                                    "#formaciÃ³n"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-05",
+                       "name":  "Habana familiar",
+                       "type":  "region",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#92765C",
+                       "description":  "Entrada analÃ­tica que representa los espacios domÃ©sticos, recuerdos y recorridos vinculados con la memoria familiar del protagonista.",
+                       "source":  "Contexto analÃ­tico de muestra para Paradiso",
+                       "page":  "138",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#la-habana",
+                                    "#familia"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-06",
+                       "name":  "Habana intelectual",
+                       "type":  "region",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#677487",
+                       "description":  "Entrada analÃ­tica que representa los espacios de conversaciÃ³n, lectura, amistad y formaciÃ³n intelectual de los personajes.",
+                       "source":  "Contexto analÃ­tico de muestra para Paradiso",
+                       "page":  "206",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#la-habana",
+                                    "#conocimiento"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-07",
+                       "name":  "Biblioteca poÃ©tica",
+                       "type":  "institution",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#756580",
+                       "description":  "Entrada explÃ­citamente analÃ­tica que representa el conjunto de libros, autores, mitologÃ­as y tradiciones culturales convocados por la novela.",
+                       "source":  "Contexto analÃ­tico de muestra para Paradiso",
+                       "page":  "244",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#literatura",
+                                    "#intertextualidad"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-08",
+                       "name":  "Espacio de la imagen",
+                       "type":  "region",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#6B6588",
+                       "description":  "Entrada analÃ­tica que representa el territorio imaginativo en el que objetos y experiencias distantes establecen nuevas relaciones poÃ©ticas.",
+                       "source":  "Contexto analÃ­tico de muestra para Paradiso",
+                       "page":  "174",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#imagen",
+                                    "#poesÃ­a"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-09",
+                       "name":  "Memoria genealÃ³gica",
+                       "type":  "region",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#886F61",
+                       "description":  "Entrada analÃ­tica que representa la acumulaciÃ³n de experiencias, relatos y figuras familiares que participan en la formaciÃ³n de CemÃ­.",
+                       "source":  "Contexto analÃ­tico de muestra para Paradiso",
+                       "page":  "130",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#genealogÃ­a",
+                                    "#memoria"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-10",
+                       "name":  "Laberinto barroco",
+                       "type":  "region",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#594F6A",
+                       "description":  "Entrada explÃ­citamente analÃ­tica que representa la compleja red de metÃ¡foras, referencias y asociaciones que debe recorrer el lector.",
+                       "source":  "Contexto analÃ­tico de muestra para Paradiso",
+                       "page":  "174",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#barroco",
+                                    "#lectura"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   }
+               ],
+    "QUOTES":  [
+                   {
+                       "id":  "sample-quote-01",
+                       "quote":  "Una imagen poÃ©tica comienza donde dos realidades distantes descubren que pueden iluminarse mutuamente.",
+                       "analysis":  "ReflexiÃ³n original sobre imagen, metÃ¡fora y conocimiento poÃ©tico.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "48",
+                       "tags":  [
+                                    "#muestra",
+                                    "#imagen",
+                                    "#poesÃ­a"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Una imagen poÃ©tica comienza donde dos realidades distantes descubren que pueden iluminarse mutuamen…"
+                   },
+                   {
+                       "id":  "sample-quote-02",
+                       "quote":  "La memoria familiar transforma una casa en un territorio donde varias generaciones siguen hablando.",
+                       "analysis":  "ReflexiÃ³n original sobre familia, genealogÃ­a y memoria.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "21",
+                       "tags":  [
+                                    "#muestra",
+                                    "#familia",
+                                    "#memoria"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "La memoria familiar transforma una casa en un territorio donde varias generaciones siguen hablando"
+                   },
+                   {
+                       "id":  "sample-quote-03",
+                       "quote":  "La dificultad de una frase puede ser una invitaciÃ³n a permanecer dentro de ella el tiempo suficiente para descubrir sus relaciones.",
+                       "analysis":  "ReflexiÃ³n original sobre lectura de una prosa densa y experimental.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "28",
+                       "tags":  [
+                                    "#muestra",
+                                    "#lectura",
+                                    "#barroco"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "La dificultad de una frase puede ser una invitaciÃ³n a permanecer dentro de ella el tiempo suficient…"
+                   },
+                   {
+                       "id":  "sample-quote-04",
+                       "quote":  "El conocimiento poÃ©tico no elimina el misterio; aprende a producir sentido sin agotarlo.",
+                       "analysis":  "ReflexiÃ³n original sobre poesÃ­a, conocimiento y misterio.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "42",
+                       "tags":  [
+                                    "#muestra",
+                                    "#conocimiento",
+                                    "#poesÃ­a"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "El conocimiento poÃ©tico no elimina el misterio; aprende a producir sentido sin agotarlo"
+                   },
+                   {
+                       "id":  "sample-quote-05",
+                       "quote":  "Una referencia antigua puede transformar una escena cotidiana cuando ambas quedan unidas por la imaginaciÃ³n.",
+                       "analysis":  "ReflexiÃ³n original sobre intertextualidad y asociaciÃ³n cultural.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "88",
+                       "tags":  [
+                                    "#muestra",
+                                    "#intertextualidad",
+                                    "#imaginaciÃ³n"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Una referencia antigua puede transformar una escena cotidiana cuando ambas quedan unidas por la imag…"
+                   },
+                   {
+                       "id":  "sample-quote-06",
+                       "quote":  "El cuerpo puede convertirse en el primer maestro cuando obliga a la conciencia a reconocer su fragilidad.",
+                       "analysis":  "ReflexiÃ³n original sobre corporalidad, enfermedad y formaciÃ³n personal.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "159",
+                       "tags":  [
+                                    "#muestra",
+                                    "#cuerpo",
+                                    "#formaciÃ³n"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "El cuerpo puede convertirse en el primer maestro cuando obliga a la conciencia a reconocer su fragil…"
+                   },
+                   {
+                       "id":  "sample-quote-07",
+                       "quote":  "Una conversaciÃ³n intelectual vale menos por terminar una pregunta que por descubrir preguntas que antes parecÃ­an imposibles.",
+                       "analysis":  "ReflexiÃ³n original sobre amistad, diÃ¡logo y aprendizaje.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "59",
+                       "tags":  [
+                                    "#muestra",
+                                    "#amistad",
+                                    "#conocimiento"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Una conversaciÃ³n intelectual vale menos por terminar una pregunta que por descubrir preguntas que a…"
+                   },
+                   {
+                       "id":  "sample-quote-08",
+                       "quote":  "La erudiciÃ³n cobra vida cuando una referencia deja de ser un dato y encuentra una relaciÃ³n inesperada con la experiencia.",
+                       "analysis":  "ReflexiÃ³n original sobre conocimiento cultural e imaginaciÃ³n.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "152",
+                       "tags":  [
+                                    "#muestra",
+                                    "#erudiciÃ³n",
+                                    "#experiencia"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "La erudiciÃ³n cobra vida cuando una referencia deja de ser un dato y encuentra una relaciÃ³n inesper…"
+                   },
+                   {
+                       "id":  "sample-quote-09",
+                       "quote":  "La formaciÃ³n de una persona tambiÃ©n ocurre en los relatos que recibe de quienes vivieron antes que ella.",
+                       "analysis":  "ReflexiÃ³n original sobre genealogÃ­a, memoria y desarrollo de la identidad.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "49",
+                       "tags":  [
+                                    "#muestra",
+                                    "#formaciÃ³n",
+                                    "#genealogÃ­a"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "La formaciÃ³n de una persona tambiÃ©n ocurre en los relatos que recibe de quienes vivieron antes que…"
+                   },
+                   {
+                       "id":  "sample-quote-10",
+                       "quote":  "El barroco no siempre aÃ±ade para ocultar; a veces multiplica caminos para que ninguna imagen tenga una sola entrada.",
+                       "analysis":  "ReflexiÃ³n original sobre complejidad estÃ©tica, metÃ¡fora y multiplicidad interpretativa.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "208",
+                       "tags":  [
+                                    "#muestra",
+                                    "#barroco",
+                                    "#interpretaciÃ³n"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "El barroco no siempre aÃ±ade para ocultar; a veces multiplica caminos para que ninguna imagen tenga…"
+                   }
+               ],
+    "QUESTIONS":  [
+                      {
+                          "id":  "sample-question-01",
+                          "question":  "Verdadero o falso: el Ã­ndice relaciona el capÃ­tulo Â«FormaciÃ³nÂ» con el tema Â«InfanciaÂ».",
+                          "answer":  "Verdadero. El Ã­ndice relaciona Â«FormaciÃ³nÂ» con Â«InfanciaÂ». Familia, sensibilidad y construcciÃ³n de la conciencia",
+                          "type":  "true-false",
+                          "options":  [
+                                          {
+                                              "id":  "true",
+                                              "text":  "true",
+                                              "isCorrect":  true
+                                          },
+                                          {
+                                              "id":  "false",
+                                              "text":  "false",
+                                              "isCorrect":  false
+                                          }
+                                      ],
+                          "sourceDomain":  "INDEX",
+                          "sourceRowId":  "sample-index-01",
+                          "sourceTerm":  "FormaciÃ³n",
+                          "bookRow":  19,
+                          "bookName":  "Paradiso",
+                          "difficulty":  "easy",
+                          "aiGenerated":  false,
+                          "page":  "202",
+                          "tags":  [
+                                       "#infancia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-02",
+                          "question":  "Â¿QuÃ© concepto se define asÃ­: Â«EstÃ©tica caracterizada por la elaboraciÃ³n formal, la abundancia de imÃ¡genes, la complejidad expresiva y la proliferaciÃ³n de relaciones culturales.Â»?",
+                          "answer":  "Barroco: EstÃ©tica caracterizada por la elaboraciÃ³n formal, la abundancia de imÃ¡genes, la complejidad expresiva y la proliferaciÃ³n de relaciones culturales.",
+                          "type":  "multiple-choice",
+                          "options":  [
+                                          {
+                                              "id":  "option-1",
+                                              "text":  "Imagen poÃ©tica",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-2",
+                                              "text":  "Barroco",
+                                              "isCorrect":  true
+                                          },
+                                          {
+                                              "id":  "option-3",
+                                              "text":  "MetÃ¡fora",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-4",
+                                              "text":  "FormaciÃ³n",
+                                              "isCorrect":  false
+                                          }
+                                      ],
+                          "sourceDomain":  "CONCEPTS",
+                          "sourceRowId":  "sample-concept-01",
+                          "sourceTerm":  "Barroco",
+                          "bookRow":  19,
+                          "bookName":  "Paradiso",
+                          "difficulty":  "easy",
+                          "aiGenerated":  false,
+                          "page":  "83",
+                          "tags":  [
+                                       "#lenguaje",
+                                       "#estilo",
+                                       "#barroco"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-03",
+                          "question":  "Â¿QuÃ© personaje se describe asÃ­: Â«Figura central cuya infancia, familia, formaciÃ³n intelectual y descubrimiento de la poesÃ­a articulan buena parte de la novela.Â»?",
+                          "answer":  "JosÃ© CemÃ­",
+                          "type":  "multiple-choice",
+                          "options":  [
+                                          {
+                                              "id":  "option-1",
+                                              "text":  "Oppiano Licario",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-2",
+                                              "text":  "Ricardo Fronesis",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-3",
+                                              "text":  "JosÃ© CemÃ­",
+                                              "isCorrect":  true
+                                          },
+                                          {
+                                              "id":  "option-4",
+                                              "text":  "Eugenio FociÃ³n",
+                                              "isCorrect":  false
+                                          }
+                                      ],
+                          "sourceDomain":  "CHARACTER",
+                          "sourceRowId":  "sample-character-01",
+                          "sourceTerm":  "JosÃ© CemÃ­",
+                          "bookRow":  19,
+                          "bookName":  "Paradiso",
+                          "difficulty":  "easy",
+                          "aiGenerated":  false,
+                          "page":  "120",
+                          "tags":  [
+                                       "#josÃ©-cemÃ­",
+                                       "#poesÃ­a",
+                                       "#formaciÃ³n"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-04",
+                          "question":  "Â¿QuÃ© lugar se describe asÃ­: Â«Ciudad fundamental para el entorno familiar, cultural e intelectual asociado con JosÃ© CemÃ­.Â»?",
+                          "answer":  "La Habana",
+                          "type":  "multiple-choice",
+                          "options":  [
+                                          {
+                                              "id":  "option-1",
+                                              "text":  "Cuba",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-2",
+                                              "text":  "Casa de la familia CemÃ­",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-3",
+                                              "text":  "Universidad de La Habana",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-4",
+                                              "text":  "La Habana",
+                                              "isCorrect":  true
+                                          }
+                                      ],
+                          "sourceDomain":  "PLACES",
+                          "sourceRowId":  "sample-place-01",
+                          "sourceTerm":  "La Habana",
+                          "bookRow":  19,
+                          "bookName":  "Paradiso",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "page":  "73",
+                          "tags":  [
+                                       "#la-habana",
+                                       "#cuba",
+                                       "#ciudad"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-05",
+                          "question":  "Â¿QuÃ© interpretaciÃ³n ofrece esta cita: Â«Una imagen poÃ©tica comienza donde dos realidades distantes descubren que pueden iluminarse mutuamente.Â»?",
+                          "answer":  "ReflexiÃ³n original sobre imagen, metÃ¡fora y conocimiento poÃ©tico.",
+                          "type":  "open",
+                          "sourceDomain":  "QUOTES",
+                          "sourceRowId":  "sample-quote-01",
+                          "sourceTerm":  "Una imagen poÃ©tica comienza donde dos realidades distantes descubren que pueden iluminarse mutuamente.",
+                          "bookRow":  19,
+                          "bookName":  "Paradiso",
+                          "page":  "48",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "tags":  [
+                                       "#muestra",
+                                       "#imagen",
+                                       "#poesÃ­a"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-06",
+                          "question":  "Â¿QuÃ© idea se desarrolla en el pasaje Â«La respiraciÃ³nÂ»?",
+                          "answer":  "El niÃ±o descubrÃ­a su cuerpo a travÃ©s de sus lÃ­mites. Cada respiraciÃ³n difÃ­cil parecÃ­a multiplicar la atenciÃ³n y convertir el aire, normalmente invisible, en una presencia capaz de ordenar toda la habitaciÃ³n.",
+                          "type":  "open",
+                          "sourceDomain":  "PASSAGES",
+                          "sourceRowId":  "sample-passage-01",
+                          "sourceTerm":  "La respiraciÃ³n",
+                          "bookRow":  19,
+                          "bookName":  "Paradiso",
+                          "page":  "200",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "tags":  [
+                                       "#muestra",
+                                       "#cuerpo",
+                                       "#infancia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-07",
+                          "question":  "Â¿QuÃ© describe el evento de estudio Â«Evento de estudio 1: FormaciÃ³n / InfanciaÂ»?",
+                          "answer":  "SÃ­ntesis de estudio para Â«FormaciÃ³nÂ»: el Ã­ndice destaca Infancia (Familia, sensibilidad y construcciÃ³n de la conciencia). La descripciÃ³n de JosÃ© CemÃ­ (Â«Figura central cuya infancia, familia, formaciÃ³n intelectual y descubrimiento de la poesÃ­a articulan buena parte de la novela.Â») se relaciona aquÃ­ con el concepto Barroco (Â«EstÃ©tica caracterizada por la elaboraciÃ³n formal, la abundancia de imÃ¡genes, la complejidad expresiva y la proliferaciÃ³n de relaciones culturales.Â»). La Habana y el pasaje Â«La respiraciÃ³nÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                          "type":  "open",
+                          "sourceDomain":  "BOOK_EVENTS",
+                          "sourceRowId":  "sample-book-event-01",
+                          "sourceTerm":  "Evento de estudio 1: FormaciÃ³n / Infancia",
+                          "bookRow":  19,
+                          "bookName":  "Paradiso",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "page":  "207",
+                          "tags":  [
+                                       "#infancia",
+                                       "#josÃ©-cemÃ­",
+                                       "#poesÃ­a",
+                                       "#formaciÃ³n",
+                                       "#barroco",
+                                       "#lenguaje",
+                                       "#estilo",
+                                       "#la-habana",
+                                       "#cuba",
+                                       "#ciudad"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-08",
+                          "question":  "Â¿QuÃ© relaciÃ³n se registra entre JosÃ© CemÃ­ y Oppiano Licario?",
+                          "answer":  "comparaciÃ³n temÃ¡tica. Esta asociaciÃ³n de lectura vincula JosÃ© CemÃ­ (Figura central cuya infancia, familia, formaciÃ³n intelectual y descubrimiento de la poesÃ­a articulan buena parte de la novela.) con Oppiano Licario (Figura vinculada con el horizonte intelectual y poÃ©tico de CemÃ­ y con una concepciÃ³n del conocimiento basada en la imagen y la creaciÃ³n.). El tema Â«InfanciaÂ» y el subtema Â«Familia, sensibilidad y construcciÃ³n de la concienciaÂ» orientan la comparaciÃ³n; el pasaje Â«La respiraciÃ³nÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "type":  "open",
+                          "sourceDomain":  "RELATIONS",
+                          "sourceRowId":  "sample-character-relation-01",
+                          "bookRow":  19,
+                          "bookName":  "Paradiso",
+                          "difficulty":  "hard",
+                          "aiGenerated":  false,
+                          "page":  "200",
+                          "tags":  [
+                                       "#josÃ©-cemÃ­",
+                                       "#poesÃ­a",
+                                       "#formaciÃ³n",
+                                       "#oppiano-licario",
+                                       "#conocimiento",
+                                       "#infancia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-09",
+                          "question":  "Â¿CÃ³mo se relacionan Â«BarrocoÂ» y Â«Imagen poÃ©ticaÂ» en el catÃ¡logo?",
+                          "answer":  "da contexto a. La definiciÃ³n de Â«BarrocoÂ» (Â«EstÃ©tica caracterizada por la elaboraciÃ³n formal, la abundancia de imÃ¡genes, la complejidad expresiva y la proliferaciÃ³n de relaciones culturales.Â») puede leerse en relaciÃ³n con Â«Imagen poÃ©ticaÂ» (Â«ConstrucciÃ³n verbal capaz de establecer relaciones imaginativas entre elementos y producir nuevas posibilidades de sentido.Â»). El tema Infancia y el subtema Familia, sensibilidad y construcciÃ³n de la conciencia, junto con el pasaje Â«La respiraciÃ³nÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                          "type":  "open",
+                          "sourceDomain":  "ASSOCIATIONS",
+                          "sourceRowId":  "sample-concept-relation-01",
+                          "bookRow":  19,
+                          "bookName":  "Paradiso",
+                          "difficulty":  "hard",
+                          "aiGenerated":  false,
+                          "page":  "82",
+                          "tags":  [
+                                       "#barroco",
+                                       "#lenguaje",
+                                       "#estilo",
+                                       "#imagen-poÃ©tica",
+                                       "#poesÃ­a",
+                                       "#metÃ¡fora",
+                                       "#infancia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-10",
+                          "question":  "Define Â«barrocoÂ» segÃºn el glosario del libro.",
+                          "answer":  "Estilo caracterizado por abundancia, complejidad formal, ornamentaciÃ³n y densidad expresiva.",
+                          "type":  "flashcard",
+                          "sourceDomain":  "GLOSARY",
+                          "sourceRowId":  "sample-glosary-01",
+                          "sourceTerm":  "barroco",
+                          "bookRow":  19,
+                          "bookName":  "Paradiso",
+                          "page":  "21",
+                          "difficulty":  "hard",
+                          "aiGenerated":  false,
+                          "tags":  [
+                                       "#barroco",
+                                       "#estilo"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      }
+                  ],
+    "BOOK_EVENTS":  [
+                        {
+                            "id":  "sample-book-event-01",
+                            "mainCharacterId":  "book-es-009-sample-character-01",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-009-sample-character-02",
+                                                          "book-es-009-sample-character-03"
+                                                      ],
+                            "placeId":  "book-es-009-sample-place-01",
+                            "dateLabel":  "FormaciÃ³n",
+                            "eventOrder":  1,
+                            "event":  "Evento de estudio 1: FormaciÃ³n / Infancia",
+                            "description":  "SÃ­ntesis de estudio para Â«FormaciÃ³nÂ»: el Ã­ndice destaca Infancia (Familia, sensibilidad y construcciÃ³n de la conciencia). La descripciÃ³n de JosÃ© CemÃ­ (Â«Figura central cuya infancia, familia, formaciÃ³n intelectual y descubrimiento de la poesÃ­a articulan buena parte de la novela.Â») se relaciona aquÃ­ con el concepto Barroco (Â«EstÃ©tica caracterizada por la elaboraciÃ³n formal, la abundancia de imÃ¡genes, la complejidad expresiva y la proliferaciÃ³n de relaciones culturales.Â»). La Habana y el pasaje Â«La respiraciÃ³nÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#5C4D7D",
+                            "book":  "Paradiso",
+                            "author":  "JosÃ© Lezama Lima",
+                            "page":  "207",
+                            "tags":  [
+                                         "#infancia",
+                                         "#josÃ©-cemÃ­",
+                                         "#poesÃ­a",
+                                         "#formaciÃ³n",
+                                         "#barroco",
+                                         "#lenguaje",
+                                         "#estilo",
+                                         "#la-habana",
+                                         "#cuba",
+                                         "#ciudad"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        },
+                        {
+                            "id":  "sample-book-event-02",
+                            "mainCharacterId":  "book-es-009-sample-character-03",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-009-sample-character-04",
+                                                          "book-es-009-sample-character-05"
+                                                      ],
+                            "placeId":  "book-es-009-sample-place-02",
+                            "dateLabel":  "JosÃ© CemÃ­",
+                            "eventOrder":  2,
+                            "event":  "Evento de estudio 2: JosÃ© CemÃ­ / Identidad",
+                            "description":  "SÃ­ntesis de estudio para Â«JosÃ© CemÃ­Â»: el Ã­ndice destaca Identidad (FormaciÃ³n intelectual, afectiva y poÃ©tica). La descripciÃ³n de Ricardo Fronesis (Â«Amigo de CemÃ­ asociado con su formaciÃ³n universitaria, sus conversaciones intelectuales y el desarrollo de nuevas perspectivas sobre la experiencia.Â») se relaciona aquÃ­ con el concepto MetÃ¡fora (Â«Procedimiento mediante el cual un elemento es comprendido o expresado a travÃ©s de una relaciÃ³n imaginativa con otro.Â»). Cuba y el pasaje Â«La mesa familiarÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#D17B49",
+                            "book":  "Paradiso",
+                            "author":  "JosÃ© Lezama Lima",
+                            "page":  "242",
+                            "tags":  [
+                                         "#identidad",
+                                         "#fronesis",
+                                         "#amistad",
+                                         "#universidad",
+                                         "#metÃ¡fora",
+                                         "#lenguaje",
+                                         "#imagen",
+                                         "#cuba",
+                                         "#cultura"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        },
+                        {
+                            "id":  "sample-book-event-03",
+                            "mainCharacterId":  "book-es-009-sample-character-05",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-009-sample-character-06",
+                                                          "book-es-009-sample-character-07"
+                                                      ],
+                            "placeId":  "book-es-009-sample-place-03",
+                            "dateLabel":  "La familia",
+                            "eventOrder":  3,
+                            "event":  "Evento de estudio 3: La familia / Memoria",
+                            "description":  "SÃ­ntesis de estudio para Â«La familiaÂ»: el Ã­ndice destaca Memoria (Herencia familiar y reconstrucciÃ³n del pasado). La descripciÃ³n de JosÃ© Eugenio CemÃ­ (Â«Padre de JosÃ© CemÃ­ y figura importante dentro de su memoria familiar y de su proceso de formaciÃ³n.Â») se relaciona aquÃ­ con el concepto Memoria familiar (Â«Conjunto de recuerdos, relatos y experiencias mediante los cuales una familia transmite y reconstruye su pasado.Â»). Casa de la familia CemÃ­ y el pasaje Â«Una imagenÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#C49A3A",
+                            "book":  "Paradiso",
+                            "author":  "JosÃ© Lezama Lima",
+                            "page":  "167",
+                            "tags":  [
+                                         "#memoria",
+                                         "#familia-cemÃ­",
+                                         "#padre",
+                                         "#memoria-familiar",
+                                         "#familia",
+                                         "#pasado",
+                                         "#muestra-analÃ­tica"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        },
+                        {
+                            "id":  "sample-book-event-04",
+                            "mainCharacterId":  "book-es-009-sample-character-07",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-009-sample-character-08",
+                                                          "book-es-009-sample-character-09"
+                                                      ],
+                            "placeId":  "book-es-009-sample-place-04",
+                            "dateLabel":  "La enfermedad",
+                            "eventOrder":  4,
+                            "event":  "Evento de estudio 4: La enfermedad / Cuerpo",
+                            "description":  "SÃ­ntesis de estudio para Â«La enfermedadÂ»: el Ã­ndice destaca Cuerpo (Fragilidad fÃ­sica y experiencia interior). La descripciÃ³n de Baldovina (Â«Personaje relacionado con el entorno domÃ©stico de la infancia de CemÃ­ y con los cuidados que rodean sus primeras experiencias.Â») se relaciona aquÃ­ con el concepto Conocimiento poÃ©tico (Â«Forma de comprensiÃ³n que utiliza imÃ¡genes, asociaciones, intuiciones y relaciones simbÃ³licas ademÃ¡s del razonamiento discursivo.Â»). Universidad de La Habana y el pasaje Â«La conversaciÃ³nÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#6A994E",
+                            "book":  "Paradiso",
+                            "author":  "JosÃ© Lezama Lima",
+                            "page":  "12",
+                            "tags":  [
+                                         "#cuerpo",
+                                         "#baldovina",
+                                         "#infancia",
+                                         "#casa",
+                                         "#conocimiento-poÃ©tico",
+                                         "#poesÃ­a",
+                                         "#conocimiento",
+                                         "#universidad",
+                                         "#la-habana",
+                                         "#formaciÃ³n"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        }
+                    ],
+    "RELATIONS":  [
+                      {
+                          "id":  "sample-character-relation-01",
+                          "sourceCharacterId":  "book-es-009-sample-character-01",
+                          "targetCharacterId":  "book-es-009-sample-character-02",
+                          "relationType":  "comparaciÃ³n temÃ¡tica",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula JosÃ© CemÃ­ (Figura central cuya infancia, familia, formaciÃ³n intelectual y descubrimiento de la poesÃ­a articulan buena parte de la novela.) con Oppiano Licario (Figura vinculada con el horizonte intelectual y poÃ©tico de CemÃ­ y con una concepciÃ³n del conocimiento basada en la imagen y la creaciÃ³n.). El tema Â«InfanciaÂ» y el subtema Â«Familia, sensibilidad y construcciÃ³n de la concienciaÂ» orientan la comparaciÃ³n; el pasaje Â«La respiraciÃ³nÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#5C4D7D",
+                          "book":  "Paradiso",
+                          "author":  "JosÃ© Lezama Lima",
+                          "page":  "200",
+                          "tags":  [
+                                       "#josÃ©-cemÃ­",
+                                       "#poesÃ­a",
+                                       "#formaciÃ³n",
+                                       "#oppiano-licario",
+                                       "#conocimiento",
+                                       "#infancia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-character-relation-02",
+                          "sourceCharacterId":  "book-es-009-sample-character-03",
+                          "targetCharacterId":  "book-es-009-sample-character-04",
+                          "relationType":  "perspectivas en contraste",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula Ricardo Fronesis (Amigo de CemÃ­ asociado con su formaciÃ³n universitaria, sus conversaciones intelectuales y el desarrollo de nuevas perspectivas sobre la experiencia.) con Eugenio FociÃ³n (Personaje relacionado con CemÃ­ y Fronesis dentro del complejo entramado de amistad, deseo, pensamiento y formaciÃ³n intelectual.). El tema Â«IdentidadÂ» y el subtema Â«FormaciÃ³n intelectual, afectiva y poÃ©ticaÂ» orientan la comparaciÃ³n; el pasaje Â«La mesa familiarÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#D17B49",
+                          "book":  "Paradiso",
+                          "author":  "JosÃ© Lezama Lima",
+                          "page":  "175",
+                          "tags":  [
+                                       "#fronesis",
+                                       "#amistad",
+                                       "#universidad",
+                                       "#fociÃ³n",
+                                       "#ideas",
+                                       "#identidad"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-character-relation-03",
+                          "sourceCharacterId":  "book-es-009-sample-character-05",
+                          "targetCharacterId":  "book-es-009-sample-character-06",
+                          "relationType":  "contexto narrativo compartido",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula JosÃ© Eugenio CemÃ­ (Padre de JosÃ© CemÃ­ y figura importante dentro de su memoria familiar y de su proceso de formaciÃ³n.) con Rialta (Madre de JosÃ© CemÃ­ y figura decisiva en el espacio familiar, afectivo y formativo del protagonista.). El tema Â«MemoriaÂ» y el subtema Â«Herencia familiar y reconstrucciÃ³n del pasadoÂ» orientan la comparaciÃ³n; el pasaje Â«Una imagenÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#C49A3A",
+                          "book":  "Paradiso",
+                          "author":  "JosÃ© Lezama Lima",
+                          "page":  "30",
+                          "tags":  [
+                                       "#familia-cemÃ­",
+                                       "#padre",
+                                       "#memoria",
+                                       "#rialta",
+                                       "#familia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-character-relation-04",
+                          "sourceCharacterId":  "book-es-009-sample-character-07",
+                          "targetCharacterId":  "book-es-009-sample-character-08",
+                          "relationType":  "asociaciÃ³n interpretativa",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula Baldovina (Personaje relacionado con el entorno domÃ©stico de la infancia de CemÃ­ y con los cuidados que rodean sus primeras experiencias.) con Alberto Olaya (Figura vinculada con la familia y con acontecimientos que amplÃ­an la dimensiÃ³n genealÃ³gica y memorial de la novela.). El tema Â«CuerpoÂ» y el subtema Â«Fragilidad fÃ­sica y experiencia interiorÂ» orientan la comparaciÃ³n; el pasaje Â«La conversaciÃ³nÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#6A994E",
+                          "book":  "Paradiso",
+                          "author":  "JosÃ© Lezama Lima",
+                          "page":  "203",
+                          "tags":  [
+                                       "#baldovina",
+                                       "#infancia",
+                                       "#casa",
+                                       "#alberto-olaya",
+                                       "#familia",
+                                       "#pasado",
+                                       "#cuerpo"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      }
+                  ],
+    "ASSOCIATIONS":  [
+                         {
+                             "id":  "sample-concept-relation-01",
+                             "sourceConceptId":  "book-es-009-sample-concept-01",
+                             "targetConceptId":  "book-es-009-sample-concept-02",
+                             "relationType":  "da contexto a",
+                             "directed":  true,
+                             "description":  "La definiciÃ³n de Â«BarrocoÂ» (Â«EstÃ©tica caracterizada por la elaboraciÃ³n formal, la abundancia de imÃ¡genes, la complejidad expresiva y la proliferaciÃ³n de relaciones culturales.Â») puede leerse en relaciÃ³n con Â«Imagen poÃ©ticaÂ» (Â«ConstrucciÃ³n verbal capaz de establecer relaciones imaginativas entre elementos y producir nuevas posibilidades de sentido.Â»). El tema Infancia y el subtema Familia, sensibilidad y construcciÃ³n de la conciencia, junto con el pasaje Â«La respiraciÃ³nÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#735D78",
+                             "book":  "Paradiso",
+                             "author":  "JosÃ© Lezama Lima",
+                             "page":  "82",
+                             "tags":  [
+                                          "#barroco",
+                                          "#lenguaje",
+                                          "#estilo",
+                                          "#imagen-poÃ©tica",
+                                          "#poesÃ­a",
+                                          "#metÃ¡fora",
+                                          "#infancia"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         },
+                         {
+                             "id":  "sample-concept-relation-02",
+                             "sourceConceptId":  "book-es-009-sample-concept-03",
+                             "targetConceptId":  "book-es-009-sample-concept-04",
+                             "relationType":  "ofrece una perspectiva sobre",
+                             "directed":  false,
+                             "description":  "La definiciÃ³n de Â«MetÃ¡foraÂ» (Â«Procedimiento mediante el cual un elemento es comprendido o expresado a travÃ©s de una relaciÃ³n imaginativa con otro.Â») puede leerse en relaciÃ³n con Â«FormaciÃ³nÂ» (Â«Proceso mediante el cual una persona desarrolla sensibilidad, pensamiento, identidad y comprensiÃ³n a travÃ©s de experiencias y relaciones.Â»). El tema Identidad y el subtema FormaciÃ³n intelectual, afectiva y poÃ©tica, junto con el pasaje Â«La mesa familiarÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#2F6690",
+                             "book":  "Paradiso",
+                             "author":  "JosÃ© Lezama Lima",
+                             "page":  "119",
+                             "tags":  [
+                                          "#metÃ¡fora",
+                                          "#lenguaje",
+                                          "#imagen",
+                                          "#formaciÃ³n",
+                                          "#identidad",
+                                          "#conocimiento"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         },
+                         {
+                             "id":  "sample-concept-relation-03",
+                             "sourceConceptId":  "book-es-009-sample-concept-05",
+                             "targetConceptId":  "book-es-009-sample-concept-06",
+                             "relationType":  "contrasta con",
+                             "directed":  false,
+                             "description":  "La definiciÃ³n de Â«Memoria familiarÂ» (Â«Conjunto de recuerdos, relatos y experiencias mediante los cuales una familia transmite y reconstruye su pasado.Â») puede leerse en relaciÃ³n con Â«IntertextualidadÂ» (Â«Red de relaciones entre una obra y otros textos, autores, mitologÃ­as, filosofÃ­as y tradiciones culturales.Â»). El tema Memoria y el subtema Herencia familiar y reconstrucciÃ³n del pasado, junto con el pasaje Â«Una imagenÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#A44A3F",
+                             "book":  "Paradiso",
+                             "author":  "JosÃ© Lezama Lima",
+                             "page":  "23",
+                             "tags":  [
+                                          "#memoria-familiar",
+                                          "#familia",
+                                          "#pasado",
+                                          "#intertextualidad",
+                                          "#referencias",
+                                          "#literatura",
+                                          "#memoria"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         },
+                         {
+                             "id":  "sample-concept-relation-04",
+                             "sourceConceptId":  "book-es-009-sample-concept-07",
+                             "targetConceptId":  "book-es-009-sample-concept-08",
+                             "relationType":  "complementa",
+                             "directed":  true,
+                             "description":  "La definiciÃ³n de Â«Conocimiento poÃ©ticoÂ» (Â«Forma de comprensiÃ³n que utiliza imÃ¡genes, asociaciones, intuiciones y relaciones simbÃ³licas ademÃ¡s del razonamiento discursivo.Â») puede leerse en relaciÃ³n con Â«Cuerpo y enfermedadÂ» (Â«RelaciÃ³n entre experiencia corporal, vulnerabilidad, percepciÃ³n y formaciÃ³n de la conciencia individual.Â»). El tema Cuerpo y el subtema Fragilidad fÃ­sica y experiencia interior, junto con el pasaje Â«La conversaciÃ³nÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#5C4D7D",
+                             "book":  "Paradiso",
+                             "author":  "JosÃ© Lezama Lima",
+                             "page":  "62",
+                             "tags":  [
+                                          "#conocimiento-poÃ©tico",
+                                          "#poesÃ­a",
+                                          "#conocimiento",
+                                          "#cuerpo-enfermedad",
+                                          "#cuerpo",
+                                          "#experiencia"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         }
+                     ]
 }

@@ -16,7 +16,6 @@ const concept = (bookId: string, id: string, category: string): ConceptRecord =>
   term: id,
   definition: id,
   category,
-  source: '',
   tags: [],
   contributor: '',
   syncStatus: 'synced',

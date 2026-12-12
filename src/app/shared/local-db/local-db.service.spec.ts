@@ -4,6 +4,7 @@ import 'fake-indexeddb/auto';
 import Dexie from 'dexie';
 import { afterEach, describe, expect, it } from 'vitest';
 import { IndexedDB, LocalDBService } from './local-db.service';
+import { getLocalSampleDomainData } from '../../core/services/storage/local-sample-data';
 
 describe('LocalDBService', () => {
   const databaseName = 'local-db-spec';
@@ -22,17 +23,33 @@ describe('LocalDBService', () => {
     const db = new IndexedDB(databaseName);
     expect(await db.books.get('book-1')).toMatchObject({ name: 'Existing book' });
     expect(await db.quotes.get(['book-1', 'quote-1'])).toMatchObject({ quote: 'Existing' });
-    expect(db.tables.map(table => table.name)).toContain('pendingDomainWrites');
-    expect(db.tables.map(table => table.name)).toContain('notes');
+    expect(db.tables.map((table) => table.name)).toContain('pendingDomainWrites');
+    expect(db.tables.map((table) => table.name)).toContain('notes');
     await db.notes.put({
-      id: 'note-1', bookId: 'book-1', bookRow: 1, itemRow: 0, title: 'Thought',
-      type: 'Idea', text: 'Keep this', color: '#56789a', tags: [], contributor: '',
+      id: 'note-1',
+      bookId: 'book-1',
+      bookRow: 1,
+      itemRow: 0,
+      title: 'Thought',
+      type: 'Idea',
+      text: 'Keep this',
+      color: '#56789a',
+      tags: [],
+      contributor: '',
       syncStatus: 'pending',
     });
     expect(await db.notes.get(['book-1', 'note-1'])).toMatchObject({ text: 'Keep this' });
     await db.languages.put({ key: 'quechua', name: 'Quechua' });
     expect(await db.languages.get('quechua')).toEqual({ key: 'quechua', name: 'Quechua' });
-    await db.questionAttempts.add({ questionId: 'q-1', bookId: 'book-1', bookRow: 1, timestamp: '2026-01-01', userResponse: 'yes', isCorrect: true, type: 'open' });
+    await db.questionAttempts.add({
+      questionId: 'q-1',
+      bookId: 'book-1',
+      bookRow: 1,
+      timestamp: '2026-01-01',
+      userResponse: 'yes',
+      isCorrect: true,
+      type: 'open',
+    });
     expect(await db.questionAttempts.where('bookId').equals('book-1').count()).toBe(1);
     db.close();
   });
@@ -45,14 +62,19 @@ describe('LocalDBService', () => {
     });
     await oldDatabase.table('books').add({ id: 'book-1', row: 3, name: 'Existing book' });
     await oldDatabase.table('pendingDomainWrites').add({
-      domain: 'QUOTES', bookId: 'book-1', id: 'quote-1', state: 'queued', revision: 1,
+      domain: 'QUOTES',
+      bookId: 'book-1',
+      id: 'quote-1',
+      state: 'queued',
+      revision: 1,
     });
     oldDatabase.close();
 
     const db = new IndexedDB(databaseName);
     expect(await db.books.get('book-1')).toMatchObject({ name: 'Existing book' });
     expect(await db.pendingDomainWrites.get(['QUOTES', 'book-1', 'quote-1'])).toMatchObject({
-      state: 'queued', revision: 1,
+      state: 'queued',
+      revision: 1,
     });
     expect(await db.notes.count()).toBe(0);
     db.close();
@@ -69,7 +91,12 @@ describe('LocalDBService', () => {
       { bookId: 'book-1', id: 'c2', roleType: 'supporting', role: 'friend' },
     ]);
     await oldDatabase.table('pendingDomainWrites').bulkAdd([
-      { domain: 'CHARACTER', bookId: 'book-1', id: 'c1', record: { role: 'protagonist', source: 'Friend' } },
+      {
+        domain: 'CHARACTER',
+        bookId: 'book-1',
+        id: 'c1',
+        record: { role: 'protagonist', source: 'Friend' },
+      },
       { domain: 'QUOTES', bookId: 'book-1', id: 'q1', record: { role: 'other' } },
     ]);
     oldDatabase.close();
@@ -79,10 +106,15 @@ describe('LocalDBService', () => {
     expect(character).toMatchObject({ name: 'Existing', roleType: 'antagonist', role: 'Friend' });
     expect(character).not.toHaveProperty('source');
     expect(await db.characters.where('roleType').equals('antagonist').count()).toBe(1);
-    expect(await db.characters.get(['book-1', 'c2'])).toMatchObject({ roleType: 'supporting', role: 'friend' });
+    expect(await db.characters.get(['book-1', 'c2'])).toMatchObject({
+      roleType: 'supporting',
+      role: 'friend',
+    });
     const pending = await db.pendingDomainWrites.get(['CHARACTER', 'book-1', 'c1']);
     expect(pending?.record).toEqual({ roleType: 'protagonist', role: 'Friend' });
-    expect((await db.pendingDomainWrites.get(['QUOTES', 'book-1', 'q1']))?.record).toEqual({ role: 'other' });
+    expect((await db.pendingDomainWrites.get(['QUOTES', 'book-1', 'q1']))?.record).toEqual({
+      role: 'other',
+    });
     db.close();
   });
 
@@ -97,7 +129,10 @@ describe('LocalDBService', () => {
       { bookId: 'book-1', id: 'c2', roleType: 'supporting', role: 'Friend', source: 'Old source' },
     ]);
     await oldDatabase.table('pendingDomainWrites').add({
-      domain: 'CHARACTER', bookId: 'book-1', id: 'c1', record: { roleType: 'supporting', source: 'Landlord' },
+      domain: 'CHARACTER',
+      bookId: 'book-1',
+      id: 'c1',
+      record: { roleType: 'supporting', source: 'Landlord' },
     });
     oldDatabase.close();
 
@@ -105,9 +140,14 @@ describe('LocalDBService', () => {
     const character = await db.characters.get(['book-1', 'c1']);
     expect(character).toMatchObject({ roleType: 'supporting', role: 'Landlord' });
     expect(character).not.toHaveProperty('source');
-    expect(await db.characters.get(['book-1', 'c2'])).toMatchObject({ role: 'Friend', source: 'Old source' });
-    expect((await db.pendingDomainWrites.get(['CHARACTER', 'book-1', 'c1']))?.record)
-      .toEqual({ roleType: 'supporting', role: 'Landlord' });
+    expect(await db.characters.get(['book-1', 'c2'])).toMatchObject({
+      role: 'Friend',
+      source: 'Old source',
+    });
+    expect((await db.pendingDomainWrites.get(['CHARACTER', 'book-1', 'c1']))?.record).toEqual({
+      roleType: 'supporting',
+      role: 'Landlord',
+    });
     db.close();
   });
 
@@ -115,18 +155,44 @@ describe('LocalDBService', () => {
     const service = new LocalDBService();
     const db = new IndexedDB(databaseName);
     Object.defineProperty(service, 'indexedDB', { value: db });
-    await db.characters.put({ id: 'book-001-sample-character-01', bookId: 'book-001', bookRow: 1, itemRow: 2, name: 'Edited', roleType: 'protagonist', nature: 'fictitious', description: '', archetype: '', role: '', color: '', tags: [], contributor: '', syncStatus: 'pending' });
+    await db.characters.put({
+      id: 'book-001-sample-character-01',
+      bookId: 'book-001',
+      bookRow: 1,
+      itemRow: 2,
+      name: 'Edited',
+      roleType: 'protagonist',
+      nature: 'fictitious',
+      description: '',
+      role: '',
+      color: '',
+      tags: [],
+      contributor: '',
+      syncStatus: 'pending',
+    });
     await Promise.all([service.seedLocalSampleData(), service.seedLocalSampleData()]);
     expect(await db.books.get('book-001')).toBeDefined();
+    const sampleData = await getLocalSampleDomainData('book-001');
+    expect((await db.books.get('book-001'))?.count).toBe(
+      Object.values(sampleData).reduce((total, rows) => total + rows.length, 0),
+    );
     expect(await db.notes.where('bookId').equals('book-001').count()).toBe(2);
     expect(await db.notes.where('bookId').equals('book-es-010').count()).toBe(2);
-    expect(await db.characters.get(['book-001', 'book-001-sample-character-01'])).toMatchObject({ name: 'Edited', syncStatus: 'pending' });
-    expect(await db.characters.get(['book-001', 'book-001-sample-character-02']))
-      .toMatchObject({ roleType: expect.any(String), role: 'Ulysses' });
+    expect(await db.characters.get(['book-001', 'book-001-sample-character-01'])).toMatchObject({
+      name: 'Edited',
+      syncStatus: 'pending',
+    });
+    expect(await db.characters.get(['book-001', 'book-001-sample-character-02'])).toMatchObject({
+      roleType: expect.any(String),
+      role: 'Ulysses',
+    });
     const relation = await db.relations.where('bookId').equals('book-001').first();
     expect(relation).toBeDefined();
     expect(await db.characters.get(['book-001', relation!.sourceCharacterId])).toBeDefined();
-    expect(await db.questions.where('bookId').equals('book-001').first()).toMatchObject({ bookId: 'book-001', options: expect.any(Array) });
+    expect(await db.questions.where('bookId').equals('book-001').first()).toMatchObject({
+      bookId: 'book-001',
+      options: expect.any(Array),
+    });
     db.close();
   });
 
@@ -145,7 +211,9 @@ describe('LocalDBService', () => {
     Object.defineProperty(second, 'indexedDB', { value: reopened });
     await second.seedLocalSampleData();
     expect(await reopened.books.get('book-001')).toBeUndefined();
-    expect(await reopened.characters.get(['book-002', 'book-002-sample-character-01'])).toBeUndefined();
+    expect(
+      await reopened.characters.get(['book-002', 'book-002-sample-character-01']),
+    ).toBeUndefined();
     expect(await reopened.notes.get(['book-002', 'book-002-sample-note-01'])).toBeUndefined();
     expect(await reopened.books.get('book-002')).toBeDefined();
     reopened.close();

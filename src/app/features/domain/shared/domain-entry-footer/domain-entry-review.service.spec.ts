@@ -4,13 +4,16 @@ import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { DomainEntryReviewService } from './domain-entry-review.service';
+import { AllDomainWriteSyncService } from '../domain-repository/all-domain-write-sync.service';
 
 describe('DomainEntryReviewService', () => {
   let updateRecord: ReturnType<typeof vi.fn>;
+  let saveRecord: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     TestBed.resetTestingModule();
     updateRecord = vi.fn().mockResolvedValue(1);
+    saveRecord = vi.fn(async (_domain, record) => record);
     TestBed.configureTestingModule({
       providers: [
         DomainEntryReviewService,
@@ -22,6 +25,7 @@ describe('DomainEntryReviewService', () => {
             },
           },
         },
+        { provide: AllDomainWriteSyncService, useValue: { save: saveRecord } },
       ],
     });
   });
@@ -36,13 +40,14 @@ describe('DomainEntryReviewService', () => {
       ),
     ).resolves.toBe(1);
 
-    expect(updateRecord).toHaveBeenCalledWith(
-      ['book-1', 'entry-1'],
+    expect(saveRecord).toHaveBeenCalledWith(
+      'CONCEPTS',
       expect.objectContaining({
         forgotten: 1,
         interval: 1,
         lastReview: expect.any(Date),
       }),
+      true,
     );
     expect(record['forgotten']).toBe(1);
     expect(record['interval']).toBe(1);
@@ -61,13 +66,14 @@ describe('DomainEntryReviewService', () => {
       'recalled',
     );
 
-    expect(updateRecord).toHaveBeenCalledWith(
-      ['book-1', 'entry-1'],
+    expect(saveRecord).toHaveBeenCalledWith(
+      'QUOTES',
       expect.objectContaining({
         recalled: 3,
         interval: 2,
         lastReview: expect.any(Date),
       }),
+      true,
     );
     expect(record['interval']).toBe(2);
   });
@@ -85,9 +91,10 @@ describe('DomainEntryReviewService', () => {
     );
 
     expect(record['interval']).toBe(4);
-    expect(updateRecord).toHaveBeenCalledWith(
-      ['book-1', 'entry-1'],
+    expect(saveRecord).toHaveBeenCalledWith(
+      'QUOTES',
       expect.objectContaining({ forgotten: 1, interval: 4 }),
+      true,
     );
   });
 
@@ -107,7 +114,7 @@ describe('DomainEntryReviewService', () => {
   });
 
   it('does not change the in-memory count when persistence fails', async () => {
-    updateRecord.mockResolvedValue(0);
+    saveRecord.mockRejectedValue(new Error('sync failed'));
     const record: Record<string, unknown> = {
       id: 'entry-1',
       bookId: 'book-1',
@@ -119,7 +126,7 @@ describe('DomainEntryReviewService', () => {
         { domain: 'PASSAGES', record },
         'forgotten',
       ),
-    ).rejects.toThrow('Could not update forgotten count for feed record entry-1.');
+    ).rejects.toThrow('sync failed');
 
     expect(record['forgotten']).toBe(1);
   });

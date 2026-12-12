@@ -38,7 +38,10 @@ describe('LocalSampleData fixtures', () => {
   it('uses character role types and optional descriptive roles in every sample', async () => {
     for (const book of LOCAL_SAMPLE_BOOKS) {
       const characters = (await getLocalSampleDomainData(book.id))['CHARACTER'];
-      expect(characters.some((character) => Boolean(character['role'])), book.id).toBe(true);
+      expect(
+        characters.some((character) => Boolean(character['role'])),
+        book.id,
+      ).toBe(true);
       for (const character of characters) {
         expect(CHARACTER_ROLE_TYPES, book.id).toContain(character['roleType']);
         expect(character['role'], book.id).toEqual(expect.any(String));
@@ -100,20 +103,44 @@ describe('LocalSampleData fixtures', () => {
         expect(rows, `${bookRecord.id} ${domain}`).toHaveLength(10);
         expect(rows.every((row) => typeof row['id'] === 'string')).toBe(true);
       }
+      const expectedCount = Object.values(domainData).reduce(
+        (total, rows) => total + rows.length,
+        0,
+      );
+      expect(expectedCount).toBeGreaterThan(0);
+
+      expect(domainData['CHARACTER'].every((row) => !Object.hasOwn(row, 'archetype'))).toBe(true);
+      expect(domainData['CONCEPTS'].every((row) => !Object.hasOwn(row, 'source'))).toBe(true);
+      expect(
+        domainData['QUOTES'].every(
+          (row) =>
+            typeof row['title'] === 'string' &&
+            String(row['title']).trim().length > 0 &&
+            String(row['title']).length <= 120,
+        ),
+      ).toBe(true);
+      expect(
+        [
+          ...domainData['RELATIONS'],
+          ...domainData['ASSOCIATIONS'],
+          ...domainData['BOOK_EVENTS'],
+        ].every((row) => !Object.hasOwn(row, 'displayRow')),
+      ).toBe(true);
 
       const indexRows = domainData['INDEX'];
-      const indexIds = new Set(indexRows.map(row => String(row['id'])));
+      const indexIds = new Set(indexRows.map((row) => String(row['id'])));
       for (const row of indexRows) {
-        if (row['parentId']) expect(indexIds.has(String(row['parentId'])), bookRecord.id).toBe(true);
+        if (row['parentId'])
+          expect(indexIds.has(String(row['parentId'])), bookRecord.id).toBe(true);
       }
       const depth = (id: string, visited = new Set<string>()): number => {
         if (visited.has(id)) return 100;
         visited.add(id);
-        const row = indexRows.find(item => item['id'] === id);
+        const row = indexRows.find((item) => item['id'] === id);
         const parentId = String(row?.['parentId'] ?? '');
         return parentId ? 1 + depth(parentId, visited) : 1;
       };
-      const depths = indexRows.map(row => depth(String(row['id'])));
+      const depths = indexRows.map((row) => depth(String(row['id'])));
       expect(Math.max(...depths), bookRecord.id).toBeGreaterThanOrEqual(2);
       expect(Math.max(...depths), bookRecord.id).toBeLessThanOrEqual(5);
 
@@ -149,7 +176,7 @@ describe('LocalSampleData fixtures', () => {
       ).toBe(true);
       expect(
         [...bookEvents, ...characterRelations, ...conceptRelations].every(
-          (entry, indexWithinDomain) => entry['displayRow'] === (indexWithinDomain % 4) + 1,
+          (entry) => !Object.hasOwn(entry, 'displayRow'),
         ),
       ).toBe(true);
     }
@@ -172,7 +199,10 @@ describe('LocalSampleData fixtures', () => {
         expect(String(note['text']).trim().length, book.id).toBeGreaterThan(0);
         expect(String(note['text']).length, book.id).toBeLessThanOrEqual(1000);
         expect(note['color'], book.id).toMatch(/^#[0-9a-f]{6}$/i);
-        expect((note['tags'] as string[]).every((tag) => allowedTags.has(tag)), book.id).toBe(true);
+        expect(
+          (note['tags'] as string[]).every((tag) => allowedTags.has(tag)),
+          book.id,
+        ).toBe(true);
       }
     }
   });
@@ -235,7 +265,9 @@ describe('LocalSampleData fixtures', () => {
       return (10 - (checksum % 10)) % 10 === Number(isbn[12]);
     };
 
-    expect(new Set(LOCAL_SAMPLE_BOOKS.map((item) => item.isbn)).size).toBe(LOCAL_SAMPLE_BOOKS.length);
+    expect(new Set(LOCAL_SAMPLE_BOOKS.map((item) => item.isbn)).size).toBe(
+      LOCAL_SAMPLE_BOOKS.length,
+    );
     for (const book of LOCAL_SAMPLE_BOOKS) {
       expect(isValidIsbn13(book.isbn), book.id).toBe(true);
       expect(book.language, book.id).toBe(book.id.includes('-es-') ? 'Spanish' : 'English');
@@ -256,10 +288,20 @@ describe('LocalSampleData fixtures', () => {
     const book001Data = await getLocalSampleDomainData('book-001');
     const domainTables = database.tables
       .map((table) => table.name)
-      .filter((name) => ![
-        'books', 'tags', 'questionAttempts', 'metadata', 'languages',
-        'pendingDomainWrites', 'conceptCategories', 'themaStandards',
-      ].includes(name));
+      .filter(
+        (name) =>
+          ![
+            'books',
+            'tags',
+            'questionAttempts',
+            'metadata',
+            'languages',
+            'pendingDomainWrites',
+            'conceptCategories',
+            'themaStandards',
+            'bookLookupCache',
+          ].includes(name),
+      );
 
     expect(Object.keys(LOCAL_SAMPLE_DOMAIN_TABLES).sort()).toEqual(Object.keys(book001Data).sort());
     expect(Object.values(LOCAL_SAMPLE_DOMAIN_TABLES).sort()).toEqual(domainTables.sort());
@@ -293,9 +335,11 @@ describe('LocalSampleData fixtures', () => {
   });
 
   it('updates legacy sample contributors without overwriting other contributors or content', () => {
-    expect(normalizeSampleDomainRow({ contributor: 'Local Sample Data', term: 'Edited locally' }))
-      .toMatchObject({ contributor: 'leon84ych', term: 'Edited locally' });
-    expect(normalizeSampleDomainRow({ contributor: 'student@gmail.com' }))
-      .toMatchObject({ contributor: 'student@gmail.com' });
+    expect(
+      normalizeSampleDomainRow({ contributor: 'Local Sample Data', term: 'Edited locally' }),
+    ).toMatchObject({ contributor: 'leon84ych', term: 'Edited locally' });
+    expect(normalizeSampleDomainRow({ contributor: 'student@gmail.com' })).toMatchObject({
+      contributor: 'student@gmail.com',
+    });
   });
 });

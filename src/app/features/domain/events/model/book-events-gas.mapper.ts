@@ -6,7 +6,12 @@ import {
   serializeIdList,
 } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
-import { domainTimestampsFromRaw, domainTimestampsToRaw } from '../../shared/model/domain-shared-model';
+import {
+  domainTimestampsFromRaw,
+  domainTimestampsToRaw,
+  feedStateFromRaw,
+  feedStateToRaw,
+} from '../../shared/model/domain-shared-model';
 import {
   BOOK_EVENT_DEFAULT_COLOR,
   BookEventRaw,
@@ -45,6 +50,7 @@ export class BookEventGASMapper implements GASMapperInterface<
       contributor: raw.contributor ?? '',
       syncStatus: parseSyncStatus(raw.syncStatus),
       ...domainTimestampsFromRaw(raw),
+      ...feedStateFromRaw(raw),
     };
   }
 
@@ -71,6 +77,7 @@ export class BookEventGASMapper implements GASMapperInterface<
       contributor: record.contributor,
       syncStatus: record.syncStatus,
       ...domainTimestampsToRaw(record),
+      ...feedStateToRaw(record),
     };
   }
 

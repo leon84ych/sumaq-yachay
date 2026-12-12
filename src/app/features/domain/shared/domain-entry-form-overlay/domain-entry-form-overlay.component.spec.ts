@@ -54,8 +54,47 @@ describe('DomainEntryFormOverlayComponent', () => {
     fixture.detectChanges();
     expect(dialog.classList.contains('domain-entry-form-overlay--expanded')).toBe(false);
     expect(input.value).toBe('Unsaved changes');
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     (dialog.querySelector('.overlay-close') as HTMLButtonElement).click();
     expect(fixture.componentInstance.close).toHaveBeenCalledTimes(1);
     fixture.destroy();
+  });
+
+  it('keeps a dirty form open until the user confirms discarding changes', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [
+        TestHostComponent,
+        TranslocoTestingModule.forRoot({
+          langs: {
+            en: {
+              DOMAINS: {
+                FORM: {
+                  EXPAND: 'Expand form',
+                  RESTORE: 'Restore form',
+                  UNSAVED_CHANGES: 'Discard changes?',
+                },
+              },
+              COMMON: { CLOSE: 'Close' },
+            },
+          },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
+    });
+    const fixture = TestBed.createComponent(TestHostComponent);
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+    input.value = 'Unsaved';
+    input.dispatchEvent(new Event('input'));
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+
+    (fixture.nativeElement.querySelector('.overlay-close') as HTMLButtonElement).click();
+
+    expect(confirm).toHaveBeenCalledWith('Discard changes?');
+    expect(fixture.componentInstance.close).not.toHaveBeenCalled();
+    confirm.mockReturnValue(true);
+    (fixture.nativeElement.querySelector('.overlay-close') as HTMLButtonElement).click();
+    expect(fixture.componentInstance.close).toHaveBeenCalledOnce();
   });
 });

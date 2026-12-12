@@ -2,19 +2,22 @@ import { Injectable } from '@angular/core';
 import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
 import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
 import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
-import { domainTimestampsFromRaw, domainTimestampsToRaw } from '../../shared/model/domain-shared-model';
 import {
-  PassageRaw,
-  PassageRawValues,
-  PassageRecord,
-} from './passages-model';
+  domainTimestampsFromRaw,
+  domainTimestampsToRaw,
+  feedStateFromRaw,
+  feedStateToRaw,
+} from '../../shared/model/domain-shared-model';
+import { PassageRaw, PassageRawValues, PassageRecord } from './passages-model';
 
 @Injectable({
   providedIn: 'root',
 })
-export class PassageGASMapper
-  implements GASMapperInterface<PassageRecord, PassageRaw, PassageRawValues>
-{
+export class PassageGASMapper implements GASMapperInterface<
+  PassageRecord,
+  PassageRaw,
+  PassageRawValues
+> {
   toRecord(raw: PassageRaw): PassageRecord {
     return {
       id: String(raw.id),
@@ -31,6 +34,7 @@ export class PassageGASMapper
       syncStatus: parseSyncStatus(raw.syncStatus),
       contributor: raw.contributor ?? '',
       ...domainTimestampsFromRaw(raw),
+      ...feedStateFromRaw(raw),
     };
   }
 
@@ -49,6 +53,7 @@ export class PassageGASMapper
       syncStatus: record.syncStatus,
       contributor: record.contributor,
       ...domainTimestampsToRaw(record),
+      ...feedStateToRaw(record),
     };
   }
 

@@ -198,7 +198,13 @@ export class LocalDBService {
     await db.transaction('rw', db.tables, async () => {
       if (await db.metadata.get('sample-data-seeded')) return;
       for (const [bookIndex, book] of LOCAL_SAMPLE_BOOKS.entries()) {
-        if (!(await db.books.get(book.id))) await db.books.add(book);
+        const count = Object.values(data[bookIndex]).reduce(
+          (total, rows) => total + rows.length,
+          0,
+        );
+        const existingBook = await db.books.get(book.id);
+        if (existingBook) await db.books.put({ ...existingBook, count });
+        else await db.books.add({ ...book, count });
         for (const [domain, rows] of Object.entries(data[bookIndex])) {
           const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domain];
           if (!tableName || rows.length === 0) continue;

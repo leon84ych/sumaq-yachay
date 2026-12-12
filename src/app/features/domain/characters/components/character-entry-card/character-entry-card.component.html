@@ -20,16 +20,12 @@
 
   <div class="character-entry-card__details">
     @if (row().role) {
-      <p><strong>{{ 'DOMAINS.CHARACTERS.ROLE' | transloco }}:</strong> {{ row().role }}</p>
+      <p>
+        <strong>{{ 'DOMAINS.CHARACTERS.ROLE' | transloco }}:</strong> {{ row().role }}
+      </p>
     }
     @if (row().description) {
       <p>{{ row().description }}</p>
-    }
-    @if (row().archetype) {
-      <p>
-        <strong>{{ 'DOMAINS.CHARACTERS.ARCHETYPE' | transloco }}:</strong>
-        {{ row().archetype }}
-      </p>
     }
     @if (row().tags.length > 0) {
       <div
@@ -70,7 +66,7 @@
       bookAuthor: bookAuthor() || row()['author'],
       title: row().name,
       body: row().description,
-      note: row().roleType + (row().archetype ? ' · ' + row().archetype : ''),
+      note: row().role || row().roleType,
       tags: splitTags(row().tags),
       accentColor: row()['color'],
     }"

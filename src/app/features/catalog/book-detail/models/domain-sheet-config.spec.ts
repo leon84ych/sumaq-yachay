@@ -2,12 +2,25 @@ import { describe, expect, it } from 'vitest';
 import {
   ALL_AVAILABLE_DOMAINS,
   DOMAIN_DEFINITIONS,
+  FEED_STATE_HEADERS,
   DOMAIN_TAB_ORDER,
   getDefaultHeadersForDomain,
   sortDomainTabs,
 } from './domain-sheet-config';
 
 describe('domain sheet configuration', () => {
+  it('adds Feed state headers only to Feed-backed domains', () => {
+    expect(getDefaultHeadersForDomain('CONCEPTS').slice(-FEED_STATE_HEADERS.length)).toEqual(
+      FEED_STATE_HEADERS,
+    );
+    expect(getDefaultHeadersForDomain('INDEX')).not.toEqual(
+      expect.arrayContaining([...FEED_STATE_HEADERS]),
+    );
+    expect(getDefaultHeadersForDomain('QUESTIONS')).not.toEqual(
+      expect.arrayContaining([...FEED_STATE_HEADERS]),
+    );
+  });
+
   it('keeps all supported domains and their default headers in one registry', () => {
     expect(new Set(ALL_AVAILABLE_DOMAINS)).toEqual(
       new Set([
@@ -38,7 +51,7 @@ describe('domain sheet configuration', () => {
       'updated',
     ]);
     expect(DOMAIN_DEFINITIONS.QUOTES.headers).toContain('tags');
-    expect(DOMAIN_DEFINITIONS.CONCEPTS.headers).toContain('source');
+    expect(DOMAIN_DEFINITIONS.CONCEPTS.headers).not.toContain('source');
     expect(DOMAIN_DEFINITIONS.NOTES.headers).toEqual([
       'id',
       'title',
@@ -119,9 +132,10 @@ describe('domain sheet configuration', () => {
       'created',
       'updated',
     ]);
-    expect(getDefaultHeadersForDomain('book_events')).toEqual(
-      DOMAIN_DEFINITIONS.BOOK_EVENTS.headers,
-    );
+    expect(getDefaultHeadersForDomain('book_events')).toEqual([
+      ...DOMAIN_DEFINITIONS.BOOK_EVENTS.headers,
+      ...FEED_STATE_HEADERS,
+    ]);
     expect(DOMAIN_DEFINITIONS.PASSAGES.headers).toEqual([
       'id',
       'title',
@@ -139,11 +153,10 @@ describe('domain sheet configuration', () => {
       'id',
       'name',
       'roleType',
+      'role',
       'nature',
       'description',
-      'archetype',
       'color',
-      'role',
       'page',
       'tags',
       'contributor',
@@ -197,7 +210,10 @@ describe('domain sheet configuration', () => {
   });
 
   it('normalizes domain names when retrieving headers', () => {
-    expect(getDefaultHeadersForDomain('quotes')).toEqual(DOMAIN_DEFINITIONS.QUOTES.headers);
+    expect(getDefaultHeadersForDomain('quotes')).toEqual([
+      ...DOMAIN_DEFINITIONS.QUOTES.headers,
+      ...FEED_STATE_HEADERS,
+    ]);
   });
 
   it('defines the book tab order in one typed configuration', () => {

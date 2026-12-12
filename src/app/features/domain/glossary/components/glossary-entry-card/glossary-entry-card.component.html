@@ -35,9 +35,14 @@
       </p>
     }
     @if (row().contextSentence) {
-      <blockquote class="glossary-entry-card__context-sentence">
-        {{ row().contextSentence }}
-      </blockquote>
+      <div class="glossary-entry-card__context">
+        <span class="glossary-entry-card__context-label">
+          {{ 'DOMAINS.GLOSSARY.CONTEXT_SENTENCE' | transloco }}
+        </span>
+        <blockquote class="glossary-entry-card__context-sentence">
+          {{ row().contextSentence }}
+        </blockquote>
+      </div>
     }
     @if (row().tags.length > 0) {
       <div

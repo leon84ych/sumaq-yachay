@@ -141,6 +141,7 @@ describe('QuotesComponent', () => {
     dataService.addDomainItem.mockResolvedValue(saved);
 
     component.newQuote.set('  New quote  ');
+    component.newTitle.set('  A title  ');
     component.newTags.set(['Memory']);
     await component.saveQuote();
 
@@ -150,6 +151,7 @@ describe('QuotesComponent', () => {
         bookId: 'book-1',
         bookRow: 7,
         itemRow: 0,
+        title: 'A title',
         quote: 'New quote',
         book: 'Book One',
         author: 'Author One',
@@ -159,6 +161,7 @@ describe('QuotesComponent', () => {
     );
     expect(component.rows()).toEqual([saved]);
     expect(component.newQuote()).toBe('');
+    expect(component.newTitle()).toBe('');
   });
 
   it('updates the original record keeping itemRow and contributor when editing', async () => {
@@ -197,6 +200,19 @@ describe('QuotesComponent', () => {
 
     await component.saveQuote();
 
+    expect(dataService.addDomainItem).not.toHaveBeenCalled();
+  });
+
+  it('rejects quote titles over 120 characters', async () => {
+    await create([]);
+    component.newQuote.set('A quote');
+    component.newTitle.set('a'.repeat(component.titleMaxLength + 1));
+
+    expect(component.titleMaxLength).toBe(120);
+    expect(component.isTitleTooLong()).toBe(true);
+    expect(component.isFormInvalid()).toBe(true);
+
+    await component.saveQuote();
     expect(dataService.addDomainItem).not.toHaveBeenCalled();
   });
 

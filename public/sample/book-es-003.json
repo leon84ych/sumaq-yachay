@@ -1,1371 +1,1754 @@
-{
-  "NOTES": [
-    { "id": "sample-note-01", "title": "Historia e identidad", "type": "Idea", "text": "Examinar cómo las reinterpretaciones del pasado influyen en la construcción de la identidad.", "color": "#52796f", "page": "1", "tags": ["#historia"], "contributor": "leon84ych", "syncStatus": "pending" },
-    { "id": "sample-note-02", "title": "Encuentros culturales", "type": "Critic", "text": "Considerar qué perspectivas se enfrentan cuando entran en contacto culturas y mitos diferentes.", "color": "#a44a3f", "page": "2", "tags": ["#encuentro"], "contributor": "leon84ych", "syncStatus": "pending" },
-    {"id": "sample-note-03", "title": "Nota de ejemplo", "type": "Idea", "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vitae justo id nibh consectetur blandit. Integer feugiat, neque vitae tincidunt pretium, erat lectus volutpat metus, at feugiat sapien lacus sit amet nisl.\n\nPraesent commodo, sapien non posuere pharetra, lacus urna malesuada erat, eget tincidunt mauris nibh eget justo. Nulla facilisi. Curabitur a lectus vitae augue volutpat posuere. Donec sed ante quis libero consequat ullamcorper.\n\nVestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae. Maecenas elementum augue a sem tincidunt, in luctus risus laoreet. Vivamus at libero at purus consequat molestie.", "color": "#52796f", "page": "3", "tags": ["#historia"], "contributor": "leon84ych", "syncStatus": "pending"}
-  ],
-  "INDEX": [
-    {
-      "id": "sample-index-01",
-      "parentId": "",
-      "name": "Reinterpretación del pasado y construcción de la identidad",
-      "page": "1",
-      "tags": [
-        "#historia"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-02",
-      "parentId": "",
-      "name": "Confrontación entre culturas, mitos y visiones del mundo",
-      "page": "2",
-      "tags": [
-        "#encuentro"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-03",
-      "parentId": "sample-index-01",
-      "name": "Superposición del pasado, presente y futuro",
-      "page": "3",
-      "tags": [
-        "#tiempo"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-04",
-      "parentId": "sample-index-01",
-      "name": "Autoridad, religión y orden político",
-      "page": "4",
-      "tags": [
-        "#poder"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-05",
-      "parentId": "sample-index-02",
-      "name": "Unidad política, expansión y contradicciones imperiales",
-      "page": "5",
-      "tags": [
-        "#imperio"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-06",
-      "parentId": "sample-index-02",
-      "name": "Herencia cultural y multiplicidad del mundo hispánico",
-      "page": "6",
-      "tags": [
-        "#identidad"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-07",
-      "parentId": "sample-index-01",
-      "name": "Cristianismo, mito y conflicto espiritual",
-      "page": "7",
-      "tags": [
-        "#religión"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-08",
-      "parentId": "sample-index-02",
-      "name": "Dominación, resistencia y transformación cultural",
-      "page": "8",
-      "tags": [
-        "#conquista"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-09",
-      "parentId": "sample-index-03",
-      "name": "Persistencia y transformación de patrones históricos",
-      "page": "9",
-      "tags": [
-        "#destino"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-index-10",
-      "parentId": "sample-index-04",
-      "name": "Ficción como relectura de la historia y el mito",
-      "page": "10",
-      "tags": [
-        "#literatura"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "CHARACTER": [
-    {
-      "id": "sample-character-01",
-      "name": "Felipe",
-      "roleType": "protagonist",
-      "nature": "fictitious",
-      "description": "Figura monárquica central vinculada con el poder, la religión, el imperio y la visión de una España definida por la autoridad y la permanencia.",
-      "archetype": "Monarca",
-      "role": "Monarca",
-      "page": "97",
-      "tags": ["#felipe", "#poder", "#imperio"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#2F6690"
-    },
-    {
-      "id": "sample-character-02",
-      "name": "Juana",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Figura perteneciente al complejo entramado familiar, político y simbólico mediante el cual la novela revisa la historia y la identidad hispánicas.",
-      "archetype": "Figura dinástica",
-      "role": "",
-      "page": "203",
-      "tags": ["#juana", "#dinastía", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#3A7D44"
-    },
-    {
-      "id": "sample-character-03",
-      "name": "Ludovico",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Personaje vinculado con las discusiones intelectuales y espirituales que atraviesan la reinterpretación histórica de la novela.",
-      "archetype": "Pensador",
-      "role": "",
-      "page": "72",
-      "tags": ["#ludovico", "#ideas", "#religión"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#D17B49"
-    },
-    {
-      "id": "sample-character-04",
-      "name": "Celestina",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Figura que participa en la red de referencias literarias, culturales y simbólicas mediante las cuales la novela conecta diferentes épocas.",
-      "archetype": "Figura literaria",
-      "role": "",
-      "page": "250",
-      "tags": ["#celestina", "#literatura", "#memoria"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#4F6D7A"
-    },
-    {
-      "id": "sample-character-05",
-      "name": "Polo Febo",
-      "roleType": "protagonist",
-      "nature": "fictitious",
-      "description": "Personaje relacionado con el marco moderno de la novela y con la conexión entre diferentes tiempos, espacios y dimensiones de la experiencia histórica.",
-      "archetype": "Viajero temporal",
-      "role": "",
-      "page": "97",
-      "tags": ["#polo-febo", "#tiempo", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#6A994E"
-    },
-    {
-      "id": "sample-character-06",
-      "name": "El Peregrino",
-      "roleType": "protagonist",
-      "nature": "fictitious",
-      "description": "Figura asociada con el desplazamiento, la búsqueda y el encuentro entre diferentes espacios culturales y simbólicos.",
-      "archetype": "Viajero",
-      "role": "",
-      "page": "14",
-      "tags": ["#peregrino", "#viaje", "#búsqueda"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#735D78"
-    },
-    {
-      "id": "sample-character-07",
-      "name": "El Señor",
-      "roleType": "protagonist",
-      "nature": "fictitious",
-      "description": "Figura central de autoridad vinculada con la monarquía, el poder político y la construcción simbólica del imperio.",
-      "archetype": "Soberano",
-      "role": "",
-      "page": "59",
-      "tags": ["#señor", "#autoridad", "#monarquía"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#C49A3A"
-    },
-    {
-      "id": "sample-character-08",
-      "name": "La Señora",
-      "roleType": "supporting",
-      "nature": "fictitious",
-      "description": "Figura de la corte vinculada con las relaciones dinásticas, familiares y políticas que organizan parte del mundo narrativo.",
-      "archetype": "Figura cortesana",
-      "role": "",
-      "page": "245",
-      "tags": ["#señora", "#corte", "#dinastía"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#B56576"
-    },
-    {
-      "id": "sample-character-09",
-      "name": "Don Juan",
-      "roleType": "mythical",
-      "nature": "inspired",
-      "description": "Figura cultural y literaria incorporada al entramado de mitos y tradiciones que la novela reelabora dentro de su visión del mundo hispánico.",
-      "archetype": "Figura mítica",
-      "role": "",
-      "page": "216",
-      "tags": ["#don-juan", "#mito", "#literatura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#A44A3F"
-    },
-    {
-      "id": "sample-character-10",
-      "name": "El Cronista",
-      "roleType": "supporting",
-      "nature": "inspired",
-      "description": "Figura analítica de muestra que representa la función de narrar, interpretar y reorganizar acontecimientos históricos dentro del complejo universo de la novela.",
-      "archetype": "Intérprete de la historia",
-      "role": "Cronista",
-      "page": "110",
-      "tags": ["#muestra-analítica", "#historia", "#narración"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "color": "#5C4D7D"
-    }
-  ],
-  "CONCEPTS": [
-    {
-      "id": "sample-concept-01",
-      "term": "Historia alternativa",
-      "definition": "Reelaboración literaria del pasado que combina acontecimientos históricos con posibilidades imaginarias y reinterpretaciones simbólicas.",
-      "category": "Técnica narrativa",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "105",
-      "tags": ["#historia", "#ficción", "#historia-alternativa"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-02",
-      "term": "Identidad hispánica",
-      "definition": "Construcción cultural compleja formada por múltiples tradiciones, conflictos, lenguas, religiones y experiencias históricas.",
-      "category": "Tema",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "50",
-      "tags": ["#identidad", "#historia", "#identidad-hispánica"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-03",
-      "term": "Tiempo circular",
-      "definition": "Concepción narrativa en la que acontecimientos, figuras y conflictos pueden repetirse o reaparecer transformados.",
-      "category": "Tema",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "76",
-      "tags": ["#tiempo", "#repetición", "#tiempo-circular"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-04",
-      "term": "Imperio",
-      "definition": "Estructura política y cultural examinada a través de las relaciones entre autoridad, expansión, religión, violencia e identidad.",
-      "category": "Tema histórico",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "18",
-      "tags": ["#poder", "#historia", "#imperio"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-05",
-      "term": "Sincretismo",
-      "definition": "Combinación y transformación de tradiciones culturales, religiosas o simbólicas procedentes de diferentes orígenes.",
-      "category": "Concepto cultural",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "243",
-      "tags": ["#cultura", "#religión", "#sincretismo"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-06",
-      "term": "Memoria histórica",
-      "definition": "Relación entre las sociedades y los acontecimientos del pasado mediante relatos, símbolos, interpretaciones y olvidos.",
-      "category": "Tema",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "169",
-      "tags": ["#memoria", "#historia", "#memoria-histórica"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-07",
-      "term": "Intertextualidad",
-      "definition": "Presencia y transformación de referencias provenientes de otras obras, tradiciones, mitos y discursos culturales.",
-      "category": "Técnica literaria",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "104",
-      "tags": ["#literatura", "#referencias", "#intertextualidad"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-08",
-      "term": "Mito",
-      "definition": "Estructura narrativa y simbólica mediante la cual una cultura interpreta orígenes, conflictos, figuras y valores fundamentales.",
-      "category": "Concepto literario",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "212",
-      "tags": ["#cultura", "#religión", "#mito"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-09",
-      "term": "Poder religioso",
-      "definition": "Influencia ejercida por instituciones, creencias y autoridades religiosas dentro de la organización política y cultural.",
-      "category": "Tema histórico",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "146",
-      "tags": ["#religión", "#autoridad", "#poder-religioso"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-concept-10",
-      "term": "Reescritura del pasado",
-      "definition": "Procedimiento literario que revisa acontecimientos y relatos históricos para explorar interpretaciones alternativas del presente y la identidad.",
-      "category": "Técnica narrativa",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "217",
-      "tags": ["#historia", "#memoria", "#reescritura"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    }
-  ],
-  "GLOSARY": [
-    {
-      "id": "sample-glosary-01",
-      "term": "imperio",
-      "definition": "Organización política caracterizada por el dominio de una autoridad central sobre territorios y poblaciones diversas.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del latín imperium, relacionado con mando, autoridad y poder.",
-      "synonyms": ["dominio", "potencia imperial"],
-      "contextSentence": "El imperio puede buscar unidad política mientras conserva profundas diferencias culturales en su interior.",
-      "page": "204",
-      "tags": ["#imperio", "#poder"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-02",
-      "term": "dinastía",
-      "definition": "Serie de gobernantes pertenecientes a una misma familia o linaje.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego dynasteia, relacionado con poder o dominio.",
-      "synonyms": ["linaje", "casa real"],
-      "contextSentence": "La continuidad de una dinastía puede convertir los conflictos familiares en asuntos políticos.",
-      "page": "210",
-      "tags": ["#dinastía", "#monarquía"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-03",
-      "term": "sincretismo",
-      "definition": "Proceso mediante el cual elementos de tradiciones diferentes se combinan y adquieren nuevas formas.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego synkretismos, término posteriormente aplicado a la combinación de doctrinas y tradiciones.",
-      "synonyms": ["fusión", "combinación cultural"],
-      "contextSentence": "El sincretismo transforma las tradiciones al ponerlas en contacto con nuevas creencias y experiencias.",
-      "page": "73",
-      "tags": ["#sincretismo", "#cultura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-04",
-      "term": "herejía",
-      "definition": "Doctrina o creencia considerada contraria a una enseñanza religiosa establecida como ortodoxa.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del latín haeresis y del griego hairesis, relacionado con elección o escuela de pensamiento.",
-      "synonyms": ["heterodoxia", "disidencia religiosa"],
-      "contextSentence": "Una acusación de herejía puede convertir una disputa de ideas en un conflicto de autoridad.",
-      "page": "196",
-      "tags": ["#religión", "#autoridad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-05",
-      "term": "crónica",
-      "definition": "Relato de acontecimientos organizado generalmente según un orden temporal o histórico.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del latín chronica y del griego chronikos, relacionado con el tiempo.",
-      "synonyms": ["relato histórico", "narración"],
-      "contextSentence": "Una crónica puede registrar acontecimientos y al mismo tiempo reflejar la perspectiva de quien los narra.",
-      "page": "192",
-      "tags": ["#crónica", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-06",
-      "term": "conquista",
-      "definition": "Proceso de ocupación, sometimiento o control de un territorio y sus poblaciones.",
-      "partOfSpeech": "Noun",
-      "etymology": "Derivado del latín conquirere, relacionado con buscar, adquirir o ganar.",
-      "synonyms": ["ocupación", "dominación"],
-      "contextSentence": "La conquista transforma tanto al territorio sometido como a la sociedad que intenta dominarlo.",
-      "page": "167",
-      "tags": ["#conquista", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-07",
-      "term": "utopía",
-      "definition": "Representación imaginaria de una sociedad o condición ideal utilizada frecuentemente para examinar críticamente la realidad existente.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego, a partir de elementos relacionados con no y lugar, difundido por la obra de Tomás Moro.",
-      "synonyms": ["sociedad ideal", "ideal"],
-      "contextSentence": "Una utopía puede revelar tanto los deseos de una época como las limitaciones de su organización política.",
-      "page": "60",
-      "tags": ["#utopía", "#sociedad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-08",
-      "term": "escatología",
-      "definition": "Conjunto de ideas religiosas o filosóficas relacionadas con el destino final de la humanidad o del mundo.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego eskhatos, relacionado con lo último, y logos, relacionado con estudio.",
-      "synonyms": ["doctrina de los últimos tiempos"],
-      "contextSentence": "La imaginación escatológica interpreta el final de una época como una revelación sobre su sentido.",
-      "page": "104",
-      "tags": ["#religión", "#tiempo"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-09",
-      "term": "genealogía",
-      "definition": "Estudio o representación de una sucesión de antepasados, descendientes y relaciones de linaje.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego genea, generación, y logos, estudio.",
-      "synonyms": ["linaje", "ascendencia"],
-      "contextSentence": "La genealogía puede conectar conflictos políticos con decisiones familiares tomadas generaciones antes.",
-      "page": "48",
-      "tags": ["#genealogía", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    },
-    {
-      "id": "sample-glosary-10",
-      "term": "anacronismo",
-      "definition": "Presencia o ubicación de una persona, idea, objeto o acontecimiento en un período histórico que no le corresponde.",
-      "partOfSpeech": "Noun",
-      "etymology": "Del griego ana, contra o hacia atrás, y chronos, tiempo.",
-      "synonyms": ["desfase temporal", "incongruencia histórica"],
-      "contextSentence": "El anacronismo deliberado puede utilizarse para establecer relaciones entre épocas alejadas.",
-      "page": "73",
-      "tags": ["#tiempo", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending",
-      "language": "Spanish"
-    }
-  ],
-  "PASSAGES": [
-    {
-      "id": "sample-passage-01",
-      "title": "El palacio",
-      "passageText": "El edificio crecía como si quisiera contener una versión definitiva del mundo. Cada corredor establecía un orden, pero detrás de las puertas seguían multiplicándose las dudas que ninguna piedra podía resolver.",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "164",
-      "tags": ["#muestra", "#poder", "#palacio"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-02",
-      "title": "El pasado",
-      "passageText": "El pasado no permanecía quieto en los archivos. Cada generación lo ordenaba de nuevo, seleccionando héroes, silencios y derrotas para explicar un presente que también estaba destinado a cambiar.",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "200",
-      "tags": ["#muestra", "#historia", "#memoria"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-03",
-      "title": "Dos mundos",
-      "passageText": "El encuentro no unió simplemente dos territorios. Puso frente a frente lenguas, dioses, memorias y maneras distintas de explicar el tiempo, la muerte y la autoridad.",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "133",
-      "tags": ["#muestra", "#encuentro", "#cultura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-04",
-      "title": "La corona",
-      "passageText": "La corona prometía continuidad, pero cada sucesión revelaba cuánto dependía el poder de cuerpos mortales, alianzas inciertas y relatos cuidadosamente conservados.",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "203",
-      "tags": ["#muestra", "#monarquía", "#poder"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-05",
-      "title": "La fe y el poder",
-      "passageText": "La fe ofrecía respuestas sobre lo eterno mientras el poder exigía decisiones inmediatas. Cuando ambos hablaban con una sola voz, distinguir convicción de obediencia se volvía más difícil.",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "218",
-      "tags": ["#muestra", "#religión", "#autoridad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-06",
-      "title": "El viaje",
-      "passageText": "Cruzar el océano alteró algo más que la posición de los viajeros. Al llegar, las antiguas certezas tuvieron que enfrentarse a geografías, pueblos y relatos que no cabían en sus mapas.",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "81",
-      "tags": ["#muestra", "#viaje", "#nuevo-mundo"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-07",
-      "title": "La repetición",
-      "passageText": "Los nombres cambiaban y los siglos avanzaban, pero ciertos conflictos regresaban bajo nuevas formas. La historia parecía recordar incluso cuando quienes la vivían preferían olvidar.",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "145",
-      "tags": ["#muestra", "#repetición", "#tiempo"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-08",
-      "title": "El mito",
-      "passageText": "Un relato antiguo podía sobrevivir al sustituir sus nombres y conservar su estructura. Bajo una nueva religión o una nueva bandera, la misma pregunta encontraba otra manera de ser formulada.",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "35",
-      "tags": ["#muestra", "#mito", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-09",
-      "title": "La identidad",
-      "passageText": "Ninguna identidad parecía provenir de una sola raíz. Lenguas, conquistas, migraciones, creencias y recuerdos se acumulaban hasta convertir cualquier definición sencilla en una reducción.",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "15",
-      "tags": ["#muestra", "#identidad", "#cultura"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-passage-10",
-      "title": "Todos los tiempos",
-      "passageText": "El presente abrió una puerta y encontró varios siglos esperando detrás. Por un momento, la historia dejó de parecer una línea y se convirtió en una habitación llena de voces simultáneas.",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "110",
-      "tags": ["#muestra", "#tiempo", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "PLACES": [
-    {
-      "id": "sample-place-01",
-      "name": "España",
-      "type": "country",
-      "nature": "real",
-      "coordinates": "40.4637,-3.7492",
-      "color": "#AA7B48",
-      "description": "Espacio histórico y cultural fundamental para la exploración de la monarquía, la religión, el imperio y la identidad hispánica.",
-      "source": "Terra Nostra",
-      "page": "211",
-      "tags": ["#españa", "#historia", "#imperio"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-02",
-      "name": "París",
-      "type": "city",
-      "nature": "real",
-      "coordinates": "48.8566,2.3522",
-      "color": "#65758B",
-      "description": "Ciudad vinculada con el marco moderno y con la superposición temporal característica de la novela.",
-      "source": "Terra Nostra",
-      "page": "190",
-      "tags": ["#parís", "#tiempo", "#modernidad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-03",
-      "name": "México",
-      "type": "country",
-      "nature": "real",
-      "coordinates": "23.6345,-102.5528",
-      "color": "#668B63",
-      "description": "Espacio cultural e histórico relevante para la dimensión americana de la novela y su reflexión sobre la identidad hispánica.",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "178",
-      "tags": ["#méxico", "#américa", "#identidad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-04",
-      "name": "El Escorial",
-      "type": "building",
-      "nature": "real",
-      "coordinates": "40.5890,-4.1477",
-      "color": "#7A7167",
-      "description": "Complejo histórico español estrechamente asociado con la monarquía de Felipe II y relevante para el imaginario político y religioso explorado por la novela.",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "135",
-      "tags": ["#escorial", "#monarquía", "#españa"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-05",
-      "name": "Nuevo Mundo",
-      "type": "region",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#4F8A71",
-      "description": "Entrada analítica que representa los territorios americanos y las transformaciones culturales e históricas asociadas con el encuentro colonial.",
-      "source": "Contexto analítico de muestra para Terra Nostra",
-      "page": "71",
-      "tags": ["#muestra-analítica", "#nuevo-mundo", "#américa"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-06",
-      "name": "Viejo Mundo",
-      "type": "region",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#8B7355",
-      "description": "Entrada analítica que representa el espacio europeo de tradiciones, instituciones, religiones y memorias históricas contrapuesto al Nuevo Mundo.",
-      "source": "Contexto analítico de muestra para Terra Nostra",
-      "page": "1",
-      "tags": ["#muestra-analítica", "#viejo-mundo", "#europa"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-07",
-      "name": "Palacio del poder",
-      "type": "building",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#75665A",
-      "description": "Espacio analítico de muestra que representa la concentración de autoridad monárquica, religiosa y dinástica.",
-      "source": "Contexto analítico de muestra para Terra Nostra",
-      "page": "73",
-      "tags": ["#muestra-analítica", "#palacio", "#poder"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-08",
-      "name": "Océano Atlántico",
-      "type": "region",
-      "nature": "real",
-      "coordinates": "",
-      "color": "#397D9B",
-      "description": "Espacio geográfico que separa y conecta Europa y América dentro del marco histórico de expansión, conquista e intercambio cultural.",
-      "source": "Contexto de estudio para Terra Nostra",
-      "page": "51",
-      "tags": ["#atlántico", "#europa", "#américa"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-09",
-      "name": "Mundo hispánico",
-      "type": "region",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#A56A55",
-      "description": "Entrada analítica que representa el amplio espacio cultural, lingüístico e histórico cuya identidad constituye uno de los grandes temas de la novela.",
-      "source": "Contexto analítico de muestra para Terra Nostra",
-      "page": "250",
-      "tags": ["#muestra-analítica", "#mundo-hispánico", "#identidad"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-place-10",
-      "name": "Archivo de la memoria",
-      "type": "institution",
-      "nature": "inspired",
-      "coordinates": "",
-      "color": "#6D6278",
-      "description": "Espacio explícitamente analítico que representa la acumulación de relatos, documentos, mitos y recuerdos mediante los cuales el pasado es reconstruido.",
-      "source": "Contexto analítico de muestra para Terra Nostra",
-      "page": "15",
-      "tags": ["#muestra-analítica", "#memoria", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "QUOTES": [
-    {
-      "id": "sample-quote-01",
-      "quote": "La historia cambia de significado cuando cada generación vuelve a interrogarla.",
-      "analysis": "Reflexión original sobre la reinterpretación del pasado y la memoria histórica.",
-      "author": "Sumaq Yachay Sample",
-      "page": "19",
-      "tags": ["#muestra", "#historia", "#memoria"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-02",
-      "quote": "Un imperio puede conquistar territorios sin lograr que todas sus memorias cuenten la misma historia.",
-      "analysis": "Reflexión original sobre poder imperial, diversidad cultural y memoria.",
-      "author": "Sumaq Yachay Sample",
-      "page": "3",
-      "tags": ["#muestra", "#imperio", "#memoria"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-03",
-      "quote": "El pasado nunca desaparece por completo cuando sus instituciones continúan organizando el presente.",
-      "analysis": "Reflexión original sobre continuidad histórica y estructuras de poder.",
-      "author": "Sumaq Yachay Sample",
-      "page": "96",
-      "tags": ["#muestra", "#pasado", "#poder"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-04",
-      "quote": "Toda identidad colectiva contiene más de una memoria y más de una contradicción.",
-      "analysis": "Reflexión original sobre la complejidad de la identidad cultural e histórica.",
-      "author": "Sumaq Yachay Sample",
-      "page": "215",
-      "tags": ["#muestra", "#identidad", "#cultura"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-05",
-      "quote": "El mito puede sobrevivir durante siglos porque sabe cambiar de nombre sin abandonar sus preguntas.",
-      "analysis": "Reflexión original sobre la persistencia y transformación de estructuras míticas.",
-      "author": "Sumaq Yachay Sample",
-      "page": "95",
-      "tags": ["#muestra", "#mito", "#tiempo"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-06",
-      "quote": "Cuando la religión y el poder comparten un lenguaje, la obediencia puede confundirse con la verdad.",
-      "analysis": "Reflexión original sobre autoridad política, religión y legitimidad.",
-      "author": "Sumaq Yachay Sample",
-      "page": "220",
-      "tags": ["#muestra", "#religión", "#autoridad"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-07",
-      "quote": "El encuentro entre culturas transforma también a quienes llegan convencidos de que solo ellos vienen a transformar.",
-      "analysis": "Reflexión original sobre intercambio cultural, conquista y transformación histórica.",
-      "author": "Sumaq Yachay Sample",
-      "page": "193",
-      "tags": ["#muestra", "#encuentro", "#cultura"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-08",
-      "quote": "Una versión oficial del pasado nunca contiene todas las voces que hicieron posible la historia.",
-      "analysis": "Reflexión original sobre historiografía, memoria y pluralidad de perspectivas.",
-      "author": "Sumaq Yachay Sample",
-      "page": "53",
-      "tags": ["#muestra", "#historia", "#perspectiva"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-09",
-      "quote": "El tiempo parece circular cuando una sociedad repite conflictos que creía haber dejado atrás.",
-      "analysis": "Reflexión original sobre repetición histórica y temporalidad.",
-      "author": "Sumaq Yachay Sample",
-      "page": "176",
-      "tags": ["#muestra", "#tiempo", "#repetición"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    },
-    {
-      "id": "sample-quote-10",
-      "quote": "Reescribir el pasado no significa borrarlo, sino revelar las preguntas que una versión anterior dejó sin responder.",
-      "analysis": "Reflexión original sobre ficción histórica, memoria e interpretación.",
-      "author": "Sumaq Yachay Sample",
-      "page": "190",
-      "tags": ["#muestra", "#reescritura", "#historia"],
-      "syncStatus": "pending",
-      "contributor": "leon84ych"
-    }
-  ],
-  "QUESTIONS": [
-    {
-      "id": "sample-question-01",
-      "question": "Verdadero o falso: el índice relaciona el capítulo «El Viejo Mundo» con el tema «Historia».",
-      "answer": "Verdadero. El índice relaciona «El Viejo Mundo» con «Historia». Reinterpretación del pasado y construcción de la identidad",
-      "type": "true-false",
-      "options": [
-        { "id": "true", "text": "true", "isCorrect": true },
-        { "id": "false", "text": "false", "isCorrect": false }
-      ],
-      "sourceDomain": "INDEX",
-      "sourceRowId": "sample-index-01",
-      "sourceTerm": "El Viejo Mundo",
-      "bookRow": 13,
-      "bookName": "Terra Nostra",
-      "difficulty": "easy",
-      "aiGenerated": false,
-      "page": "15",
-      "tags": ["#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-02",
-      "question": "¿Qué concepto se define así: «Reelaboración literaria del pasado que combina acontecimientos históricos con posibilidades imaginarias y reinterpretaciones simbólicas.»?",
-      "answer": "Historia alternativa: Reelaboración literaria del pasado que combina acontecimientos históricos con posibilidades imaginarias y reinterpretaciones simbólicas.",
-      "type": "multiple-choice",
-      "options": [
-        { "id": "option-1", "text": "Identidad hispánica", "isCorrect": false },
-        { "id": "option-2", "text": "Tiempo circular", "isCorrect": false },
-        { "id": "option-3", "text": "Imperio", "isCorrect": false },
-        { "id": "option-4", "text": "Historia alternativa", "isCorrect": true }
-      ],
-      "sourceDomain": "CONCEPTS",
-      "sourceRowId": "sample-concept-01",
-      "sourceTerm": "Historia alternativa",
-      "bookRow": 13,
-      "bookName": "Terra Nostra",
-      "difficulty": "easy",
-      "aiGenerated": false,
-      "page": "105",
-      "tags": ["#historia", "#ficción", "#historia-alternativa"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-03",
-      "question": "¿Qué personaje se describe así: «Figura monárquica central vinculada con el poder, la religión, el imperio y la visión de una España definida por la autoridad y la»?",
-      "answer": "Felipe",
-      "type": "multiple-choice",
-      "options": [
-        { "id": "option-1", "text": "Felipe", "isCorrect": true },
-        { "id": "option-2", "text": "Juana", "isCorrect": false },
-        { "id": "option-3", "text": "Ludovico", "isCorrect": false },
-        { "id": "option-4", "text": "Celestina", "isCorrect": false }
-      ],
-      "sourceDomain": "CHARACTER",
-      "sourceRowId": "sample-character-01",
-      "sourceTerm": "Felipe",
-      "bookRow": 13,
-      "bookName": "Terra Nostra",
-      "difficulty": "easy",
-      "aiGenerated": false,
-      "page": "97",
-      "tags": ["#felipe", "#poder", "#imperio"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-04",
-      "question": "¿Qué lugar se describe así: «Espacio histórico y cultural fundamental para la exploración de la monarquía, la religión, el imperio y la identidad hispánica.»?",
-      "answer": "España",
-      "type": "multiple-choice",
-      "options": [
-        { "id": "option-1", "text": "París", "isCorrect": false },
-        { "id": "option-2", "text": "España", "isCorrect": true },
-        { "id": "option-3", "text": "México", "isCorrect": false },
-        { "id": "option-4", "text": "El Escorial", "isCorrect": false }
-      ],
-      "sourceDomain": "PLACES",
-      "sourceRowId": "sample-place-01",
-      "sourceTerm": "España",
-      "bookRow": 13,
-      "bookName": "Terra Nostra",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "page": "211",
-      "tags": ["#españa", "#historia", "#imperio"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-05",
-      "question": "¿Qué interpretación ofrece esta cita: «La historia cambia de significado cuando cada generación vuelve a interrogarla.»?",
-      "answer": "Reflexión original sobre la reinterpretación del pasado y la memoria histórica.",
-      "type": "open",
-      "sourceDomain": "QUOTES",
-      "sourceRowId": "sample-quote-01",
-      "sourceTerm": "La historia cambia de significado cuando cada generación vuelve a interrogarla.",
-      "bookRow": 13,
-      "bookName": "Terra Nostra",
-      "page": "19",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "tags": ["#muestra", "#historia", "#memoria"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-06",
-      "question": "¿Qué idea se desarrolla en el pasaje «El palacio»?",
-      "answer": "El edificio crecía como si quisiera contener una versión definitiva del mundo. Cada corredor establecía un orden, pero detrás de las puertas seguían multiplicándose las dudas que ninguna piedra podía resolver.",
-      "type": "open",
-      "sourceDomain": "PASSAGES",
-      "sourceRowId": "sample-passage-01",
-      "sourceTerm": "El palacio",
-      "bookRow": 13,
-      "bookName": "Terra Nostra",
-      "page": "164",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "tags": ["#muestra", "#poder", "#palacio"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-07",
-      "question": "¿Qué describe el evento de estudio «Evento de estudio 1: El Viejo Mundo / Historia»?",
-      "answer": "Síntesis de estudio para «El Viejo Mundo»: el índice destaca Historia (Reinterpretación del pasado y construcción de la identidad). La descripción de Felipe («Figura monárquica central vinculada con el poder, la religión, el imperio y la visión de una España definida por la autoridad y la permanencia.») se relaciona aquí con el concepto Historia alternativa («Reelaboración literaria del pasado que combina acontecimientos históricos con posibilidades imaginarias y reinterpretaciones simbólicas.»). España y el pasaje «El palacio» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "type": "open",
-      "sourceDomain": "BOOK_EVENTS",
-      "sourceRowId": "sample-book-event-01",
-      "sourceTerm": "Evento de estudio 1: El Viejo Mundo / Historia",
-      "bookRow": 13,
-      "bookName": "Terra Nostra",
-      "difficulty": "medium",
-      "aiGenerated": false,
-      "page": "194",
-      "tags": [
-        "#historia",
-        "#felipe",
-        "#poder",
-        "#imperio",
-        "#historia-alternativa",
-        "#ficción",
-        "#españa"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-08",
-      "question": "¿Qué relación se registra entre Felipe y Juana?",
-      "answer": "comparación temática. Esta asociación de lectura vincula Felipe (Figura monárquica central vinculada con el poder, la religión, el imperio y la visión de una España definida por la autoridad y la permanencia.) con Juana (Figura perteneciente al complejo entramado familiar, político y simbólico mediante el cual la novela revisa la historia y la identidad hispánicas.). El tema «Historia» y el subtema «Reinterpretación del pasado y construcción de la identidad» orientan la comparación; el pasaje «El palacio» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "type": "open",
-      "sourceDomain": "RELATIONS",
-      "sourceRowId": "sample-character-relation-01",
-      "bookRow": 13,
-      "bookName": "Terra Nostra",
-      "difficulty": "hard",
-      "aiGenerated": false,
-      "page": "157",
-      "tags": ["#felipe", "#poder", "#imperio", "#juana", "#dinastía", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-09",
-      "question": "¿Cómo se relacionan «Historia alternativa» y «Identidad hispánica» en el catálogo?",
-      "answer": "da contexto a. La definición de «Historia alternativa» («Reelaboración literaria del pasado que combina acontecimientos históricos con posibilidades imaginarias y reinterpretaciones simbólicas.») puede leerse en relación con «Identidad hispánica» («Construcción cultural compleja formada por múltiples tradiciones, conflictos, lenguas, religiones y experiencias históricas.»). El tema Historia y el subtema Reinterpretación del pasado y construcción de la identidad, junto con el pasaje «El palacio», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "type": "open",
-      "sourceDomain": "ASSOCIATIONS",
-      "sourceRowId": "sample-concept-relation-01",
-      "bookRow": 13,
-      "bookName": "Terra Nostra",
-      "difficulty": "hard",
-      "aiGenerated": false,
-      "page": "165",
-      "tags": [
-        "#historia-alternativa",
-        "#historia",
-        "#ficción",
-        "#identidad-hispánica",
-        "#identidad"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-question-10",
-      "question": "Define «imperio» según el glosario del libro.",
-      "answer": "Organización política caracterizada por el dominio de una autoridad central sobre territorios y poblaciones diversas.",
-      "type": "flashcard",
-      "sourceDomain": "GLOSARY",
-      "sourceRowId": "sample-glosary-01",
-      "sourceTerm": "imperio",
-      "bookRow": 13,
-      "bookName": "Terra Nostra",
-      "page": "204",
-      "difficulty": "hard",
-      "aiGenerated": false,
-      "tags": ["#imperio", "#poder"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "BOOK_EVENTS": [
-    {
-      "id": "sample-book-event-01",
-      "displayRow": 1,
-      "mainCharacterId": "book-es-003-sample-character-01",
-      "secondaryCharacterIds": [
-        "book-es-003-sample-character-02",
-        "book-es-003-sample-character-03"
-      ],
-      "placeId": "book-es-003-sample-place-01",
-      "dateLabel": "El Viejo Mundo",
-      "eventOrder": 1,
-      "event": "Evento de estudio 1: El Viejo Mundo / Historia",
-      "description": "Síntesis de estudio para «El Viejo Mundo»: el índice destaca Historia (Reinterpretación del pasado y construcción de la identidad). La descripción de Felipe («Figura monárquica central vinculada con el poder, la religión, el imperio y la visión de una España definida por la autoridad y la permanencia.») se relaciona aquí con el concepto Historia alternativa («Reelaboración literaria del pasado que combina acontecimientos históricos con posibilidades imaginarias y reinterpretaciones simbólicas.»). España y el pasaje «El palacio» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#2F6690",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "194",
-      "tags": [
-        "#historia",
-        "#felipe",
-        "#poder",
-        "#imperio",
-        "#historia-alternativa",
-        "#ficción",
-        "#españa"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-book-event-02",
-      "displayRow": 2,
-      "mainCharacterId": "book-es-003-sample-character-03",
-      "secondaryCharacterIds": [
-        "book-es-003-sample-character-04",
-        "book-es-003-sample-character-05"
-      ],
-      "placeId": "book-es-003-sample-place-02",
-      "dateLabel": "El Nuevo Mundo",
-      "eventOrder": 2,
-      "event": "Evento de estudio 2: El Nuevo Mundo / Encuentro",
-      "description": "Síntesis de estudio para «El Nuevo Mundo»: el índice destaca Encuentro (Confrontación entre culturas, mitos y visiones del mundo). La descripción de Ludovico («Personaje vinculado con las discusiones intelectuales y espirituales que atraviesan la reinterpretación histórica de la novela.») se relaciona aquí con el concepto Tiempo circular («Concepción narrativa en la que acontecimientos, figuras y conflictos pueden repetirse o reaparecer transformados.»). París y el pasaje «El pasado» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#D17B49",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "154",
-      "tags": [
-        "#encuentro",
-        "#ludovico",
-        "#ideas",
-        "#religión",
-        "#tiempo-circular",
-        "#tiempo",
-        "#repetición",
-        "#parís",
-        "#modernidad"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-book-event-03",
-      "displayRow": 3,
-      "mainCharacterId": "book-es-003-sample-character-05",
-      "secondaryCharacterIds": [
-        "book-es-003-sample-character-06",
-        "book-es-003-sample-character-07"
-      ],
-      "placeId": "book-es-003-sample-place-03",
-      "dateLabel": "El Otro Mundo",
-      "eventOrder": 3,
-      "event": "Evento de estudio 3: El Otro Mundo / Tiempo",
-      "description": "Síntesis de estudio para «El Otro Mundo»: el índice destaca Tiempo (Superposición del pasado, presente y futuro). La descripción de Polo Febo («Personaje relacionado con el marco moderno de la novela y con la conexión entre diferentes tiempos, espacios y dimensiones de la experiencia histórica.») se relaciona aquí con el concepto Sincretismo («Combinación y transformación de tradiciones culturales, religiosas o simbólicas procedentes de diferentes orígenes.»). México y el pasaje «Dos mundos» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#6A994E",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "110",
-      "tags": [
-        "#tiempo",
-        "#polo-febo",
-        "#historia",
-        "#sincretismo",
-        "#cultura",
-        "#religión",
-        "#méxico",
-        "#américa",
-        "#identidad"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-book-event-04",
-      "displayRow": 4,
-      "mainCharacterId": "book-es-003-sample-character-07",
-      "secondaryCharacterIds": [
-        "book-es-003-sample-character-08",
-        "book-es-003-sample-character-09"
-      ],
-      "placeId": "book-es-003-sample-place-04",
-      "dateLabel": "La corte",
-      "eventOrder": 4,
-      "event": "Evento de estudio 4: La corte / Poder",
-      "description": "Síntesis de estudio para «La corte»: el índice destaca Poder (Autoridad, religión y orden político). La descripción de El Señor («Figura central de autoridad vinculada con la monarquía, el poder político y la construcción simbólica del imperio.») se relaciona aquí con el concepto Intertextualidad («Presencia y transformación de referencias provenientes de otras obras, tradiciones, mitos y discursos culturales.»). El Escorial y el pasaje «La corona» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
-      "color": "#C49A3A",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "207",
-      "tags": [
-        "#poder",
-        "#señor",
-        "#autoridad",
-        "#monarquía",
-        "#intertextualidad",
-        "#literatura",
-        "#referencias",
-        "#escorial",
-        "#españa"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "RELATIONS": [
-    {
-      "id": "sample-character-relation-01",
-      "displayRow": 1,
-      "sourceCharacterId": "book-es-003-sample-character-01",
-      "targetCharacterId": "book-es-003-sample-character-02",
-      "relationType": "comparación temática",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula Felipe (Figura monárquica central vinculada con el poder, la religión, el imperio y la visión de una España definida por la autoridad y la permanencia.) con Juana (Figura perteneciente al complejo entramado familiar, político y simbólico mediante el cual la novela revisa la historia y la identidad hispánicas.). El tema «Historia» y el subtema «Reinterpretación del pasado y construcción de la identidad» orientan la comparación; el pasaje «El palacio» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#2F6690",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "157",
-      "tags": ["#felipe", "#poder", "#imperio", "#juana", "#dinastía", "#historia"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-character-relation-02",
-      "displayRow": 2,
-      "sourceCharacterId": "book-es-003-sample-character-03",
-      "targetCharacterId": "book-es-003-sample-character-04",
-      "relationType": "perspectivas en contraste",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula Ludovico (Personaje vinculado con las discusiones intelectuales y espirituales que atraviesan la reinterpretación histórica de la novela.) con Celestina (Figura que participa en la red de referencias literarias, culturales y simbólicas mediante las cuales la novela conecta diferentes épocas.). El tema «Encuentro» y el subtema «Confrontación entre culturas, mitos y visiones del mundo» orientan la comparación; el pasaje «El pasado» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#D17B49",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "225",
-      "tags": [
-        "#ludovico",
-        "#ideas",
-        "#religión",
-        "#celestina",
-        "#literatura",
-        "#memoria",
-        "#encuentro"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-character-relation-03",
-      "displayRow": 3,
-      "sourceCharacterId": "book-es-003-sample-character-05",
-      "targetCharacterId": "book-es-003-sample-character-06",
-      "relationType": "contexto narrativo compartido",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula Polo Febo (Personaje relacionado con el marco moderno de la novela y con la conexión entre diferentes tiempos, espacios y dimensiones de la experiencia histórica.) con El Peregrino (Figura asociada con el desplazamiento, la búsqueda y el encuentro entre diferentes espacios culturales y simbólicos.). El tema «Tiempo» y el subtema «Superposición del pasado, presente y futuro» orientan la comparación; el pasaje «Dos mundos» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#6A994E",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "28",
-      "tags": ["#polo-febo", "#tiempo", "#historia", "#peregrino", "#viaje", "#búsqueda"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-character-relation-04",
-      "displayRow": 4,
-      "sourceCharacterId": "book-es-003-sample-character-07",
-      "targetCharacterId": "book-es-003-sample-character-08",
-      "relationType": "asociación interpretativa",
-      "directed": false,
-      "description": "Esta asociación de lectura vincula El Señor (Figura central de autoridad vinculada con la monarquía, el poder político y la construcción simbólica del imperio.) con La Señora (Figura de la corte vinculada con las relaciones dinásticas, familiares y políticas que organizan parte del mundo narrativo.). El tema «Poder» y el subtema «Autoridad, religión y orden político» orientan la comparación; el pasaje «La corona» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
-      "color": "#C49A3A",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "111",
-      "tags": ["#señor", "#autoridad", "#monarquía", "#señora", "#corte", "#dinastía", "#poder"],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ],
-  "ASSOCIATIONS": [
-    {
-      "id": "sample-concept-relation-01",
-      "displayRow": 1,
-      "sourceConceptId": "book-es-003-sample-concept-01",
-      "targetConceptId": "book-es-003-sample-concept-02",
-      "relationType": "da contexto a",
-      "directed": true,
-      "description": "La definición de «Historia alternativa» («Reelaboración literaria del pasado que combina acontecimientos históricos con posibilidades imaginarias y reinterpretaciones simbólicas.») puede leerse en relación con «Identidad hispánica» («Construcción cultural compleja formada por múltiples tradiciones, conflictos, lenguas, religiones y experiencias históricas.»). El tema Historia y el subtema Reinterpretación del pasado y construcción de la identidad, junto con el pasaje «El palacio», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#735D78",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "165",
-      "tags": [
-        "#historia-alternativa",
-        "#historia",
-        "#ficción",
-        "#identidad-hispánica",
-        "#identidad"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-concept-relation-02",
-      "displayRow": 2,
-      "sourceConceptId": "book-es-003-sample-concept-03",
-      "targetConceptId": "book-es-003-sample-concept-04",
-      "relationType": "ofrece una perspectiva sobre",
-      "directed": false,
-      "description": "La definición de «Tiempo circular» («Concepción narrativa en la que acontecimientos, figuras y conflictos pueden repetirse o reaparecer transformados.») puede leerse en relación con «Imperio» («Estructura política y cultural examinada a través de las relaciones entre autoridad, expansión, religión, violencia e identidad.»). El tema Encuentro y el subtema Confrontación entre culturas, mitos y visiones del mundo, junto con el pasaje «El pasado», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#2F6690",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "116",
-      "tags": [
-        "#tiempo-circular",
-        "#tiempo",
-        "#repetición",
-        "#imperio",
-        "#poder",
-        "#historia",
-        "#encuentro"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-concept-relation-03",
-      "displayRow": 3,
-      "sourceConceptId": "book-es-003-sample-concept-05",
-      "targetConceptId": "book-es-003-sample-concept-06",
-      "relationType": "contrasta con",
-      "directed": false,
-      "description": "La definición de «Sincretismo» («Combinación y transformación de tradiciones culturales, religiosas o simbólicas procedentes de diferentes orígenes.») puede leerse en relación con «Memoria histórica» («Relación entre las sociedades y los acontecimientos del pasado mediante relatos, símbolos, interpretaciones y olvidos.»). El tema Tiempo y el subtema Superposición del pasado, presente y futuro, junto con el pasaje «Dos mundos», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#A44A3F",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "146",
-      "tags": [
-        "#sincretismo",
-        "#cultura",
-        "#religión",
-        "#memoria-histórica",
-        "#memoria",
-        "#historia",
-        "#tiempo"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    },
-    {
-      "id": "sample-concept-relation-04",
-      "displayRow": 4,
-      "sourceConceptId": "book-es-003-sample-concept-07",
-      "targetConceptId": "book-es-003-sample-concept-08",
-      "relationType": "complementa",
-      "directed": true,
-      "description": "La definición de «Intertextualidad» («Presencia y transformación de referencias provenientes de otras obras, tradiciones, mitos y discursos culturales.») puede leerse en relación con «Mito» («Estructura narrativa y simbólica mediante la cual una cultura interpreta orígenes, conflictos, figuras y valores fundamentales.»). El tema Poder y el subtema Autoridad, religión y orden político, junto con el pasaje «La corona», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
-      "color": "#5C4D7D",
-      "book": "Terra Nostra",
-      "author": "Carlos Fuentes",
-      "page": "103",
-      "tags": [
-        "#intertextualidad",
-        "#literatura",
-        "#referencias",
-        "#mito",
-        "#cultura",
-        "#religión",
-        "#poder"
-      ],
-      "contributor": "leon84ych",
-      "syncStatus": "pending"
-    }
-  ]
+﻿{
+    "NOTES":  [
+                  {
+                      "id":  "sample-note-01",
+                      "title":  "Historia e identidad",
+                      "type":  "Idea",
+                      "text":  "Examinar cÃ³mo las reinterpretaciones del pasado influyen en la construcciÃ³n de la identidad.",
+                      "color":  "#52796f",
+                      "page":  "1",
+                      "tags":  [
+                                   "#historia"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-note-02",
+                      "title":  "Encuentros culturales",
+                      "type":  "Critic",
+                      "text":  "Considerar quÃ© perspectivas se enfrentan cuando entran en contacto culturas y mitos diferentes.",
+                      "color":  "#a44a3f",
+                      "page":  "2",
+                      "tags":  [
+                                   "#encuentro"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-note-03",
+                      "title":  "Nota de ejemplo",
+                      "type":  "Idea",
+                      "text":  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vitae justo id nibh consectetur blandit. Integer feugiat, neque vitae tincidunt pretium, erat lectus volutpat metus, at feugiat sapien lacus sit amet nisl.\n\nPraesent commodo, sapien non posuere pharetra, lacus urna malesuada erat, eget tincidunt mauris nibh eget justo. Nulla facilisi. Curabitur a lectus vitae augue volutpat posuere. Donec sed ante quis libero consequat ullamcorper.\n\nVestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae. Maecenas elementum augue a sem tincidunt, in luctus risus laoreet. Vivamus at libero at purus consequat molestie.",
+                      "color":  "#52796f",
+                      "page":  "3",
+                      "tags":  [
+                                   "#historia"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  }
+              ],
+    "INDEX":  [
+                  {
+                      "id":  "sample-index-01",
+                      "parentId":  "",
+                      "name":  "ReinterpretaciÃ³n del pasado y construcciÃ³n de la identidad",
+                      "page":  "1",
+                      "tags":  [
+                                   "#historia"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-02",
+                      "parentId":  "",
+                      "name":  "ConfrontaciÃ³n entre culturas, mitos y visiones del mundo",
+                      "page":  "2",
+                      "tags":  [
+                                   "#encuentro"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-03",
+                      "parentId":  "sample-index-01",
+                      "name":  "SuperposiciÃ³n del pasado, presente y futuro",
+                      "page":  "3",
+                      "tags":  [
+                                   "#tiempo"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-04",
+                      "parentId":  "sample-index-01",
+                      "name":  "Autoridad, religiÃ³n y orden polÃ­tico",
+                      "page":  "4",
+                      "tags":  [
+                                   "#poder"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-05",
+                      "parentId":  "sample-index-02",
+                      "name":  "Unidad polÃ­tica, expansiÃ³n y contradicciones imperiales",
+                      "page":  "5",
+                      "tags":  [
+                                   "#imperio"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-06",
+                      "parentId":  "sample-index-02",
+                      "name":  "Herencia cultural y multiplicidad del mundo hispÃ¡nico",
+                      "page":  "6",
+                      "tags":  [
+                                   "#identidad"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-07",
+                      "parentId":  "sample-index-01",
+                      "name":  "Cristianismo, mito y conflicto espiritual",
+                      "page":  "7",
+                      "tags":  [
+                                   "#religiÃ³n"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-08",
+                      "parentId":  "sample-index-02",
+                      "name":  "DominaciÃ³n, resistencia y transformaciÃ³n cultural",
+                      "page":  "8",
+                      "tags":  [
+                                   "#conquista"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-09",
+                      "parentId":  "sample-index-03",
+                      "name":  "Persistencia y transformaciÃ³n de patrones histÃ³ricos",
+                      "page":  "9",
+                      "tags":  [
+                                   "#destino"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  },
+                  {
+                      "id":  "sample-index-10",
+                      "parentId":  "sample-index-04",
+                      "name":  "FicciÃ³n como relectura de la historia y el mito",
+                      "page":  "10",
+                      "tags":  [
+                                   "#literatura"
+                               ],
+                      "contributor":  "leon84ych",
+                      "syncStatus":  "pending"
+                  }
+              ],
+    "CHARACTER":  [
+                      {
+                          "id":  "sample-character-01",
+                          "name":  "Felipe",
+                          "roleType":  "protagonist",
+                          "nature":  "fictitious",
+                          "description":  "Figura monÃ¡rquica central vinculada con el poder, la religiÃ³n, el imperio y la visiÃ³n de una EspaÃ±a definida por la autoridad y la permanencia.",
+                          "role":  "Monarca",
+                          "page":  "97",
+                          "tags":  [
+                                       "#felipe",
+                                       "#poder",
+                                       "#imperio"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#2F6690"
+                      },
+                      {
+                          "id":  "sample-character-02",
+                          "name":  "Juana",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Figura perteneciente al complejo entramado familiar, polÃ­tico y simbÃ³lico mediante el cual la novela revisa la historia y la identidad hispÃ¡nicas.",
+                          "role":  "",
+                          "page":  "203",
+                          "tags":  [
+                                       "#juana",
+                                       "#dinastÃ­a",
+                                       "#historia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#3A7D44"
+                      },
+                      {
+                          "id":  "sample-character-03",
+                          "name":  "Ludovico",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Personaje vinculado con las discusiones intelectuales y espirituales que atraviesan la reinterpretaciÃ³n histÃ³rica de la novela.",
+                          "role":  "",
+                          "page":  "72",
+                          "tags":  [
+                                       "#ludovico",
+                                       "#ideas",
+                                       "#religiÃ³n"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#D17B49"
+                      },
+                      {
+                          "id":  "sample-character-04",
+                          "name":  "Celestina",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Figura que participa en la red de referencias literarias, culturales y simbÃ³licas mediante las cuales la novela conecta diferentes Ã©pocas.",
+                          "role":  "",
+                          "page":  "250",
+                          "tags":  [
+                                       "#celestina",
+                                       "#literatura",
+                                       "#memoria"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#4F6D7A"
+                      },
+                      {
+                          "id":  "sample-character-05",
+                          "name":  "Polo Febo",
+                          "roleType":  "protagonist",
+                          "nature":  "fictitious",
+                          "description":  "Personaje relacionado con el marco moderno de la novela y con la conexiÃ³n entre diferentes tiempos, espacios y dimensiones de la experiencia histÃ³rica.",
+                          "role":  "",
+                          "page":  "97",
+                          "tags":  [
+                                       "#polo-febo",
+                                       "#tiempo",
+                                       "#historia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#6A994E"
+                      },
+                      {
+                          "id":  "sample-character-06",
+                          "name":  "El Peregrino",
+                          "roleType":  "protagonist",
+                          "nature":  "fictitious",
+                          "description":  "Figura asociada con el desplazamiento, la bÃºsqueda y el encuentro entre diferentes espacios culturales y simbÃ³licos.",
+                          "role":  "",
+                          "page":  "14",
+                          "tags":  [
+                                       "#peregrino",
+                                       "#viaje",
+                                       "#bÃºsqueda"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#735D78"
+                      },
+                      {
+                          "id":  "sample-character-07",
+                          "name":  "El SeÃ±or",
+                          "roleType":  "protagonist",
+                          "nature":  "fictitious",
+                          "description":  "Figura central de autoridad vinculada con la monarquÃ­a, el poder polÃ­tico y la construcciÃ³n simbÃ³lica del imperio.",
+                          "role":  "",
+                          "page":  "59",
+                          "tags":  [
+                                       "#seÃ±or",
+                                       "#autoridad",
+                                       "#monarquÃ­a"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#C49A3A"
+                      },
+                      {
+                          "id":  "sample-character-08",
+                          "name":  "La SeÃ±ora",
+                          "roleType":  "supporting",
+                          "nature":  "fictitious",
+                          "description":  "Figura de la corte vinculada con las relaciones dinÃ¡sticas, familiares y polÃ­ticas que organizan parte del mundo narrativo.",
+                          "role":  "",
+                          "page":  "245",
+                          "tags":  [
+                                       "#seÃ±ora",
+                                       "#corte",
+                                       "#dinastÃ­a"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#B56576"
+                      },
+                      {
+                          "id":  "sample-character-09",
+                          "name":  "Don Juan",
+                          "roleType":  "mythical",
+                          "nature":  "inspired",
+                          "description":  "Figura cultural y literaria incorporada al entramado de mitos y tradiciones que la novela reelabora dentro de su visiÃ³n del mundo hispÃ¡nico.",
+                          "role":  "",
+                          "page":  "216",
+                          "tags":  [
+                                       "#don-juan",
+                                       "#mito",
+                                       "#literatura"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#A44A3F"
+                      },
+                      {
+                          "id":  "sample-character-10",
+                          "name":  "El Cronista",
+                          "roleType":  "supporting",
+                          "nature":  "inspired",
+                          "description":  "Figura analÃ­tica de muestra que representa la funciÃ³n de narrar, interpretar y reorganizar acontecimientos histÃ³ricos dentro del complejo universo de la novela.",
+                          "role":  "Cronista",
+                          "page":  "110",
+                          "tags":  [
+                                       "#muestra-analÃ­tica",
+                                       "#historia",
+                                       "#narraciÃ³n"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending",
+                          "color":  "#5C4D7D"
+                      }
+                  ],
+    "CONCEPTS":  [
+                     {
+                         "id":  "sample-concept-01",
+                         "term":  "Historia alternativa",
+                         "definition":  "ReelaboraciÃ³n literaria del pasado que combina acontecimientos histÃ³ricos con posibilidades imaginarias y reinterpretaciones simbÃ³licas.",
+                         "category":  "TÃ©cnica narrativa",
+                         "page":  "105",
+                         "tags":  [
+                                      "#historia",
+                                      "#ficciÃ³n",
+                                      "#historia-alternativa"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-02",
+                         "term":  "Identidad hispÃ¡nica",
+                         "definition":  "ConstrucciÃ³n cultural compleja formada por mÃºltiples tradiciones, conflictos, lenguas, religiones y experiencias histÃ³ricas.",
+                         "category":  "Tema",
+                         "page":  "50",
+                         "tags":  [
+                                      "#identidad",
+                                      "#historia",
+                                      "#identidad-hispÃ¡nica"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-03",
+                         "term":  "Tiempo circular",
+                         "definition":  "ConcepciÃ³n narrativa en la que acontecimientos, figuras y conflictos pueden repetirse o reaparecer transformados.",
+                         "category":  "Tema",
+                         "page":  "76",
+                         "tags":  [
+                                      "#tiempo",
+                                      "#repeticiÃ³n",
+                                      "#tiempo-circular"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-04",
+                         "term":  "Imperio",
+                         "definition":  "Estructura polÃ­tica y cultural examinada a travÃ©s de las relaciones entre autoridad, expansiÃ³n, religiÃ³n, violencia e identidad.",
+                         "category":  "Tema histÃ³rico",
+                         "page":  "18",
+                         "tags":  [
+                                      "#poder",
+                                      "#historia",
+                                      "#imperio"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-05",
+                         "term":  "Sincretismo",
+                         "definition":  "CombinaciÃ³n y transformaciÃ³n de tradiciones culturales, religiosas o simbÃ³licas procedentes de diferentes orÃ­genes.",
+                         "category":  "Concepto cultural",
+                         "page":  "243",
+                         "tags":  [
+                                      "#cultura",
+                                      "#religiÃ³n",
+                                      "#sincretismo"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-06",
+                         "term":  "Memoria histÃ³rica",
+                         "definition":  "RelaciÃ³n entre las sociedades y los acontecimientos del pasado mediante relatos, sÃ­mbolos, interpretaciones y olvidos.",
+                         "category":  "Tema",
+                         "page":  "169",
+                         "tags":  [
+                                      "#memoria",
+                                      "#historia",
+                                      "#memoria-histÃ³rica"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-07",
+                         "term":  "Intertextualidad",
+                         "definition":  "Presencia y transformaciÃ³n de referencias provenientes de otras obras, tradiciones, mitos y discursos culturales.",
+                         "category":  "TÃ©cnica literaria",
+                         "page":  "104",
+                         "tags":  [
+                                      "#literatura",
+                                      "#referencias",
+                                      "#intertextualidad"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-08",
+                         "term":  "Mito",
+                         "definition":  "Estructura narrativa y simbÃ³lica mediante la cual una cultura interpreta orÃ­genes, conflictos, figuras y valores fundamentales.",
+                         "category":  "Concepto literario",
+                         "page":  "212",
+                         "tags":  [
+                                      "#cultura",
+                                      "#religiÃ³n",
+                                      "#mito"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-09",
+                         "term":  "Poder religioso",
+                         "definition":  "Influencia ejercida por instituciones, creencias y autoridades religiosas dentro de la organizaciÃ³n polÃ­tica y cultural.",
+                         "category":  "Tema histÃ³rico",
+                         "page":  "146",
+                         "tags":  [
+                                      "#religiÃ³n",
+                                      "#autoridad",
+                                      "#poder-religioso"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     },
+                     {
+                         "id":  "sample-concept-10",
+                         "term":  "Reescritura del pasado",
+                         "definition":  "Procedimiento literario que revisa acontecimientos y relatos histÃ³ricos para explorar interpretaciones alternativas del presente y la identidad.",
+                         "category":  "TÃ©cnica narrativa",
+                         "page":  "217",
+                         "tags":  [
+                                      "#historia",
+                                      "#memoria",
+                                      "#reescritura"
+                                  ],
+                         "syncStatus":  "pending",
+                         "contributor":  "leon84ych"
+                     }
+                 ],
+    "GLOSARY":  [
+                    {
+                        "id":  "sample-glosary-01",
+                        "term":  "imperio",
+                        "definition":  "OrganizaciÃ³n polÃ­tica caracterizada por el dominio de una autoridad central sobre territorios y poblaciones diversas.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del latÃ­n imperium, relacionado con mando, autoridad y poder.",
+                        "synonyms":  [
+                                         "dominio",
+                                         "potencia imperial"
+                                     ],
+                        "contextSentence":  "El imperio puede buscar unidad polÃ­tica mientras conserva profundas diferencias culturales en su interior.",
+                        "page":  "204",
+                        "tags":  [
+                                     "#imperio",
+                                     "#poder"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-02",
+                        "term":  "dinastÃ­a",
+                        "definition":  "Serie de gobernantes pertenecientes a una misma familia o linaje.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego dynasteia, relacionado con poder o dominio.",
+                        "synonyms":  [
+                                         "linaje",
+                                         "casa real"
+                                     ],
+                        "contextSentence":  "La continuidad de una dinastÃ­a puede convertir los conflictos familiares en asuntos polÃ­ticos.",
+                        "page":  "210",
+                        "tags":  [
+                                     "#dinastÃ­a",
+                                     "#monarquÃ­a"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-03",
+                        "term":  "sincretismo",
+                        "definition":  "Proceso mediante el cual elementos de tradiciones diferentes se combinan y adquieren nuevas formas.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego synkretismos, tÃ©rmino posteriormente aplicado a la combinaciÃ³n de doctrinas y tradiciones.",
+                        "synonyms":  [
+                                         "fusiÃ³n",
+                                         "combinaciÃ³n cultural"
+                                     ],
+                        "contextSentence":  "El sincretismo transforma las tradiciones al ponerlas en contacto con nuevas creencias y experiencias.",
+                        "page":  "73",
+                        "tags":  [
+                                     "#sincretismo",
+                                     "#cultura"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-04",
+                        "term":  "herejÃ­a",
+                        "definition":  "Doctrina o creencia considerada contraria a una enseÃ±anza religiosa establecida como ortodoxa.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del latÃ­n haeresis y del griego hairesis, relacionado con elecciÃ³n o escuela de pensamiento.",
+                        "synonyms":  [
+                                         "heterodoxia",
+                                         "disidencia religiosa"
+                                     ],
+                        "contextSentence":  "Una acusaciÃ³n de herejÃ­a puede convertir una disputa de ideas en un conflicto de autoridad.",
+                        "page":  "196",
+                        "tags":  [
+                                     "#religiÃ³n",
+                                     "#autoridad"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-05",
+                        "term":  "crÃ³nica",
+                        "definition":  "Relato de acontecimientos organizado generalmente segÃºn un orden temporal o histÃ³rico.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del latÃ­n chronica y del griego chronikos, relacionado con el tiempo.",
+                        "synonyms":  [
+                                         "relato histÃ³rico",
+                                         "narraciÃ³n"
+                                     ],
+                        "contextSentence":  "Una crÃ³nica puede registrar acontecimientos y al mismo tiempo reflejar la perspectiva de quien los narra.",
+                        "page":  "192",
+                        "tags":  [
+                                     "#crÃ³nica",
+                                     "#historia"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-06",
+                        "term":  "conquista",
+                        "definition":  "Proceso de ocupaciÃ³n, sometimiento o control de un territorio y sus poblaciones.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Derivado del latÃ­n conquirere, relacionado con buscar, adquirir o ganar.",
+                        "synonyms":  [
+                                         "ocupaciÃ³n",
+                                         "dominaciÃ³n"
+                                     ],
+                        "contextSentence":  "La conquista transforma tanto al territorio sometido como a la sociedad que intenta dominarlo.",
+                        "page":  "167",
+                        "tags":  [
+                                     "#conquista",
+                                     "#historia"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-07",
+                        "term":  "utopÃ­a",
+                        "definition":  "RepresentaciÃ³n imaginaria de una sociedad o condiciÃ³n ideal utilizada frecuentemente para examinar crÃ­ticamente la realidad existente.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego, a partir de elementos relacionados con no y lugar, difundido por la obra de TomÃ¡s Moro.",
+                        "synonyms":  [
+                                         "sociedad ideal",
+                                         "ideal"
+                                     ],
+                        "contextSentence":  "Una utopÃ­a puede revelar tanto los deseos de una Ã©poca como las limitaciones de su organizaciÃ³n polÃ­tica.",
+                        "page":  "60",
+                        "tags":  [
+                                     "#utopÃ­a",
+                                     "#sociedad"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-08",
+                        "term":  "escatologÃ­a",
+                        "definition":  "Conjunto de ideas religiosas o filosÃ³ficas relacionadas con el destino final de la humanidad o del mundo.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego eskhatos, relacionado con lo Ãºltimo, y logos, relacionado con estudio.",
+                        "synonyms":  [
+                                         "doctrina de los Ãºltimos tiempos"
+                                     ],
+                        "contextSentence":  "La imaginaciÃ³n escatolÃ³gica interpreta el final de una Ã©poca como una revelaciÃ³n sobre su sentido.",
+                        "page":  "104",
+                        "tags":  [
+                                     "#religiÃ³n",
+                                     "#tiempo"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-09",
+                        "term":  "genealogÃ­a",
+                        "definition":  "Estudio o representaciÃ³n de una sucesiÃ³n de antepasados, descendientes y relaciones de linaje.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego genea, generaciÃ³n, y logos, estudio.",
+                        "synonyms":  [
+                                         "linaje",
+                                         "ascendencia"
+                                     ],
+                        "contextSentence":  "La genealogÃ­a puede conectar conflictos polÃ­ticos con decisiones familiares tomadas generaciones antes.",
+                        "page":  "48",
+                        "tags":  [
+                                     "#genealogÃ­a",
+                                     "#historia"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    },
+                    {
+                        "id":  "sample-glosary-10",
+                        "term":  "anacronismo",
+                        "definition":  "Presencia o ubicaciÃ³n de una persona, idea, objeto o acontecimiento en un perÃ­odo histÃ³rico que no le corresponde.",
+                        "partOfSpeech":  "Noun",
+                        "etymology":  "Del griego ana, contra o hacia atrÃ¡s, y chronos, tiempo.",
+                        "synonyms":  [
+                                         "desfase temporal",
+                                         "incongruencia histÃ³rica"
+                                     ],
+                        "contextSentence":  "El anacronismo deliberado puede utilizarse para establecer relaciones entre Ã©pocas alejadas.",
+                        "page":  "73",
+                        "tags":  [
+                                     "#tiempo",
+                                     "#historia"
+                                 ],
+                        "contributor":  "leon84ych",
+                        "syncStatus":  "pending",
+                        "language":  "Spanish"
+                    }
+                ],
+    "PASSAGES":  [
+                     {
+                         "id":  "sample-passage-01",
+                         "title":  "El palacio",
+                         "passageText":  "El edificio crecÃ­a como si quisiera contener una versiÃ³n definitiva del mundo. Cada corredor establecÃ­a un orden, pero detrÃ¡s de las puertas seguÃ­an multiplicÃ¡ndose las dudas que ninguna piedra podÃ­a resolver.",
+                         "book":  "Terra Nostra",
+                         "author":  "Carlos Fuentes",
+                         "page":  "164",
+                         "tags":  [
+                                      "#muestra",
+                                      "#poder",
+                                      "#palacio"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-02",
+                         "title":  "El pasado",
+                         "passageText":  "El pasado no permanecÃ­a quieto en los archivos. Cada generaciÃ³n lo ordenaba de nuevo, seleccionando hÃ©roes, silencios y derrotas para explicar un presente que tambiÃ©n estaba destinado a cambiar.",
+                         "book":  "Terra Nostra",
+                         "author":  "Carlos Fuentes",
+                         "page":  "200",
+                         "tags":  [
+                                      "#muestra",
+                                      "#historia",
+                                      "#memoria"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-03",
+                         "title":  "Dos mundos",
+                         "passageText":  "El encuentro no uniÃ³ simplemente dos territorios. Puso frente a frente lenguas, dioses, memorias y maneras distintas de explicar el tiempo, la muerte y la autoridad.",
+                         "book":  "Terra Nostra",
+                         "author":  "Carlos Fuentes",
+                         "page":  "133",
+                         "tags":  [
+                                      "#muestra",
+                                      "#encuentro",
+                                      "#cultura"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-04",
+                         "title":  "La corona",
+                         "passageText":  "La corona prometÃ­a continuidad, pero cada sucesiÃ³n revelaba cuÃ¡nto dependÃ­a el poder de cuerpos mortales, alianzas inciertas y relatos cuidadosamente conservados.",
+                         "book":  "Terra Nostra",
+                         "author":  "Carlos Fuentes",
+                         "page":  "203",
+                         "tags":  [
+                                      "#muestra",
+                                      "#monarquÃ­a",
+                                      "#poder"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-05",
+                         "title":  "La fe y el poder",
+                         "passageText":  "La fe ofrecÃ­a respuestas sobre lo eterno mientras el poder exigÃ­a decisiones inmediatas. Cuando ambos hablaban con una sola voz, distinguir convicciÃ³n de obediencia se volvÃ­a mÃ¡s difÃ­cil.",
+                         "book":  "Terra Nostra",
+                         "author":  "Carlos Fuentes",
+                         "page":  "218",
+                         "tags":  [
+                                      "#muestra",
+                                      "#religiÃ³n",
+                                      "#autoridad"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-06",
+                         "title":  "El viaje",
+                         "passageText":  "Cruzar el ocÃ©ano alterÃ³ algo mÃ¡s que la posiciÃ³n de los viajeros. Al llegar, las antiguas certezas tuvieron que enfrentarse a geografÃ­as, pueblos y relatos que no cabÃ­an en sus mapas.",
+                         "book":  "Terra Nostra",
+                         "author":  "Carlos Fuentes",
+                         "page":  "81",
+                         "tags":  [
+                                      "#muestra",
+                                      "#viaje",
+                                      "#nuevo-mundo"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-07",
+                         "title":  "La repeticiÃ³n",
+                         "passageText":  "Los nombres cambiaban y los siglos avanzaban, pero ciertos conflictos regresaban bajo nuevas formas. La historia parecÃ­a recordar incluso cuando quienes la vivÃ­an preferÃ­an olvidar.",
+                         "book":  "Terra Nostra",
+                         "author":  "Carlos Fuentes",
+                         "page":  "145",
+                         "tags":  [
+                                      "#muestra",
+                                      "#repeticiÃ³n",
+                                      "#tiempo"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-08",
+                         "title":  "El mito",
+                         "passageText":  "Un relato antiguo podÃ­a sobrevivir al sustituir sus nombres y conservar su estructura. Bajo una nueva religiÃ³n o una nueva bandera, la misma pregunta encontraba otra manera de ser formulada.",
+                         "book":  "Terra Nostra",
+                         "author":  "Carlos Fuentes",
+                         "page":  "35",
+                         "tags":  [
+                                      "#muestra",
+                                      "#mito",
+                                      "#historia"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-09",
+                         "title":  "La identidad",
+                         "passageText":  "Ninguna identidad parecÃ­a provenir de una sola raÃ­z. Lenguas, conquistas, migraciones, creencias y recuerdos se acumulaban hasta convertir cualquier definiciÃ³n sencilla en una reducciÃ³n.",
+                         "book":  "Terra Nostra",
+                         "author":  "Carlos Fuentes",
+                         "page":  "15",
+                         "tags":  [
+                                      "#muestra",
+                                      "#identidad",
+                                      "#cultura"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     },
+                     {
+                         "id":  "sample-passage-10",
+                         "title":  "Todos los tiempos",
+                         "passageText":  "El presente abriÃ³ una puerta y encontrÃ³ varios siglos esperando detrÃ¡s. Por un momento, la historia dejÃ³ de parecer una lÃ­nea y se convirtiÃ³ en una habitaciÃ³n llena de voces simultÃ¡neas.",
+                         "book":  "Terra Nostra",
+                         "author":  "Carlos Fuentes",
+                         "page":  "110",
+                         "tags":  [
+                                      "#muestra",
+                                      "#tiempo",
+                                      "#historia"
+                                  ],
+                         "contributor":  "leon84ych",
+                         "syncStatus":  "pending"
+                     }
+                 ],
+    "PLACES":  [
+                   {
+                       "id":  "sample-place-01",
+                       "name":  "EspaÃ±a",
+                       "type":  "country",
+                       "nature":  "real",
+                       "coordinates":  "40.4637,-3.7492",
+                       "color":  "#AA7B48",
+                       "description":  "Espacio histÃ³rico y cultural fundamental para la exploraciÃ³n de la monarquÃ­a, la religiÃ³n, el imperio y la identidad hispÃ¡nica.",
+                       "source":  "Terra Nostra",
+                       "page":  "211",
+                       "tags":  [
+                                    "#espaÃ±a",
+                                    "#historia",
+                                    "#imperio"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-02",
+                       "name":  "ParÃ­s",
+                       "type":  "city",
+                       "nature":  "real",
+                       "coordinates":  "48.8566,2.3522",
+                       "color":  "#65758B",
+                       "description":  "Ciudad vinculada con el marco moderno y con la superposiciÃ³n temporal caracterÃ­stica de la novela.",
+                       "source":  "Terra Nostra",
+                       "page":  "190",
+                       "tags":  [
+                                    "#parÃ­s",
+                                    "#tiempo",
+                                    "#modernidad"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-03",
+                       "name":  "MÃ©xico",
+                       "type":  "country",
+                       "nature":  "real",
+                       "coordinates":  "23.6345,-102.5528",
+                       "color":  "#668B63",
+                       "description":  "Espacio cultural e histÃ³rico relevante para la dimensiÃ³n americana de la novela y su reflexiÃ³n sobre la identidad hispÃ¡nica.",
+                       "source":  "Contexto de estudio para Terra Nostra",
+                       "page":  "178",
+                       "tags":  [
+                                    "#mÃ©xico",
+                                    "#amÃ©rica",
+                                    "#identidad"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-04",
+                       "name":  "El Escorial",
+                       "type":  "building",
+                       "nature":  "real",
+                       "coordinates":  "40.5890,-4.1477",
+                       "color":  "#7A7167",
+                       "description":  "Complejo histÃ³rico espaÃ±ol estrechamente asociado con la monarquÃ­a de Felipe II y relevante para el imaginario polÃ­tico y religioso explorado por la novela.",
+                       "source":  "Contexto de estudio para Terra Nostra",
+                       "page":  "135",
+                       "tags":  [
+                                    "#escorial",
+                                    "#monarquÃ­a",
+                                    "#espaÃ±a"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-05",
+                       "name":  "Nuevo Mundo",
+                       "type":  "region",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#4F8A71",
+                       "description":  "Entrada analÃ­tica que representa los territorios americanos y las transformaciones culturales e histÃ³ricas asociadas con el encuentro colonial.",
+                       "source":  "Contexto analÃ­tico de muestra para Terra Nostra",
+                       "page":  "71",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#nuevo-mundo",
+                                    "#amÃ©rica"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-06",
+                       "name":  "Viejo Mundo",
+                       "type":  "region",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#8B7355",
+                       "description":  "Entrada analÃ­tica que representa el espacio europeo de tradiciones, instituciones, religiones y memorias histÃ³ricas contrapuesto al Nuevo Mundo.",
+                       "source":  "Contexto analÃ­tico de muestra para Terra Nostra",
+                       "page":  "1",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#viejo-mundo",
+                                    "#europa"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-07",
+                       "name":  "Palacio del poder",
+                       "type":  "building",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#75665A",
+                       "description":  "Espacio analÃ­tico de muestra que representa la concentraciÃ³n de autoridad monÃ¡rquica, religiosa y dinÃ¡stica.",
+                       "source":  "Contexto analÃ­tico de muestra para Terra Nostra",
+                       "page":  "73",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#palacio",
+                                    "#poder"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-08",
+                       "name":  "OcÃ©ano AtlÃ¡ntico",
+                       "type":  "region",
+                       "nature":  "real",
+                       "coordinates":  "",
+                       "color":  "#397D9B",
+                       "description":  "Espacio geogrÃ¡fico que separa y conecta Europa y AmÃ©rica dentro del marco histÃ³rico de expansiÃ³n, conquista e intercambio cultural.",
+                       "source":  "Contexto de estudio para Terra Nostra",
+                       "page":  "51",
+                       "tags":  [
+                                    "#atlÃ¡ntico",
+                                    "#europa",
+                                    "#amÃ©rica"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-09",
+                       "name":  "Mundo hispÃ¡nico",
+                       "type":  "region",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#A56A55",
+                       "description":  "Entrada analÃ­tica que representa el amplio espacio cultural, lingÃ¼Ã­stico e histÃ³rico cuya identidad constituye uno de los grandes temas de la novela.",
+                       "source":  "Contexto analÃ­tico de muestra para Terra Nostra",
+                       "page":  "250",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#mundo-hispÃ¡nico",
+                                    "#identidad"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   },
+                   {
+                       "id":  "sample-place-10",
+                       "name":  "Archivo de la memoria",
+                       "type":  "institution",
+                       "nature":  "inspired",
+                       "coordinates":  "",
+                       "color":  "#6D6278",
+                       "description":  "Espacio explÃ­citamente analÃ­tico que representa la acumulaciÃ³n de relatos, documentos, mitos y recuerdos mediante los cuales el pasado es reconstruido.",
+                       "source":  "Contexto analÃ­tico de muestra para Terra Nostra",
+                       "page":  "15",
+                       "tags":  [
+                                    "#muestra-analÃ­tica",
+                                    "#memoria",
+                                    "#historia"
+                                ],
+                       "contributor":  "leon84ych",
+                       "syncStatus":  "pending"
+                   }
+               ],
+    "QUOTES":  [
+                   {
+                       "id":  "sample-quote-01",
+                       "quote":  "La historia cambia de significado cuando cada generaciÃ³n vuelve a interrogarla.",
+                       "analysis":  "ReflexiÃ³n original sobre la reinterpretaciÃ³n del pasado y la memoria histÃ³rica.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "19",
+                       "tags":  [
+                                    "#muestra",
+                                    "#historia",
+                                    "#memoria"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "La historia cambia de significado cuando cada generaciÃ³n vuelve a interrogarla"
+                   },
+                   {
+                       "id":  "sample-quote-02",
+                       "quote":  "Un imperio puede conquistar territorios sin lograr que todas sus memorias cuenten la misma historia.",
+                       "analysis":  "ReflexiÃ³n original sobre poder imperial, diversidad cultural y memoria.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "3",
+                       "tags":  [
+                                    "#muestra",
+                                    "#imperio",
+                                    "#memoria"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Un imperio puede conquistar territorios sin lograr que todas sus memorias cuenten la misma historia"
+                   },
+                   {
+                       "id":  "sample-quote-03",
+                       "quote":  "El pasado nunca desaparece por completo cuando sus instituciones continÃºan organizando el presente.",
+                       "analysis":  "ReflexiÃ³n original sobre continuidad histÃ³rica y estructuras de poder.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "96",
+                       "tags":  [
+                                    "#muestra",
+                                    "#pasado",
+                                    "#poder"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "El pasado nunca desaparece por completo cuando sus instituciones continÃºan organizando el presente"
+                   },
+                   {
+                       "id":  "sample-quote-04",
+                       "quote":  "Toda identidad colectiva contiene mÃ¡s de una memoria y mÃ¡s de una contradicciÃ³n.",
+                       "analysis":  "ReflexiÃ³n original sobre la complejidad de la identidad cultural e histÃ³rica.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "215",
+                       "tags":  [
+                                    "#muestra",
+                                    "#identidad",
+                                    "#cultura"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Toda identidad colectiva contiene mÃ¡s de una memoria y mÃ¡s de una contradicciÃ³n"
+                   },
+                   {
+                       "id":  "sample-quote-05",
+                       "quote":  "El mito puede sobrevivir durante siglos porque sabe cambiar de nombre sin abandonar sus preguntas.",
+                       "analysis":  "ReflexiÃ³n original sobre la persistencia y transformaciÃ³n de estructuras mÃ­ticas.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "95",
+                       "tags":  [
+                                    "#muestra",
+                                    "#mito",
+                                    "#tiempo"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "El mito puede sobrevivir durante siglos porque sabe cambiar de nombre sin abandonar sus preguntas"
+                   },
+                   {
+                       "id":  "sample-quote-06",
+                       "quote":  "Cuando la religiÃ³n y el poder comparten un lenguaje, la obediencia puede confundirse con la verdad.",
+                       "analysis":  "ReflexiÃ³n original sobre autoridad polÃ­tica, religiÃ³n y legitimidad.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "220",
+                       "tags":  [
+                                    "#muestra",
+                                    "#religiÃ³n",
+                                    "#autoridad"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Cuando la religiÃ³n y el poder comparten un lenguaje, la obediencia puede confundirse con la verdad"
+                   },
+                   {
+                       "id":  "sample-quote-07",
+                       "quote":  "El encuentro entre culturas transforma tambiÃ©n a quienes llegan convencidos de que solo ellos vienen a transformar.",
+                       "analysis":  "ReflexiÃ³n original sobre intercambio cultural, conquista y transformaciÃ³n histÃ³rica.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "193",
+                       "tags":  [
+                                    "#muestra",
+                                    "#encuentro",
+                                    "#cultura"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "El encuentro entre culturas transforma tambiÃ©n a quienes llegan convencidos de que solo ellos viene…"
+                   },
+                   {
+                       "id":  "sample-quote-08",
+                       "quote":  "Una versiÃ³n oficial del pasado nunca contiene todas las voces que hicieron posible la historia.",
+                       "analysis":  "ReflexiÃ³n original sobre historiografÃ­a, memoria y pluralidad de perspectivas.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "53",
+                       "tags":  [
+                                    "#muestra",
+                                    "#historia",
+                                    "#perspectiva"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Una versiÃ³n oficial del pasado nunca contiene todas las voces que hicieron posible la historia"
+                   },
+                   {
+                       "id":  "sample-quote-09",
+                       "quote":  "El tiempo parece circular cuando una sociedad repite conflictos que creÃ­a haber dejado atrÃ¡s.",
+                       "analysis":  "ReflexiÃ³n original sobre repeticiÃ³n histÃ³rica y temporalidad.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "176",
+                       "tags":  [
+                                    "#muestra",
+                                    "#tiempo",
+                                    "#repeticiÃ³n"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "El tiempo parece circular cuando una sociedad repite conflictos que creÃ­a haber dejado atrÃ¡s"
+                   },
+                   {
+                       "id":  "sample-quote-10",
+                       "quote":  "Reescribir el pasado no significa borrarlo, sino revelar las preguntas que una versiÃ³n anterior dejÃ³ sin responder.",
+                       "analysis":  "ReflexiÃ³n original sobre ficciÃ³n histÃ³rica, memoria e interpretaciÃ³n.",
+                       "author":  "Sumaq Yachay Sample",
+                       "page":  "190",
+                       "tags":  [
+                                    "#muestra",
+                                    "#reescritura",
+                                    "#historia"
+                                ],
+                       "syncStatus":  "pending",
+                       "contributor":  "leon84ych",
+                       "title":  "Reescribir el pasado no significa borrarlo, sino revelar las preguntas que una versiÃ³n anterior dej…"
+                   }
+               ],
+    "QUESTIONS":  [
+                      {
+                          "id":  "sample-question-01",
+                          "question":  "Verdadero o falso: el Ã­ndice relaciona el capÃ­tulo Â«El Viejo MundoÂ» con el tema Â«HistoriaÂ».",
+                          "answer":  "Verdadero. El Ã­ndice relaciona Â«El Viejo MundoÂ» con Â«HistoriaÂ». ReinterpretaciÃ³n del pasado y construcciÃ³n de la identidad",
+                          "type":  "true-false",
+                          "options":  [
+                                          {
+                                              "id":  "true",
+                                              "text":  "true",
+                                              "isCorrect":  true
+                                          },
+                                          {
+                                              "id":  "false",
+                                              "text":  "false",
+                                              "isCorrect":  false
+                                          }
+                                      ],
+                          "sourceDomain":  "INDEX",
+                          "sourceRowId":  "sample-index-01",
+                          "sourceTerm":  "El Viejo Mundo",
+                          "bookRow":  13,
+                          "bookName":  "Terra Nostra",
+                          "difficulty":  "easy",
+                          "aiGenerated":  false,
+                          "page":  "15",
+                          "tags":  [
+                                       "#historia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-02",
+                          "question":  "Â¿QuÃ© concepto se define asÃ­: Â«ReelaboraciÃ³n literaria del pasado que combina acontecimientos histÃ³ricos con posibilidades imaginarias y reinterpretaciones simbÃ³licas.Â»?",
+                          "answer":  "Historia alternativa: ReelaboraciÃ³n literaria del pasado que combina acontecimientos histÃ³ricos con posibilidades imaginarias y reinterpretaciones simbÃ³licas.",
+                          "type":  "multiple-choice",
+                          "options":  [
+                                          {
+                                              "id":  "option-1",
+                                              "text":  "Identidad hispÃ¡nica",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-2",
+                                              "text":  "Tiempo circular",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-3",
+                                              "text":  "Imperio",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-4",
+                                              "text":  "Historia alternativa",
+                                              "isCorrect":  true
+                                          }
+                                      ],
+                          "sourceDomain":  "CONCEPTS",
+                          "sourceRowId":  "sample-concept-01",
+                          "sourceTerm":  "Historia alternativa",
+                          "bookRow":  13,
+                          "bookName":  "Terra Nostra",
+                          "difficulty":  "easy",
+                          "aiGenerated":  false,
+                          "page":  "105",
+                          "tags":  [
+                                       "#historia",
+                                       "#ficciÃ³n",
+                                       "#historia-alternativa"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-03",
+                          "question":  "Â¿QuÃ© personaje se describe asÃ­: Â«Figura monÃ¡rquica central vinculada con el poder, la religiÃ³n, el imperio y la visiÃ³n de una EspaÃ±a definida por la autoridad y laÂ»?",
+                          "answer":  "Felipe",
+                          "type":  "multiple-choice",
+                          "options":  [
+                                          {
+                                              "id":  "option-1",
+                                              "text":  "Felipe",
+                                              "isCorrect":  true
+                                          },
+                                          {
+                                              "id":  "option-2",
+                                              "text":  "Juana",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-3",
+                                              "text":  "Ludovico",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-4",
+                                              "text":  "Celestina",
+                                              "isCorrect":  false
+                                          }
+                                      ],
+                          "sourceDomain":  "CHARACTER",
+                          "sourceRowId":  "sample-character-01",
+                          "sourceTerm":  "Felipe",
+                          "bookRow":  13,
+                          "bookName":  "Terra Nostra",
+                          "difficulty":  "easy",
+                          "aiGenerated":  false,
+                          "page":  "97",
+                          "tags":  [
+                                       "#felipe",
+                                       "#poder",
+                                       "#imperio"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-04",
+                          "question":  "Â¿QuÃ© lugar se describe asÃ­: Â«Espacio histÃ³rico y cultural fundamental para la exploraciÃ³n de la monarquÃ­a, la religiÃ³n, el imperio y la identidad hispÃ¡nica.Â»?",
+                          "answer":  "EspaÃ±a",
+                          "type":  "multiple-choice",
+                          "options":  [
+                                          {
+                                              "id":  "option-1",
+                                              "text":  "ParÃ­s",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-2",
+                                              "text":  "EspaÃ±a",
+                                              "isCorrect":  true
+                                          },
+                                          {
+                                              "id":  "option-3",
+                                              "text":  "MÃ©xico",
+                                              "isCorrect":  false
+                                          },
+                                          {
+                                              "id":  "option-4",
+                                              "text":  "El Escorial",
+                                              "isCorrect":  false
+                                          }
+                                      ],
+                          "sourceDomain":  "PLACES",
+                          "sourceRowId":  "sample-place-01",
+                          "sourceTerm":  "EspaÃ±a",
+                          "bookRow":  13,
+                          "bookName":  "Terra Nostra",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "page":  "211",
+                          "tags":  [
+                                       "#espaÃ±a",
+                                       "#historia",
+                                       "#imperio"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-05",
+                          "question":  "Â¿QuÃ© interpretaciÃ³n ofrece esta cita: Â«La historia cambia de significado cuando cada generaciÃ³n vuelve a interrogarla.Â»?",
+                          "answer":  "ReflexiÃ³n original sobre la reinterpretaciÃ³n del pasado y la memoria histÃ³rica.",
+                          "type":  "open",
+                          "sourceDomain":  "QUOTES",
+                          "sourceRowId":  "sample-quote-01",
+                          "sourceTerm":  "La historia cambia de significado cuando cada generaciÃ³n vuelve a interrogarla.",
+                          "bookRow":  13,
+                          "bookName":  "Terra Nostra",
+                          "page":  "19",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "tags":  [
+                                       "#muestra",
+                                       "#historia",
+                                       "#memoria"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-06",
+                          "question":  "Â¿QuÃ© idea se desarrolla en el pasaje Â«El palacioÂ»?",
+                          "answer":  "El edificio crecÃ­a como si quisiera contener una versiÃ³n definitiva del mundo. Cada corredor establecÃ­a un orden, pero detrÃ¡s de las puertas seguÃ­an multiplicÃ¡ndose las dudas que ninguna piedra podÃ­a resolver.",
+                          "type":  "open",
+                          "sourceDomain":  "PASSAGES",
+                          "sourceRowId":  "sample-passage-01",
+                          "sourceTerm":  "El palacio",
+                          "bookRow":  13,
+                          "bookName":  "Terra Nostra",
+                          "page":  "164",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "tags":  [
+                                       "#muestra",
+                                       "#poder",
+                                       "#palacio"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-07",
+                          "question":  "Â¿QuÃ© describe el evento de estudio Â«Evento de estudio 1: El Viejo Mundo / HistoriaÂ»?",
+                          "answer":  "SÃ­ntesis de estudio para Â«El Viejo MundoÂ»: el Ã­ndice destaca Historia (ReinterpretaciÃ³n del pasado y construcciÃ³n de la identidad). La descripciÃ³n de Felipe (Â«Figura monÃ¡rquica central vinculada con el poder, la religiÃ³n, el imperio y la visiÃ³n de una EspaÃ±a definida por la autoridad y la permanencia.Â») se relaciona aquÃ­ con el concepto Historia alternativa (Â«ReelaboraciÃ³n literaria del pasado que combina acontecimientos histÃ³ricos con posibilidades imaginarias y reinterpretaciones simbÃ³licas.Â»). EspaÃ±a y el pasaje Â«El palacioÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                          "type":  "open",
+                          "sourceDomain":  "BOOK_EVENTS",
+                          "sourceRowId":  "sample-book-event-01",
+                          "sourceTerm":  "Evento de estudio 1: El Viejo Mundo / Historia",
+                          "bookRow":  13,
+                          "bookName":  "Terra Nostra",
+                          "difficulty":  "medium",
+                          "aiGenerated":  false,
+                          "page":  "194",
+                          "tags":  [
+                                       "#historia",
+                                       "#felipe",
+                                       "#poder",
+                                       "#imperio",
+                                       "#historia-alternativa",
+                                       "#ficciÃ³n",
+                                       "#espaÃ±a"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-08",
+                          "question":  "Â¿QuÃ© relaciÃ³n se registra entre Felipe y Juana?",
+                          "answer":  "comparaciÃ³n temÃ¡tica. Esta asociaciÃ³n de lectura vincula Felipe (Figura monÃ¡rquica central vinculada con el poder, la religiÃ³n, el imperio y la visiÃ³n de una EspaÃ±a definida por la autoridad y la permanencia.) con Juana (Figura perteneciente al complejo entramado familiar, polÃ­tico y simbÃ³lico mediante el cual la novela revisa la historia y la identidad hispÃ¡nicas.). El tema Â«HistoriaÂ» y el subtema Â«ReinterpretaciÃ³n del pasado y construcciÃ³n de la identidadÂ» orientan la comparaciÃ³n; el pasaje Â«El palacioÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "type":  "open",
+                          "sourceDomain":  "RELATIONS",
+                          "sourceRowId":  "sample-character-relation-01",
+                          "bookRow":  13,
+                          "bookName":  "Terra Nostra",
+                          "difficulty":  "hard",
+                          "aiGenerated":  false,
+                          "page":  "157",
+                          "tags":  [
+                                       "#felipe",
+                                       "#poder",
+                                       "#imperio",
+                                       "#juana",
+                                       "#dinastÃ­a",
+                                       "#historia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-09",
+                          "question":  "Â¿CÃ³mo se relacionan Â«Historia alternativaÂ» y Â«Identidad hispÃ¡nicaÂ» en el catÃ¡logo?",
+                          "answer":  "da contexto a. La definiciÃ³n de Â«Historia alternativaÂ» (Â«ReelaboraciÃ³n literaria del pasado que combina acontecimientos histÃ³ricos con posibilidades imaginarias y reinterpretaciones simbÃ³licas.Â») puede leerse en relaciÃ³n con Â«Identidad hispÃ¡nicaÂ» (Â«ConstrucciÃ³n cultural compleja formada por mÃºltiples tradiciones, conflictos, lenguas, religiones y experiencias histÃ³ricas.Â»). El tema Historia y el subtema ReinterpretaciÃ³n del pasado y construcciÃ³n de la identidad, junto con el pasaje Â«El palacioÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                          "type":  "open",
+                          "sourceDomain":  "ASSOCIATIONS",
+                          "sourceRowId":  "sample-concept-relation-01",
+                          "bookRow":  13,
+                          "bookName":  "Terra Nostra",
+                          "difficulty":  "hard",
+                          "aiGenerated":  false,
+                          "page":  "165",
+                          "tags":  [
+                                       "#historia-alternativa",
+                                       "#historia",
+                                       "#ficciÃ³n",
+                                       "#identidad-hispÃ¡nica",
+                                       "#identidad"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-question-10",
+                          "question":  "Define Â«imperioÂ» segÃºn el glosario del libro.",
+                          "answer":  "OrganizaciÃ³n polÃ­tica caracterizada por el dominio de una autoridad central sobre territorios y poblaciones diversas.",
+                          "type":  "flashcard",
+                          "sourceDomain":  "GLOSARY",
+                          "sourceRowId":  "sample-glosary-01",
+                          "sourceTerm":  "imperio",
+                          "bookRow":  13,
+                          "bookName":  "Terra Nostra",
+                          "page":  "204",
+                          "difficulty":  "hard",
+                          "aiGenerated":  false,
+                          "tags":  [
+                                       "#imperio",
+                                       "#poder"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      }
+                  ],
+    "BOOK_EVENTS":  [
+                        {
+                            "id":  "sample-book-event-01",
+                            "mainCharacterId":  "book-es-003-sample-character-01",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-003-sample-character-02",
+                                                          "book-es-003-sample-character-03"
+                                                      ],
+                            "placeId":  "book-es-003-sample-place-01",
+                            "dateLabel":  "El Viejo Mundo",
+                            "eventOrder":  1,
+                            "event":  "Evento de estudio 1: El Viejo Mundo / Historia",
+                            "description":  "SÃ­ntesis de estudio para Â«El Viejo MundoÂ»: el Ã­ndice destaca Historia (ReinterpretaciÃ³n del pasado y construcciÃ³n de la identidad). La descripciÃ³n de Felipe (Â«Figura monÃ¡rquica central vinculada con el poder, la religiÃ³n, el imperio y la visiÃ³n de una EspaÃ±a definida por la autoridad y la permanencia.Â») se relaciona aquÃ­ con el concepto Historia alternativa (Â«ReelaboraciÃ³n literaria del pasado que combina acontecimientos histÃ³ricos con posibilidades imaginarias y reinterpretaciones simbÃ³licas.Â»). EspaÃ±a y el pasaje Â«El palacioÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#2F6690",
+                            "book":  "Terra Nostra",
+                            "author":  "Carlos Fuentes",
+                            "page":  "194",
+                            "tags":  [
+                                         "#historia",
+                                         "#felipe",
+                                         "#poder",
+                                         "#imperio",
+                                         "#historia-alternativa",
+                                         "#ficciÃ³n",
+                                         "#espaÃ±a"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        },
+                        {
+                            "id":  "sample-book-event-02",
+                            "mainCharacterId":  "book-es-003-sample-character-03",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-003-sample-character-04",
+                                                          "book-es-003-sample-character-05"
+                                                      ],
+                            "placeId":  "book-es-003-sample-place-02",
+                            "dateLabel":  "El Nuevo Mundo",
+                            "eventOrder":  2,
+                            "event":  "Evento de estudio 2: El Nuevo Mundo / Encuentro",
+                            "description":  "SÃ­ntesis de estudio para Â«El Nuevo MundoÂ»: el Ã­ndice destaca Encuentro (ConfrontaciÃ³n entre culturas, mitos y visiones del mundo). La descripciÃ³n de Ludovico (Â«Personaje vinculado con las discusiones intelectuales y espirituales que atraviesan la reinterpretaciÃ³n histÃ³rica de la novela.Â») se relaciona aquÃ­ con el concepto Tiempo circular (Â«ConcepciÃ³n narrativa en la que acontecimientos, figuras y conflictos pueden repetirse o reaparecer transformados.Â»). ParÃ­s y el pasaje Â«El pasadoÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#D17B49",
+                            "book":  "Terra Nostra",
+                            "author":  "Carlos Fuentes",
+                            "page":  "154",
+                            "tags":  [
+                                         "#encuentro",
+                                         "#ludovico",
+                                         "#ideas",
+                                         "#religiÃ³n",
+                                         "#tiempo-circular",
+                                         "#tiempo",
+                                         "#repeticiÃ³n",
+                                         "#parÃ­s",
+                                         "#modernidad"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        },
+                        {
+                            "id":  "sample-book-event-03",
+                            "mainCharacterId":  "book-es-003-sample-character-05",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-003-sample-character-06",
+                                                          "book-es-003-sample-character-07"
+                                                      ],
+                            "placeId":  "book-es-003-sample-place-03",
+                            "dateLabel":  "El Otro Mundo",
+                            "eventOrder":  3,
+                            "event":  "Evento de estudio 3: El Otro Mundo / Tiempo",
+                            "description":  "SÃ­ntesis de estudio para Â«El Otro MundoÂ»: el Ã­ndice destaca Tiempo (SuperposiciÃ³n del pasado, presente y futuro). La descripciÃ³n de Polo Febo (Â«Personaje relacionado con el marco moderno de la novela y con la conexiÃ³n entre diferentes tiempos, espacios y dimensiones de la experiencia histÃ³rica.Â») se relaciona aquÃ­ con el concepto Sincretismo (Â«CombinaciÃ³n y transformaciÃ³n de tradiciones culturales, religiosas o simbÃ³licas procedentes de diferentes orÃ­genes.Â»). MÃ©xico y el pasaje Â«Dos mundosÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#6A994E",
+                            "book":  "Terra Nostra",
+                            "author":  "Carlos Fuentes",
+                            "page":  "110",
+                            "tags":  [
+                                         "#tiempo",
+                                         "#polo-febo",
+                                         "#historia",
+                                         "#sincretismo",
+                                         "#cultura",
+                                         "#religiÃ³n",
+                                         "#mÃ©xico",
+                                         "#amÃ©rica",
+                                         "#identidad"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        },
+                        {
+                            "id":  "sample-book-event-04",
+                            "mainCharacterId":  "book-es-003-sample-character-07",
+                            "secondaryCharacterIds":  [
+                                                          "book-es-003-sample-character-08",
+                                                          "book-es-003-sample-character-09"
+                                                      ],
+                            "placeId":  "book-es-003-sample-place-04",
+                            "dateLabel":  "La corte",
+                            "eventOrder":  4,
+                            "event":  "Evento de estudio 4: La corte / Poder",
+                            "description":  "SÃ­ntesis de estudio para Â«La corteÂ»: el Ã­ndice destaca Poder (Autoridad, religiÃ³n y orden polÃ­tico). La descripciÃ³n de El SeÃ±or (Â«Figura central de autoridad vinculada con la monarquÃ­a, el poder polÃ­tico y la construcciÃ³n simbÃ³lica del imperio.Â») se relaciona aquÃ­ con el concepto Intertextualidad (Â«Presencia y transformaciÃ³n de referencias provenientes de otras obras, tradiciones, mitos y discursos culturales.Â»). El Escorial y el pasaje Â«La coronaÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "color":  "#C49A3A",
+                            "book":  "Terra Nostra",
+                            "author":  "Carlos Fuentes",
+                            "page":  "207",
+                            "tags":  [
+                                         "#poder",
+                                         "#seÃ±or",
+                                         "#autoridad",
+                                         "#monarquÃ­a",
+                                         "#intertextualidad",
+                                         "#literatura",
+                                         "#referencias",
+                                         "#escorial",
+                                         "#espaÃ±a"
+                                     ],
+                            "contributor":  "leon84ych",
+                            "syncStatus":  "pending"
+                        }
+                    ],
+    "RELATIONS":  [
+                      {
+                          "id":  "sample-character-relation-01",
+                          "sourceCharacterId":  "book-es-003-sample-character-01",
+                          "targetCharacterId":  "book-es-003-sample-character-02",
+                          "relationType":  "comparaciÃ³n temÃ¡tica",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula Felipe (Figura monÃ¡rquica central vinculada con el poder, la religiÃ³n, el imperio y la visiÃ³n de una EspaÃ±a definida por la autoridad y la permanencia.) con Juana (Figura perteneciente al complejo entramado familiar, polÃ­tico y simbÃ³lico mediante el cual la novela revisa la historia y la identidad hispÃ¡nicas.). El tema Â«HistoriaÂ» y el subtema Â«ReinterpretaciÃ³n del pasado y construcciÃ³n de la identidadÂ» orientan la comparaciÃ³n; el pasaje Â«El palacioÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#2F6690",
+                          "book":  "Terra Nostra",
+                          "author":  "Carlos Fuentes",
+                          "page":  "157",
+                          "tags":  [
+                                       "#felipe",
+                                       "#poder",
+                                       "#imperio",
+                                       "#juana",
+                                       "#dinastÃ­a",
+                                       "#historia"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-character-relation-02",
+                          "sourceCharacterId":  "book-es-003-sample-character-03",
+                          "targetCharacterId":  "book-es-003-sample-character-04",
+                          "relationType":  "perspectivas en contraste",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula Ludovico (Personaje vinculado con las discusiones intelectuales y espirituales que atraviesan la reinterpretaciÃ³n histÃ³rica de la novela.) con Celestina (Figura que participa en la red de referencias literarias, culturales y simbÃ³licas mediante las cuales la novela conecta diferentes Ã©pocas.). El tema Â«EncuentroÂ» y el subtema Â«ConfrontaciÃ³n entre culturas, mitos y visiones del mundoÂ» orientan la comparaciÃ³n; el pasaje Â«El pasadoÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#D17B49",
+                          "book":  "Terra Nostra",
+                          "author":  "Carlos Fuentes",
+                          "page":  "225",
+                          "tags":  [
+                                       "#ludovico",
+                                       "#ideas",
+                                       "#religiÃ³n",
+                                       "#celestina",
+                                       "#literatura",
+                                       "#memoria",
+                                       "#encuentro"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-character-relation-03",
+                          "sourceCharacterId":  "book-es-003-sample-character-05",
+                          "targetCharacterId":  "book-es-003-sample-character-06",
+                          "relationType":  "contexto narrativo compartido",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula Polo Febo (Personaje relacionado con el marco moderno de la novela y con la conexiÃ³n entre diferentes tiempos, espacios y dimensiones de la experiencia histÃ³rica.) con El Peregrino (Figura asociada con el desplazamiento, la bÃºsqueda y el encuentro entre diferentes espacios culturales y simbÃ³licos.). El tema Â«TiempoÂ» y el subtema Â«SuperposiciÃ³n del pasado, presente y futuroÂ» orientan la comparaciÃ³n; el pasaje Â«Dos mundosÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#6A994E",
+                          "book":  "Terra Nostra",
+                          "author":  "Carlos Fuentes",
+                          "page":  "28",
+                          "tags":  [
+                                       "#polo-febo",
+                                       "#tiempo",
+                                       "#historia",
+                                       "#peregrino",
+                                       "#viaje",
+                                       "#bÃºsqueda"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      },
+                      {
+                          "id":  "sample-character-relation-04",
+                          "sourceCharacterId":  "book-es-003-sample-character-07",
+                          "targetCharacterId":  "book-es-003-sample-character-08",
+                          "relationType":  "asociaciÃ³n interpretativa",
+                          "directed":  false,
+                          "description":  "Esta asociaciÃ³n de lectura vincula El SeÃ±or (Figura central de autoridad vinculada con la monarquÃ­a, el poder polÃ­tico y la construcciÃ³n simbÃ³lica del imperio.) con La SeÃ±ora (Figura de la corte vinculada con las relaciones dinÃ¡sticas, familiares y polÃ­ticas que organizan parte del mundo narrativo.). El tema Â«PoderÂ» y el subtema Â«Autoridad, religiÃ³n y orden polÃ­ticoÂ» orientan la comparaciÃ³n; el pasaje Â«La coronaÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "color":  "#C49A3A",
+                          "book":  "Terra Nostra",
+                          "author":  "Carlos Fuentes",
+                          "page":  "111",
+                          "tags":  [
+                                       "#seÃ±or",
+                                       "#autoridad",
+                                       "#monarquÃ­a",
+                                       "#seÃ±ora",
+                                       "#corte",
+                                       "#dinastÃ­a",
+                                       "#poder"
+                                   ],
+                          "contributor":  "leon84ych",
+                          "syncStatus":  "pending"
+                      }
+                  ],
+    "ASSOCIATIONS":  [
+                         {
+                             "id":  "sample-concept-relation-01",
+                             "sourceConceptId":  "book-es-003-sample-concept-01",
+                             "targetConceptId":  "book-es-003-sample-concept-02",
+                             "relationType":  "da contexto a",
+                             "directed":  true,
+                             "description":  "La definiciÃ³n de Â«Historia alternativaÂ» (Â«ReelaboraciÃ³n literaria del pasado que combina acontecimientos histÃ³ricos con posibilidades imaginarias y reinterpretaciones simbÃ³licas.Â») puede leerse en relaciÃ³n con Â«Identidad hispÃ¡nicaÂ» (Â«ConstrucciÃ³n cultural compleja formada por mÃºltiples tradiciones, conflictos, lenguas, religiones y experiencias histÃ³ricas.Â»). El tema Historia y el subtema ReinterpretaciÃ³n del pasado y construcciÃ³n de la identidad, junto con el pasaje Â«El palacioÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#735D78",
+                             "book":  "Terra Nostra",
+                             "author":  "Carlos Fuentes",
+                             "page":  "165",
+                             "tags":  [
+                                          "#historia-alternativa",
+                                          "#historia",
+                                          "#ficciÃ³n",
+                                          "#identidad-hispÃ¡nica",
+                                          "#identidad"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         },
+                         {
+                             "id":  "sample-concept-relation-02",
+                             "sourceConceptId":  "book-es-003-sample-concept-03",
+                             "targetConceptId":  "book-es-003-sample-concept-04",
+                             "relationType":  "ofrece una perspectiva sobre",
+                             "directed":  false,
+                             "description":  "La definiciÃ³n de Â«Tiempo circularÂ» (Â«ConcepciÃ³n narrativa en la que acontecimientos, figuras y conflictos pueden repetirse o reaparecer transformados.Â») puede leerse en relaciÃ³n con Â«ImperioÂ» (Â«Estructura polÃ­tica y cultural examinada a travÃ©s de las relaciones entre autoridad, expansiÃ³n, religiÃ³n, violencia e identidad.Â»). El tema Encuentro y el subtema ConfrontaciÃ³n entre culturas, mitos y visiones del mundo, junto con el pasaje Â«El pasadoÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#2F6690",
+                             "book":  "Terra Nostra",
+                             "author":  "Carlos Fuentes",
+                             "page":  "116",
+                             "tags":  [
+                                          "#tiempo-circular",
+                                          "#tiempo",
+                                          "#repeticiÃ³n",
+                                          "#imperio",
+                                          "#poder",
+                                          "#historia",
+                                          "#encuentro"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         },
+                         {
+                             "id":  "sample-concept-relation-03",
+                             "sourceConceptId":  "book-es-003-sample-concept-05",
+                             "targetConceptId":  "book-es-003-sample-concept-06",
+                             "relationType":  "contrasta con",
+                             "directed":  false,
+                             "description":  "La definiciÃ³n de Â«SincretismoÂ» (Â«CombinaciÃ³n y transformaciÃ³n de tradiciones culturales, religiosas o simbÃ³licas procedentes de diferentes orÃ­genes.Â») puede leerse en relaciÃ³n con Â«Memoria histÃ³ricaÂ» (Â«RelaciÃ³n entre las sociedades y los acontecimientos del pasado mediante relatos, sÃ­mbolos, interpretaciones y olvidos.Â»). El tema Tiempo y el subtema SuperposiciÃ³n del pasado, presente y futuro, junto con el pasaje Â«Dos mundosÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#A44A3F",
+                             "book":  "Terra Nostra",
+                             "author":  "Carlos Fuentes",
+                             "page":  "146",
+                             "tags":  [
+                                          "#sincretismo",
+                                          "#cultura",
+                                          "#religiÃ³n",
+                                          "#memoria-histÃ³rica",
+                                          "#memoria",
+                                          "#historia",
+                                          "#tiempo"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         },
+                         {
+                             "id":  "sample-concept-relation-04",
+                             "sourceConceptId":  "book-es-003-sample-concept-07",
+                             "targetConceptId":  "book-es-003-sample-concept-08",
+                             "relationType":  "complementa",
+                             "directed":  true,
+                             "description":  "La definiciÃ³n de Â«IntertextualidadÂ» (Â«Presencia y transformaciÃ³n de referencias provenientes de otras obras, tradiciones, mitos y discursos culturales.Â») puede leerse en relaciÃ³n con Â«MitoÂ» (Â«Estructura narrativa y simbÃ³lica mediante la cual una cultura interpreta orÃ­genes, conflictos, figuras y valores fundamentales.Â»). El tema Poder y el subtema Autoridad, religiÃ³n y orden polÃ­tico, junto con el pasaje Â«La coronaÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "color":  "#5C4D7D",
+                             "book":  "Terra Nostra",
+                             "author":  "Carlos Fuentes",
+                             "page":  "103",
+                             "tags":  [
+                                          "#intertextualidad",
+                                          "#literatura",
+                                          "#referencias",
+                                          "#mito",
+                                          "#cultura",
+                                          "#religiÃ³n",
+                                          "#poder"
+                                      ],
+                             "contributor":  "leon84ych",
+                             "syncStatus":  "pending"
+                         }
+                     ]
 }

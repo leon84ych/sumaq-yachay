@@ -4,6 +4,9 @@ import { LOCAL_SAMPLE_DOMAIN_TABLES } from '../../../../core/services/storage/lo
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { DomainName } from '../../../catalog/book-detail/models/domain-sheet-config';
 import { normalizeFeedInterval } from '../model/feed-interval';
+import { AllDomainWriteSyncService } from '../domain-repository/all-domain-write-sync.service';
+import { Domain } from '../model/domain-shared-model';
+import { isFeedDomain } from '../../../catalog/book-detail/models/domain-sheet-config';
 
 export type DomainEntryReviewDomain = Exclude<DomainName, 'INDEX' | 'QUESTIONS'>;
 export type DomainEntryReviewOutcome = 'forgotten' | 'recalled';
@@ -17,6 +20,7 @@ export interface DomainEntryReviewData {
 export class DomainEntryReviewService {
   private readonly localDBService = inject(LocalDBService);
   private readonly configService = inject(ConfigService);
+  private readonly sync = inject(AllDomainWriteSyncService);
 
   async incrementReviewCount(
     entry: DomainEntryReviewData,
@@ -45,12 +49,25 @@ export class DomainEntryReviewService {
         : Math.min(maximumInterval, currentInterval * 2);
     const lastReview = new Date();
     const changes = { [outcome]: nextCount, interval: nextInterval, lastReview };
-    const updated = await this.localDBService.indexedDB
-      .table(tableName)
-      .update([bookId, recordId], changes);
-
-    if (!updated) {
-      throw new Error(`Could not update ${outcome} count for feed record ${recordId}.`);
+    if (isFeedDomain(entry.domain)) {
+      const updated = await this.localDBService.indexedDB
+        .table(tableName)
+        .update([bookId, recordId], changes);
+      if (!updated) {
+        throw new Error(`Could not update ${outcome} count for feed record ${recordId}.`);
+      }
+      await this.sync.save(
+        entry.domain,
+        { ...entry.record, ...changes } as unknown as Domain,
+        true,
+      );
+    } else {
+      const updated = await this.localDBService.indexedDB
+        .table(tableName)
+        .update([bookId, recordId], changes);
+      if (!updated) {
+        throw new Error(`Could not update ${outcome} count for feed record ${recordId}.`);
+      }
     }
 
     entry.record[outcome] = nextCount;

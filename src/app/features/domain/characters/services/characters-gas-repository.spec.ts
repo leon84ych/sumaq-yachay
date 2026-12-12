@@ -14,12 +14,11 @@ const character: CharacterRecord = {
   roleType: 'protagonist',
   nature: 'fictitious',
   description: 'Description',
-  archetype: 'Wanderer',
   color: '#3b82f6',
   role: 'Friend',
   tags: ['#one', '#two'],
   contributor: 'reader@example.com',
-  syncStatus: 'pending',
+  syncStatus: 'synced',
 };
 
 describe('CharacterGASRepository', () => {
@@ -33,7 +32,21 @@ describe('CharacterGASRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: DOMAIN_API, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: character.book ?? '', author: character.author ?? '' }) } } } }] });
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: DOMAIN_API, useValue: api },
+        {
+          provide: LocalDBService,
+          useValue: {
+            indexedDB: {
+              books: {
+                get: async () => ({ name: character.book ?? '', author: character.author ?? '' }),
+              },
+            },
+          },
+        },
+      ],
+    });
     repository = TestBed.inject(CharacterGASRepository);
   });
 
@@ -67,24 +80,28 @@ describe('CharacterGASRepository', () => {
 
     const created = await repository.addDomainItem(character);
 
-    expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'CHARACTER', expect.objectContaining({
-      id: 'character-1',
-      book: '',
-      author: '',
-      bookId: 'book-1',
-      bookRow: 8,
-      itemRow: 17,
-      name: 'A character',
-      roleType: 'protagonist',
-      nature: 'fictitious',
-      description: 'Description',
-      archetype: 'Wanderer',
-      color: '#3b82f6',
-      role: 'Friend',
-      tags: '#one|#two',
-      contributor: 'reader@example.com',
-      syncStatus: 'pending',
-    }));
+    expect(api.addDomainItem).toHaveBeenCalledWith(
+      8,
+      'book-1',
+      'CHARACTER',
+      expect.objectContaining({
+        id: 'character-1',
+        book: '',
+        author: '',
+        bookId: 'book-1',
+        bookRow: 8,
+        itemRow: 17,
+        name: 'A character',
+        roleType: 'protagonist',
+        nature: 'fictitious',
+        description: 'Description',
+        color: '#3b82f6',
+        role: 'Friend',
+        tags: '#one|#two',
+        contributor: 'reader@example.com',
+        syncStatus: 'synced',
+      }),
+    );
     expect(created).toMatchObject({ id: 'gas-character-id', syncStatus: 'synced' });
   });
 
@@ -97,7 +114,12 @@ describe('CharacterGASRepository', () => {
       8,
       'book-1',
       'CHARACTER',
-      expect.objectContaining({ bookRow: 8, itemRow: 17, id: 'character-1', roleType: 'protagonist' }),
+      expect.objectContaining({
+        bookRow: 8,
+        itemRow: 17,
+        id: 'character-1',
+        roleType: 'protagonist',
+      }),
     );
   });
 

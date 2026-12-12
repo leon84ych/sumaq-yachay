@@ -8,7 +8,7 @@
   >
     <header class="modal-header">
       <h2>{{ 'BOOK.ADD_BOOK.TITLE' | transloco }}</h2>
-      <button type="button" class="btn-close" (click)="close.emit()" [disabled]="isLoading()">
+      <button type="button" class="btn-close" (click)="requestClose()" [disabled]="isLoading()">
         <span class="visually-hidden">{{ 'BOOK.ADD_BOOK.CANCEL' | transloco }}</span>
         <span aria-hidden="true">&#10005;</span>
       </button>
@@ -38,7 +38,12 @@
       </p>
 
       <footer class="modal-footer">
-        <button type="button" class="btn-secondary" (click)="close.emit()" [disabled]="isLoading()">
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="requestClose()"
+          [disabled]="isLoading()"
+        >
           {{ 'BOOK.ADD_BOOK.CANCEL' | transloco }}
         </button>
         <button type="submit" class="btn-submit" [disabled]="form.invalid || isLoading()">
