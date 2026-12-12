@@ -49,7 +49,7 @@ describe('LearnFeedService', () => {
     noteRows = [];
     remoteEnabled = false;
     fetchIndex = vi.fn(async () => {
-      indexRows.push({ id: 'remote', bookId: 'book-001', theme: 'Remote entry', tags: [] });
+      indexRows.push({ id: 'remote', bookId: 'book-001', name: 'Remote entry', tags: [] });
       return [];
     });
     fetchQuestion = vi.fn();
@@ -293,7 +293,7 @@ describe('LearnFeedService', () => {
   });
 
   it('excludes index and question entries from local batches and searches', async () => {
-    indexRows = [{ id: 'index-1', bookId: 'book-001', theme: 'Excluded item' }];
+    indexRows = [{ id: 'index-1', bookId: 'book-001', name: 'Excluded item' }];
     questionRows = [{ id: 'question-1', bookId: 'book-001', question: 'Excluded item' }];
     const service = TestBed.inject(LearnFeedService);
     expect(await service.loadRandomBatch(new Set(), 100, 'Excluded item')).toEqual([]);

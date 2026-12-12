@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Telemachus",
-      "theme": "Identity",
-      "subtheme": "Self-definition and belonging",
-      "syncStatus": "pending",
-      "tags": ["#identity"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Self-definition and belonging",
+      "page": "1",
+      "tags": [
+        "#identity"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "Nestor",
-      "theme": "History",
-      "subtheme": "Memory and inherited conflict",
-      "syncStatus": "pending",
-      "tags": ["#history"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Memory and inherited conflict",
+      "page": "2",
+      "tags": [
+        "#history"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "Proteus",
-      "theme": "Perception",
-      "subtheme": "Consciousness and sensory experience",
-      "syncStatus": "pending",
-      "tags": ["#perception"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Consciousness and sensory experience",
+      "page": "3",
+      "tags": [
+        "#perception"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Calypso",
-      "theme": "Everyday Life",
-      "subtheme": "Domestic routine and observation",
-      "syncStatus": "pending",
-      "tags": ["#everyday-life"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Domestic routine and observation",
+      "page": "4",
+      "tags": [
+        "#everyday-life"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "Lotus Eaters",
-      "theme": "Escape",
-      "subtheme": "Distraction and temporary withdrawal",
-      "syncStatus": "pending",
-      "tags": ["#escape"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Distraction and temporary withdrawal",
+      "page": "5",
+      "tags": [
+        "#escape"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Hades",
-      "theme": "Mortality",
-      "subtheme": "Death, grief, and remembrance",
-      "syncStatus": "pending",
-      "tags": ["#mortality"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Death, grief, and remembrance",
+      "page": "6",
+      "tags": [
+        "#mortality"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Aeolus",
-      "theme": "Language",
-      "subtheme": "Rhetoric and public communication",
-      "syncStatus": "pending",
-      "tags": ["#language"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Rhetoric and public communication",
+      "page": "7",
+      "tags": [
+        "#language"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Lestrygonians",
-      "theme": "Embodiment",
-      "subtheme": "Hunger, appetite, and the city",
-      "syncStatus": "pending",
-      "tags": ["#embodiment"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Hunger, appetite, and the city",
+      "page": "8",
+      "tags": [
+        "#embodiment"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Scylla and Charybdis",
-      "theme": "Interpretation",
-      "subtheme": "Literature and intellectual argument",
-      "syncStatus": "pending",
-      "tags": ["#interpretation"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Literature and intellectual argument",
+      "page": "9",
+      "tags": [
+        "#interpretation"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Penelope",
-      "theme": "Consciousness",
-      "subtheme": "Memory, intimacy, and interior thought",
-      "syncStatus": "pending",
-      "tags": ["#consciousness"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Memory, intimacy, and interior thought",
+      "page": "10",
+      "tags": [
+        "#consciousness"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

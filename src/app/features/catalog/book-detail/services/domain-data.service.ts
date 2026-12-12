@@ -26,6 +26,8 @@ import { AssociationRepository } from '../../../domain/associations/services/ass
 import { GlossaryRepository } from '../../../domain/glossary/services/glossary-repository';
 import { QuestionRepository } from '../../../domain/questions/services/questions-repository';
 import { NoteRepository } from '../../../domain/notes/services/notes-repository';
+import type { Table } from 'dexie';
+import { liveQuery } from 'dexie';
 
 const DOMAIN_REPOSITORIES: Record<string, Type<LocalDomainRepositoryAbstract<Domain>>> = {
   INDEX: IndexRepository,
@@ -231,6 +233,69 @@ export class DomainDataService {
       this.isLoading.set(false);
       this.globalLoadingService.end(operation);
     }
+  }
+
+  async countLocalDomainRecords(bookId: string, domainName: string): Promise<number> {
+    const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domainName];
+    if (!tableName) return 0;
+    return this.localDBService.indexedDB
+      .table(tableName)
+      .where('bookId')
+      .equals(bookId)
+      .count();
+  }
+
+  watchLocalDomainRecords(
+    bookId: string,
+    domainName: string,
+    update: (count: number) => void,
+  ) {
+    const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domainName];
+    if (!tableName) return null;
+    return liveQuery(() =>
+      this.localDBService.indexedDB.table(tableName).where('bookId').equals(bookId).count(),
+    ).subscribe({
+      next: update,
+      error: error => this.globalMessageService.showError(
+        error instanceof Error ? error.message : 'Failed to watch local domain records.',
+      ),
+    });
+  }
+
+  async deleteDomain(row: number, bookId: string, domainName: string): Promise<void> {
+    const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domainName];
+    if (!tableName) throw new Error(`Unsupported domain: ${domainName}`);
+
+    if (!this.configService.isLocalSampleDataEnabled()) {
+      const response = await this.gasDomainAPI.deleteDomain(row, domainName);
+      if (response.status !== 'success') {
+        throw new Error(response.message || 'Failed to delete domain sheet.');
+      }
+    }
+
+    const database = this.localDBService.indexedDB;
+    const tables: Table[] = [database.table(tableName), database.pendingDomainWrites];
+    if (domainName === 'INDEX') tables.push(database.tags);
+    if (domainName === 'CONCEPTS') tables.push(database.conceptCategories);
+    if (domainName === 'QUESTIONS') tables.push(database.questionAttempts);
+
+    await database.transaction('rw', tables, async () => {
+      await database.table(tableName).where('bookId').equals(bookId).delete();
+      await database.pendingDomainWrites.where('bookId').equals(bookId)
+        .filter((write) => write.domain === domainName).delete();
+
+      if (domainName === 'INDEX') {
+        await database.tags.where('bookId').equals(bookId).delete();
+      } else if (domainName === 'CONCEPTS') {
+        await database.conceptCategories.where('bookId').equals(bookId).delete();
+      } else if (domainName === 'QUESTIONS') {
+        await database.questionAttempts.where('bookId').equals(bookId).delete();
+      }
+    });
+
+    this.domainsInfo.update((domains) =>
+      domains.filter((domain) => domain.id !== domainName),
+    );
   }
 
   async retrieveDomains(row: number): Promise<void> {

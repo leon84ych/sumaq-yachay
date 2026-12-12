@@ -1,6 +1,6 @@
 
 import { PAGE_SIZE } from "../../../../core/infrastructure/gas/gas-domain-api.service";
-import { BookRecord } from '../models/book-item.model';
+import { BookRecord, getBookThema } from '../models/book-item.model';
 import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { GlobalLoadingService } from '../../../../core/services/loading/global-loading.service';
@@ -66,13 +66,22 @@ export class BookService {
     const related = this.relatedMatches();
 
     return list.filter((item) => {
-      const matchesSubject = subject === 'ALL' || item.subject === subject;
+      const thema = getBookThema(item);
+      const matchesSubject = subject === 'ALL' || thema.mainSubject === subject;
       const matchesActive = !activeOnly || item.active;
       const matchesQuery =
         !query ||
         (related.query === query && related.rows.has(item.row)) ||
         matchesStudySearch(query,
-          [item.name, item.subject, item.topic, item.author, item.description ?? '', item.source ?? ''],
+          [
+            item.name,
+            thema.mainSubject,
+            ...thema.additionalSubjects,
+            ...thema.qualifiers,
+            item.author,
+            item.description ?? '',
+            item.source ?? '',
+          ],
           [], { book: item.name, author: item.author },
         );
 
@@ -93,7 +102,7 @@ export class BookService {
       total++;
       if (item.active) active++;
       if (item.syncStatus === 'pending' || item.syncStatus === 'error') pendingSync++;
-      const subjectKey = item.subject?.trim() || 'Unknown';
+      const subjectKey = getBookThema(item).mainSubject || 'Unclassified';
       subjects[subjectKey] = (subjects[subjectKey] || 0) + 1;
     }
 
@@ -152,6 +161,7 @@ export class BookService {
         const storedRow = Number(row['bookRow'] ?? row['row']);
         const book = bookById.get(String(row['bookId'] ?? '')) ?? bookByRow.get(storedRow);
         const bookRow = book?.row ?? storedRow;
+        const thema = book ? getBookThema(book) : getBookThema({});
         const fields = Object.values(row).flatMap((value) =>
           typeof value === 'string' ? [value] : Array.isArray(value)
             ? value.filter((entry): entry is string => typeof entry === 'string') : [],
@@ -159,7 +169,9 @@ export class BookService {
         const tags = table.name === 'tags' ? [row['name']] : row['tags'];
         if (matchesStudySearch(search, [
           ...fields, ...CONTENT_SEARCH_TERMS[table.name],
-          book?.name, book?.author, book?.subject, book?.topic,
+          book?.name, book?.author, thema.mainSubject,
+          ...thema.additionalSubjects,
+          ...thema.qualifiers,
         ], tags, { book: book?.name, author: book?.author, contributor: row['contributor'] })) {
           if (Number.isFinite(bookRow)) matches.add(bookRow);
         }

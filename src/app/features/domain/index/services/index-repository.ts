@@ -34,7 +34,7 @@ export class IndexRepository extends LocalDomainRepositoryAbstract<IndexRecord> 
     const domainRecords = domain.map((item) => ({
       ...this.mapper.toRecord({ ...item, bookId: item.bookId || book?.id || '' }),
       bookRow,
-    })).filter((record) => record.bookId);
+    })).filter((record) => record.bookId && record.name);
 
     const bookId = book?.id ?? domainRecords[0]?.bookId;
     if (!bookId) return domainRecords;

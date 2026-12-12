@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Benjy",
-      "theme": "Time",
-      "subtheme": "Fragmented memory and nonlinear perception",
-      "syncStatus": "pending",
-      "tags": ["#time"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Fragmented memory and nonlinear perception",
+      "page": "1",
+      "tags": [
+        "#time"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "Benjy",
-      "theme": "Memory",
-      "subtheme": "Sensory triggers and involuntary recollection",
-      "syncStatus": "pending",
-      "tags": ["#memory"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Sensory triggers and involuntary recollection",
+      "page": "2",
+      "tags": [
+        "#memory"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "Quentin",
-      "theme": "Family",
-      "subtheme": "Identity and inherited expectations",
-      "syncStatus": "pending",
-      "tags": ["#family"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Identity and inherited expectations",
+      "page": "3",
+      "tags": [
+        "#family"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Quentin",
-      "theme": "Time",
-      "subtheme": "Obsession with time and the past",
-      "syncStatus": "pending",
-      "tags": ["#time"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Obsession with time and the past",
+      "page": "4",
+      "tags": [
+        "#time"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "Jason",
-      "theme": "Resentment",
-      "subtheme": "Anger, control, and frustration",
-      "syncStatus": "pending",
-      "tags": ["#resentment"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Anger, control, and frustration",
+      "page": "5",
+      "tags": [
+        "#resentment"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Jason",
-      "theme": "Decline",
-      "subtheme": "Family deterioration and personal bitterness",
-      "syncStatus": "pending",
-      "tags": ["#decline"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Family deterioration and personal bitterness",
+      "page": "6",
+      "tags": [
+        "#decline"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Dilsey",
-      "theme": "Endurance",
-      "subtheme": "Continuity amid family instability",
-      "syncStatus": "pending",
-      "tags": ["#endurance"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Continuity amid family instability",
+      "page": "7",
+      "tags": [
+        "#endurance"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Dilsey",
-      "theme": "Community",
-      "subtheme": "Family life viewed through social relationships",
-      "syncStatus": "pending",
-      "tags": ["#community"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Family life viewed through social relationships",
+      "page": "8",
+      "tags": [
+        "#community"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Analytical Overview",
-      "theme": "Perspective",
-      "subtheme": "Multiple narrators and subjective experience",
-      "syncStatus": "pending",
-      "tags": ["#perspective"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Multiple narrators and subjective experience",
+      "page": "9",
+      "tags": [
+        "#perspective"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Analytical Overview",
-      "theme": "Modernism",
-      "subtheme": "Fragmentation and experimental narrative form",
-      "syncStatus": "pending",
-      "tags": ["#modernism"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-06",
+      "name": "Fragmentation and experimental narrative form",
+      "page": "10",
+      "tags": [
+        "#modernism"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

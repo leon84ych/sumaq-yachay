@@ -12,6 +12,7 @@ const OPERATION_ROLE_MAP = new Map<string, readonly UserRole[]>([
   ['UPDATE_BOOK', ['admin']],
   ['DELETE_BOOK', ['admin']],
   ['CREATE_DOMAIN', ['admin']],
+  ['DELETE_DOMAIN', ['admin']],
   ['CREATE_ROW', ['admin']], //TODO update, add UPDATE_ROW 
   ['DELETE_ROW', ['admin']],
 ]);

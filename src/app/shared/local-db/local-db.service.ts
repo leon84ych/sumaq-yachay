@@ -17,6 +17,8 @@ import { TagRecord } from '../tag-picker/tag-picker.model';
 import { QuestionAttempt } from '../../features/domain/questions/model/question-attempt.model';
 import { getLocalSampleDomainData, LOCAL_SAMPLE_BOOKS, LOCAL_SAMPLE_DOMAIN_TABLES, normalizeSampleDomainRow } from '../../core/services/storage/local-sample-data';
 import { Domain } from '../../features/domain/shared/model/domain-shared-model';
+import type { ThemaStandard } from '../thema/thema.service';
+import { normalizeThema } from '../../features/catalog/book/models/book-item.model';
 
 export interface PendingDomainWrite {
   domain: string;
@@ -89,6 +91,7 @@ export class IndexedDB extends Dexie {
   languages!: Table<{ key: string; name: string }, string>;
   conceptCategories!: Table<{ bookId: string; key: string; name: string }, [string, string]>;
   pendingDomainWrites!: Table<PendingDomainWrite, [string, string, string]>;
+  themaStandards!: Table<ThemaStandard, string>;
 
   constructor(databaseName = 'LocalDB') {
     super(databaseName);
@@ -115,6 +118,21 @@ export class IndexedDB extends Dexie {
         });
     });
     this.version(9).stores({ conceptCategories: '[bookId+key], bookId' });
+    this.version(10).stores({}).upgrade(async (transaction) => {
+      await transaction.table('indexes').toCollection()
+        .filter((record: IndexRecord) => !record.name)
+        .delete();
+      await transaction.table<PendingDomainWrite>('pendingDomainWrites')
+        .toCollection()
+        .filter((write) => write.domain === 'INDEX')
+        .delete();
+    });
+    this.version(11).stores({ themaStandards: 'id, version, language' });
+    this.version(12).stores({}).upgrade(async (transaction) => {
+      await transaction.table('books').toCollection().modify(record => {
+        if (!record['thema']) record['thema'] = normalizeThema(undefined);
+      });
+    });
   }
 }
 
@@ -155,6 +173,9 @@ export class LocalDBService {
               bookId: book.id,
               bookRow: book.row,
               itemRow: index + 2,
+              ...(domain === 'INDEX' && row['parentId']
+                ? { parentId: `${book.id}-${String(row['parentId'])}` }
+                : {}),
               ...(domain === 'QUESTIONS' ? { options: row['options'] ?? [], aiGenerated: row['aiGenerated'] ?? false } : {}),
             };
           });

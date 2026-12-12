@@ -78,7 +78,12 @@ describe('LocalSampleData fixtures', () => {
           expect(row, `${bookRecord.id} ${domain}`).not.toHaveProperty('tag');
           expect(row, `${bookRecord.id} ${domain}`).not.toHaveProperty('feed');
           if (domain === 'INDEX') {
-            expect(row, `${bookRecord.id} INDEX`).not.toHaveProperty('page');
+            expect(row['name'], `${bookRecord.id} INDEX name`).toEqual(expect.any(String));
+            expect(row['parentId'], `${bookRecord.id} INDEX parent`).toEqual(expect.any(String));
+            expect(row['page'], `${bookRecord.id} INDEX page`).toMatch(/^[1-9]\d*$/);
+            expect(row, `${bookRecord.id} INDEX`).not.toHaveProperty('chapter');
+            expect(row, `${bookRecord.id} INDEX`).not.toHaveProperty('theme');
+            expect(row, `${bookRecord.id} INDEX`).not.toHaveProperty('subtheme');
           } else {
             expect(row['page'], `${bookRecord.id} ${domain} page`).toMatch(/^[1-9]\d*$/);
             expect(Number(row['page'])).toBeLessThanOrEqual(bookRecord.pages || 100);
@@ -95,6 +100,22 @@ describe('LocalSampleData fixtures', () => {
         expect(rows, `${bookRecord.id} ${domain}`).toHaveLength(10);
         expect(rows.every((row) => typeof row['id'] === 'string')).toBe(true);
       }
+
+      const indexRows = domainData['INDEX'];
+      const indexIds = new Set(indexRows.map(row => String(row['id'])));
+      for (const row of indexRows) {
+        if (row['parentId']) expect(indexIds.has(String(row['parentId'])), bookRecord.id).toBe(true);
+      }
+      const depth = (id: string, visited = new Set<string>()): number => {
+        if (visited.has(id)) return 100;
+        visited.add(id);
+        const row = indexRows.find(item => item['id'] === id);
+        const parentId = String(row?.['parentId'] ?? '');
+        return parentId ? 1 + depth(parentId, visited) : 1;
+      };
+      const depths = indexRows.map(row => depth(String(row['id'])));
+      expect(Math.max(...depths), bookRecord.id).toBeGreaterThanOrEqual(2);
+      expect(Math.max(...depths), bookRecord.id).toBeLessThanOrEqual(5);
 
       const characterIds = new Set(
         domainData['CHARACTER'].map((character) => `${bookRecord.id}-${String(character['id'])}`),
@@ -218,6 +239,15 @@ describe('LocalSampleData fixtures', () => {
     for (const book of LOCAL_SAMPLE_BOOKS) {
       expect(isValidIsbn13(book.isbn), book.id).toBe(true);
       expect(book.language, book.id).toBe(book.id.includes('-es-') ? 'Spanish' : 'English');
+      expect(book.language2, book.id).toBe(
+        ['book-001', 'book-002'].includes(book.id)
+          ? 'Spanish'
+          : ['book-es-001', 'book-es-002'].includes(book.id)
+            ? 'English'
+            : '',
+      );
+      expect(book.year, book.id).toBeGreaterThan(0);
+      expect(book.country, book.id).toMatch(/^[A-Z]{3}$/);
     }
   });
 
@@ -226,7 +256,10 @@ describe('LocalSampleData fixtures', () => {
     const book001Data = await getLocalSampleDomainData('book-001');
     const domainTables = database.tables
       .map((table) => table.name)
-      .filter((name) => !['books', 'tags', 'questionAttempts', 'metadata', 'languages', 'pendingDomainWrites'].includes(name));
+      .filter((name) => ![
+        'books', 'tags', 'questionAttempts', 'metadata', 'languages',
+        'pendingDomainWrites', 'conceptCategories', 'themaStandards',
+      ].includes(name));
 
     expect(Object.keys(LOCAL_SAMPLE_DOMAIN_TABLES).sort()).toEqual(Object.keys(book001Data).sort());
     expect(Object.values(LOCAL_SAMPLE_DOMAIN_TABLES).sort()).toEqual(domainTables.sort());

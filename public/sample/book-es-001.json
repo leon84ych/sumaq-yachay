@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Macondo",
-      "theme": "Fundación",
-      "subtheme": "Origen de la comunidad y construcción de un mundo nuevo",
-      "syncStatus": "pending",
-      "tags": ["#macondo"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Origen de la comunidad y construcción de un mundo nuevo",
+      "page": "1",
+      "tags": [
+        "#macondo"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "Los Buendía",
-      "theme": "Familia",
-      "subtheme": "Herencia, nombres y patrones generacionales",
-      "syncStatus": "pending",
-      "tags": ["#familia"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Herencia, nombres y patrones generacionales",
+      "page": "2",
+      "tags": [
+        "#familia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "Memoria",
-      "theme": "Memoria",
-      "subtheme": "Recuerdo, olvido y preservación del pasado",
-      "syncStatus": "pending",
-      "tags": ["#memoria"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Recuerdo, olvido y preservación del pasado",
+      "page": "3",
+      "tags": [
+        "#memoria"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Soledad",
-      "theme": "Soledad",
-      "subtheme": "Aislamiento emocional dentro de la familia",
-      "syncStatus": "pending",
-      "tags": ["#soledad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Aislamiento emocional dentro de la familia",
+      "page": "4",
+      "tags": [
+        "#soledad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "Los ciclos familiares",
-      "theme": "Repetición",
-      "subtheme": "Conductas y destinos que reaparecen entre generaciones",
-      "syncStatus": "pending",
-      "tags": ["#ciclos"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Conductas y destinos que reaparecen entre generaciones",
+      "page": "5",
+      "tags": [
+        "#ciclos"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Guerra",
-      "theme": "Historia",
-      "subtheme": "Conflicto político, violencia y transformación",
-      "syncStatus": "pending",
-      "tags": ["#guerra"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Conflicto político, violencia y transformación",
+      "page": "6",
+      "tags": [
+        "#guerra"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Modernización",
-      "theme": "Cambio",
-      "subtheme": "Tecnología, comercio e influencia exterior",
-      "syncStatus": "pending",
-      "tags": ["#modernización"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-05",
+      "name": "Tecnología, comercio e influencia exterior",
+      "page": "7",
+      "tags": [
+        "#modernización"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Realismo mágico",
-      "theme": "Realidad",
-      "subtheme": "Convivencia de lo cotidiano y lo extraordinario",
-      "syncStatus": "pending",
-      "tags": ["#realismo-mágico"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-06",
+      "name": "Convivencia de lo cotidiano y lo extraordinario",
+      "page": "8",
+      "tags": [
+        "#realismo-mágico"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Destino",
-      "theme": "Destino",
-      "subtheme": "Predeterminación, interpretación y repetición",
-      "syncStatus": "pending",
-      "tags": ["#destino"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Predeterminación, interpretación y repetición",
+      "page": "9",
+      "tags": [
+        "#destino"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Fin de Macondo",
-      "theme": "Tiempo",
-      "subtheme": "Convergencia entre pasado, presente y destino",
-      "syncStatus": "pending",
-      "tags": ["#tiempo"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Convergencia entre pasado, presente y destino",
+      "page": "10",
+      "tags": [
+        "#tiempo"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

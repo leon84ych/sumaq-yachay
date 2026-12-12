@@ -226,8 +226,15 @@ const ModuleCatalog = {
         const bookSpreadsheet = SpreadsheetApp.openById(standaloneSpreadsheetId);
         const metaSheet = bookSpreadsheet.getSheetByName(CATALOG_ITEM.METADATA) || bookSpreadsheet.getSheets()[0];
         if (metaSheet && metaSheet.getLastRow() >= 2) {
-          metaSheet.getRange(2, 2, 1, mapped.dataRowValuesWithoutSheetId.length)
-            .setValues([mapped.dataRowValuesWithoutSheetId]);
+          ModuleCatalog._ensureHeaders(metaSheet, mapped.headers);
+          const metaMapped = ModuleCatalog._mapBookObjectToSheetRow(
+            metaSheet,
+            bookObj,
+            targetId,
+            standaloneSpreadsheetId,
+          );
+          metaSheet.getRange(2, 2, 1, metaMapped.dataRowValuesWithoutSheetId.length)
+            .setValues([metaMapped.dataRowValuesWithoutSheetId]);
         }
       } catch (err) {
         Logger.log(`Warning: Could not sync standalone metadata for "${targetId}": ${err.message}`);
@@ -503,9 +510,15 @@ const ModuleCatalog = {
       throw new Error(`The "ID" metadata sheet in source spreadsheet is empty or missing content rows.`);
     }
 
-    let itemRowData = idSheetValues[1]; // [sheetId, id, subject, topic, name, author, description, source, active, page, pages, updatedAt, count, syncStatus]
+    const sourceHeaders = idSheetValues[0].map(header => String(header).trim());
+    const sourceRowData = idSheetValues[1];
+    const sourceItem = {};
+    sourceHeaders.forEach((header, index) => {
+      if (header) sourceItem[header] = sourceRowData[index];
+    });
+    let itemRowData = [...sourceRowData];
 
-    const itemId = itemRowData[1] ? itemRowData[1].toString().trim() : null;
+    const itemId = sourceItem.id ? sourceItem.id.toString().trim() : null;
     if (!itemId) {
       throw new Error(`Missing item 'id' in row 2 of the source "ID" sheet.`);
     }
@@ -525,8 +538,11 @@ const ModuleCatalog = {
     const clonedSpreadsheet = SpreadsheetApp.openById(clonedSpreadsheetId);
     const clonedIdSheet = clonedSpreadsheet.getSheetByName('ID');
     const currentTimestamp = new Date().toISOString();
-    const timestampIndex = this._getDefaultColumnIndex(MASTER_CATALOG.COLUMN_TIMESTAMP);
-    const syncedIndex = this._getDefaultColumnIndex(MASTER_CATALOG.COLUMN_SYNCED);
+    const timestampIndex = sourceHeaders.indexOf(MASTER_CATALOG.COLUMN_TIMESTAMP);
+    const syncedIndex = sourceHeaders.indexOf(MASTER_CATALOG.COLUMN_SYNCED);
+    if (timestampIndex === -1 || syncedIndex === -1) {
+      throw new Error(`The source metadata is missing "${MASTER_CATALOG.COLUMN_TIMESTAMP}" or "${MASTER_CATALOG.COLUMN_SYNCED}".`);
+    }
 
     if (clonedIdSheet) {
       clonedIdSheet.getRange(2, 1).setValue(clonedSpreadsheetId);
@@ -541,6 +557,9 @@ const ModuleCatalog = {
     itemRowData[0] = clonedSpreadsheetId;
     itemRowData[timestampIndex] = currentTimestamp;
     itemRowData[syncedIndex] = 'synced';
+    sourceItem.sheetId = clonedSpreadsheetId;
+    sourceItem.updatedAt = currentTimestamp;
+    sourceItem.syncStatus = 'synced';
 
     // 6. Open or create the Master Catalog spreadsheet and locate index sheet
     const masterSpreadsheet = ModuleCatalog._getOrCreateCatalogSpreadsheet();
@@ -553,6 +572,10 @@ const ModuleCatalog = {
     // 7. Check if item ID already exists in Master Catalog (Column B / Index 2)
     const masterValues = masterSheet.getDataRange().getValues();
     const headers = masterValues[0];
+    itemRowData = headers.map(header => {
+      const key = String(header).trim();
+      return sourceItem[key] !== undefined ? sourceItem[key] : '';
+    });
     let masterRowIndex = -1;
 
     for (let i = 1; i < masterValues.length; i++) {
@@ -612,8 +635,7 @@ const ModuleCatalog = {
     if (!rowValues && bookObj) {
       rowValues = [
         targetId,
-        bookObj.subject !== undefined ? bookObj.subject : "",
-        bookObj.topic !== undefined ? bookObj.topic : "",
+        bookObj.thema !== undefined ? bookObj.thema : "",
         bookObj.name !== undefined ? bookObj.name : "",
         bookObj.author !== undefined ? bookObj.author : "",
         bookObj.description !== undefined ? bookObj.description : "",
@@ -623,6 +645,9 @@ const ModuleCatalog = {
         bookObj.count !== undefined ? bookObj.count : 0,
         bookObj.syncStatus || "synced",
         bookObj.language !== undefined ? bookObj.language : "",
+        bookObj.language2 !== undefined ? bookObj.language2 : "",
+        bookObj.year !== undefined ? bookObj.year : "",
+        bookObj.country !== undefined ? bookObj.country : "",
         bookObj.page !== undefined ? bookObj.page : 0,
         bookObj.pages !== undefined ? bookObj.pages : 0
       ];
@@ -703,6 +728,29 @@ const ModuleCatalog = {
     return index;
   },
 
+  _ensureHeaders: function (sheet, requiredHeaders) {
+    const lastColumn = sheet.getLastColumn();
+    const existingHeaders = lastColumn > 0
+      ? sheet.getRange(1, 1, 1, lastColumn).getValues()[0]
+      : [];
+    const knownHeaders = new Set(existingHeaders.map((header) => String(header).trim()));
+    const missingHeaders = requiredHeaders.filter((header) => !knownHeaders.has(header));
+
+    if (missingHeaders.length > 0) {
+      const maxColumns = sheet.getMaxColumns ? sheet.getMaxColumns() : Number.MAX_SAFE_INTEGER;
+      if (existingHeaders.length + missingHeaders.length > maxColumns && sheet.insertColumnsAfter) {
+        sheet.insertColumnsAfter(
+          maxColumns,
+          existingHeaders.length + missingHeaders.length - maxColumns,
+        );
+      }
+      sheet.getRange(1, existingHeaders.length + 1, 1, missingHeaders.length)
+        .setValues([missingHeaders]);
+    }
+
+    return existingHeaders.concat(missingHeaders);
+  },
+
   // Normalizes rowValues ​​to ensure they match the catalog columns
   _formatValuesWithSync: function (values) {
     const currentTimestamp = new Date().toISOString();
@@ -768,11 +816,10 @@ const ModuleCatalog = {
       }
     }
 
-    // 5. Ensure that the headers (HEADERS) exist in the index tab if it is empty
+    // 5. Add newly supported headers at the end without shifting existing columns or data.
     const catalogHeaders = MASTER_CATALOG.HEADERS || [];
-    if (indexSheet.getLastRow() === 0 && catalogHeaders.length > 0) {
-      indexSheet.appendRow(catalogHeaders);
-      indexSheet.getRange(1, 1, 1, catalogHeaders.length).setFontWeight("bold");
+    if (catalogHeaders.length > 0) {
+      ModuleCatalog._ensureHeaders(indexSheet, catalogHeaders);
       SpreadsheetApp.flush();
     }
 

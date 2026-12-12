@@ -356,5 +356,49 @@ const ModuleBook = {
       createdSheet: domain,
       status: "success"
     };
+  },
+
+  deleteDomain: function (params) {
+    const rowIndex = parseInt(params && params.row, 10);
+    const domain = params && typeof params.domain === 'string' ? params.domain.trim() : '';
+
+    if (isNaN(rowIndex) || rowIndex < 2) {
+      throw new Error(`Invalid or missing row parameter: ${params && params.row}`);
+    }
+    if (!domain || domain.toUpperCase() === CATALOG_ITEM.METADATA.toUpperCase()) {
+      throw new Error("The requested domain is invalid or protected.");
+    }
+
+    const masterSpreadsheet = ModuleCatalog._getOrCreateCatalogSpreadsheet();
+    const masterSheet = masterSpreadsheet.getSheetByName(MASTER_CATALOG.INDEX);
+    if (!masterSheet) {
+      throw new Error(`Master sheet "${MASTER_CATALOG.INDEX}" was not found in catalog.`);
+    }
+
+    const targetSpreadsheetId = String(masterSheet.getRange(rowIndex, 1).getValue()).trim();
+    if (!targetSpreadsheetId) {
+      throw new Error(`Cannot delete domain. No standalone spreadsheet is linked to row ${rowIndex}.`);
+    }
+
+    const spreadsheet = SpreadsheetApp.openById(targetSpreadsheetId);
+    const targetSheet = spreadsheet.getSheetByName(domain);
+    if (!targetSheet) {
+      throw new Error(`A sheet named "${domain}" does not exist in this book's spreadsheet.`);
+    }
+
+    const deletedRecordCount = Math.max(0, targetSheet.getLastRow() - 1);
+    spreadsheet.deleteSheet(targetSheet);
+    SpreadsheetApp.flush();
+
+    if (typeof ModuleCatalogSync !== "undefined" && ModuleCatalogSync.syncAllExternalBooksCount) {
+      ModuleCatalogSync.syncAllExternalBooksCount();
+    }
+
+    return {
+      row: rowIndex,
+      deletedSheet: domain,
+      deletedRecordCount: deletedRecordCount,
+      status: "success"
+    };
   }
 };

@@ -20,9 +20,9 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
   INDEX: {
     headers: [
       'id',
-      'chapter',
-      'theme',
-      'subtheme',
+      'parentId',
+      'name',
+      'page',
       'tags',
       'syncStatus',
       'book',

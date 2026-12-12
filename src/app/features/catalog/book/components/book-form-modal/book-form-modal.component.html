@@ -53,9 +53,14 @@
       <div class="form-group">
         <label for="id">{{ 'BOOK.MODAL.ID_LABEL' | transloco }} <span class="required">*</span></label>
         <input id="id" type="text" formControlName="id" [placeholder]="'BOOK.MODAL.ID_PLACEHOLDER' | transloco"
-          class="form-control" />
-        @if (form.get('id')?.touched && form.get('id')?.invalid) {
-        <span class="field-error">{{ 'BOOK.MODAL.ID_ERROR' | transloco }}</span>
+          class="form-control" aria-describedby="book-id-help book-id-error" />
+        <span id="book-id-help" class="field-hint">{{ 'BOOK.MODAL.ID_HELP' | transloco }}</span>
+        @if (form.get('id')?.touched && form.get('id')?.hasError('required')) {
+        <span id="book-id-error" class="field-error">{{ 'BOOK.MODAL.ID_ERROR' | transloco }}</span>
+        } @else if (form.get('id')?.touched && form.get('id')?.hasError('maxlength')) {
+        <span id="book-id-error" class="field-error">{{ 'BOOK.MODAL.ID_ERROR' | transloco }}</span>
+        } @else if (form.get('id')?.touched && form.get('id')?.hasError('duplicateId')) {
+        <span id="book-id-error" class="field-error">{{ 'BOOK.MODAL.ID_DUPLICATE_ERROR' | transloco }}</span>
         }
       </div>
 
@@ -79,24 +84,69 @@
         }
       </div>
 
-      <!-- Subject & Topic Row -->
+      <!-- Thema Classification -->
       <div class="form-group">
-        <label for="subject">{{ 'BOOK.MODAL.SUBJECT_LABEL' | transloco }}
-          <span class="required">*</span></label>
-        <input id="subject" type="text" formControlName="subject"
-          [placeholder]="'BOOK.MODAL.SUBJECT_PLACEHOLDER' | transloco" class="form-control" />
-        @if (form.get('subject')?.touched && form.get('subject')?.invalid) {
-        <span class="field-error">{{ 'BOOK.MODAL.SUBJECT_ERROR' | transloco }}</span>
+        <div class="thema-heading">
+          <span>{{ 'BOOK.THEMA.TITLE' | transloco:{ version: themaVersion } }}</span>
+          <a [href]="themaStandardUrl" target="_blank" rel="noopener noreferrer">
+            {{ 'BOOK.THEMA.CONSULT_STANDARD' | transloco }}
+          </a>
+        </div>
+
+        @if (themaService.state() === 'missing' || themaService.state() === 'error') {
+          <p class="request-error" role="alert">
+            {{ 'BOOK.THEMA.UNAVAILABLE' | transloco:{ version: themaVersion } }}
+            <button type="button" class="btn-link" (click)="themaService.reloadLanguage()">
+              {{ 'BOOK.THEMA.DOWNLOAD' | transloco }}
+            </button>
+          </p>
+        } @else if (themaService.state() === 'loading' || themaService.state() === 'idle') {
+          <p class="field-hint" role="status">{{ 'BOOK.THEMA.LOADING' | transloco }}</p>
         }
       </div>
 
       <div class="form-group">
-        <label for="topic">{{ 'BOOK.MODAL.TOPIC_LABEL' | transloco }} <span class="required">*</span></label>
-        <input id="topic" type="text" formControlName="topic"
-          [placeholder]="'BOOK.MODAL.TOPIC_PLACEHOLDER' | transloco" class="form-control" />
-        @if (form.get('topic')?.touched && form.get('topic')?.invalid) {
-        <span class="field-error">{{ 'BOOK.MODAL.TOPIC_ERROR' | transloco }}</span>
+        <label for="thema-main-subject">
+          {{ 'BOOK.THEMA.MAIN_SUBJECT' | transloco }} <span class="required">*</span>
+        </label>
+        <app-thema-selector
+          inputId="thema-main-subject"
+          type="subject"
+          [multiple]="false"
+          [required]="true"
+          [value]="form.controls.themaMainSubject.value ? [form.controls.themaMainSubject.value] : []"
+          [invalid]="form.controls.themaMainSubject.touched && form.controls.themaMainSubject.invalid"
+          (valueChange)="form.controls.themaMainSubject.setValue($event[0] ?? '')"
+        />
+        @if (form.get('themaMainSubject')?.touched && form.get('themaMainSubject')?.invalid) {
+          <span class="field-error">{{ 'BOOK.THEMA.MAIN_SUBJECT_ERROR' | transloco }}</span>
         }
+      </div>
+
+      <div class="form-group">
+        <label for="thema-additional-subjects">{{ 'BOOK.THEMA.ADDITIONAL_SUBJECTS' | transloco }}</label>
+        <app-thema-selector
+          inputId="thema-additional-subjects"
+          type="subject"
+          [value]="form.controls.themaAdditionalSubjects.value ?? []"
+          [excludedCodes]="form.controls.themaMainSubject.value ? [form.controls.themaMainSubject.value] : []"
+          (valueChange)="form.controls.themaAdditionalSubjects.setValue($event)"
+        />
+        <span class="field-hint">{{ 'BOOK.THEMA.ADDITIONAL_SUBJECTS_HINT' | transloco }}</span>
+        @if ((form.controls.themaAdditionalSubjects.value?.length ?? 0) > 3) {
+          <span class="field-hint">{{ 'BOOK.THEMA.TOO_MANY_SUBJECTS' | transloco }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="thema-qualifiers">{{ 'BOOK.THEMA.QUALIFIERS' | transloco }}</label>
+        <app-thema-selector
+          inputId="thema-qualifiers"
+          type="qualifier"
+          [value]="form.controls.themaQualifiers.value ?? []"
+          (valueChange)="form.controls.themaQualifiers.setValue($event)"
+        />
+        <span class="field-hint">{{ 'BOOK.THEMA.QUALIFIERS_HINT' | transloco }}</span>
       </div>
 
       <!-- Author & Source Row -->
@@ -123,6 +173,35 @@
       </div>
 
       <div class="form-group">
+        <label for="language2">{{ 'BOOK.MODAL.LANGUAGE2_LABEL' | transloco }}</label>
+        <app-language-selector inputId="language2" [value]="form.controls.language2.value ?? ''"
+          [placeholder]="'BOOK.MODAL.LANGUAGE2_PLACEHOLDER' | transloco"
+          (valueChange)="form.controls.language2.setValue($event)"
+          (blurred)="form.controls.language2.markAsTouched()" />
+      </div>
+
+      <div class="form-group">
+        <label for="year">{{ 'BOOK.MODAL.YEAR_LABEL' | transloco }}</label>
+        <input id="year" type="number" min="1" max="9999" step="1" formControlName="year"
+          [placeholder]="'BOOK.MODAL.YEAR_PLACEHOLDER' | transloco" class="form-control" />
+        @if (form.get('year')?.touched && form.get('year')?.invalid) {
+        <span class="field-error">{{ 'BOOK.MODAL.YEAR_ERROR' | transloco }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="country">{{ 'BOOK.MODAL.COUNTRY_LABEL' | transloco }}</label>
+        <app-country-selector inputId="country" [value]="form.controls.country.value ?? ''"
+          [placeholder]="'BOOK.MODAL.COUNTRY_PLACEHOLDER' | transloco"
+          [invalid]="form.controls.country.touched && form.controls.country.invalid"
+          (valueChange)="form.controls.country.setValue($event)"
+          (blurred)="form.controls.country.markAsTouched()" />
+        @if (form.get('country')?.touched && form.get('country')?.invalid) {
+        <span class="field-error">{{ 'BOOK.MODAL.COUNTRY_ERROR' | transloco }}</span>
+        }
+      </div>
+
+      <div class="form-group">
         <label for="source">{{ 'BOOK.MODAL.SOURCE_LABEL' | transloco }}</label>
         <input id="source" type="text" formControlName="source"
           [placeholder]="'BOOK.MODAL.SOURCE_PLACEHOLDER' | transloco" class="form-control" />
@@ -132,12 +211,14 @@
         <label for="pages">{{ 'BOOK.MODAL.PAGES_LABEL' | transloco }} </label>
         <input id="pages" type="text" formControlName="pages"
           [placeholder]="'BOOK.MODAL.PAGES_PLACEHOLDER' | transloco" class="form-control" />
+        <span class="field-hint">{{ 'BOOK.MODAL.PAGES_HELP' | transloco }}</span>
       </div>
 
       <div class="form-group">
         <label for="page">{{ 'BOOK.MODAL.PAGE_LABEL' | transloco }}</label>
         <input id="page" type="text" formControlName="page" [placeholder]="'BOOK.MODAL.PAGE_PLACEHOLDER' | transloco"
           class="form-control" />
+        <span class="field-hint">{{ 'BOOK.MODAL.PAGE_HELP' | transloco }}</span>
       </div>
 
 
@@ -173,7 +254,7 @@
         )
         ) {
         <button type="submit" class="btn btn-primary"
-          [disabled]="isLoading() || (isUrlMode() ? urlForm.invalid : form.invalid)">
+          [disabled]="isLoading() || (!isUrlMode() && themaService.state() !== 'ready') || (isUrlMode() ? urlForm.invalid : form.invalid)">
           {{
           (isUrlMode()
           ? isLoading()

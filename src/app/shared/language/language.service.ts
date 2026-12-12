@@ -40,7 +40,8 @@ export class LanguageService {
         this.database.languages.toArray(),
       ]);
       return [...DEFAULT_LANGUAGES, ...languages.map(language => language.name),
-        ...books.map(book => book.language), ...glossary.map(entry => entry.language)];
+        ...books.flatMap(book => [book.language, book.language2]),
+        ...glossary.map(entry => entry.language)];
     }).subscribe({
       next: values => void this.collect(values).catch(error => console.error('Failed to store languages:', error)),
       error: error => console.error('Failed to load languages:', error),

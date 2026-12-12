@@ -133,3 +133,85 @@ test('cloning still writes timestamp and sync status to the default columns', ()
   assert.equal(writes[16], 'synced');
   assert.equal(appended[15], 'synced');
 });
+
+test('appends new book fields without shifting existing catalog data', () => {
+  const config = readFileSync(new URL('./Config.js', import.meta.url), 'utf8');
+  const catalog = readFileSync(new URL('./ModuleCatalog.js', import.meta.url), 'utf8');
+  const headers = [
+    'sheetId', 'id', 'isbn', 'subject', 'topic', 'name', 'author', 'language',
+    'description', 'source', 'active', 'page', 'pages', 'updatedAt', 'count', 'syncStatus',
+  ];
+  const originalRow = ['sheet-1', 'book-1', '123', 'Subject', 'Topic', 'Book', 'Author', 'English',
+    'Description', 'PDF', true, 1, 10, 'old', 4, 'pending'];
+  const data = [headers, originalRow];
+  const sheet = {
+    getLastColumn: () => data[0].length,
+    getMaxColumns: () => 26,
+    getRange: (row, column, height, width) => ({
+      getValues: () => data.slice(row - 1, row - 1 + height)
+        .map(values => values.slice(column - 1, column - 1 + width)),
+      setValues: values => values.forEach((valuesRow, offset) => {
+        data[row - 1 + offset].splice(column - 1, valuesRow.length, ...valuesRow);
+      }),
+    }),
+  };
+  const api = runInNewContext(`${config}\n${catalog}\nModuleCatalog`, { SpreadsheetApp: {} });
+
+  api._ensureHeaders(sheet, [...headers, 'language2', 'year', 'country', 'thema']);
+
+  assert.equal(data[0][15], 'syncStatus');
+  assert.equal(data[0][16], 'language2');
+  assert.equal(data[0][17], 'year');
+  assert.equal(data[0][18], 'country');
+  assert.equal(data[0][19], 'thema');
+  assert.deepEqual(data[1], originalRow);
+
+  const mapped = api._mapBookObjectToSheetRow(sheet, {
+    id: 'book-1',
+    language: 'English',
+    language2: 'Spanish',
+    year: 1922,
+    country: 'IRL',
+    thema: '{"v":"1.7","m":"FBA"}',
+  }, 'book-1', '');
+  assert.equal(mapped.fullRowValues[16], 'Spanish');
+  assert.equal(mapped.fullRowValues[17], 1922);
+  assert.equal(mapped.fullRowValues[18], 'IRL');
+  assert.equal(mapped.fullRowValues[19], '{"v":"1.7","m":"FBA"}');
+});
+
+test('deletes only the requested domain and reports its record count', () => {
+  const config = readFileSync(new URL('./Config.js', import.meta.url), 'utf8');
+  const bookModule = readFileSync(new URL('./ModuleBook.js', import.meta.url), 'utf8');
+  let deleted;
+  const domainSheet = { getLastRow: () => 6 };
+  const spreadsheet = {
+    getSheetByName: name => name === 'CONCEPTS' ? domainSheet : null,
+    deleteSheet: sheet => { deleted = sheet; },
+  };
+  const masterSheet = {
+    getRange: () => ({ getValue: () => 'book-sheet-id' }),
+  };
+  const api = runInNewContext(
+    `${config}
+      const ModuleCatalog = { _getOrCreateCatalogSpreadsheet: () => masterSpreadsheet };
+      const ModuleCatalogSync = {
+        syncAllExternalBooksCount() {}
+      };
+      ${bookModule}
+      ModuleBook`,
+    {
+      SpreadsheetApp: {
+        openById: () => spreadsheet,
+        flush() {},
+      },
+      masterSpreadsheet: { getSheetByName: () => masterSheet },
+    },
+  );
+
+  const result = api.deleteDomain({ row: 2, domain: 'CONCEPTS' });
+  assert.equal(deleted, domainSheet);
+  assert.equal(result.deletedRecordCount, 5);
+  assert.equal(result.status, 'success');
+  assert.throws(() => api.deleteDomain({ row: 2, domain: 'ID' }), /protected/);
+});

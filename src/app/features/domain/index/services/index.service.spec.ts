@@ -15,9 +15,8 @@ const localRecord: IndexRecord = {
   bookId: 'book-1',
   bookRow: 7,
   itemRow: 2,
-  chapter: 'Local chapter',
-  theme: 'Local theme',
-  subtheme: '',
+  parentId: '',
+  name: 'Local node',
   tags: ['#local'],
   contributor: 'reader',
   syncStatus: 'synced',
@@ -43,7 +42,10 @@ describe('IndexDataService.getRecords', () => {
         { provide: IndexQueryService, useValue: { getIndicesByBookRow: getLocal } },
         { provide: BookQueryService, useValue: { getBookRecord: getBook } },
         { provide: IndexRepository, useValue: { getDomain: getRemote } },
-        { provide: TagPickerService, useValue: {} },
+        { provide: TagPickerService, useValue: {
+          loadBookTagsByRow: vi.fn().mockResolvedValue(undefined),
+          upsertBookTags: vi.fn().mockResolvedValue(undefined),
+        } },
         { provide: GlobalMessageService, useValue: { showInfo, showSuccess, showError } },
         { provide: GoogleAuthService, useValue: { idToken: () => token } },
         { provide: TranslocoService, useValue: { translate: (key: string) => key } },
@@ -65,7 +67,7 @@ describe('IndexDataService.getRecords', () => {
     expect(getRemote).toHaveBeenCalledWith(7);
     expect(onRemoteUpdate).not.toHaveBeenCalled();
 
-    const remoteRecord = { ...localRecord, theme: 'Remote theme' };
+    const remoteRecord = { ...localRecord, name: 'Remote node' };
     resolveRemote([remoteRecord]);
     await vi.waitFor(() => expect(onRemoteUpdate).toHaveBeenCalledWith([remoteRecord]));
     expect(showSuccess).toHaveBeenCalledWith('DOMAINS.INDEX.UPDATED');

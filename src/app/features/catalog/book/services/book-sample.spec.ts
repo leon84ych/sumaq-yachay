@@ -78,7 +78,7 @@ describe('sample book CRUD', () => {
     await service.loadFromLocal();
     const initialMaxRow = Math.max(...service.items().map(book => book.row));
     const input = {
-      id: 'local-book', isbn: '', subject: 'Knowledge', topic: 'Local', name: 'Local book',
+      id: 'local-book', isbn: '', thema: { version: '1.7' as const, mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] }, name: 'Local book',
       author: 'Author', language: 'Quechua', active: true, page: 0, pages: 0, count: 0, row: 0,
     };
 

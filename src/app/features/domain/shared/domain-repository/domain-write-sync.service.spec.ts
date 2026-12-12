@@ -24,8 +24,8 @@ describe('DomainWriteSyncService', () => {
   let showError: ReturnType<typeof vi.fn>;
   let timeoutMs: number;
   const record: IndexRecord = {
-    id: 'temporary', bookId: 'book', bookRow: 7, itemRow: 0, chapter: 'Chapter', theme: 'Theme',
-    subtheme: '', tags: ['#tag'], contributor: 'reader', syncStatus: 'pending',
+    id: 'temporary', bookId: 'book', bookRow: 7, itemRow: 0, parentId: '', name: 'Node',
+    tags: ['#tag'], contributor: 'reader', syncStatus: 'pending',
   };
 
   function configure(): void {
@@ -99,12 +99,12 @@ describe('DomainWriteSyncService', () => {
     const service = TestBed.inject(DomainWriteSyncService);
     await service.saveIndex(record, false);
     await vi.waitFor(() => expect(gateway.addDomainItem).toHaveBeenCalledOnce());
-    await service.saveIndex({ ...record, theme: 'Edited while sending' }, true);
+    await service.saveIndex({ ...record, name: 'Edited while sending' }, true);
     resolveCreate({ ...record, id: 'server-id', syncStatus: 'synced' });
     await vi.waitFor(async () => expect(await database.indexes.get(['book', 'server-id'])).toMatchObject({
-      theme: 'Edited while sending', itemRow: 12, syncStatus: 'synced',
+      name: 'Edited while sending', itemRow: 12, syncStatus: 'synced',
     }));
-    expect(gateway.updateDomainItem).toHaveBeenCalledWith(expect.objectContaining({ id: 'server-id', itemRow: 12, theme: 'Edited while sending' }), expect.any(AbortSignal));
+    expect(gateway.updateDomainItem).toHaveBeenCalledWith(expect.objectContaining({ id: 'server-id', itemRow: 12, name: 'Edited while sending' }), expect.any(AbortSignal));
     expect(await database.pendingDomainWrites.count()).toBe(0);
   });
 
@@ -122,7 +122,7 @@ describe('DomainWriteSyncService', () => {
     await database.indexes.put(saved);
     const service = TestBed.inject(DomainWriteSyncService);
     await expect(service.deleteIndex(saved)).resolves.toBe('pending');
-    expect(await database.indexes.get(['book', 'existing'])).toMatchObject({ syncStatus: 'pending', theme: saved.theme });
+    expect(await database.indexes.get(['book', 'existing'])).toMatchObject({ syncStatus: 'pending', name: saved.name });
     expect(await service.getIndexWrite(saved)).toMatchObject({ operation: 'delete', state: 'queued' });
     expect(showError).toHaveBeenCalledWith('DOMAINS.INDEX.DELETE_OFFLINE');
   });
@@ -173,9 +173,9 @@ describe('DomainWriteSyncService', () => {
     const service = TestBed.inject(DomainWriteSyncService);
     await service.saveIndex(record, false);
     await vi.waitFor(async () => expect(await database.indexes.get(['book', 'server-id'])).toMatchObject({ syncStatus: 'synced' }));
-    await service.saveIndex({ ...serverRecord, theme: 'Updated' }, true);
-    await vi.waitFor(async () => expect(await database.indexes.get(['book', 'server-id'])).toMatchObject({ theme: 'Updated', syncStatus: 'synced' }));
-    await service.deleteIndex({ ...serverRecord, theme: 'Updated' });
+    await service.saveIndex({ ...serverRecord, name: 'Updated' }, true);
+    await vi.waitFor(async () => expect(await database.indexes.get(['book', 'server-id'])).toMatchObject({ name: 'Updated', syncStatus: 'synced' }));
+    await service.deleteIndex({ ...serverRecord, name: 'Updated' });
     await vi.waitFor(async () => expect(await database.indexes.get(['book', 'server-id'])).toBeUndefined());
     expect(gateway.addDomainItem).toHaveBeenCalledOnce();
     expect(gateway.updateDomainItem).toHaveBeenCalledOnce();
@@ -355,9 +355,9 @@ describe('DomainWriteSyncService', () => {
     const service = TestBed.inject(DomainWriteSyncService);
     await service.saveIndex(record, false);
     await vi.waitFor(async () => expect(await database.indexes.get(['book', 'server-id'])).toBeDefined());
-    await service.saveIndex({ ...record, theme: 'Edited after create' }, true);
+    await service.saveIndex({ ...record, name: 'Edited after create' }, true);
     await vi.waitFor(async () => expect(await database.indexes.get(['book', 'server-id'])).toMatchObject({
-      theme: 'Edited after create', itemRow: 12, syncStatus: 'synced',
+      name: 'Edited after create', itemRow: 12, syncStatus: 'synced',
     }));
     expect(await database.indexes.get(['book', 'temporary'])).toBeUndefined();
     expect(gateway.updateDomainItem).toHaveBeenCalledWith(expect.objectContaining({ id: 'server-id', itemRow: 12 }), expect.any(AbortSignal));
@@ -365,7 +365,7 @@ describe('DomainWriteSyncService', () => {
 
   it('keeps failed updates pending and retries them automatically after connectivity returns', async () => {
     token.set('token');
-    const updated = { ...record, id: 'existing', itemRow: 8, theme: 'Updated' };
+    const updated = { ...record, id: 'existing', itemRow: 8, name: 'Updated' };
     const created = new Date('2025-01-01T00:00:00.000Z');
     const existing = { ...updated, created, syncStatus: 'synced' as const };
     await database.indexes.put(existing);
@@ -377,7 +377,7 @@ describe('DomainWriteSyncService', () => {
     await vi.waitFor(async () => expect(await service.getIndexWrite(updated)).toMatchObject({
       operation: 'update', state: 'queued', lastError: 'Network failed',
     }));
-    expect(await database.indexes.get(['book', 'existing'])).toMatchObject({ syncStatus: 'pending', theme: 'Updated', created, updated: expect.any(Date) });
+    expect(await database.indexes.get(['book', 'existing'])).toMatchObject({ syncStatus: 'pending', name: 'Updated', created, updated: expect.any(Date) });
     expect((await database.indexes.get(['book', 'existing']))?.updated?.getTime()).toBeGreaterThan(created.getTime());
     expect(gateway.updateDomainItem.mock.calls[0][0].created).toEqual(created);
     expect(gateway.updateDomainItem.mock.calls[0][0].updated).toBeInstanceOf(Date);
@@ -408,8 +408,8 @@ describe('DomainWriteSyncService', () => {
     TestBed.tick();
     await vi.waitFor(() => expect(showError).toHaveBeenCalledWith('DOMAINS.INDEX.SYNC_ACCOUNT'));
     expect(gateway.addDomainItem).not.toHaveBeenCalled();
-    await expect(service.saveIndex({ ...record, theme: 'Wrong account' }, true)).rejects.toThrow('DOMAINS.INDEX.SYNC_ACCOUNT');
-    expect(await database.indexes.get(['book', 'temporary'])).toMatchObject({ theme: 'Theme' });
+    await expect(service.saveIndex({ ...record, name: 'Wrong account' }, true)).rejects.toThrow('DOMAINS.INDEX.SYNC_ACCOUNT');
+    expect(await database.indexes.get(['book', 'temporary'])).toMatchObject({ name: 'Node' });
     gateway.addDomainItem.mockResolvedValue({ ...record, id: 'server-id', syncStatus: 'synced' });
     user.set({ email: 'owner@example.com' });
     TestBed.tick();

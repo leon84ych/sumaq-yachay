@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "El viejo",
-      "theme": "Identidad",
-      "subtheme": "Origen, pertenencia y memoria cultural",
-      "syncStatus": "pending",
-      "tags": ["#identidad"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Origen, pertenencia y memoria cultural",
+      "page": "1",
+      "tags": [
+        "#identidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "Los viajes",
-      "theme": "Formación",
-      "subtheme": "Paisaje andino, aprendizaje y desplazamiento",
-      "syncStatus": "pending",
-      "tags": ["#formación"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Paisaje andino, aprendizaje y desplazamiento",
+      "page": "2",
+      "tags": [
+        "#formación"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "El internado",
-      "theme": "Aislamiento",
-      "subtheme": "Disciplina, jerarquía y experiencia adolescente",
-      "syncStatus": "pending",
-      "tags": ["#internado"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Disciplina, jerarquía y experiencia adolescente",
+      "page": "3",
+      "tags": [
+        "#internado"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Ernesto",
-      "theme": "Identidad cultural",
-      "subtheme": "Convivencia de distintas tradiciones culturales y lingüísticas",
-      "syncStatus": "pending",
-      "tags": ["#identidad-cultural"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Convivencia de distintas tradiciones culturales y lingüísticas",
+      "page": "4",
+      "tags": [
+        "#identidad-cultural"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "El zumbayllu",
-      "theme": "Comunicación",
-      "subtheme": "Sonido, memoria y conexión afectiva",
-      "syncStatus": "pending",
-      "tags": ["#zumbayllu"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Sonido, memoria y conexión afectiva",
+      "page": "5",
+      "tags": [
+        "#zumbayllu"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Abancay",
-      "theme": "Sociedad",
-      "subtheme": "Desigualdad, conflicto y relaciones de poder",
-      "syncStatus": "pending",
-      "tags": ["#sociedad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-05",
+      "name": "Desigualdad, conflicto y relaciones de poder",
+      "page": "6",
+      "tags": [
+        "#sociedad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Las chicheras",
-      "theme": "Resistencia",
-      "subtheme": "Acción colectiva frente a la desigualdad",
-      "syncStatus": "pending",
-      "tags": ["#resistencia"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Acción colectiva frente a la desigualdad",
+      "page": "7",
+      "tags": [
+        "#resistencia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Los ríos",
-      "theme": "Naturaleza",
-      "subtheme": "Paisaje, movimiento y experiencia espiritual",
-      "syncStatus": "pending",
-      "tags": ["#naturaleza"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-07",
+      "name": "Paisaje, movimiento y experiencia espiritual",
+      "page": "8",
+      "tags": [
+        "#naturaleza"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Lengua y cultura",
-      "theme": "Quechua",
-      "subtheme": "Lenguaje, sensibilidad y formas de comprender el mundo",
-      "syncStatus": "pending",
-      "tags": ["#quechua"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-08",
+      "name": "Lenguaje, sensibilidad y formas de comprender el mundo",
+      "page": "9",
+      "tags": [
+        "#quechua"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Panorama analítico",
-      "theme": "Mundo andino",
-      "subtheme": "Identidad, memoria, conflicto cultural y comunidad",
-      "syncStatus": "pending",
-      "tags": ["#mundo-andino"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Identidad, memoria, conflicto cultural y comunidad",
+      "page": "10",
+      "tags": [
+        "#mundo-andino"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

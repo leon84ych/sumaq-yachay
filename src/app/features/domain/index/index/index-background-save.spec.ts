@@ -24,8 +24,8 @@ import { IndexComponent } from './index.component';
 
 describe('Index background saves', () => {
   const record: IndexRecord = {
-    id: 'existing', bookId: 'book', bookRow: 7, itemRow: 12, chapter: 'Chapter', theme: 'Theme',
-    subtheme: '', tags: ['#tag'], contributor: 'reader@example.com', syncStatus: 'synced',
+    id: 'existing', bookId: 'book', bookRow: 7, itemRow: 12, parentId: '', name: 'Topic',
+    tags: ['#tag'], contributor: 'reader@example.com', syncStatus: 'synced',
   };
   const saveLocally = vi.fn();
   const showError = vi.fn();
@@ -55,12 +55,11 @@ describe('Index background saves', () => {
     const component = fixture.componentInstance;
     const closed = vi.fn();
     component.closeEntry.subscribe(closed);
-    component.newChapter.set('Chapter');
-    component.newTheme.set('Theme');
+    component.newName.set('Topic');
     component.newTags.set(['#tag']);
-    await component.addIndexEntry();
+    await component.saveIndexEntry();
     expect(saveLocally).toHaveBeenCalledWith(expect.objectContaining({
-      id: expect.stringMatching(/^book_INDEX_\d+$/), syncStatus: 'pending', chapter: 'Chapter',
+      id: expect.stringMatching(/^book_INDEX_\d+$/), syncStatus: 'pending', name: 'Topic',
     }), false);
     expect(closed).toHaveBeenCalledOnce();
     expect(component.rows()).toHaveLength(1);
@@ -73,10 +72,10 @@ describe('Index background saves', () => {
     const component = fixture.componentInstance;
     component.rows.set([record]);
     component.editEntry(record);
-    component.newTheme.set('Edited');
-    await component.addIndexEntry();
+    component.newName.set('Edited');
+    await component.saveIndexEntry();
     expect(saveLocally).toHaveBeenCalledWith(expect.objectContaining({
-      id: 'existing', itemRow: 12, contributor: 'reader@example.com', theme: 'Edited',
+      id: 'existing', itemRow: 12, contributor: 'reader@example.com', name: 'Edited',
     }), true);
   });
 
@@ -87,10 +86,10 @@ describe('Index background saves', () => {
     const component = fixture.componentInstance;
     component.rows.set([record, { ...record, id: 'server-id' }]);
     component.editEntry(record);
-    component.newTheme.set('Edited');
-    await component.addIndexEntry();
+    component.newName.set('Edited');
+    await component.saveIndexEntry();
     expect(component.rows()).toHaveLength(1);
-    expect(component.rows()[0]).toMatchObject({ id: 'server-id', theme: 'Edited' });
+    expect(component.rows()[0]).toMatchObject({ id: 'server-id', name: 'Edited' });
   });
 
   it('keeps the form open if the local database write fails', async () => {
@@ -100,12 +99,11 @@ describe('Index background saves', () => {
     const component = fixture.componentInstance;
     const closed = vi.fn();
     component.closeEntry.subscribe(closed);
-    component.newChapter.set('Chapter');
-    component.newTheme.set('Theme');
+    component.newName.set('Topic');
     component.newTags.set(['#tag']);
-    await component.addIndexEntry();
+    await component.saveIndexEntry();
     expect(closed).not.toHaveBeenCalled();
-    expect(component.newTheme()).toBe('Theme');
+    expect(component.newName()).toBe('Topic');
     expect(showError).toHaveBeenCalledWith('Storage unavailable');
   });
 
@@ -191,7 +189,10 @@ describe('Index background saves', () => {
     TestBed.overrideProvider(IndexRepository, { useValue: { getDomain: vi.fn().mockResolvedValue([]) } });
     TestBed.overrideProvider(GlobalMessageService, { useValue: { showError, showInfo: vi.fn(), showSuccess: vi.fn() } });
     TestBed.overrideProvider(BookQueryService, { useValue: { getBookRecord: vi.fn().mockResolvedValue({ id: 'book', row: 7 }) } });
-    TestBed.overrideProvider(TagPickerService, { useValue: { upsertBookTags: vi.fn().mockResolvedValue(undefined) } });
+    TestBed.overrideProvider(TagPickerService, { useValue: {
+      upsertBookTags: vi.fn().mockResolvedValue(undefined),
+      loadBookTagsByRow: vi.fn().mockResolvedValue(undefined),
+    } });
     TestBed.overrideComponent(IndexComponent, { set: { template: '', imports: [] } });
     try {
       const fixture = TestBed.createComponent(IndexComponent);
@@ -199,10 +200,9 @@ describe('Index background saves', () => {
       const component = fixture.componentInstance;
       const closed = vi.fn();
       component.closeEntry.subscribe(closed);
-      component.newChapter.set('Chapter');
-      component.newTheme.set('Background');
+      component.newName.set('Background');
       component.newTags.set(['#tag']);
-      await component.addIndexEntry();
+      await component.saveIndexEntry();
       expect(closed).toHaveBeenCalledOnce();
       const pending = component.rows()[0];
       expect(await database.indexes.get(['book', pending.id])).toMatchObject({ syncStatus: 'pending' });

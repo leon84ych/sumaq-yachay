@@ -15,7 +15,7 @@ import { BookGASRepository } from './book-gas-repository';
 import { BookService } from './book.service';
 
 const book = (id: string, name: string): BookRecord => ({
-  id, name, isbn: '', subject: '', topic: '', author: '', language: '',
+  id, name, isbn: '', thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] }, author: '', language: '',
   active: true, page: 0, pages: 0, updatedAt: '', count: 0, row: 2, syncStatus: 'synced',
 });
 

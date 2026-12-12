@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Confesión inicial",
-      "theme": "Aislamiento",
-      "subtheme": "Separación emocional y dificultad para conectar con los demás",
-      "syncStatus": "pending",
-      "tags": ["#aislamiento"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Separación emocional y dificultad para conectar con los demás",
+      "page": "1",
+      "tags": [
+        "#aislamiento"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "La pintura",
-      "theme": "Arte",
-      "subtheme": "Expresión personal y deseo de ser comprendido",
-      "syncStatus": "pending",
-      "tags": ["#arte"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Expresión personal y deseo de ser comprendido",
+      "page": "2",
+      "tags": [
+        "#arte"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "El encuentro",
-      "theme": "Reconocimiento",
-      "subtheme": "La esperanza de encontrar una comprensión excepcional",
-      "syncStatus": "pending",
-      "tags": ["#reconocimiento"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "La esperanza de encontrar una comprensión excepcional",
+      "page": "3",
+      "tags": [
+        "#reconocimiento"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Juan Pablo Castel",
-      "theme": "Obsesión",
-      "subtheme": "Interpretación compulsiva de gestos y acontecimientos",
-      "syncStatus": "pending",
-      "tags": ["#obsesión"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Interpretación compulsiva de gestos y acontecimientos",
+      "page": "4",
+      "tags": [
+        "#obsesión"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "María Iribarne",
-      "theme": "Comunicación",
-      "subtheme": "Ambigüedad, silencio e imposibilidad de alcanzar certeza",
-      "syncStatus": "pending",
-      "tags": ["#comunicación"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Ambigüedad, silencio e imposibilidad de alcanzar certeza",
+      "page": "5",
+      "tags": [
+        "#comunicación"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Los celos",
-      "theme": "Desconfianza",
-      "subtheme": "Sospecha, interpretación y necesidad de controlar",
-      "syncStatus": "pending",
-      "tags": ["#celos"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Sospecha, interpretación y necesidad de controlar",
+      "page": "6",
+      "tags": [
+        "#celos"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "La estancia",
-      "theme": "Percepción",
-      "subtheme": "Conflicto entre observación, imaginación y realidad",
-      "syncStatus": "pending",
-      "tags": ["#percepción"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Conflicto entre observación, imaginación y realidad",
+      "page": "7",
+      "tags": [
+        "#percepción"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "El túnel",
-      "theme": "Existencia",
-      "subtheme": "La conciencia individual como espacio de aislamiento",
-      "syncStatus": "pending",
-      "tags": ["#existencia"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "La conciencia individual como espacio de aislamiento",
+      "page": "8",
+      "tags": [
+        "#existencia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "La crisis",
-      "theme": "Incertidumbre",
-      "subtheme": "Fracaso de la razón para eliminar la ambigüedad emocional",
-      "syncStatus": "pending",
-      "tags": ["#incertidumbre"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Fracaso de la razón para eliminar la ambigüedad emocional",
+      "page": "9",
+      "tags": [
+        "#incertidumbre"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Panorama analítico",
-      "theme": "Subjetividad",
-      "subtheme": "Realidad filtrada por una conciencia obsesiva",
-      "syncStatus": "pending",
-      "tags": ["#subjetividad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Realidad filtrada por una conciencia obsesiva",
+      "page": "10",
+      "tags": [
+        "#subjetividad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

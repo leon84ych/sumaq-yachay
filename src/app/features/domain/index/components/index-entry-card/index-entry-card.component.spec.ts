@@ -13,7 +13,7 @@ describe('Index pending deletion card', () => {
     TestBed.configureTestingModule({
       imports: [TranslocoTestingModule.forRoot({
         langs: { en: { COMMON: { STATUS: { pending: 'Pending' }, EDIT: 'Edit', DELETE: 'Delete' },
-          DOMAINS: { INDEX: { DELETE_PENDING: 'Deletion pending synchronization', RETRY_DELETE: 'Review or retry pending deletion', TAGS: 'Tags' } } } },
+          DOMAINS: { INDEX: { DELETE_PENDING: 'Deletion pending synchronization', RETRY_DELETE: 'Review or retry pending deletion', TAGS: 'Tags' }, PAGE_SHORT: 'p.' } } },
         translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
       })],
       providers: [
@@ -23,13 +23,17 @@ describe('Index pending deletion card', () => {
     });
     const fixture = TestBed.createComponent(IndexEntryCardComponent);
     fixture.componentRef.setInput('row', { id: 'item', bookId: 'book', bookRow: 7, itemRow: 8,
-      chapter: 'Chapter', theme: 'Theme', subtheme: '', tags: [], contributor: '', syncStatus: 'pending' });
+      parentId: '', name: 'Chapter', tags: [], contributor: '', syncStatus: 'pending' });
     fixture.componentRef.setInput('pendingDeletion', true);
     fixture.componentRef.setInput('canRetry', true);
+    fixture.componentRef.setInput('depth', 3);
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Deletion pending synchronization');
-    expect(fixture.nativeElement.querySelector('.domain-edit-button')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.domain-delete-button')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.index-entry__edit')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.index-entry__delete')).toBeNull();
+    expect(fixture.nativeElement.querySelector('app-domain-entry-footer')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.index-entry__guide')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-domain-entry-header')).toBeNull();
     const retry = vi.fn();
     fixture.componentInstance.retryRequested.subscribe(retry);
     const button = fixture.nativeElement.querySelector('button[aria-label="Review or retry pending deletion"]') as HTMLButtonElement;

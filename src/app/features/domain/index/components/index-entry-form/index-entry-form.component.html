@@ -8,48 +8,62 @@
     </h3>
 
     <div class="form-group">
-      <label for="index-chapter">{{ 'DOMAINS.INDEX.CHAPTER' | transloco }} <span class="required" aria-hidden="true">*</span></label>
+      <label for="index-name">
+        {{ 'DOMAINS.INDEX.NAME' | transloco }}
+        <span class="required" aria-hidden="true">*</span>
+      </label>
       <input
-        id="index-chapter"
+        id="index-name"
         type="text"
-        [ngModel]="form().newChapter()"
-        (ngModelChange)="form().newChapter.set($event)"
-        placeholder="e.g. Chapter 1"
+        [ngModel]="form().newName()"
+        (ngModelChange)="form().newName.set($event)"
+        [placeholder]="'DOMAINS.INDEX.NAME_PLACEHOLDER' | transloco"
         required
       />
-      @if (form().submitted() && !form().newChapter().trim()) {
-        <span class="field-error">{{ 'DOMAINS.INDEX.CHAPTER_REQUIRED' | transloco }}</span>
+      @if (form().submitted() && !form().newName().trim()) {
+        <span class="field-error">{{ 'DOMAINS.INDEX.NAME_REQUIRED' | transloco }}</span>
       }
     </div>
 
     <div class="form-group">
-      <label for="index-theme">{{ 'DOMAINS.INDEX.THEME' | transloco }} <span class="required" aria-hidden="true">*</span></label>
-      <input
-        id="index-theme"
-        type="text"
-        [ngModel]="form().newTheme()"
-        (ngModelChange)="form().newTheme.set($event)"
-        placeholder="e.g. Core Concepts"
-        required
-      />
-      @if (form().submitted() && !form().newTheme().trim()) {
-        <span class="field-error">{{ 'DOMAINS.INDEX.THEME_REQUIRED' | transloco }}</span>
+      <label for="index-parent">{{ 'DOMAINS.INDEX.PARENT' | transloco }}</label>
+      <select
+        id="index-parent"
+        [ngModel]="form().newParentId()"
+        (ngModelChange)="form().newParentId.set($event)"
+      >
+        <option value="">{{ 'DOMAINS.INDEX.ROOT_NODE' | transloco }}</option>
+        @for (option of form().parentOptions(); track option.record.id) {
+          <option [value]="option.record.id">
+            {{ '—'.repeat(option.depth - 1) }} {{ option.record.name }}
+          </option>
+        }
+      </select>
+      <span class="form-hint">
+        {{ 'DOMAINS.INDEX.PARENT_HINT' | transloco:{ level: form().maxNestingLevel } }}
+      </span>
+      @if (form().submitted() && form().editingId() && form().newParentId()
+        && !form().parentOptions().some(option => option.record.id === form().newParentId())) {
+        <span class="field-error">{{ 'DOMAINS.INDEX.PARENT_INVALID' | transloco }}</span>
       }
     </div>
 
     <div class="form-group">
-      <label for="index-subtheme">{{ 'DOMAINS.INDEX.SUBTHEME' | transloco }}</label>
+      <label for="index-page">{{ 'DOMAINS.INDEX.PAGE' | transloco }}</label>
       <input
-        id="index-subtheme"
+        id="index-page"
         type="text"
-        [ngModel]="form().newSubtheme()"
-        (ngModelChange)="form().newSubtheme.set($event)"
-        placeholder="e.g. Definitions"
+        [ngModel]="form().newPage()"
+        (ngModelChange)="form().newPage.set($event)"
+        [placeholder]="'DOMAINS.INDEX.PAGE_PLACEHOLDER' | transloco"
       />
     </div>
 
     <div class="form-group">
-      <label for="index-tags">{{ 'DOMAINS.INDEX.TAGS' | transloco }} <span class="required" aria-hidden="true">*</span></label>
+      <label for="index-tags">
+        {{ 'DOMAINS.INDEX.TAGS' | transloco }}
+        <span class="required" aria-hidden="true">*</span>
+      </label>
       <span class="form-hint">{{ 'DOMAINS.INDEX.TAGS_FIRST_HINT' | transloco }}</span>
       <app-tag-picker
         [ariaLabel]="'DOMAINS.INDEX.TAGS' | transloco"
@@ -69,7 +83,7 @@
           type="button"
           class="btn-submit"
           [disabled]="form().isSavingLocal()"
-          (click)="form().addIndexEntry()"
+          (click)="form().saveIndexEntry()"
         >
           {{ (form().editingId() ? 'COMMON.UPDATE' : 'COMMON.SAVE') | transloco }}
         </button>

@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "Presente",
-      "theme": "Mortalidad",
-      "subtheme": "Conciencia del cuerpo y proximidad de la muerte",
-      "syncStatus": "pending",
-      "tags": ["#mortalidad"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Conciencia del cuerpo y proximidad de la muerte",
+      "page": "1",
+      "tags": [
+        "#mortalidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "Memoria",
-      "theme": "Pasado",
-      "subtheme": "Reconstrucción fragmentaria de una vida",
-      "syncStatus": "pending",
-      "tags": ["#memoria"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Reconstrucción fragmentaria de una vida",
+      "page": "2",
+      "tags": [
+        "#memoria"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "Revolución",
-      "theme": "Transformación",
-      "subtheme": "Idealismo, violencia y cambio político",
-      "syncStatus": "pending",
-      "tags": ["#revolución"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Idealismo, violencia y cambio político",
+      "page": "3",
+      "tags": [
+        "#revolución"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Poder",
-      "theme": "Ambición",
-      "subtheme": "Acumulación de influencia económica y política",
-      "syncStatus": "pending",
-      "tags": ["#poder"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Acumulación de influencia económica y política",
+      "page": "4",
+      "tags": [
+        "#poder"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "Artemio Cruz",
-      "theme": "Identidad",
-      "subtheme": "Contradicciones entre pasado, presente y conciencia",
-      "syncStatus": "pending",
-      "tags": ["#identidad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Contradicciones entre pasado, presente y conciencia",
+      "page": "5",
+      "tags": [
+        "#identidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Familia",
-      "theme": "Distancia",
-      "subtheme": "Afecto, resentimiento e intereses familiares",
-      "syncStatus": "pending",
-      "tags": ["#familia"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-05",
+      "name": "Afecto, resentimiento e intereses familiares",
+      "page": "6",
+      "tags": [
+        "#familia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Perspectivas",
-      "theme": "Conciencia",
-      "subtheme": "Alternancia de personas narrativas y percepción del yo",
-      "syncStatus": "pending",
-      "tags": ["#conciencia"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Alternancia de personas narrativas y percepción del yo",
+      "page": "7",
+      "tags": [
+        "#conciencia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Historia",
-      "theme": "México",
-      "subtheme": "Historia individual e historia nacional",
-      "syncStatus": "pending",
-      "tags": ["#méxico"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-07",
+      "name": "Historia individual e historia nacional",
+      "page": "8",
+      "tags": [
+        "#méxico"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Decisiones",
-      "theme": "Responsabilidad",
-      "subtheme": "Elecciones, consecuencias y justificación retrospectiva",
-      "syncStatus": "pending",
-      "tags": ["#responsabilidad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-08",
+      "name": "Elecciones, consecuencias y justificación retrospectiva",
+      "page": "9",
+      "tags": [
+        "#responsabilidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Panorama analítico",
-      "theme": "Tiempo",
-      "subtheme": "Fragmentación temporal y reconstrucción de la existencia",
-      "syncStatus": "pending",
-      "tags": ["#tiempo"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Fragmentación temporal y reconstrucción de la existencia",
+      "page": "10",
+      "tags": [
+        "#tiempo"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

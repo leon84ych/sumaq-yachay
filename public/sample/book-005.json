@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "The Karamazov Family",
-      "theme": "Family",
-      "subtheme": "Conflict, inheritance, and responsibility",
-      "syncStatus": "pending",
-      "tags": ["#family"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Conflict, inheritance, and responsibility",
+      "page": "1",
+      "tags": [
+        "#family"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "An Inappropriate Gathering",
-      "theme": "Faith",
-      "subtheme": "Spiritual authority and moral conflict",
-      "syncStatus": "pending",
-      "tags": ["#faith"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Spiritual authority and moral conflict",
+      "page": "2",
+      "tags": [
+        "#faith"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "The Sensualists",
-      "theme": "Desire",
-      "subtheme": "Passion, rivalry, and destructive impulses",
-      "syncStatus": "pending",
-      "tags": ["#desire"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Passion, rivalry, and destructive impulses",
+      "page": "3",
+      "tags": [
+        "#desire"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "Rebellion",
-      "theme": "Suffering",
-      "subtheme": "Innocence, justice, and the problem of evil",
-      "syncStatus": "pending",
-      "tags": ["#suffering"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Innocence, justice, and the problem of evil",
+      "page": "4",
+      "tags": [
+        "#suffering"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "The Grand Inquisitor",
-      "theme": "Freedom",
-      "subtheme": "Liberty, authority, and human responsibility",
-      "syncStatus": "pending",
-      "tags": ["#freedom"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Liberty, authority, and human responsibility",
+      "page": "5",
+      "tags": [
+        "#freedom"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "The Russian Monk",
-      "theme": "Responsibility",
-      "subtheme": "Compassion, faith, and responsibility for others",
-      "syncStatus": "pending",
-      "tags": ["#responsibility"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Compassion, faith, and responsibility for others",
+      "page": "6",
+      "tags": [
+        "#responsibility"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Mitya",
-      "theme": "Guilt",
-      "subtheme": "Moral guilt and legal accusation",
-      "syncStatus": "pending",
-      "tags": ["#guilt"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Moral guilt and legal accusation",
+      "page": "7",
+      "tags": [
+        "#guilt"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Ivan",
-      "theme": "Reason",
-      "subtheme": "Rational doubt and moral consequence",
-      "syncStatus": "pending",
-      "tags": ["#reason"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Rational doubt and moral consequence",
+      "page": "8",
+      "tags": [
+        "#reason"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "The Trial",
-      "theme": "Justice",
-      "subtheme": "Evidence, judgment, and interpretation",
-      "syncStatus": "pending",
-      "tags": ["#justice"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Evidence, judgment, and interpretation",
+      "page": "9",
+      "tags": [
+        "#justice"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Epilogue",
-      "theme": "Memory",
-      "subtheme": "Community, compassion, and moral continuity",
-      "syncStatus": "pending",
-      "tags": ["#memory"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Community, compassion, and moral continuity",
+      "page": "10",
+      "tags": [
+        "#memory"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

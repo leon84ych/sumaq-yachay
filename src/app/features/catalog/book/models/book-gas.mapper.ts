@@ -1,7 +1,8 @@
 import { Injectable } from "@angular/core";
 import { GASMapperInterface } from "../../../../core/infrastructure/gas/gas-mapper-interface";
-import { BookRaw, BookRawValues, BookRecord, normalizeBookIsbn } from "./book-item.model";
+import { BookRaw, BookRawValues, BookRecord, normalizeBookIsbn, normalizeBookYear, normalizeThema, serializeThema } from "./book-item.model";
 import { parseSyncStatus } from "../../../../core/infrastructure/gas/gas-utils-mappers.mapper";
+import { normalizeCountryValue } from "../../../../shared/country/country.service";
 
 @Injectable({ providedIn: 'root' })
 export class BookGASMapper implements GASMapperInterface<BookRecord, BookRaw, BookRawValues> {
@@ -10,13 +11,18 @@ export class BookGASMapper implements GASMapperInterface<BookRecord, BookRaw, Bo
         return {
             ...raw,
             isbn: normalizeBookIsbn(raw.isbn),
+            language2: raw.language2?.trim() || '',
+            year: normalizeBookYear(raw.year),
+            country: normalizeCountryValue(raw.country),
+            thema: normalizeThema(raw.thema),
             syncStatus: parseSyncStatus(raw.syncStatus),
         }
     }
 
     toRaw(record: BookRecord): BookRaw {
         return {
-            ...record
+            ...record,
+            thema: serializeThema(record.thema),
         };
     }
 
@@ -25,11 +31,13 @@ export class BookGASMapper implements GASMapperInterface<BookRecord, BookRaw, Bo
         return [
             item.id,
             item.isbn || '',
-            item.subject || '',
-            item.topic || '',
+            serializeThema(item.thema),
             item.name || '',
             item.author || '',
             item.language || '',
+            item.language2?.trim() || '',
+            item.year ?? '',
+            normalizeCountryValue(item.country),
             item.description || '',
             item.source || 'PDF',
             item.active ?? true,

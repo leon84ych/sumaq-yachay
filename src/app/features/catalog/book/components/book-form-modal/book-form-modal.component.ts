@@ -1,16 +1,27 @@
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { BookRecord, normalizeBookIsbn } from '../../models/book-item.model';
+import { BookRecord, getBookThema, normalizeBookIsbn } from '../../models/book-item.model';
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
 import { ConfigService } from '../../../../../core/services/config/config.service';
 import { LanguageSelectorComponent } from '../../../../../shared/language/language-selector.component';
+import { CountrySelectorComponent } from '../../../../../shared/country/country-selector.component';
+import { ThemaSelectorComponent } from '../../../../../shared/thema/thema-selector.component';
+import { ThemaService } from '../../../../../shared/thema/thema.service';
+import { THEMA_STANDARD_URL, THEMA_VERSION } from '../../models/book-item.model';
 
 @Component({
   selector: 'app-book-form-modal',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, TranslocoPipe, LanguageSelectorComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    TranslocoPipe,
+    LanguageSelectorComponent,
+    CountrySelectorComponent,
+    ThemaSelectorComponent,
+  ],
   templateUrl: './book-form-modal.component.html', // Fixed to templateUrl path
   styleUrls: ['./book-form-modal.component.css'], // Fixed to styleUrls array path
 })
@@ -19,8 +30,12 @@ export class BookFormModalComponent {
   readonly permissionService = inject(PermissionService);
   readonly configService = inject(ConfigService);
   readonly role = this.permissionService.role;
+  readonly themaService = inject(ThemaService);
+  readonly themaStandardUrl = THEMA_STANDARD_URL;
+  readonly themaVersion = THEMA_VERSION;
 
   readonly editItem = input<BookRecord | null>(null);
+  readonly existingIds = input<string[]>([]);
   readonly isLoading = input(false);
   readonly error = input<string | null>(null);
   readonly registrationMode = signal<'manual' | 'url'>('manual');
@@ -33,15 +48,27 @@ export class BookFormModalComponent {
   }>();
   readonly close = output<void>();
 
+  private readonly uniqueCatalogIdValidator = (control: AbstractControl): ValidationErrors | null => {
+    const value = String(control.value ?? '').trim().toLocaleLowerCase();
+    if (!value || this.editItem()) return null;
+    return this.existingIds().some(id => id.trim().toLocaleLowerCase() === value)
+      ? { duplicateId: true }
+      : null;
+  };
+
   // 1. Updated FormControls to match the new schema properties
   form = this.fb.group({
-    id: ['', [Validators.required, Validators.maxLength(100)]],
+    id: ['', [Validators.required, Validators.maxLength(100), this.uniqueCatalogIdValidator]],
     isbn: ['', Validators.maxLength(32)],
     name: ['', [Validators.required, Validators.maxLength(100)]],
-    subject: ['', Validators.required],
-    topic: ['', Validators.required],
+    themaMainSubject: ['', Validators.required],
+    themaAdditionalSubjects: [[] as string[]],
+    themaQualifiers: [[] as string[]],
     author: ['', Validators.required],
     language: ['', Validators.required],
+    language2: [''],
+    year: [null as number | null, [Validators.min(1), Validators.max(9999)]],
+    country: ['', [Validators.pattern(/^[A-Z]{3}$/)]],
     page: [0],
     pages: [0],
     description: [''],
@@ -67,16 +94,21 @@ export class BookFormModalComponent {
       this.registrationMode.set('manual');
       this.urlForm.reset({ sheetUrl: '' });
       if (item) {
+        const thema = getBookThema(item);
         this.form.get('id')?.disable();
         // 2. Map existing payload keys to the reactive controls
         this.form.patchValue({
           id: item.id,
           isbn: normalizeBookIsbn(item.isbn),
           name: item.name,
-          subject: item.subject,
-          topic: item.topic,
+          themaMainSubject: thema.mainSubject,
+          themaAdditionalSubjects: thema.additionalSubjects,
+          themaQualifiers: thema.qualifiers,
           author: item.author,
           language: item.language,
+          language2: item.language2 ?? '',
+          year: item.year ?? null,
+          country: item.country ?? '',
           page: item.page ?? 0,
           pages: item.pages ?? 0,
           description: item.description || '',
@@ -90,10 +122,14 @@ export class BookFormModalComponent {
           id: '',
           isbn: '',
           name: '',
-          subject: '',
-          topic: '',
+          themaMainSubject: '',
+          themaAdditionalSubjects: [],
+          themaQualifiers: [],
           author: '',
           language: '',
+          language2: '',
+          year: null,
+          country: '',
           page: 0,
           pages: 0,
           description: '',
@@ -115,6 +151,19 @@ export class BookFormModalComponent {
     if (this.form.invalid) return;
 
     const formValue = this.form.getRawValue();
+    const mainSubject = formValue.themaMainSubject!.trim().toUpperCase();
+    const additionalSubjects = (formValue.themaAdditionalSubjects ?? []).map(code => code.toUpperCase());
+    const qualifiers = (formValue.themaQualifiers ?? []).map(code => code.toUpperCase());
+    if (
+      this.themaService.state() !== 'ready' ||
+      !this.themaService.isValidSubject(mainSubject) ||
+      additionalSubjects.some(code => !this.themaService.isValidSubject(code)) ||
+      qualifiers.some(code => !this.themaService.isValidQualifier(code))
+    ) {
+      this.form.controls.themaMainSubject.setErrors({ invalidThema: true });
+      this.form.controls.themaMainSubject.markAsTouched();
+      return;
+    }
     const existing = this.editItem();
     const nextId = String(formValue.id ?? '').trim();
 
@@ -123,10 +172,17 @@ export class BookFormModalComponent {
       id: nextId || (existing ? existing.id : 'cat-' + Date.now().toString(36)),
       isbn: formValue.isbn?.trim() ?? '',
       name: formValue.name!,
-      subject: formValue.subject!,
-      topic: formValue.topic!,
+      thema: {
+        version: THEMA_VERSION,
+        mainSubject,
+        additionalSubjects,
+        qualifiers,
+      },
       author: formValue.author!,
       language: formValue.language!.trim(),
+      language2: formValue.language2?.trim() || '',
+      year: formValue.year == null ? undefined : Number(formValue.year),
+      country: formValue.country?.trim() || '',
       description: formValue.description || '',
       source: formValue.source || '',
       active: !!formValue.active,

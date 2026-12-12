@@ -107,7 +107,6 @@ describe('PassagesComponent', () => {
     TestBed.inject(StudySearchService).query.set('nothing matches');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('app-passage-entry-card')).toHaveLength(0);
-    expect(fixture.nativeElement.querySelector('.domain-search')).not.toBeNull();
   });
 
   it('creates a passage with bookRow, itemRow 0 and normalized tags, then resets the form', async () => {

@@ -7,93 +7,113 @@
   "INDEX": [
     {
       "id": "sample-index-01",
-      "chapter": "La conversación",
-      "theme": "Memoria",
-      "subtheme": "Reconstrucción del pasado mediante el diálogo",
-      "syncStatus": "pending",
-      "tags": ["#memoria"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Reconstrucción del pasado mediante el diálogo",
+      "page": "1",
+      "tags": [
+        "#memoria"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-02",
-      "chapter": "Santiago Zavala",
-      "theme": "Desencanto",
-      "subtheme": "Crisis personal y desilusión política",
-      "syncStatus": "pending",
-      "tags": ["#desencanto"],
-      "contributor": "leon84ych"
+      "parentId": "",
+      "name": "Crisis personal y desilusión política",
+      "page": "2",
+      "tags": [
+        "#desencanto"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-03",
-      "chapter": "La familia Zavala",
-      "theme": "Familia",
-      "subtheme": "Conflicto generacional, privilegio y autoridad",
-      "syncStatus": "pending",
-      "tags": ["#familia"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Conflicto generacional, privilegio y autoridad",
+      "page": "3",
+      "tags": [
+        "#familia"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-04",
-      "chapter": "El poder",
-      "theme": "Autoritarismo",
-      "subtheme": "Control político, vigilancia y obediencia",
-      "syncStatus": "pending",
-      "tags": ["#autoritarismo"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-01",
+      "name": "Control político, vigilancia y obediencia",
+      "page": "4",
+      "tags": [
+        "#autoritarismo"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-05",
-      "chapter": "La corrupción",
-      "theme": "Corrupción",
-      "subtheme": "Intereses privados y estructuras de poder",
-      "syncStatus": "pending",
-      "tags": ["#corrupción"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Intereses privados y estructuras de poder",
+      "page": "5",
+      "tags": [
+        "#corrupción"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-06",
-      "chapter": "Ambrosio",
-      "theme": "Desigualdad",
-      "subtheme": "Dependencia, clase social y subordinación",
-      "syncStatus": "pending",
-      "tags": ["#desigualdad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Dependencia, clase social y subordinación",
+      "page": "6",
+      "tags": [
+        "#desigualdad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-07",
-      "chapter": "Lima",
-      "theme": "Sociedad",
-      "subtheme": "Jerarquías sociales y tensiones urbanas",
-      "syncStatus": "pending",
-      "tags": ["#sociedad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-04",
+      "name": "Jerarquías sociales y tensiones urbanas",
+      "page": "7",
+      "tags": [
+        "#sociedad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-08",
-      "chapter": "Voces entrelazadas",
-      "theme": "Perspectiva",
-      "subtheme": "Múltiples voces y tiempos narrativos",
-      "syncStatus": "pending",
-      "tags": ["#perspectiva"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-02",
+      "name": "Múltiples voces y tiempos narrativos",
+      "page": "8",
+      "tags": [
+        "#perspectiva"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-09",
-      "chapter": "Pasado y presente",
-      "theme": "Tiempo",
-      "subtheme": "Superposición temporal y causalidad",
-      "syncStatus": "pending",
-      "tags": ["#tiempo"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-03",
+      "name": "Superposición temporal y causalidad",
+      "page": "9",
+      "tags": [
+        "#tiempo"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     },
     {
       "id": "sample-index-10",
-      "chapter": "Panorama analítico",
-      "theme": "Responsabilidad",
-      "subtheme": "Individuo, sociedad y deterioro institucional",
-      "syncStatus": "pending",
-      "tags": ["#responsabilidad"],
-      "contributor": "leon84ych"
+      "parentId": "sample-index-06",
+      "name": "Individuo, sociedad y deterioro institucional",
+      "page": "10",
+      "tags": [
+        "#responsabilidad"
+      ],
+      "contributor": "leon84ych",
+      "syncStatus": "pending"
     }
   ],
   "CHARACTER": [

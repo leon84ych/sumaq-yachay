@@ -10,12 +10,13 @@
       <span class="type-badge topic-badge"> #{{ item().row }} </span>
       <!-- Subject Badge (Dynamic) -->
       <span class="category-badge subject-badge">
-        {{ item().subject }}
+        {{ thema().mainSubject
+          ? themaService.description(thema().mainSubject)
+          : ('BOOK.THEMA.UNCLASSIFIED' | transloco) }}
       </span>
-      <!-- Topic Badge (Dynamic) -->
-      <span class="type-badge topic-badge">
-        {{ item().topic }}
-      </span>
+      @for (subject of thema().additionalSubjects; track subject) {
+        <span class="type-badge topic-badge">{{ themaService.description(subject) }}</span>
+      }
     </div>
     <app-book-sync-badge [status]="item().syncStatus" />
   </div>
