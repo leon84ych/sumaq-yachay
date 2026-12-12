@@ -4,8 +4,8 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { QuestionGASMapper } from '../model/questions-gas.mapper';
 import { QuestionRaw, QuestionRecord } from '../model/questions-model';
 import { QuestionGASRepository } from './questions-gas-repository';
-import { QuestionQueryService } from './questions-query.service';
 import { QuestionRepository } from './questions-repository';
+import { QuestionQueryService } from './questions-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 

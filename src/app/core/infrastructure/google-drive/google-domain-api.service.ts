@@ -13,6 +13,7 @@ import {
   quoteSheetTitle,
 } from './google-drive-schema';
 import { GoogleSpreadsheet, GoogleValueRange } from './google-drive-models';
+import { DomainApiPort } from '../persistence-api.port';
 
 export const PAGE_SIZE = 50;
 
@@ -23,7 +24,8 @@ interface ResolvedBook {
 }
 
 @Injectable({ providedIn: 'root' })
-export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>> {
+export class GoogleDriveDomainApiService<TRaw = Record<string, unknown>>
+  implements DomainApiPort<TRaw> {
   private readonly api = inject(GoogleApiClientService);
   private readonly bootstrap = inject(GoogleDriveBootstrapService);
   private readonly auth = inject(GoogleAuthService);

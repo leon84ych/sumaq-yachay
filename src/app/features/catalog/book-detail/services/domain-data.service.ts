@@ -7,7 +7,7 @@ import { BookGASRepository } from '../../book/services/book-gas-repository';
 import { BookRecord } from '../../book/models/book-item.model';
 import { IndexRepository } from '../../../domain/index/services/index-repository';
 import { TagPickerService } from '../../../../shared/tag-picker/tag-picker.service';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { GlobalLoadingService } from '../../../../core/services/loading/global-loading.service';
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { LOCAL_SAMPLE_DOMAIN_TABLES } from '../../../../core/services/storage/local-sample-data';
@@ -64,7 +64,7 @@ export class DomainDataService {
   private tagPickerService = inject(TagPickerService);
   private injector = inject(Injector);
   private backgroundRetrieval = inject(BackgroundRetrievalService);
-  private gasDomainAPI = inject(GASDomainAPI<Record<string, unknown>, unknown>);
+  private gasDomainAPI = inject(DOMAIN_API);
   private globalLoadingService = inject(GlobalLoadingService);
   private localDBService = inject(LocalDBService);
   private configService = inject(ConfigService);

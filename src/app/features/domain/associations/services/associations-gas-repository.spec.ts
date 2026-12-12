@@ -1,7 +1,7 @@
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { AssociationRaw, AssociationRecord } from '../model/associations-model';
 import { AssociationGASRepository } from './associations-gas-repository';
 
@@ -35,7 +35,7 @@ describe('AssociationGASRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: association.book ?? '', author: association.author ?? '' }) } } } }] });
+    TestBed.configureTestingModule({ providers: [{ provide: DOMAIN_API, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: association.book ?? '', author: association.author ?? '' }) } } } }] });
     repository = TestBed.inject(AssociationGASRepository);
   });
 

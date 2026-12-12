@@ -1,6 +1,14 @@
 # Architecture Overview — sumaq-yachay
 
-`sumaq-yachay` is a lightweight, client-heavy web application designed for personal knowledge management and learning. It leverages **Google Sheets** as a user-friendly, cloud-hosted content management system (CMS), **Google Apps Script** as a serverless API proxy layer, **Angular** for reactive user interfaces, and **IndexedDB** (via **Dexie.js**) for an offline-first, high-performance local data storage layer.
+`sumaq-yachay` is a lightweight, client-heavy web application designed for personal knowledge management and learning. It leverages **Google Sheets** as a cloud-hosted content management system, supports either direct **Google Drive/Sheets API** access or a **Google Apps Script** proxy, uses **Angular** for reactive user interfaces, and **IndexedDB** (via **Dexie.js**) for an offline-first local data layer.
+
+Backend selection is deployment configuration in `src/environments/environment.ts`:
+
+- `gasWebAppUrl: ''` selects direct Google Drive/Sheets access.
+- A valid Apps Script `/exec` URL selects the GAS adapter.
+
+Users do not choose a provider in Settings. The configured `googleClientId` is used for the
+appropriate GIS identity-token or OAuth flow.
 
 ---
 
@@ -56,7 +64,14 @@
   * **Concepts & Multiple Definitions:** One-to-many structures linking a single concept to multiple explanatory records.
   * **Concept Relations:** Edge-list tables defining relational structures between nodes/concepts for dynamic rendering.
 
-### 2. Integration / API Layer (Google Apps Script Web App)
+### 2. Integration / API Layer
+The application injects provider-neutral book and domain ports. The selected adapter is:
+
+* **Google Drive adapter:** Uses OAuth access tokens and calls the Drive/Sheets APIs directly,
+  provisioning the app's tagged catalog and book files on demand.
+* **Google Apps Script adapter:** Calls the configured Web App and uses GIS ID tokens.
+
+For the GAS configuration:
 * **Serverless Execution:** Runs directly inside the user's Google account context.
 * **Identity-Verified Requests:** Every `GET`/`POST` call carries the caller's Google ID token (issued client-side by Google Identity Services). Apps Script verifies the token before touching `SpreadsheetApp`; requests with a missing/invalid token are rejected.
 * **Auto-Provisioning:** Resolves the Master Index Spreadsheet **for the verified identity**, creating it automatically on first use. When a user creates their first Catalog item, the linked Domain Data Spreadsheet is likewise created on demand if it doesn't already exist — no manual template copying required.
@@ -76,7 +91,8 @@
 * **Reactive Core:** Built with Angular signals, reactive components, and standalone design patterns.
 * **Authentication:** `LoginComponent` + `GoogleAuthService` render the Google Sign-In button (Google Identity Services), cache the resulting ID token, and expose the signed-in user's profile. Sync/write actions are blocked client-side until the user is signed in.
 * **Dynamic Component Dispatcher:** Resolves visual layouts dynamically based on the **Domain Data Sheet's name** (e.g. a `Concepts` tab renders `ConceptsViewComponent`, a `Relations` tab renders `RelationsGraphComponent`), rather than an explicit type field.
-* **Settings & Onboarding:** Manages Web App URL configuration, GAS request timeout, sample-data mode, theme/text-size, language, and manual trigger re-syncs from a single top-bar settings drawer.
+* **Settings & Onboarding:** Manages sample-data mode, theme/text-size, language, local-data cleanup,
+  and manual sync controls. Backend provider and URL are deployment configuration.
 
 ---
 
@@ -84,7 +100,8 @@
 
 1. **App Initialization:** The Angular client boots up and queries IndexedDB directly. Rendered components display the most recent cached dataset instantly.
 2. **Sign-In Gate:** The user signs in with Google (GIS). The resulting ID token is required before any sync/write action proceeds; unauthenticated attempts are blocked client-side (`CATALOG.ERRORS.authRequired`).
-3. **Sync Trigger:** An automated background request or manual user action fires an `HTTP GET` (with `idToken`) to the configured Google Apps Script Web App URL.
+3. **Sync Trigger:** An automated background request or manual action calls the configured adapter.
+   GAS sends an ID-token authenticated request; Drive uses the OAuth access token.
 4. **Payload Ingestion:** The client receives normalized JSON objects from Google Apps Script. On first use, Apps Script may have just auto-created the Master Index/Domain Data files for this identity before responding.
 5. **Atomic Update:** A Dexie read-write transaction overwrites or merges local IndexedDB records.
 6. **Reactive UI Refresh:** Observable/Signal streams notify visual components of store changes, triggering instant UI updates without manual reloads.

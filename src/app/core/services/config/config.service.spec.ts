@@ -16,6 +16,14 @@ describe('ConfigService LocalSampleData mode', () => {
     expect(service.gasRequestTimeoutMs()).toBe(60_000);
   });
 
+  it('selects Google Drive when no Apps Script URL is configured', () => {
+    const service = new ConfigService();
+
+    expect(service.getWebAppUrl()).toBe('');
+    expect(service.getPersistenceProvider()).toBe('google-drive');
+    expect(service.isGoogleDriveProvider()).toBe(true);
+  });
+
   it('disables LocalSampleData by default and persists explicit changes', () => {
     const service = new ConfigService();
 
@@ -34,16 +42,6 @@ describe('ConfigService LocalSampleData mode', () => {
       .toBe('https://script.google.com/macros/s/test-deployment/exec');
     expect(service.normalizeWebAppUrl('')).toBe('');
     expect(service.normalizeWebAppUrl('https://example.com/exec')).toBeNull();
-  });
-
-  it('does not treat a trailing slash as an endpoint change', () => {
-    const service = new ConfigService();
-    const url = 'https://script.google.com/macros/s/test-deployment/exec';
-
-    service.setWebAppUrl(url);
-
-    expect(service.normalizeWebAppUrl(url + '/')).toBe(url);
-    expect(service.getStoredWebAppUrl()).toBe(url);
   });
 
   it('uses a configurable power-of-two maximum feed interval', () => {

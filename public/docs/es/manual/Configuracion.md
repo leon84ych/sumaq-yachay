@@ -10,29 +10,49 @@ Abre **Configuración** en la navegación superior para ajustar tu espacio de tr
 
 Estas preferencias se guardan en este navegador.
 
-## Conectar el servicio
+## Configuración del servicio
 
-1. Busca el campo de **URL de la aplicación web de Google Apps Script** en Configuración.
-2. Introduce la dirección de la aplicación web desplegada que te proporcione el administrador. Normalmente tiene este formato:
+El servicio de persistencia se selecciona en la configuración del despliegue, no desde
+Configuración.
 
-   ```text
-   https://script.google.com/macros/s/DEPLOYMENT_ID/exec
-   ```
+El administrador configura `src/environments/environment.ts` con una de estas opciones:
 
-3. Selecciona **Guardar cambios**.
-4. Vuelve a Catálogo y utiliza la sincronización remota **GET** para recuperar los datos si tu rol lo permite.
+### Google Drive (predeterminado)
 
-La URL guardada tiene prioridad sobre el servicio predeterminado. Utiliza la URL de una aplicación web desplegada, no un enlace compartido de Google Sheets. Inicia sesión cuando la operación requiera autenticación.
+Deja `gasWebAppUrl` vacío:
+
+```typescript
+gasWebAppUrl: ''
+```
+
+La aplicación usa directamente las API de Google Drive y Sheets con tu cuenta de Google. Crea las
+carpetas y hojas necesarias en tu Drive cuando se requieren. El despliegue debe proporcionar un
+`googleClientId` válido y autorizar su origen en Google Cloud.
+
+### Google Apps Script
+
+Configura `gasWebAppUrl` con la URL de la aplicación web desplegada:
+
+```typescript
+gasWebAppUrl: 'https://script.google.com/macros/s/DEPLOYMENT_ID/exec'
+```
+
+Cuando la URL está presente, la aplicación usa los adaptadores de GAS y la autenticación mediante
+token de ID de Google. La URL debe terminar en `/exec`; los usuarios no pueden cambiarla desde
+Configuración.
 
 Las solicitudes a Google Apps Script tienen un tiempo de espera de **un minuto (60 segundos)**.
-Espera a que termine la solicitud, especialmente al **Clonar catálogo maestro**; no repitas el envío mientras siga pendiente.
+Espera a que termine la solicitud, especialmente al **Clonar catálogo maestro**; no repitas el envío
+mientras siga pendiente.
 
 ## Probar datos de ejemplo locales
 
-Activa los **datos de ejemplo locales** y confirma el aviso. Los datos y las modificaciones se guardan en este dispositivo; mientras este modo está activo no se envían solicitudes al servidor de la aplicación. Desactívalo para volver a utilizar datos remotos.
+Cuando el Catálogo no tenga libros disponibles, selecciona **Cargar datos de muestra** en su estado
+vacío y confirma el aviso. Los datos y las modificaciones se guardan en este dispositivo; mientras
+este modo está activo no se envían solicitudes al servidor de la aplicación.
 
 Los ejemplos se agregan una sola vez; los que edites o elimines no se restauran al cambiar de modo.
-Después de borrar todos los datos locales, activa de nuevo el modo de ejemplo para cargar una copia nueva.
+Después de borrar todos los datos locales, vuelve al Catálogo vacío y carga una copia nueva.
 
 ## Borrar datos locales
 

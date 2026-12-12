@@ -4,8 +4,8 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { AssociationGASMapper } from '../model/associations-gas.mapper';
 import { AssociationRaw, AssociationRecord } from '../model/associations-model';
 import { AssociationGASRepository } from './associations-gas-repository';
-import { AssociationQueryService } from './associations-query.service';
 import { AssociationRepository } from './associations-repository';
+import { AssociationQueryService } from './associations-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 

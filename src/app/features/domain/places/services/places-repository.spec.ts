@@ -4,8 +4,8 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { PlaceGASMapper } from '../model/places-gas.mapper';
 import { PlaceRaw, PlaceRecord } from '../model/places-model';
 import { PlaceGASRepository } from './places-gas-repository';
-import { PlaceQueryService } from './places-query.service';
 import { PlaceRepository } from './places-repository';
+import { PlaceQueryService } from './places-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 

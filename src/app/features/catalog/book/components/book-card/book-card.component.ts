@@ -7,6 +7,7 @@ import { BookSyncBadgeComponent } from '../book-sync-badge/book-sync-badge.compo
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
 import { BookRecord, getBookThema } from '../../models/book-item.model';
 import { ThemaService } from '../../../../../shared/thema/thema.service';
+import { CountryService } from '../../../../../shared/country/country.service';
 
 @Component({
   selector: 'app-book-card',
@@ -19,6 +20,7 @@ export class BookCardComponent {
   readonly permissionService = inject(PermissionService);
   readonly role = this.permissionService.role;
   readonly themaService = inject(ThemaService);
+  readonly countryService = inject(CountryService);
   readonly thema = computed(() => getBookThema(this.item()));
   readonly item = input.required<BookRecord>();
   readonly highlighted = input(false);

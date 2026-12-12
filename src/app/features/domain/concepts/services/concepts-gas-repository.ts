@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { GASDomainRepositoryAbstract } from '../../../../core/infrastructure/gas/gas-domain-repository-abstract';
 import { ConceptGASMapper } from '../model/concepts-gas.mapper';
 import { ConceptRaw, ConceptRawValues, ConceptRecord } from '../model/concepts-model';
@@ -13,7 +13,7 @@ export class ConceptGASRepository extends GASDomainRepositoryAbstract<
   ConceptRawValues
 > {
   override domain = 'CONCEPTS';
-  override api = inject(GASDomainAPI<ConceptRaw, ConceptRawValues>);
+  override api = inject(DOMAIN_API);
   override mapper = inject(ConceptGASMapper);
 
   override async updateDomainItem(record: ConceptRecord): Promise<ConceptRecord> {

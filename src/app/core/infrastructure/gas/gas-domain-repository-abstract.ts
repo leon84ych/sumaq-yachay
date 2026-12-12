@@ -1,6 +1,6 @@
 import { DomainRepositoryInterface } from "../domain-repository-intreface";
 import { inject, Injectable } from "@angular/core";
-import { GASDomainAPI, PAGE_SIZE } from "./gas-domain-api.service";
+import { DomainApiPort, PERSISTENCE_PAGE_SIZE } from "../persistence-api.port";
 import { GASPaginatedResponseRaw } from "./gas-model.model";
 import { GASMapperInterface } from "./gas-mapper-interface";
 import { Domain, DomainRaw, domainTimestampsFromRaw, domainTimestampsToRaw } from "../../../features/domain/shared/model/domain-shared-model";
@@ -16,7 +16,7 @@ export abstract class GASDomainRepositoryAbstract<
     TRowValues,
 > implements DomainRepositoryInterface<TRaw, TRecord> {
 
-    abstract api: GASDomainAPI<TRaw, TRowValues>;
+    abstract api: DomainApiPort<TRaw>;
     abstract domain: string;
     abstract mapper: GASMapperInterface<TRecord, TRaw, TRowValues>;
     private readonly books = inject(LocalDBService).indexedDB.books;
@@ -34,9 +34,9 @@ export abstract class GASDomainRepositoryAbstract<
         onPage?: (retrieved: number) => void,
     ): Promise<TRaw[]> {
         const domain: TRaw[] = [];
-        const totalPages = total ? Math.ceil(total / PAGE_SIZE) : Infinity;
+        const totalPages = total ? Math.ceil(total / PERSISTENCE_PAGE_SIZE) : Infinity;
         for (let page = 1; page <= totalPages; page++) {
-            const response = await this.getDomainPaginated(row, page, PAGE_SIZE);
+            const response = await this.getDomainPaginated(row, page, PERSISTENCE_PAGE_SIZE);
             domain.push(...response.rows);
             if (response.rows.length > 0) onPage?.(response.rows.length);
             if (response.rows.length === 0) break;

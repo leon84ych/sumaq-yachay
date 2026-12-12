@@ -8,8 +8,8 @@ import { ConfigService } from '../../../../core/services/config/config.service';
 import { IndexedDB, LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { NoteRaw, NoteRecord } from '../model/notes-model';
 import { NoteGASRepository } from './notes-gas-repository';
-import { NoteQueryService } from './notes-query.service';
 import { NoteRepository } from './notes-repository';
+import { NoteQueryService } from './notes-query.service';
 
 describe('NoteRepository refresh', () => {
   const databaseName = 'notes-refresh-spec';

@@ -4,8 +4,8 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { RelationGASMapper } from '../model/relations-gas.mapper';
 import { RelationRaw, RelationRecord } from '../model/relations-model';
 import { RelationGASRepository } from './relations-gas-repository';
-import { RelationQueryService } from './relations-query.service';
 import { RelationRepository } from './relations-repository';
+import { RelationQueryService } from './relations-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 

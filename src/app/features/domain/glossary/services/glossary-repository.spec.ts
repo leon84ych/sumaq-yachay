@@ -5,8 +5,8 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { GlossaryGASMapper } from '../model/glossary-gas.mapper';
 import { GlossaryRaw, GlossaryRecord } from '../model/glossary-model';
 import { GlossaryGASRepository } from './glossary-gas-repository';
-import { GlossaryQueryService } from './glossary-query.service';
 import { GlossaryRepository } from './glossary-repository';
+import { GlossaryQueryService } from './glossary-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 

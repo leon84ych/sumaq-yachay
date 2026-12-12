@@ -30,6 +30,19 @@
         <span class="card-author">{{ item().author }}</span>
       }
     </h3>
+    @if (item().year || item().country) {
+      <div class="publication-meta">
+        @if (item().year) {
+          <span>{{ item().year }}</span>
+        }
+        @if (item().year && item().country) {
+          <span aria-hidden="true">·</span>
+        }
+        @if (item().country) {
+          <span>{{ countryService.label(item().country!) }}</span>
+        }
+      </div>
+    }
     <!-- Author Row -->
     <div class="author-meta">
       @if (item().isbn) {
@@ -38,10 +51,16 @@
         >
       }
       @if (item().language) {
-        <small
-          >{{ 'BOOK.MODAL.LANGUAGE_LABEL' | transloco }}:
-          <strong>{{ item().language }}</strong></small
-        >
+        <small>
+          {{
+            (item().language2 ? 'BOOK.MODAL.LANGUAGES_LABEL' : 'BOOK.MODAL.LANGUAGE_LABEL')
+              | transloco
+          }}:
+          <strong>{{ item().language }}</strong>
+          @if (item().language2) {
+            <strong>/{{ item().language2 }}</strong>
+          }
+        </small>
       }
     </div>
 

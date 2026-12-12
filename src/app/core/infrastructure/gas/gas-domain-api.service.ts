@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { GASAPI } from "./gas-api.service";
 import { BookInfoRaw, CreateDomainResponseRaw, GASPaginatedResponseRaw, GASResponseRaw, SheetNamesRaw } from "./gas-model.model";
 import { TOKEN_KEY } from "./gas-constants.constants";
+import { DomainApiPort } from "../persistence-api.port";
 
 
 /**
@@ -14,7 +15,8 @@ export const PAGE_SIZE = 50;
 @Injectable({
     providedIn: 'root',
 })
-export class GASDomainAPI<TRaw, TRowValues> extends GASAPI {
+export class GASDomainAPI<TRaw = Record<string, unknown>, TRowValues = unknown>
+    extends GASAPI implements DomainApiPort<TRaw> {
 
 
     /**

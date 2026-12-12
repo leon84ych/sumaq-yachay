@@ -4,8 +4,8 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { CharacterGASMapper } from '../model/characters-gas.mapper';
 import { CharacterRaw, CharacterRecord } from '../model/characters-model';
 import { CharacterGASRepository } from './characters-gas-repository';
-import { CharacterQueryService } from './characters-query.service';
 import { CharacterRepository } from './characters-repository';
+import { CharacterQueryService } from './characters-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 

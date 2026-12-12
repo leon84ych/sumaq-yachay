@@ -1,7 +1,7 @@
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { QuestionGASMapper } from '../model/questions-gas.mapper';
 import { QuestionRaw, QuestionRecord } from '../model/questions-model';
 import { QuestionGASRepository } from './questions-gas-repository';
@@ -38,7 +38,7 @@ describe('QuestionGASRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: question.book ?? '', author: question.author ?? '' }) } } } }] });
+    TestBed.configureTestingModule({ providers: [{ provide: DOMAIN_API, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: question.book ?? '', author: question.author ?? '' }) } } } }] });
     repository = TestBed.inject(QuestionGASRepository);
   });
 

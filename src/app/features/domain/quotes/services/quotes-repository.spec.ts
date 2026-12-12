@@ -4,8 +4,8 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { QuoteGASMapper } from '../model/quotes-gas.mapper';
 import { QuoteRaw, QuoteRecord } from '../model/quotes-model';
 import { QuoteGASRepository } from './quotes-gas-repository';
-import { QuoteQueryService } from './quotes-query.service';
 import { QuoteRepository } from './quotes-repository';
+import { QuoteQueryService } from './quotes-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 

@@ -125,4 +125,14 @@ export class BookList {
     if (!confirm(warning)) return;
     await this.bookService.mergeFromRemote();
   }
+
+  loadSampleData(): void {
+    if (this.bookService.items().length > 0) return;
+
+    const warning = this.transloco.translate('BOOK.EMPTY.LOAD_SAMPLE_CONFIRMATION');
+    if (!confirm(warning)) return;
+
+    this.configService.setLocalSampleDataEnabled(true);
+    this.permissionService.setRole('admin');
+  }
 }

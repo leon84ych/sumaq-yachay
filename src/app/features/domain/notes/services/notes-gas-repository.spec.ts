@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { NoteRecord } from '../model/notes-model';
 import { NoteGASRepository } from './notes-gas-repository';
@@ -24,7 +24,7 @@ describe('NoteGASRepository', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     TestBed.configureTestingModule({ providers: [
-      { provide: GASDomainAPI, useValue: api },
+      { provide: DOMAIN_API, useValue: api },
       { provide: LocalDBService, useValue: { indexedDB: {
         books: { get: async () => ({ name: record.book, author: record.author }) },
       } } },

@@ -170,6 +170,15 @@ This document details the backend architecture, sequence flows, component respon
 
 ## ⚙️ Configuration & Deployment Guidelines
 
+`src/environments/environment.ts` supports two mutually exclusive persistence configurations:
+
+1. **Google Drive/Sheets (default):** leave `gasWebAppUrl` empty. The app uses `googleClientId` to
+   request Drive and Sheets OAuth scopes and provisions its tagged files in the user's Drive.
+2. **Google Apps Script:** set `gasWebAppUrl` to the deployed `/exec` URL. The app then selects the
+   GAS adapters and authenticates requests with a Google ID token.
+
+The provider cannot be changed in Settings. Invalid non-empty GAS URLs fail configuration validation.
+
 ### Google Apps Script Deployment Specs
 1. Open the copied Google Sheet and click **Extensions > Apps Script**.
 2. Click **Deploy > New deployment**.
@@ -179,8 +188,10 @@ This document details the backend architecture, sequence flows, component respon
    * **Execute as:** `Me (user@gmail.com)`
    * **Who has access:** `Anyone`
 5. Click **Deploy**, authorize initial permissions, and copy the **Web App URL** (e.g., `https://script.google.com/macros/s/.../exec`).
-6. In the Angular app's Settings drawer, paste the Web App URL, choose a **GAS request timeout** (30s / 1m / 3m / 6m — accommodates cold starts and auto-provisioning's first-run spreadsheet creation, which is slower than a normal read), and sign in with **Google Sign-In** before syncing.
-7. Register the app's OAuth **Client ID** (Google Cloud Console > Credentials) and configure it in `LoginComponent`/`GoogleAuthService` so the GIS button can issue ID tokens for this origin.
+6. Set the copied URL as `gasWebAppUrl` in `src/environments/environment.ts`. GAS requests use the
+   fixed one-minute timeout.
+7. Register the app's OAuth **Client ID** in Google Cloud Console and assign it to
+   `environment.googleClientId`; authorize the deployment origin for GIS.
 
 ---
 
@@ -189,7 +200,8 @@ This document details the backend architecture, sequence flows, component respon
 A browser message like `No 'Access-Control-Allow-Origin' header is present` almost always means the request **never reached a successful `doGet`/`doPost` execution** — Apps Script only attaches CORS headers to a normal `200` response. Common root causes, in order of likelihood:
 
 * **Stale Deployment:** Editing the script does **not** update the live `/exec` URL. After code changes, use **Deploy > Manage deployments > Edit (pencil) > New version**, otherwise the old code (missing newer `action` handlers like `GET_SHEETS_NAMES`) keeps running and returns a 404/error page with no CORS headers.
-* **Wrong/Truncated URL:** The saved Web App URL must end in `/exec` with no trailing slash (a trailing slash produces `.../exec/?action=...`, which Apps Script 404s on). `ConfigService.setWebAppUrl()` now strips trailing slashes automatically.
+* **Wrong/Truncated URL:** The configured Web App URL must end in `/exec`. `ConfigService` validates
+  and normalizes the environment URL before the GAS adapters are selected.
 * **Access Level Changed:** Confirm **Who has access** is still `Anyone` on the active deployment — if it was narrowed, unauthenticated `GET` requests fail before any JSON/CORS headers are produced.
 * **Unhandled `action` Parameter:** If `doGet(e)` doesn't branch on the `action` query param the client sent (`GET_CATALOG`, `GET_SHEETS_NAMES`, etc.), Apps Script's default error output also lacks CORS headers.
 * **Local Network/VPN Blocking:** A corporate VPN, proxy, or DNS filter can block or intercept `script.google.com`/`script.googleusercontent.com` outright, producing the same "no CORS header" symptom even though the deployment itself is fine (verify by testing from another network/device, or temporarily disabling the VPN).

@@ -1,7 +1,8 @@
 import {  Injectable } from "@angular/core";
-import { BookPostPayload, GASResponseRaw, CloneBookPayload, CloneCatalogPayload, DeleteBookPayload, GASPaginatedResponseRaw, BookInfoRaw } from "./gas-model.model";
+import { BookPostPayload, GASResponseRaw, CloneBookPayload, CloneCatalogPayload, DeleteBookPayload, GASPaginatedResponseRaw, BookInfoRaw, SheetNamesRaw } from "./gas-model.model";
 import { TOKEN_KEY } from "./gas-constants.constants";
 import { GASAPI } from "./gas-api.service";
+import { BookApiPort } from "../persistence-api.port";
 
 
 
@@ -15,7 +16,8 @@ import { GASAPI } from "./gas-api.service";
 @Injectable({
     providedIn: 'root',
 })
-export class GASBookAPI<TRaw, TRowValues> extends GASAPI {
+export class GASBookAPI<TRaw = Record<string, unknown>, TRowValues = unknown>
+    extends GASAPI implements BookApiPort<TRaw> {
 
 
     async getHealth(): Promise<string> {
@@ -222,6 +224,20 @@ export class GASBookAPI<TRaw, TRowValues> extends GASAPI {
         }
 
         return data as GASResponseRaw<BookInfoRaw>;
+    }
+
+    async getSheetNames(row: number): Promise<GASResponseRaw<SheetNamesRaw>> {
+        const webAppUrl = this.getWebAppUrl();
+        const idToken = localStorage.getItem(TOKEN_KEY);
+        if (!webAppUrl || !idToken) {
+            throw new Error(this.transloco.translate('BOOK_DETAIL.ERRORS.WEB_APP_URL_NOT_CONFIGURED'));
+        }
+        const endpoint = `${webAppUrl}?action=GET_SHEETS_NAMES&row=${encodeURIComponent(row)}&idToken=${encodeURIComponent(idToken)}`;
+        const response = await fetch(endpoint);
+        if (!response.ok) throw new Error(this.transloco.translate('BOOK_DETAIL.ERRORS.HTTP_REQUEST_FAILED', { status: response.status }));
+        const data: unknown = await response.json();
+        this.captureRole(data);
+        return data as GASResponseRaw<SheetNamesRaw>;
     }
 
 }

@@ -2,10 +2,11 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { TranslocoService } from '@jsverse/transloco';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { TOKEN_KEY } from '../../../../core/infrastructure/gas/gas-constants.constants';
 import { ConceptRaw, ConceptRecord } from '../model/concepts-model';
 import { ConceptGASRepository } from './concepts-gas-repository';
+import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
 
 const record: ConceptRecord = {
   id: 'concept-1',
@@ -33,7 +34,7 @@ describe('ConceptGASRepository', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     TestBed.configureTestingModule({
-      providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: record.book ?? '', author: record.author ?? '' }) } } } }],
+      providers: [{ provide: DOMAIN_API, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: record.book ?? '', author: record.author ?? '' }) } } } }],
     });
     repository = TestBed.inject(ConceptGASRepository);
   });
@@ -117,7 +118,10 @@ describe('ConceptGASRepository request bodies', () => {
 
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      providers: [{ provide: TranslocoService, useValue: { translate: (key: string) => key } }],
+      providers: [
+        { provide: TranslocoService, useValue: { translate: (key: string) => key } },
+        { provide: DOMAIN_API, useClass: GASDomainAPI },
+      ],
     });
     repository = TestBed.inject(ConceptGASRepository);
   });

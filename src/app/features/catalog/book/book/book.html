@@ -142,6 +142,14 @@
             {{ 'BOOK.EMPTY.ACTION' | transloco }}
           </button>
         }
+        @if (bookService.items().length === 0) {
+          <div class="empty-sample-data">
+            <p>{{ 'BOOK.EMPTY.LOAD_SAMPLE_DESCRIPTION' | transloco }}</p>
+            <button type="button" class="btn btn-secondary" (click)="loadSampleData()">
+              {{ 'BOOK.EMPTY.LOAD_SAMPLE_ACTION' | transloco }}
+            </button>
+          </div>
+        }
       </div>
     }
   </main>

@@ -1,6 +1,6 @@
 # sumaq-yachay 🧠✨
 
-`sumaq-yachay` (Quechua for *Beautiful Knowledge*) is a modular, offline-first active recall and interactive learning application built with Angular 17+, IndexedDB (Dexie.js), and Google Sheets / Google Apps Script as a lightweight bi-directional backend.
+`sumaq-yachay` (Quechua for *Beautiful Knowledge*) is a modular, offline-first active recall and interactive learning application built with Angular 17+, IndexedDB (Dexie.js), and Google Sheets. It can access Sheets either directly through the Google Drive API or through a Google Apps Script API gateway.
 
 It features a **Universal 5-Entity Learning Schema** that seamlessly adapts to technical architectures (e.g., Apache Kafka), philosophical texts (e.g., Nietzsche), and narrative fiction (e.g., Isabel Allende).
 
@@ -70,7 +70,7 @@ npm test -- --watch=false --ts-config=tsconfig.focused-spec.json --include=src/a
 ## 📋 Table of Contents
 - [Architecture & Structural Design](#-architecture--structural-design)
 - [Universal 5-Entity Learning Schema](#-universal-5-entity-learning-schema)
-- [Backend (BE) Configuration & Google Apps Script Setup](#-backend-be-configuration--google-apps-script-setup)
+- [Backend Configuration](#-backend-configuration)
 - [Getting Started & Local Development](#-getting-started--local-development)
 - [GitHub Pages Deployment](#-github-pages-deployment)
 - [Code Generation & Build Commands](#-code-generation--build-commands)
@@ -103,7 +103,7 @@ The application follows a **Feature-Driven Domain-Driven Design (DDD)** structur
                                   ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                    INFRASTRUCTURE LAYER                         │
-│      (Dexie IndexedDB, Apps Script HTTP Client, WebLLM API)      │
+│      (Dexie IndexedDB, Drive/GAS adapters, WebLLM API)          │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -138,13 +138,52 @@ Instead of managing unique tabs for every subject, `sumaq-yachay` normalizes kno
 
 ---
 
-## ⚙️ Backend (BE) Configuration & Google Apps Script Setup
+## ⚙️ Backend Configuration
 
-`sumaq-yachay` uses **Google Sheets** as its database and **Google Apps Script** as a serverless API gateway.
+Persistence is selected at build time in `src/environments/environment.ts`. Users cannot switch
+providers from Settings:
+
+```typescript
+export const environment = {
+  gasWebAppUrl: '',
+  googleClientId: 'YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com',
+} as const;
+```
+
+### Option 1: Google Drive and Sheets (default)
+
+Leave `gasWebAppUrl` empty. The client signs in with Google OAuth and uses the Drive and Sheets APIs
+directly. On first use it locates or creates the application's catalog, book folders, and spreadsheets
+inside the signed-in user's Drive.
+
+The Google OAuth client must be configured for the application's origin and must allow these scopes:
+
+```text
+https://www.googleapis.com/auth/drive.file
+https://www.googleapis.com/auth/spreadsheets
+```
+
+Set `googleClientId` to that OAuth web client ID. This is the recommended configuration for a
+client-only deployment.
+
+### Option 2: Google Apps Script
+
+Set `gasWebAppUrl` to a deployed Apps Script Web App URL ending in `/exec`:
+
+```typescript
+export const environment = {
+  gasWebAppUrl: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
+  googleClientId: 'YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com',
+} as const;
+```
+
+When the value is non-empty, the application selects the GAS adapters and uses Google Identity
+Services ID-token authentication. The URL is deployment configuration and is not editable in
+Settings. An invalid URL prevents startup with a configuration error.
 
 The Apps Script `countRows` trigger reads the master catalog's row 1 headers to locate `sheetId` and `count`, so those columns can be reordered. Each header must appear exactly once.
 
-### 1. Master Index Sheet Structure
+#### Master Index Sheet Structure
 Create a Google Sheet titled **Master Index** with a tab named `Index`:
 
 | Type | SheetID | Name | Category | Active |
@@ -153,7 +192,7 @@ Create a Google Sheet titled **Master Index** with a tab named `Index`:
 | `Timeline` | `3m4N...q7` | Allende Plot Arc | `Fiction` | `TRUE` |
 | `Quotes` | `9z2K...p1` | Zaratustra Passages | `Philosophy` | `TRUE` |
 
-### 2. Apps Script Endpoint (`Code.gs`)
+#### Apps Script Endpoint (`Code.gs`)
 1. In your Google Sheet, navigate to **Extensions > Apps Script**.
 2. Replace the contents of `Code.gs` with the following code:
 
@@ -226,21 +265,13 @@ function getSheetData(sheet) {
 }
 ```
 
-### 3. Deployment Steps
+#### Deployment Steps
 1. Click **Deploy > New deployment**.
 2. Select **Web app** as the deployment type.
 3. Configure settings:
    * **Execute as:** `Me (your email)`
    * **Who has access:** `Anyone` (required for seamless client fetching without OAuth prompt overhead).
-4. Copy the resulting **Web App URL** and add it to your `environment.ts` file in the Angular frontend:
-
-```typescript
-// src/environments/environment.ts
-export const environment = {
-  production: false,
-  appsScriptUrl: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec'
-};
-```
+4. Copy the resulting **Web App URL** and set `gasWebAppUrl` in `src/environments/environment.ts`.
 
 ---
 

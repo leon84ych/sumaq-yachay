@@ -1,7 +1,7 @@
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { PlaceRaw, PlaceRecord } from '../model/places-model';
 import { PlaceGASRepository } from './places-gas-repository';
 
@@ -33,7 +33,7 @@ describe('PlaceGASRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: GASDomainAPI, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: place.book ?? '', author: place.author ?? '' }) } } } }] });
+    TestBed.configureTestingModule({ providers: [{ provide: DOMAIN_API, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: place.book ?? '', author: place.author ?? '' }) } } } }] });
     repository = TestBed.inject(PlaceGASRepository);
   });
 

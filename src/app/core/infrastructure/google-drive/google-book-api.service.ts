@@ -17,6 +17,7 @@ import {
   quoteSheetTitle,
 } from './google-drive-schema';
 import { GoogleBatchGetResponse, GoogleSpreadsheet, GoogleValueRange } from './google-drive-models';
+import { BookApiPort } from '../persistence-api.port';
 
 interface CatalogRow {
   row: number;
@@ -24,7 +25,7 @@ interface CatalogRow {
 }
 
 @Injectable({ providedIn: 'root' })
-export class GoogleDriveBookApiService<TRaw = BookRaw> {
+export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TRaw> {
   private readonly api = inject(GoogleApiClientService);
   private readonly bootstrap = inject(GoogleDriveBootstrapService);
 

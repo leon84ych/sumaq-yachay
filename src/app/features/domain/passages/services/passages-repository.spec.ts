@@ -4,8 +4,8 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { PassageGASMapper } from '../model/passages-gas.mapper';
 import { PassageRaw, PassageRecord } from '../model/passages-model';
 import { PassageGASRepository } from './passages-gas-repository';
-import { PassageQueryService } from './passages-query.service';
 import { PassageRepository } from './passages-repository';
+import { PassageQueryService } from './passages-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 

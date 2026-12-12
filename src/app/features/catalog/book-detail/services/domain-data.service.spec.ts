@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConfigService } from '../../../../core/services/config/config.service';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TagPickerService } from '../../../../shared/tag-picker/tag-picker.service';
 import { BookGASRepository } from '../../book/services/book-gas-repository';
@@ -41,7 +41,7 @@ describe('DomainDataService', () => {
         { provide: TagPickerService, useValue: { loadBookTagsByRow: loadTags } },
         { provide: TranslocoService, useValue: { translate: (key: string) => key } },
         { provide: GlobalMessageService, useValue: { showInfo, showError, showSuccess: vi.fn() } },
-        { provide: GASDomainAPI, useValue: {} },
+        { provide: DOMAIN_API, useValue: {} },
         { provide: LocalDBService, useValue: { indexedDB: {
           books: { where: () => ({ equals: () => ({ first: async () => ({ id: 'book-1', row: 1, syncStatus: localSyncStatus }) }) }) },
           table: (name: string) => ({ where: () => ({ equals: () => ({ count: async () => name === 'indexes' ? 2 : 0 }) }) }),

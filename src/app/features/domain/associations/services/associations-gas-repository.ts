@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { GASDomainRepositoryAbstract } from '../../../../core/infrastructure/gas/gas-domain-repository-abstract';
 import { AssociationGASMapper } from '../model/associations-gas.mapper';
 import {
@@ -15,6 +15,6 @@ export class AssociationGASRepository extends GASDomainRepositoryAbstract<
   AssociationRawValues
 > {
   override domain = 'ASSOCIATIONS';
-  override api = inject(GASDomainAPI<AssociationRaw, AssociationRawValues>);
+  override api = inject(DOMAIN_API);
   override mapper = inject(AssociationGASMapper);
 }

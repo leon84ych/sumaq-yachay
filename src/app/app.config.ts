@@ -18,11 +18,12 @@ import { GASDomainAPI } from './core/infrastructure/gas/gas-domain-api.service';
 import { GoogleDriveBookApiService } from './core/infrastructure/google-drive/google-book-api.service';
 import { GoogleDriveDomainApiService } from './core/infrastructure/google-drive/google-domain-api.service';
 import { ConfigService } from './core/services/config/config.service';
+import { BOOK_API, DOMAIN_API, BookApiPort, DomainApiPort } from './core/infrastructure/persistence-api.port';
 
 function bookApiFactory(
   config: ConfigService,
   injector: Injector,
-) {
+): BookApiPort {
   return config.isGoogleDriveProvider()
     ? Injector.create({ providers: [GoogleDriveBookApiService], parent: injector })
       .get(GoogleDriveBookApiService)
@@ -32,7 +33,7 @@ function bookApiFactory(
 function domainApiFactory(
   config: ConfigService,
   injector: Injector,
-) {
+): DomainApiPort {
   return config.isGoogleDriveProvider()
     ? Injector.create({ providers: [GoogleDriveDomainApiService], parent: injector })
       .get(GoogleDriveDomainApiService)
@@ -47,8 +48,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withInterceptors([errorInterceptor]) 
     ),
-    { provide: GASBookAPI, useFactory: bookApiFactory, deps: [ConfigService, Injector] },
-    { provide: GASDomainAPI, useFactory: domainApiFactory, deps: [ConfigService, Injector] },
+    { provide: BOOK_API, useFactory: bookApiFactory, deps: [ConfigService, Injector] },
+    { provide: DOMAIN_API, useFactory: domainApiFactory, deps: [ConfigService, Injector] },
     provideTransloco({
       config: {
         availableLangs: ['en', 'es'],

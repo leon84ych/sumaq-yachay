@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { GASDomainRepositoryAbstract } from '../../../../core/infrastructure/gas/gas-domain-repository-abstract';
 import { PassageGASMapper } from '../model/passages-gas.mapper';
 import { PassageRaw, PassageRawValues, PassageRecord } from '../model/passages-model';
@@ -13,6 +13,6 @@ export class PassageGASRepository extends GASDomainRepositoryAbstract<
   PassageRawValues
 > {
   override domain = 'PASSAGES';
-  override api = inject(GASDomainAPI<PassageRaw, PassageRawValues>);
+  override api = inject(DOMAIN_API);
   override mapper = inject(PassageGASMapper);
 }

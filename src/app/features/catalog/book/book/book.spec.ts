@@ -94,4 +94,66 @@ describe('BookList sync button', () => {
     expect(addSource.disabled).toBe(true);
     confirm.mockRestore();
   });
+
+  it('loads sample data from an empty catalog only after confirmation', () => {
+    const setLocalSampleDataEnabled = vi.fn();
+    const setRole = vi.fn();
+    const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [BookList, TranslocoTestingModule.forRoot({
+        langs: {
+          en: {
+            BOOK: {
+              EMPTY: {
+                TITLE: 'No books',
+                DESC: 'No books',
+                LOAD_SAMPLE_DESCRIPTION: 'Load samples',
+                LOAD_SAMPLE_ACTION: 'Load Sample Data',
+                LOAD_SAMPLE_CONFIRMATION: 'Confirm samples',
+              },
+            },
+          },
+        },
+        translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+      })],
+      providers: [
+        { provide: BookService, useValue: {
+          isLoading: signal(false), items: signal([]), filteredItems: signal([]),
+          selectedSubject: signal('ALL'), searchQuery: signal(''), showActiveOnly: signal(false),
+          stats: signal({ total: 0, subjects: {} }), errorMessage: signal(null),
+          catalogSyncMode: signal(null),
+        } },
+        { provide: GoogleAuthService, useValue: { idToken: signal(null) } },
+        { provide: ConfigService, useValue: {
+          isLocalSampleDataEnabled: () => false,
+          setLocalSampleDataEnabled,
+        } },
+        { provide: PermissionService, useValue: {
+          role: signal('guest'),
+          validatePermission: () => false,
+          setRole,
+        } },
+        { provide: LocalDBService, useValue: { indexedDB: { books: { toArray: vi.fn() } } } },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(BookList);
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector(
+      '.empty-sample-data button',
+    );
+    button.click();
+
+    expect(confirmSpy).toHaveBeenCalledWith('Confirm samples');
+    expect(setLocalSampleDataEnabled).not.toHaveBeenCalled();
+    expect(setRole).not.toHaveBeenCalled();
+
+    confirmSpy.mockReturnValue(true);
+    button.click();
+
+    expect(setLocalSampleDataEnabled).toHaveBeenCalledWith(true);
+    expect(setRole).toHaveBeenCalledWith('admin');
+    confirmSpy.mockRestore();
+  });
 });

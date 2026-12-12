@@ -1,6 +1,6 @@
 import { inject, Injectable } from "@angular/core";
 import { BookRepositoryInterface } from "../../../../core/infrastructure/book-repository-interface";
-import { GASBookAPI } from "../../../../core/infrastructure/gas/gas-book-api.service";
+import { BOOK_API } from "../../../../core/infrastructure/persistence-api.port";
 import { mapRole, mapStatus, parseResponseRole, parseResponseStatus, parseSyncStatus } from "../../../../core/infrastructure/gas/gas-utils-mappers.mapper";
 
 import { Response, PaginatedResponse } from "../../../domain/shared/model/domain-shared-model";
@@ -17,7 +17,7 @@ import { BookGASMapper } from "../models/book-gas.mapper";
 export class BookGASRepository implements BookRepositoryInterface<BookRecord> {
 
     //convertir en clase abstracta para obligar el contrato contra las interfaces 
-    private api = inject(GASBookAPI<BookRaw, BookRawValues>);
+    private api = inject(BOOK_API);
     private mapper = inject(BookGASMapper);
 
     async getHealth(): Promise<string> {
@@ -151,7 +151,7 @@ export class BookGASRepository implements BookRepositoryInterface<BookRecord> {
             status: parseResponseStatus(bookInfoResponse.status),
             role: parseResponseRole(bookInfoResponse.role),
             data: {
-                id: this.mapper.toRecord(bookInfoResponse.data.id),
+                id: this.mapper.toRecord(bookInfoResponse.data.id as BookRaw),
                 domains: bookInfoResponse.data.sheets,
             },
         };

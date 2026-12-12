@@ -1,12 +1,9 @@
 import { Component, computed, ElementRef, HostListener, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Router } from '@angular/router';
 import { ConfigService } from '../../services/config/config.service';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
 import { PermissionService } from '../../services/permission/permission.service';
-import { TOKEN_KEY } from '../../infrastructure/gas/gas-constants.constants';
-import { PersistenceProvider } from '../../services/config/config.service';
 
 const THEME_KEY = 'sumaq_yachay_theme';
 const FONT_SCALE_KEY = 'sumaq_yachay_font_scale';
@@ -17,7 +14,7 @@ const DEFAULT_FONT_SCALE_INDEX = 1;
 
 @Component({
     selector: 'app-settings-panel',
-    imports: [FormsModule, TranslocoPipe],
+    imports: [TranslocoPipe],
     templateUrl: './settings-panel.component.html',
     styleUrl: './settings-panel.component.css',
 })
@@ -30,14 +27,8 @@ export class SettingsPanelComponent {
     private readonly hostElement = inject(ElementRef<HTMLElement>);
 
     readonly showSettings = signal(false);
-    readonly apiUrlInput = signal(this.configService.getWebAppUrl());
-    readonly localSampleDataEnabled = this.configService.localSampleDataEnabled;
-    readonly persistenceProvider = this.configService.persistenceProvider;
     readonly isClearing = signal(false);
     readonly clearStatus = signal<string | null>(null);
-    readonly isSavingApiUrl = signal(false);
-    readonly apiUrlStatus = signal<'success' | 'error' | null>(null);
-    readonly apiUrlMessage = signal<string | null>(null);
 
     readonly theme = signal<Theme>(this.loadInitialTheme());
     readonly fontScaleIndex = signal(this.loadInitialFontScaleIndex());
@@ -61,7 +52,7 @@ export class SettingsPanelComponent {
             this.translocoService.setActiveLang(savedLang);
         }
 
-        if (this.localSampleDataEnabled()) {
+        if (this.configService.isLocalSampleDataEnabled()) {
             this.permissionService.setRole('admin');
         }
 
@@ -76,105 +67,6 @@ export class SettingsPanelComponent {
 
     getActiveLang(): string {
         return this.translocoService.getActiveLang();
-    }
-
-    async setPersistenceProvider(provider: PersistenceProvider): Promise<void> {
-        if (provider === this.persistenceProvider()) return;
-        const confirmation = this.translocoService.translate(
-            'NAV.SETTINGS.PERSISTENCE_PROVIDER_CHANGED',
-        );
-        if (!window.confirm(confirmation)) return;
-
-        this.configService.setPersistenceProvider(provider);
-        localStorage.removeItem(TOKEN_KEY);
-        this.permissionService.setRole('guest');
-        await this.router.navigateByUrl('/catalog', { replaceUrl: true });
-        window.setTimeout(() => window.location.reload(), 100);
-    }
-
-    async saveApiConfig(): Promise<void> {
-        if (this.isSavingApiUrl()) {
-            return;
-        }
-
-        this.apiUrlStatus.set(null);
-        this.apiUrlMessage.set(null);
-
-        const normalized = this.configService.normalizeWebAppUrl(this.apiUrlInput());
-        if (normalized === null) {
-            this.apiUrlStatus.set('error');
-            this.apiUrlMessage.set('NAV.SETTINGS.API_URL_INVALID');
-            return;
-        }
-
-        const previousUrl = this.configService.getStoredWebAppUrl();
-        const normalizedPrevious = previousUrl
-            ? this.configService.normalizeWebAppUrl(previousUrl)
-            : null;
-        const changedEndpoint = normalizedPrevious !== null
-            && normalized !== normalizedPrevious
-            && normalizedPrevious !== '';
-
-        this.isSavingApiUrl.set(true);
-        try {
-            if (changedEndpoint) {
-                await this.localDBService.clearAllTables();
-                this.permissionService.setRole(
-                    this.localSampleDataEnabled() ? 'admin' : 'guest',
-                );
-            }
-
-            this.configService.setWebAppUrl(normalized);
-            this.apiUrlInput.set(normalized);
-            this.apiUrlStatus.set('success');
-            this.apiUrlMessage.set(
-                changedEndpoint
-                    ? 'NAV.SETTINGS.API_URL_CHANGED_RELOADED'
-                    : 'NAV.SETTINGS.API_URL_SAVED',
-            );
-
-            if (changedEndpoint) {
-                await this.router.navigateByUrl('/catalog', { replaceUrl: true });
-                window.setTimeout(() => window.location.reload(), 250);
-            }
-        } catch {
-            this.apiUrlStatus.set('error');
-            this.apiUrlMessage.set('NAV.SETTINGS.API_URL_SAVE_ERROR');
-        } finally {
-            this.isSavingApiUrl.set(false);
-        }
-    }
-
-    testGasHealth(): void {
-        if (this.persistenceProvider() !== 'gas') return;
-        const normalized = this.configService.normalizeWebAppUrl(this.apiUrlInput());
-        if (normalized === null) {
-            this.apiUrlStatus.set('error');
-            this.apiUrlMessage.set('NAV.SETTINGS.API_URL_INVALID');
-            return;
-        }
-
-        const idToken = localStorage.getItem(TOKEN_KEY);
-        let endpoint = `${normalized}?action=GET_HEALTH`;
-        if (idToken) {
-            endpoint += `&idToken=${encodeURIComponent(idToken)}`;
-        }
-
-        window.open(endpoint, 'gas_health_check', 'width=600,height=400');
-    }
-
-    setLocalSampleDataEnabled(enabled: boolean): void {
-        if (enabled) {
-            const warning = this.translocoService.translate(
-                'NAV.SETTINGS.LOCAL_SAMPLE_DATA_CONFIRMATION',
-            );
-            if (!window.confirm(warning)) {
-                return;
-            }
-        }
-
-        this.configService.setLocalSampleDataEnabled(enabled);
-        this.permissionService.setRole(enabled ? 'admin' : 'guest');
     }
 
     setTheme(theme: Theme): void {

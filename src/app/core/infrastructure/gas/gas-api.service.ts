@@ -1,7 +1,7 @@
-import { inject, Injectable, signal } from "@angular/core";
+import { inject, Injectable } from "@angular/core";
 import { TranslocoService } from "@jsverse/transloco";
+import { ConfigService } from "../../services/config/config.service";
 import { PermissionService } from "../../services/permission/permission.service";
-import { DEFAULT_GAS_TIMEOUT_MS, PREVIOUS_DEFAULT_WEB_APP_URL, TOKEN_KEY, WEB_APP_URL_KEY } from "./gas-constants.constants";
 
 
 /**
@@ -17,35 +17,14 @@ export class GASAPI {
 
     protected transloco = inject(TranslocoService);
     protected permissionService = inject(PermissionService);
-
-    protected urlSignal = signal<string>(this.loadStoredUrl());
-    protected timeoutSignal = signal(DEFAULT_GAS_TIMEOUT_MS);
-
-    readonly webAppUrl = this.urlSignal.asReadonly();
-
-
-    protected loadStoredUrl(): string {
-        try {
-            return localStorage.getItem(WEB_APP_URL_KEY) || PREVIOUS_DEFAULT_WEB_APP_URL;
-        } catch {
-            return PREVIOUS_DEFAULT_WEB_APP_URL;
-        }
-    }
+    protected configService = inject(ConfigService);
 
     protected getWebAppUrl(): string {
-        try {
-            const savedUrl = localStorage.getItem(WEB_APP_URL_KEY)?.trim();
-            if (savedUrl) {
-                return savedUrl.replace(/\/+$/, '');
-            }
-        } catch {
-            // Use the in-memory signal when localStorage is unavailable.
-        }
-        return this.urlSignal();
+        return this.configService.getWebAppUrl();
     }
 
     protected getGasTimeoutMs(): number {
-        return this.timeoutSignal();
+        return this.configService.getGasTimeoutMs();
     }
 
     protected captureRole(response: unknown): void {

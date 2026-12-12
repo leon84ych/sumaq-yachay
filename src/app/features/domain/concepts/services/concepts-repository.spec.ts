@@ -4,8 +4,8 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { ConceptGASMapper } from '../model/concepts-gas.mapper';
 import { ConceptRaw, ConceptRecord } from '../model/concepts-model';
 import { ConceptGASRepository } from './concepts-gas-repository';
-import { ConceptQueryService } from './concepts-query.service';
 import { ConceptRepository } from './concepts-repository';
+import { ConceptQueryService } from './concepts-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 
