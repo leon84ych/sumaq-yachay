@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { PermissionService } from '../../../core/services/permission/permission.service';
 import { environment } from '../../../../environments/environment';
+import { TOKEN_KEY } from '../../../core/infrastructure/gas/gas-constants.constants';
 
 export interface UserProfile {
   name: string;
@@ -29,6 +30,14 @@ interface GoogleDriveAbout {
 
 declare const google: {
   accounts?: {
+    id?: {
+      initialize(config: {
+        client_id: string;
+        callback: (response: { credential: string }) => void;
+        auto_select?: boolean;
+      }): void;
+      prompt(): void;
+    };
     oauth2?: {
       initTokenClient(config: {
         client_id: string;
@@ -51,15 +60,33 @@ export class GoogleAuthService {
   private readonly router = inject(Router);
   private readonly permissionService = inject(PermissionService);
   private tokenClient: GoogleTokenClient | null = null;
+  private googleIdInitialized = false;
   private accessTokenExpiresAt = 0;
 
   // Keep idToken as the public compatibility name; it now contains an in-memory OAuth access token.
-  readonly idToken = signal<string | null>(null);
-  readonly currentUser = signal<UserProfile | null>(null);
+  readonly idToken = signal<string | null>(
+    environment.persistenceProvider === 'gas' ? this.getStoredIdToken() : null,
+  );
+  readonly currentUser = signal<UserProfile | null>(
+    environment.persistenceProvider === 'gas'
+      ? this.decodeUserFromToken(this.getStoredIdToken())
+      : null,
+  );
   readonly reconnectRequired = signal(false);
   readonly authError = signal<string | null>(null);
 
   initializeGoogleIdentity(_ignoredClientId?: string): void {
+    if (environment.persistenceProvider === 'gas') {
+      if (this.googleIdInitialized || !environment.googleClientId) return;
+      if (typeof google === 'undefined' || !google.accounts?.id) return;
+      google.accounts.id.initialize({
+        client_id: environment.googleClientId,
+        callback: response => this.handleCredentialResponse(response.credential),
+        auto_select: false,
+      });
+      this.googleIdInitialized = true;
+      return;
+    }
     if (this.tokenClient || !environment.googleClientId) return;
     if (typeof google === 'undefined' || !google.accounts?.oauth2) return;
 
@@ -76,6 +103,14 @@ export class GoogleAuthService {
 
   signIn(): void {
     this.initializeGoogleIdentity();
+    if (environment.persistenceProvider === 'gas') {
+      if (!this.googleIdInitialized || typeof google === 'undefined' || !google.accounts?.id) {
+        this.authError.set('Google Identity Services is not ready.');
+        return;
+      }
+      google.accounts.id.prompt();
+      return;
+    }
     if (!this.tokenClient) {
       this.authError.set('Google Identity Services is not ready.');
       return;
@@ -87,10 +122,17 @@ export class GoogleAuthService {
   }
 
   isSignedIn(): boolean {
-    return Boolean(this.idToken() && this.accessTokenExpiresAt > Date.now());
+    return environment.persistenceProvider === 'gas'
+      ? Boolean(this.idToken() && this.currentUser())
+      : Boolean(this.idToken() && this.accessTokenExpiresAt > Date.now());
   }
 
   async getAccessToken(): Promise<string> {
+    if (environment.persistenceProvider === 'gas') {
+      const token = this.idToken();
+      if (token && !this.isIdTokenExpired(token)) return token;
+      throw new Error('Google Apps Script authorization is required.');
+    }
     const token = this.idToken();
     if (token && this.accessTokenExpiresAt > Date.now() + 15_000) return token;
     this.reconnectRequired.set(true);
@@ -100,7 +142,9 @@ export class GoogleAuthService {
   handleUnauthorized(): void {
     this.clearToken();
     this.reconnectRequired.set(true);
-    this.tokenClient?.requestAccessToken({ prompt: '' });
+    if (environment.persistenceProvider === 'google-drive') {
+      this.tokenClient?.requestAccessToken({ prompt: '' });
+    }
   }
 
   clearSession(): void {
@@ -109,6 +153,7 @@ export class GoogleAuthService {
       google.accounts.oauth2.revoke(token);
     }
     this.clearToken();
+    if (environment.persistenceProvider === 'gas') localStorage.removeItem(TOKEN_KEY);
   }
 
   logout(): void {
@@ -121,6 +166,58 @@ export class GoogleAuthService {
     this.currentUser.set(null);
     this.accessTokenExpiresAt = 0;
     this.permissionService.setRole('guest');
+  }
+
+  private handleCredentialResponse(token: string): void {
+    const user = this.decodeUserFromToken(token);
+    if (!user || this.isIdTokenExpired(token)) {
+      this.clearSession();
+      return;
+    }
+    localStorage.setItem(TOKEN_KEY, token);
+    this.idToken.set(token);
+    this.currentUser.set(user);
+    this.permissionService.setRole('admin');
+    void this.router.navigateByUrl('/catalog');
+  }
+
+  private getStoredIdToken(): string | null {
+    try {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token || this.isIdTokenExpired(token)) {
+        localStorage.removeItem(TOKEN_KEY);
+        return null;
+      }
+      return token;
+    } catch {
+      return null;
+    }
+  }
+
+  private isIdTokenExpired(token: string): boolean {
+    try {
+      const payload = JSON.parse(this.decodeJwtPayload(token));
+      return typeof payload.exp !== 'number' || payload.exp <= Date.now() / 1000;
+    } catch {
+      return true;
+    }
+  }
+
+  private decodeUserFromToken(token: string | null): UserProfile | null {
+    if (!token) return null;
+    try {
+      const payload = JSON.parse(this.decodeJwtPayload(token));
+      return { name: payload.name, email: payload.email, picture: payload.picture };
+    } catch {
+      return null;
+    }
+  }
+
+  private decodeJwtPayload(token: string): string {
+    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return decodeURIComponent(atob(payload).split('')
+      .map(char => `%${(`00${char.charCodeAt(0).toString(16)}`).slice(-2)}`)
+      .join(''));
   }
 
   private async handleTokenResponse(response: GoogleTokenResponse): Promise<void> {

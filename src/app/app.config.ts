@@ -16,6 +16,16 @@ import { GASBookAPI } from './core/infrastructure/gas/gas-book-api.service';
 import { GASDomainAPI } from './core/infrastructure/gas/gas-domain-api.service';
 import { GoogleDriveBookApiService } from './core/infrastructure/google-drive/google-book-api.service';
 import { GoogleDriveDomainApiService } from './core/infrastructure/google-drive/google-domain-api.service';
+import { environment } from '../environments/environment';
+
+const bookApiProvider =
+  environment.persistenceProvider === 'google-drive'
+    ? GoogleDriveBookApiService
+    : GASBookAPI;
+const domainApiProvider =
+  environment.persistenceProvider === 'google-drive'
+    ? GoogleDriveDomainApiService
+    : GASDomainAPI;
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -25,8 +35,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withInterceptors([errorInterceptor]) 
     ),
-    { provide: GASBookAPI, useClass: GoogleDriveBookApiService },
-    { provide: GASDomainAPI, useClass: GoogleDriveDomainApiService },
+    { provide: GASBookAPI, useClass: bookApiProvider },
+    { provide: GASDomainAPI, useClass: domainApiProvider },
     provideTransloco({
       config: {
         availableLangs: ['en', 'es'],
