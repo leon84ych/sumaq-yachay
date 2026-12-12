@@ -308,7 +308,24 @@ export function sortDomainTabs<T extends SheetTabOrder>(sheets: readonly T[]): T
 export const ALL_AVAILABLE_DOMAINS = Object.keys(DOMAIN_DEFINITIONS) as DomainName[];
 
 export function getDefaultHeadersForDomain(domain: string): readonly string[] {
+  if (domain.toUpperCase() === QUIZ_HISTORY_DOMAIN) return QUIZ_HISTORY_HEADERS;
   const normalizedDomain = domain.toUpperCase() as DomainName;
   const base = DOMAIN_DEFINITIONS[normalizedDomain]?.headers ?? ['id', 'tag', 'syncStatus'];
   return FEED_DOMAINS.has(normalizedDomain) ? [...base, ...FEED_STATE_HEADERS] : base;
 }
+
+export const QUIZ_HISTORY_DOMAIN = 'QUIZ_HISTORY';
+export const QUIZ_HISTORY_HEADERS = [
+  'id',
+  'sessionId',
+  'batchId',
+  'bookId',
+  'bookName',
+  'bookAuthor',
+  'startedAt',
+  'completedAt',
+  'updatedAt',
+  'status',
+  'questions',
+  'attempts',
+] as const;

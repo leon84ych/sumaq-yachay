@@ -119,7 +119,7 @@ describe('PassagesComponent', () => {
     dataService.saveLocally.mockResolvedValue(saved);
 
     component.newTitle.set('  New title ');
-    component.newPassageText.set('  New text  ');
+    component.newPassageText.set('  New text\n\nSecond paragraph  ');
     component.newTags.set(['Memory']);
     await component.savePassage();
 
@@ -130,12 +130,13 @@ describe('PassagesComponent', () => {
         bookRow: 7,
         itemRow: 0,
         title: 'New title',
-        passageText: 'New text',
+        passageText: 'New text\n\nSecond paragraph',
         book: 'Book One',
         author: 'Author One',
         tags: ['#memory'],
         syncStatus: 'pending',
-      }), false,
+      }),
+      false,
     );
     expect(component.rows()).toEqual([saved]);
     expect(component.newTitle()).toBe('');
@@ -158,7 +159,8 @@ describe('PassagesComponent', () => {
         itemRow: 15,
         contributor: 'admin@example.com',
         title: 'Edited',
-      }), true,
+      }),
+      true,
     );
     expect(component.rows()).toEqual([updated]);
     expect(component.editingId()).toBeNull();

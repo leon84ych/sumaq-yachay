@@ -1,4 +1,13 @@
-import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -14,7 +23,8 @@ import { PermissionService } from '../../../../core/services/permission/permissi
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { BackgroundRetrievalService } from '../../../../core/services/sync/background-retrieval.service';
 import { DomainToolbarComponent } from '../components/domain-toolbar/domain-toolbar.component';
-
+import { QuestionDraftService } from '../../../domain/questions/services/question-draft.service';
+import { domainEntryAnchor } from '../../../domain/shared/domain-entry-anchor';
 
 @Component({
   selector: 'app-book-detail',
@@ -30,22 +40,24 @@ import { DomainToolbarComponent } from '../components/domain-toolbar/domain-tool
   styleUrl: './book-detail.css',
 })
 export class BookDetail {
-
   private route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
   readonly bookService = inject(BookService);
   readonly domainDataService = inject(DomainDataService);
-  
+
   readonly configService = inject(ConfigService);
   readonly permissionService = inject(PermissionService);
   readonly role = this.permissionService.role;
-  
+
   private readonly globalMessageService = inject(GlobalMessageService);
   private readonly backgroundRetrieval = inject(BackgroundRetrievalService);
   private readonly transloco = inject(TranslocoService);
+  private readonly questionDraftService = inject(QuestionDraftService);
+  private openingQuestionDomain = false;
   private readonly paramMap = toSignal(this.route.paramMap);
+  private readonly queryParamMap = toSignal(this.route.queryParamMap);
 
   readonly itemId = computed(() => this.paramMap()?.get('id') ?? null);
 
@@ -58,25 +70,81 @@ export class BookDetail {
   readonly isDeletingDomain = signal(false);
 
   readonly activeDomain = computed(
-    () => this.domainDataService.domainsInfo().find((s) => s.id === this.activeDomainName()) ?? null,
+    () =>
+      this.domainDataService.domainsInfo().find((s) => s.id === this.activeDomainName()) ?? null,
   );
 
   readonly isAddingEntry = signal<boolean>(false);
   readonly isAddingDomain = signal(false);
   readonly isCreatingDomain = signal(false);
   readonly availableDomains = computed(() => {
-     const existingDomains = new Set(
-       this.domainDataService.domainsInfo().map((domain) => domain.id.toUpperCase()),
-     );
+    const existingDomains = new Set(
+      this.domainDataService.domainsInfo().map((domain) => domain.id.toUpperCase()),
+    );
     return ALL_AVAILABLE_DOMAINS.filter((domain) => !existingDomains.has(domain));
   });
 
   constructor() {
+    effect(() => {
+      const draft = this.questionDraftService.draft();
+      if (draft && draft.bookId === this.itemId()) {
+        this.isAddingEntry.set(true);
+        if (this.domainDataService.domainsNames().includes('QUESTIONS')) {
+          this.activeDomainName.set('QUESTIONS');
+          return;
+        }
+        const row = this.item()?.row;
+        if (row && !this.openingQuestionDomain) {
+          this.openingQuestionDomain = true;
+          void this.domainDataService
+            .createDomain(row, 'QUESTIONS', [...getDefaultHeadersForDomain('QUESTIONS')])
+            .then(() => this.activeDomainName.set('QUESTIONS'))
+            .catch((error) =>
+              this.globalMessageService.showError(
+                error instanceof Error ? error.message : 'Failed to create Questions domain.',
+              ),
+            )
+            .finally(() => {
+              this.openingQuestionDomain = false;
+            });
+        }
+      }
+    });
+
+    effect(() => {
+      const params = this.queryParamMap();
+      const domain = params?.get('domain')?.toUpperCase();
+      if (domain && this.domainDataService.domainsNames().includes(domain)) {
+        this.activeDomainName.set(domain);
+      }
+    });
+
+    effect(() => {
+      const domain = this.queryParamMap()?.get('domain')?.toUpperCase();
+      const entry = this.queryParamMap()?.get('entry');
+      if (!domain || !entry || this.activeDomainName() !== domain) return;
+      const targetId = domainEntryAnchor(domain, entry);
+      const focus = () => {
+        const target = this.document.getElementById(targetId);
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.animate?.(
+          [{ outline: '3px solid var(--primary)' }, { outline: '0 solid transparent' }],
+          { duration: 1400 },
+        );
+      };
+      setTimeout(focus, 100);
+      setTimeout(focus, 700);
+    });
+
     afterNextRender(() => {
       const navbar = this.document.querySelector('.app-navbar');
       if (!navbar) return;
       const updateOffset = () => {
-        this.host.nativeElement.style.setProperty('--domain-nav-height', `${navbar.getBoundingClientRect().height}px`);
+        this.host.nativeElement.style.setProperty(
+          '--domain-nav-height',
+          `${navbar.getBoundingClientRect().height}px`,
+        );
       };
       updateOffset();
       if (typeof ResizeObserver === 'undefined') return;
@@ -111,7 +179,7 @@ export class BookDetail {
       const subscription = this.domainDataService.watchLocalDomainRecords(
         bookId,
         domainName,
-        count => this.domainRecordCounts.update(counts => ({ ...counts, [domainName]: count })),
+        (count) => this.domainRecordCounts.update((counts) => ({ ...counts, [domainName]: count })),
       );
       onCleanup(() => subscription?.unsubscribe());
     });
@@ -145,8 +213,8 @@ export class BookDetail {
           ? 'BOOK_DETAIL.DELETE_DOMAIN.LOCAL_CONFIRM'
           : 'BOOK_DETAIL.DELETE_DOMAIN.CONFIRM',
         {
-        domain: domainLabel,
-        count,
+          domain: domainLabel,
+          count,
         },
       ),
     );
@@ -172,7 +240,6 @@ export class BookDetail {
       this.isDeletingDomain.set(false);
     }
   }
-
 
   toggleAddingEntry(): void {
     this.isAddingEntry.update((isAddingEntry) => !isAddingEntry);

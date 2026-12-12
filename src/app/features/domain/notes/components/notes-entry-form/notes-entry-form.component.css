@@ -67,3 +67,33 @@
   color: var(--danger, #b42318);
   font-size: 0.85rem;
 }
+
+.markdown-editor-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.markdown-editor-tabs button {
+  border: 0;
+  padding: 0.35rem 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.markdown-editor-tabs button.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.markdown-editor-preview {
+  min-height: 9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem;
+  background: var(--surface);
+}

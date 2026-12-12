@@ -32,6 +32,7 @@ import {
   QuestionType,
 } from '../model/questions-model';
 import { QuestionDataService } from '../services/questions.service';
+import { QuestionDraftService } from '../services/question-draft.service';
 
 @Component({
   selector: 'app-domain-questions',
@@ -60,6 +61,7 @@ export class QuestionsComponent implements OnInit {
   readonly correctOptionIndex = signal(0);
   readonly newSourceDomain = signal('MANUAL');
   readonly newSourceTerm = signal('');
+  readonly newSourceRowId = signal('');
   readonly newPage = signal('');
   readonly newDifficulty = signal<QuestionDifficulty | ''>('');
   readonly newTags = signal<string[]>([]);
@@ -71,6 +73,7 @@ export class QuestionsComponent implements OnInit {
   readonly permissionService = inject(PermissionService);
   readonly role = this.permissionService.role;
   private readonly questionDataService = inject(QuestionDataService);
+  private readonly draftService = inject(QuestionDraftService);
   private readonly globalMessageService = inject(GlobalMessageService);
   private readonly transloco = inject(TranslocoService);
 
@@ -137,6 +140,21 @@ export class QuestionsComponent implements OnInit {
   });
 
   constructor() {
+    effect(() => {
+      const draft = this.draftService.draft();
+      if (!draft || draft.bookId !== this.bookId()) return;
+      const consumed = this.draftService.consume(this.bookId());
+      if (!consumed) return;
+      this.newQuestion.set('');
+      this.newAnswer.set(consumed.sourceText);
+      this.newSourceDomain.set(consumed.sourceDomain);
+      this.newSourceRowId.set(consumed.sourceRowId);
+      this.newSourceTerm.set(consumed.sourceTerm);
+      this.newPage.set(consumed.page ?? '');
+      this.newTags.set(consumed.tags);
+      this.newType.set('open');
+      this.submitted.set(false);
+    });
     effect(() => {
       if (this.isAddingEntry()) {
         untracked(() => void this.refreshAllowedTags());
@@ -223,6 +241,7 @@ export class QuestionsComponent implements OnInit {
     );
     this.newSourceDomain.set(record.sourceDomain);
     this.newSourceTerm.set(record.sourceTerm ?? '');
+    this.newSourceRowId.set(record.sourceRowId ?? '');
     this.newPage.set(record.page ?? '');
     this.newDifficulty.set(record.difficulty ?? '');
     this.newTags.set(record.tags);
@@ -271,7 +290,7 @@ export class QuestionsComponent implements OnInit {
       type: this.newType(),
       options,
       sourceDomain: this.newSourceDomain().trim(),
-      sourceRowId: original?.sourceRowId,
+      sourceRowId: this.newSourceRowId() || original?.sourceRowId,
       sourceTerm: this.newSourceTerm().trim() || undefined,
       bookName: this.bookName(),
       page: this.newPage().trim() || undefined,
@@ -304,6 +323,7 @@ export class QuestionsComponent implements OnInit {
     this.correctOptionIndex.set(0);
     this.newSourceDomain.set('MANUAL');
     this.newSourceTerm.set('');
+    this.newSourceRowId.set('');
     this.newPage.set('');
     this.newDifficulty.set('');
     this.newTags.set([]);

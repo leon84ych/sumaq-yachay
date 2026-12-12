@@ -1,10 +1,23 @@
-import { Component, computed, effect, inject, input, OnInit, output, signal, untracked } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  OnInit,
+  output,
+  signal,
+  untracked,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { StudySearchService } from '../../../../core/services/search/study-search.service';
-import { normalizeTagsFromArray, parseTagsFromArray } from '../../../../shared/tag-picker/tag-picker.mapper';
+import {
+  normalizeTagsFromArray,
+  parseTagsFromArray,
+} from '../../../../shared/tag-picker/tag-picker.mapper';
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { DomainWriteView } from '../../shared/domain-repository/domain-write-view';
 import { createDomainId } from '../../shared/model/domain-shared-model';
@@ -15,12 +28,7 @@ import { NotesEntryFormComponent } from '../components/notes-entry-form/notes-en
 
 @Component({
   selector: 'app-domain-notes',
-  imports: [
-    FormsModule,
-    TranslocoPipe,
-    NotesEntryCardComponent,
-    NotesEntryFormComponent,
-  ],
+  imports: [FormsModule, TranslocoPipe, NotesEntryCardComponent, NotesEntryFormComponent],
   templateUrl: './notes.component.html',
   styleUrl: './notes.component.css',
 })
@@ -54,20 +62,31 @@ export class NotesComponent implements OnInit {
   readonly submitted = signal(false);
   readonly isSaving = signal(false);
   readonly searchTerm = inject(StudySearchService).query;
-  readonly maxTextLength =  NOTES_TEXT_MAX_LENGTH;
+  readonly maxTextLength = NOTES_TEXT_MAX_LENGTH;
   readonly charactersRemaining = computed(() => this.maxTextLength - this.newText().length);
   readonly titleSuggestions = computed(() =>
-    [...new Set(this.rows().map((row) => row.title.trim()).filter(Boolean))].sort((a, b) =>
-      a.localeCompare(b),
-    ),
+    [
+      ...new Set(
+        this.rows()
+          .map((row) => row.title.trim())
+          .filter(Boolean),
+      ),
+    ].sort((a, b) => a.localeCompare(b)),
   );
   readonly resolvedType = computed(() => {
     const type = (this.newType() || this.customType()).trim();
-    return this.noteTypes().find((existing) => existing.toLocaleLowerCase() === type.toLocaleLowerCase()) ?? type;
+    return (
+      this.noteTypes().find(
+        (existing) => existing.toLocaleLowerCase() === type.toLocaleLowerCase(),
+      ) ?? type
+    );
   });
   readonly sharedTypeColor = computed(() => {
     const type = this.resolvedType().toLocaleLowerCase();
-    return this.rows().find((row) => row.type.trim().toLocaleLowerCase() === type && row.color)?.color || '';
+    return (
+      this.rows().find((row) => row.type.trim().toLocaleLowerCase() === type && row.color)?.color ||
+      ''
+    );
   });
   readonly showColorPicker = computed(() => !!this.resolvedType() && !this.sharedTypeColor());
   readonly effectiveColor = computed(() => this.sharedTypeColor() || this.newColor());
@@ -139,7 +158,9 @@ export class NotesComponent implements OnInit {
 
   async refreshAllowedTags(): Promise<void> {
     try {
-      this.allowedTags.set(new Set(normalizeTagsFromArray(await this.data.getAllowedTags(this.bookId()))));
+      this.allowedTags.set(
+        new Set(normalizeTagsFromArray(await this.data.getAllowedTags(this.bookId()))),
+      );
     } catch (error) {
       this.messages.showError(error instanceof Error ? error.message : 'Failed to load book tags.');
     }
@@ -151,7 +172,9 @@ export class NotesComponent implements OnInit {
     this.editingId.set(row.id);
     this.newTitle.set(row.title);
     this.newType.set(
-      this.noteTypes().find((type) => type.toLocaleLowerCase() === row.type.trim().toLocaleLowerCase()) ?? row.type,
+      this.noteTypes().find(
+        (type) => type.toLocaleLowerCase() === row.type.trim().toLocaleLowerCase(),
+      ) ?? row.type,
     );
     this.customType.set('');
     this.newText.set(row.text);
@@ -188,9 +211,13 @@ export class NotesComponent implements OnInit {
     if (this.isSaving()) return;
     this.submitted.set(true);
     if (
-      !this.newTitle().trim() || !this.resolvedType() || !this.newText().trim() ||
-      this.newText().length > this.maxTextLength || this.invalidTagsDetected().length
-    ) return;
+      !this.newTitle().trim() ||
+      !this.resolvedType() ||
+      !this.newText().trim() ||
+      this.newText().length > this.maxTextLength ||
+      this.invalidTagsDetected().length
+    )
+      return;
 
     const editingId = this.editingId();
     const original = this.sync.original(editingId);

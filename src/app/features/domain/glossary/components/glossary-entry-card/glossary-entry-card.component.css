@@ -46,6 +46,7 @@
 
 .glossary-entry-card__definition {
   line-height: 1.5;
+  white-space: pre-wrap;
 }
 
 .glossary-entry-card__context {

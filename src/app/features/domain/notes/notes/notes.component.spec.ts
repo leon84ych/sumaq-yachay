@@ -11,15 +11,27 @@ import { NoteDataService } from '../services/notes.service';
 import { NotesComponent } from './notes.component';
 
 const note = (overrides: Partial<NoteRecord> = {}): NoteRecord => ({
-  id: 'note-1', bookId: 'book-1', bookRow: 7, itemRow: 15,
-  title: 'A thought', type: 'Idea', text: 'Remember this', color: '#123456',
-  book: 'Book One', author: 'Author One', tags: ['#memory'],
-  contributor: 'reader@example.com', syncStatus: 'synced',
+  id: 'note-1',
+  bookId: 'book-1',
+  bookRow: 7,
+  itemRow: 15,
+  title: 'A thought',
+  type: 'Idea',
+  text: 'Remember this',
+  color: '#123456',
+  book: 'Book One',
+  author: 'Author One',
+  tags: ['#memory'],
+  contributor: 'reader@example.com',
+  syncStatus: 'synced',
   ...overrides,
 });
 
 describe('NotesComponent', () => {
-  const originalShowModal = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'showModal');
+  const originalShowModal = Object.getOwnPropertyDescriptor(
+    HTMLDialogElement.prototype,
+    'showModal',
+  );
   const data = {
     getBookRecord: vi.fn(),
     getRecords: vi.fn(),
@@ -42,32 +54,54 @@ describe('NotesComponent', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { configurable: true, value: vi.fn() });
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+      configurable: true,
+      value: vi.fn(),
+    });
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-    data.getBookRecord.mockResolvedValue({ id: 'book-1', row: 7, name: 'Book One', author: 'Author One' });
+    data.getBookRecord.mockResolvedValue({
+      id: 'book-1',
+      row: 7,
+      name: 'Book One',
+      author: 'Author One',
+    });
     data.getAllowedTags.mockResolvedValue(['#memory']);
     save.mockImplementation(async (_domain: string, record: NoteRecord) => record);
     TestBed.configureTestingModule({
-      imports: [TranslocoTestingModule.forRoot({
-        langs: { en: {} },
-        translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
-      })],
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { en: {} },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
       providers: [
         { provide: NoteDataService, useValue: data },
-        { provide: AllDomainWriteSyncService, useValue: {
-          resolveId: (_domain: string, _book: string, id: string) => id,
-          watchRecords: (_domain: string, _bookId: string, update: (rows: NoteRecord[]) => void) => {
-            updateRecords = update;
-            return { unsubscribe: vi.fn() };
+        {
+          provide: AllDomainWriteSyncService,
+          useValue: {
+            resolveId: (_domain: string, _book: string, id: string) => id,
+            watchRecords: (
+              _domain: string,
+              _bookId: string,
+              update: (rows: NoteRecord[]) => void,
+            ) => {
+              updateRecords = update;
+              return { unsubscribe: vi.fn() };
+            },
+            watchWrites: () => ({ unsubscribe: vi.fn() }),
+            save,
+            delete: vi.fn().mockResolvedValue('deleted'),
           },
-          watchWrites: () => ({ unsubscribe: vi.fn() }),
-          save,
-          delete: vi.fn().mockResolvedValue('deleted'),
-        } },
+        },
         { provide: GlobalMessageService, useValue: { showError } },
-        { provide: LocalDBService, useValue: { indexedDB: {
-          tags: { where: () => ({ equals: () => ({ toArray: async () => [] }) }) },
-        } } },
+        {
+          provide: LocalDBService,
+          useValue: {
+            indexedDB: {
+              tags: { where: () => ({ equals: () => ({ toArray: async () => [] }) }) },
+            },
+          },
+        },
       ],
     });
     TestBed.inject(PermissionService).setRole('admin');
@@ -89,12 +123,19 @@ describe('NotesComponent', () => {
     expect(component.titleSuggestions()).toEqual(['A thought']);
     expect(component.showColorPicker()).toBe(false);
     component.newTitle.set('Another thought');
-    component.newText.set('New text');
+    component.newText.set('New text\n\nSecond paragraph');
     component.newColor.set('#abcdef');
     await component.saveNote();
-    expect(save).toHaveBeenCalledWith('NOTES', expect.objectContaining({
-      type: 'Idea', color: '#123456', title: 'Another thought', text: 'New text',
-    }), false);
+    expect(save).toHaveBeenCalledWith(
+      'NOTES',
+      expect.objectContaining({
+        type: 'Idea',
+        color: '#123456',
+        title: 'Another thought',
+        text: 'New text\n\nSecond paragraph',
+      }),
+      false,
+    );
 
     component.newType.set('Critic');
     expect(component.showColorPicker()).toBe(true);
@@ -102,9 +143,14 @@ describe('NotesComponent', () => {
     component.newText.set('A critique');
     component.newColor.set('#abcdef');
     await component.saveNote();
-    expect(save).toHaveBeenLastCalledWith('NOTES', expect.objectContaining({
-      type: 'Critic', color: '#abcdef',
-    }), false);
+    expect(save).toHaveBeenLastCalledWith(
+      'NOTES',
+      expect.objectContaining({
+        type: 'Critic',
+        color: '#abcdef',
+      }),
+      false,
+    );
     expect(component.showColorPicker()).toBe(false);
   });
 
@@ -123,7 +169,11 @@ describe('NotesComponent', () => {
     expect(save).not.toHaveBeenCalled();
     component.newTags.set(['Memory']);
     await component.saveNote();
-    expect(save).toHaveBeenCalledWith('NOTES', expect.objectContaining({ tags: ['#memory'] }), false);
+    expect(save).toHaveBeenCalledWith(
+      'NOTES',
+      expect.objectContaining({ tags: ['#memory'] }),
+      false,
+    );
   });
 
   it('filters by note content and both forms of tag search', async () => {
@@ -142,9 +192,16 @@ describe('NotesComponent', () => {
     component.newText.set('Edited text');
     save.mockRejectedValue(new Error('Local write failed'));
     await component.saveNote();
-    expect(save).toHaveBeenCalledWith('NOTES', expect.objectContaining({
-      id: original.id, itemRow: 15, contributor: original.contributor, text: 'Edited text',
-    }), true);
+    expect(save).toHaveBeenCalledWith(
+      'NOTES',
+      expect.objectContaining({
+        id: original.id,
+        itemRow: 15,
+        contributor: original.contributor,
+        text: 'Edited text',
+      }),
+      true,
+    );
     expect(component.editingId()).toBe(original.id);
     expect(component.newText()).toBe('Edited text');
     expect(showError).toHaveBeenCalledWith('Local write failed');
@@ -165,9 +222,14 @@ describe('NotesComponent', () => {
     text.dispatchEvent(new Event('input'));
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     await fixture.whenStable();
-    expect(save).toHaveBeenCalledWith('NOTES', expect.objectContaining({
-      title: 'A new title', text: 'A new note',
-    }), false);
+    expect(save).toHaveBeenCalledWith(
+      'NOTES',
+      expect.objectContaining({
+        title: 'A new title',
+        text: 'A new note',
+      }),
+      false,
+    );
   });
 
   it('shows the color selector only for a type without an existing color', async () => {
@@ -197,7 +259,9 @@ describe('NotesComponent', () => {
     await component.saveNote();
     fixture.detectChanges();
     expect(save).not.toHaveBeenCalled();
-    expect(fixture.nativeElement.querySelector('#note-custom-type').getAttribute('aria-invalid')).toBe('true');
+    expect(
+      fixture.nativeElement.querySelector('#note-custom-type').getAttribute('aria-invalid'),
+    ).toBe('true');
     const custom: HTMLInputElement = fixture.nativeElement.querySelector('#note-custom-type');
     custom.value = '  Observation  ';
     custom.dispatchEvent(new Event('input'));
@@ -206,9 +270,15 @@ describe('NotesComponent', () => {
     page.dispatchEvent(new Event('input'));
     component.newColor.set('#abcdef');
     await component.saveNote();
-    expect(save).toHaveBeenCalledWith('NOTES', expect.objectContaining({
-      type: 'Observation', color: '#abcdef', page: '12-14',
-    }), false);
+    expect(save).toHaveBeenCalledWith(
+      'NOTES',
+      expect.objectContaining({
+        type: 'Observation',
+        color: '#abcdef',
+        page: '12-14',
+      }),
+      false,
+    );
     expect(component.noteTypes()).toContain('Observation');
     component.newType.set('');
     component.customType.set('observation');
@@ -228,13 +298,26 @@ describe('NotesComponent', () => {
       note({ id: 'remote-2', type: 'Counterexample', color: '#123abc' }),
     ]);
     fixture.detectChanges();
-    const options = Array.from(fixture.nativeElement.querySelectorAll('#note-type option')) as HTMLOptionElement[];
-    expect(options.map((option) => option.value)).toEqual(['Idea', 'Critic', 'Guess', 'Reflection', 'Counterexample', '']);
-    expect(options.find((option) => option.value === 'Reflection')?.textContent).toContain('Reflection');
+    const options = Array.from(
+      fixture.nativeElement.querySelectorAll('#note-type option'),
+    ) as HTMLOptionElement[];
+    expect(options.map((option) => option.value)).toEqual([
+      'Idea',
+      'Critic',
+      'Guess',
+      'Reflection',
+      'Counterexample',
+      '',
+    ]);
+    expect(options.find((option) => option.value === 'Reflection')?.textContent).toContain(
+      'Reflection',
+    );
     component.newType.set('Reflection');
     expect(component.effectiveColor()).toBe('#abcdef');
     expect(component.showColorPicker()).toBe(false);
-    expect(fixture.nativeElement.querySelector('app-notes-entry-card .note-type')?.textContent).toBeTruthy();
+    expect(
+      fixture.nativeElement.querySelector('app-notes-entry-card .note-type')?.textContent,
+    ).toBeTruthy();
   });
 
   it('loads and updates an existing page without changing note identity', async () => {
@@ -245,9 +328,15 @@ describe('NotesComponent', () => {
     expect(component.newType()).toBe('Reflection');
     component.newPage.set(' 10-12 ');
     await component.saveNote();
-    expect(save).toHaveBeenCalledWith('NOTES', expect.objectContaining({
-      id: original.id, type: 'Reflection', page: '10-12',
-    }), true);
+    expect(save).toHaveBeenCalledWith(
+      'NOTES',
+      expect.objectContaining({
+        id: original.id,
+        type: 'Reflection',
+        page: '10-12',
+      }),
+      true,
+    );
     expect(component.newPage()).toBe('');
   });
 
@@ -277,7 +366,14 @@ describe('NotesComponent', () => {
   it('opens the selected note in the shared reader and closes it with Escape', async () => {
     await create([
       note({ id: 'note-1', title: 'First note', text: 'First text' }),
-      note({ id: 'note-2', title: 'Second note', text: 'Second text', page: '42', book: '', author: '' }),
+      note({
+        id: 'note-2',
+        title: 'Second note',
+        text: 'Second text',
+        page: '42',
+        book: '',
+        author: '',
+      }),
     ]);
     const buttons = fixture.nativeElement.querySelectorAll('.read-note-button');
     buttons[1].click();
@@ -290,7 +386,9 @@ describe('NotesComponent', () => {
     expect(reader.querySelector('.reader-meta')?.textContent).toContain('Author One');
     expect(reader.querySelector('.reader-meta')?.textContent).toContain('42');
     expect(reader.querySelector('.reader-tags')?.textContent).toContain('#memory');
-    expect(reader.querySelector('.reader-copy-button')?.getAttribute('aria-label')).toBe('DOMAINS.NOTES.COPY_TEXT');
+    expect(reader.querySelector('.reader-copy-button')?.getAttribute('aria-label')).toBe(
+      'DOMAINS.NOTES.COPY_TEXT',
+    );
     expect(document.body.style.overflow).toBe('hidden');
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
@@ -303,7 +401,9 @@ describe('NotesComponent', () => {
     await create([note({ tags: [] })]);
     (fixture.nativeElement.querySelector('.read-note-button') as HTMLButtonElement).click();
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('app-domain-reader .reader-text')?.textContent).toContain('Remember this');
+    expect(
+      fixture.nativeElement.querySelector('app-domain-reader .reader-text')?.textContent,
+    ).toContain('Remember this');
     expect(fixture.nativeElement.querySelector('app-domain-reader .reader-tags')).toBeNull();
     (fixture.nativeElement.querySelector('.reader-back-button') as HTMLButtonElement).click();
     fixture.detectChanges();

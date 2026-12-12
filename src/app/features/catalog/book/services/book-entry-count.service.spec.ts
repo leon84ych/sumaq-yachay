@@ -42,6 +42,7 @@ describe('BookEntryCountService', () => {
           { id: 'INDEX', count: 4 },
           { id: 'QUOTES', count: 3 },
           { id: 'NOTES', count: 2 },
+          { id: 'QUIZ_HISTORY', count: 25 },
         ],
       },
     });

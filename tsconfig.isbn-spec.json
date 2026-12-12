@@ -17,6 +17,11 @@
     "src/app/features/catalog/book-detail/models/domain-sheet-config.spec.ts",
     "src/app/features/domain/concepts/model/concepts-gas.mapper.spec.ts",
     "src/app/features/domain/shared/domain-entry-footer/domain-entry-review.service.spec.ts",
-    "src/app/features/learn/services/learn-feed.service.spec.ts"
+    "src/app/features/learn/services/learn-feed.service.spec.ts",
+    "src/app/features/domain/notes/notes/notes.component.spec.ts",
+    "src/app/features/domain/passages/passages/passages.component.spec.ts",
+    "src/app/shared/markdown/markdown-render.service.spec.ts",
+    "src/app/features/domain/shared/reader/reader.component.spec.ts",
+    "src/app/features/domain/questions/questions/questions.component.spec.ts"
   ]
 }

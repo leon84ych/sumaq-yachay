@@ -140,7 +140,8 @@ describe('QuotesComponent', () => {
     const saved = quote('gas-1', { itemRow: 0, tags: ['#memory'] });
     dataService.addDomainItem.mockResolvedValue(saved);
 
-    component.newQuote.set('  New quote  ');
+    component.newQuote.set('  New quote\nSecond line  ');
+    component.newAnalysis.set('First thought\n\nSecond thought');
     component.newTitle.set('  A title  ');
     component.newTags.set(['Memory']);
     await component.saveQuote();
@@ -152,7 +153,8 @@ describe('QuotesComponent', () => {
         bookRow: 7,
         itemRow: 0,
         title: 'A title',
-        quote: 'New quote',
+        quote: 'New quote\nSecond line',
+        analysis: 'First thought\n\nSecond thought',
         book: 'Book One',
         author: 'Author One',
         tags: ['#memory'],

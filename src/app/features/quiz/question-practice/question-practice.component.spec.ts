@@ -4,20 +4,28 @@ import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConfigService } from '../../../core/services/config/config.service';
-import { QuestionAttemptService } from '../../domain/questions/services/question-attempt.service';
-import { QuestionPracticeItem, QuestionPracticeService } from '../../domain/questions/services/question-practice.service';
+import {
+  QuestionAttemptService,
+  QuestionBookHistory,
+} from '../../domain/questions/services/question-attempt.service';
+import {
+  QuestionPracticeItem,
+  QuestionPracticeService,
+} from '../../domain/questions/services/question-practice.service';
 import { QuestionPracticeComponent } from './question-practice.component';
 
 describe('QuestionPracticeComponent', () => {
   let recordAttempt: ReturnType<typeof vi.fn>;
   let sampleMode: ReturnType<typeof signal<boolean>>;
   let loadRandomBatch: ReturnType<typeof vi.fn>;
+  let startBatch: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     TestBed.resetTestingModule();
     recordAttempt = vi.fn().mockResolvedValue(1);
     sampleMode = signal(false);
     loadRandomBatch = vi.fn().mockResolvedValue([]);
+    startBatch = vi.fn().mockResolvedValue(new Map());
     TestBed.configureTestingModule({
       providers: [
         {
@@ -29,7 +37,14 @@ describe('QuestionPracticeComponent', () => {
             optionsFor: (question: QuestionPracticeItem) => question.options,
           },
         },
-        { provide: QuestionAttemptService, useValue: { record: recordAttempt } },
+        {
+          provide: QuestionAttemptService,
+          useValue: {
+            record: recordAttempt,
+            startBatch,
+            history: vi.fn().mockResolvedValue([]),
+          },
+        },
         { provide: ConfigService, useValue: { localSampleDataEnabled: sampleMode } },
       ],
     });
@@ -49,7 +64,7 @@ describe('QuestionPracticeComponent', () => {
   it('reloads questions when sample mode is enabled without navigating away', async () => {
     vi.useFakeTimers();
     const sampleQuestion = createQuestion('flashcard');
-    loadRandomBatch.mockImplementation(async () => sampleMode() ? [sampleQuestion] : []);
+    loadRandomBatch.mockImplementation(async () => (sampleMode() ? [sampleQuestion] : []));
     const component = TestBed.runInInjectionContext(() => new QuestionPracticeComponent());
     TestBed.flushEffects();
     await vi.advanceTimersByTimeAsync(250);
@@ -104,7 +119,34 @@ describe('QuestionPracticeComponent', () => {
       expect.objectContaining({ userResponse: 'My own response', isCorrect: null }),
     );
   });
+
+  it('filters history using the shared search query', () => {
+    const component = TestBed.runInInjectionContext(() => new QuestionPracticeComponent());
+    component.history.set([
+      createBookHistory('book-1', 'Los ríos profundos', 'José María Arguedas'),
+      createBookHistory('book-2', 'Ficciones', 'Jorge Luis Borges'),
+    ]);
+
+    component.searchQuery.set('borges');
+
+    expect(component.filteredHistory().map((book) => book.bookId)).toEqual(['book-2']);
+  });
 });
+
+function createBookHistory(
+  bookId: string,
+  bookName: string,
+  bookAuthor: string,
+): QuestionBookHistory {
+  return {
+    bookId,
+    bookName,
+    bookAuthor,
+    latest: null,
+    average: null,
+    sessions: [],
+  };
+}
 
 function createQuestion(type: QuestionPracticeItem['type']): QuestionPracticeItem {
   return {

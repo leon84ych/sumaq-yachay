@@ -3,6 +3,7 @@ import { DOCUMENT } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { parseTagsFromArray } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { StudyTagDirective } from '../../../../shared/directives/study-tag.directive';
+import { MarkdownContentComponent } from '../../../../shared/markdown/markdown-content.component';
 
 interface ReaderEntry {
   title: string;
@@ -14,7 +15,7 @@ interface ReaderEntry {
 
 @Component({
   selector: 'app-domain-reader',
-  imports: [TranslocoPipe, StudyTagDirective],
+  imports: [TranslocoPipe, StudyTagDirective, MarkdownContentComponent],
   templateUrl: './reader.component.html',
   styleUrl: './reader.component.css',
   host: {

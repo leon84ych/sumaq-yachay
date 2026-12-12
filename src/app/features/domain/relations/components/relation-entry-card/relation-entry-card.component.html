@@ -40,6 +40,16 @@
     (retryRequested)="retryRequested.emit(row())"
   />
   <app-domain-entry-footer
+    [questionDraft]="{
+      bookId: row().bookId,
+      sourceDomain: 'RELATIONS',
+      sourceRowId: row().id,
+      sourceTerm: title(),
+      sourceText: row().description,
+      page: row().page,
+      tags: row().tags,
+      bookName: bookName() || row().book || ''
+    }"
     [contributor]="row().contributor"
     [page]="row().page"
     [showDelete]="

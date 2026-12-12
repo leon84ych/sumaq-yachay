@@ -14,7 +14,10 @@ import { EventRecord } from '../../features/domain/events/model/event-model';
 import { NoteRecord } from '../../features/domain/notes/model/notes-model';
 import { BookRecord } from '../../features/catalog/book/models/book-item.model';
 import { TagRecord } from '../tag-picker/tag-picker.model';
-import { QuestionAttempt } from '../../features/domain/questions/model/question-attempt.model';
+import {
+  QuestionAttempt,
+  QuestionQuizSession,
+} from '../../features/domain/questions/model/question-attempt.model';
 import {
   getLocalSampleDomainData,
   LOCAL_SAMPLE_BOOKS,
@@ -92,6 +95,7 @@ export class IndexedDB extends Dexie {
   questions!: Table<QuestionRecord, [string, string]>;
   notes!: Table<NoteRecord, [string, string]>;
   questionAttempts!: Table<QuestionAttempt, number>;
+  quizSessions!: Table<QuestionQuizSession, string>;
   tags!: Table<TagRecord, string>;
   metadata!: Table<
     {
@@ -172,6 +176,19 @@ export class IndexedDB extends Dexie {
           });
       });
     this.version(13).stores({ bookLookupCache: 'isbn, cachedAt' });
+    this.version(14)
+      .stores({
+        questionAttempts: '++id, questionId, bookId, bookRow, sessionId, timestamp, type',
+        quizSessions: 'id, batchId, bookId, startedAt, status, completedAt',
+      })
+      .upgrade(async (transaction) => {
+        await transaction
+          .table<QuestionAttempt>('questionAttempts')
+          .toCollection()
+          .modify((attempt) => {
+            if (!attempt.sessionId) attempt.sessionId = `legacy-${attempt.bookId}-${attempt.id}`;
+          });
+      });
   }
 }
 

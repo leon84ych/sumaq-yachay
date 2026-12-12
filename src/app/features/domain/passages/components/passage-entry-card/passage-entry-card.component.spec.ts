@@ -33,7 +33,11 @@ describe('PassageEntryCardComponent', () => {
       imports: [
         TranslocoTestingModule.forRoot({
           langs: { en, es },
-          translocoConfig: { availableLangs: ['en', 'es'], defaultLang: 'en', reRenderOnLangChange: true },
+          translocoConfig: {
+            availableLangs: ['en', 'es'],
+            defaultLang: 'en',
+            reRenderOnLangChange: true,
+          },
         }),
       ],
     });
@@ -55,14 +59,18 @@ describe('PassageEntryCardComponent', () => {
   it('shows the localized page in the footer and retains it in the exported note', () => {
     fixture.componentRef.setInput('showContext', true);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.domain-card-footer__page').textContent.trim()).toBe('p. 12');
+    expect(
+      fixture.nativeElement.querySelector('.domain-card-footer__page').textContent.trim(),
+    ).toBe('p. 12');
     const footer = fixture.debugElement.query(By.directive(DomainEntryFooterComponent))
       .componentInstance as DomainEntryFooterComponent;
     expect(footer.exportData()?.note).toBe('Page 12');
 
     TestBed.inject(TranslocoService).setActiveLang('es');
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.domain-card-footer__page').textContent.trim()).toBe('pág. 12');
+    expect(
+      fixture.nativeElement.querySelector('.domain-card-footer__page').textContent.trim(),
+    ).toBe('pág. 12');
     expect(footer.exportData()?.note).toBe('Página 12');
   });
 

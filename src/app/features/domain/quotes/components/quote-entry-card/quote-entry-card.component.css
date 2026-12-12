@@ -137,6 +137,7 @@
   font-style: italic;
   line-height: 1.5;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .card-face-front figcaption,

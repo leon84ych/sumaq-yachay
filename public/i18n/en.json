@@ -14,6 +14,7 @@
     "SIGN_OUT": "Sign out"
   },
   "COMMON": {
+    "PREVIEW": "Preview",
     "SAVE": "Save",
     "CANCEL": "Cancel",
     "BACK": "Back",
@@ -527,6 +528,7 @@
     },
     "QUESTIONS": {
       "NEW_ENTRY_TITLE": "Add question",
+      "CREATE_FROM_ENTRY": "Create question from this entry",
       "QUESTION": "Question",
       "QUESTION_REQUIRED": "Question is required.",
       "ANSWER": "Answer or explanation",
@@ -542,6 +544,7 @@
       "SOURCE_DOMAIN": "Source domain",
       "SOURCE_DOMAIN_REQUIRED": "Source domain is required.",
       "SOURCE_TERM": "Source term",
+      "SOURCE_ITEM_ID": "Source item ID",
       "PAGE": "Page",
       "DIFFICULTY": "Difficulty",
       "TAGS": "Tags",
@@ -567,6 +570,21 @@
         "LOADING": "Loading questions...",
         "ERROR": "Could not load questions. Try again.",
         "SAVE_ERROR": "Could not save your response locally.",
+        "TABS": "Quiz sections",
+        "QUIZ_TAB": "Quiz",
+        "HISTORY_TAB": "History",
+        "HISTORY_UNGRADED": "ungraded",
+        "HISTORY_UNATTEMPTED": "not attempted",
+        "FIVE_SESSION_AVERAGE": "5-session average",
+        "SESSIONS": "sessions",
+        "NO_ATTEMPTS": "No answered questions in this session.",
+        "HISTORY_EMPTY_TITLE": "No quiz history yet",
+        "HISTORY_EMPTY": "Complete a quiz session to see results by book.",
+        "STATUS": {
+          "IN_PROGRESS": "In progress",
+          "COMPLETED": "Completed",
+          "ABANDONED": "Abandoned"
+        },
         "EMPTY_TITLE": "No questions match these filters",
         "EMPTY_DESCRIPTION": "Choose another book or tag, or change your search.",
         "SELECT_ANSWER": "Choose an answer",

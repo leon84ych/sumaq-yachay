@@ -1,4 +1,5 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
 import { parseTagsFromArray } from '../../../../../shared/tag-picker/tag-picker.mapper';
@@ -6,6 +7,20 @@ import { StudyTagDirective } from '../../../../../shared/directives/study-tag.di
 import { DomainEntryFooterComponent } from '../../../shared/domain-entry-footer/domain-entry-footer.component';
 import { DomainSyncControlsComponent } from '../../../shared/domain-sync-controls/domain-sync-controls.component';
 import { QuestionRecord } from '../../model/questions-model';
+import { LocalDBService } from '../../../../../shared/local-db/local-db.service';
+
+const SOURCE_TABLES: Record<string, string> = {
+  CONCEPTS: 'concepts',
+  QUOTES: 'quotes',
+  PASSAGES: 'passages',
+  CHARACTER: 'characters',
+  PLACES: 'places',
+  BOOK_EVENTS: 'bookEvents',
+  RELATIONS: 'relations',
+  ASSOCIATIONS: 'associations',
+  GLOSARY: 'glossary',
+  NOTES: 'notes',
+};
 
 @Component({
   selector: 'app-question-entry-card',
@@ -14,6 +29,7 @@ import { QuestionRecord } from '../../model/questions-model';
     DomainEntryFooterComponent,
     DomainSyncControlsComponent,
     StudyTagDirective,
+    RouterLink,
   ],
   templateUrl: './question-entry-card.component.html',
   styleUrl: './question-entry-card.component.css',
@@ -30,6 +46,29 @@ export class QuestionEntryCardComponent {
   readonly deleteRequested = output<string>();
   readonly permissionService = inject(PermissionService);
   readonly role = this.permissionService.role;
+  private readonly database = inject(LocalDBService).indexedDB;
+  readonly sourceAvailable = signal(false);
+
+  constructor() {
+    effect(() => {
+      const row = this.row();
+      const tableName = SOURCE_TABLES[row.sourceDomain];
+      this.sourceAvailable.set(false);
+      if (!tableName || !row.sourceRowId) return;
+      void this.database
+        .table(tableName)
+        .get([row.bookId, row.sourceRowId])
+        .then((record) => {
+          if (record && this.row().id === row.id) this.sourceAvailable.set(true);
+        })
+        .catch(() => this.sourceAvailable.set(false));
+    });
+  }
+
+  sourceQueryParams() {
+    const row = this.row();
+    return { domain: row.sourceDomain, entry: row.sourceRowId };
+  }
 
   splitTags(tags: string[]): string[] {
     return parseTagsFromArray(tags);

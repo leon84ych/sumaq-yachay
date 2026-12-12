@@ -56,11 +56,15 @@ export class DomainEntryReviewService {
       if (!updated) {
         throw new Error(`Could not update ${outcome} count for feed record ${recordId}.`);
       }
-      await this.sync.save(
-        entry.domain,
-        { ...entry.record, ...changes } as unknown as Domain,
-        true,
-      );
+      if (!this.configService.isLocalSampleDataEnabled()) {
+        void this.sync.save(
+          entry.domain,
+          { ...entry.record, ...changes } as unknown as Domain,
+          true,
+        ).catch(error =>
+          console.warn(`Could not queue review sync for ${entry.domain}/${recordId}:`, error),
+        );
+      }
     } else {
       const updated = await this.localDBService.indexedDB
         .table(tableName)

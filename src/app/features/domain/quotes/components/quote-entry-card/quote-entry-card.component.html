@@ -70,6 +70,16 @@
     (retryRequested)="retryRequested.emit(row())"
   />
   <app-domain-entry-footer
+    [questionDraft]="{
+      bookId: row().bookId,
+      sourceDomain: 'QUOTES',
+      sourceRowId: row().id,
+      sourceTerm: row().title || row().quote,
+      sourceText: row().quote + (row().analysis ? '\\n\\n' + row().analysis : ''),
+      page: row().page,
+      tags: row().tags,
+      bookName: contextualBookName()
+    }"
     [contributor]="row().contributor"
     [page]="row().page"
     [reviewData]="showFeedReview() ? { domain: 'QUOTES', record: row() } : null"

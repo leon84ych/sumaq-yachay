@@ -7,6 +7,7 @@ import {
   BOOK_ENTRY_COUNT_CHANGED_EVENT,
   BOOK_ENTRY_COUNT_UPDATED_EVENT,
 } from './book-entry-count.events';
+import { QUIZ_HISTORY_DOMAIN } from '../../book-detail/models/domain-sheet-config';
 
 interface CountChangeDetail {
   bookId: string;
@@ -93,10 +94,9 @@ export class BookEntryCountService {
 
   private async recalculateBook(bookRow: number, existing?: BookRecord): Promise<number> {
     const info = await this.books.getBookInfo(bookRow);
-    const total = info.data.domains.reduce(
-      (count, domain) => count + Math.max(0, Number(domain.count) || 0),
-      0,
-    );
+    const total = info.data.domains
+      .filter((domain) => domain.id.toUpperCase() !== QUIZ_HISTORY_DOMAIN)
+      .reduce((count, domain) => count + Math.max(0, Number(domain.count) || 0), 0);
     const book = existing ?? (await this.database.books.where('row').equals(bookRow).first());
     if (book) await this.persist(book.id, total);
     return total;

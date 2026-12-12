@@ -497,6 +497,7 @@
     },
     "QUESTIONS": {
       "NEW_ENTRY_TITLE": "Agregar pregunta",
+      "CREATE_FROM_ENTRY": "Crear pregunta desde esta entrada",
       "QUESTION": "Pregunta",
       "QUESTION_REQUIRED": "La pregunta es obligatoria.",
       "ANSWER": "Respuesta o explicación",
@@ -512,6 +513,7 @@
       "SOURCE_DOMAIN": "Dominio de origen",
       "SOURCE_DOMAIN_REQUIRED": "El dominio de origen es obligatorio.",
       "SOURCE_TERM": "Término de origen",
+      "SOURCE_ITEM_ID": "ID del elemento de origen",
       "PAGE": "Página",
       "DIFFICULTY": "Dificultad",
       "TAGS": "Etiquetas",
@@ -537,6 +539,21 @@
         "LOADING": "Cargando preguntas...",
         "ERROR": "No se pudieron cargar las preguntas. Inténtalo de nuevo.",
         "SAVE_ERROR": "No se pudo guardar tu respuesta localmente.",
+        "TABS": "Secciones del cuestionario",
+        "QUIZ_TAB": "Cuestionario",
+        "HISTORY_TAB": "Historial",
+        "HISTORY_UNGRADED": "sin calificar",
+        "HISTORY_UNATTEMPTED": "sin responder",
+        "FIVE_SESSION_AVERAGE": "Promedio de 5 sesiones",
+        "SESSIONS": "sesiones",
+        "NO_ATTEMPTS": "No hay preguntas respondidas en esta sesión.",
+        "HISTORY_EMPTY_TITLE": "Aún no hay historial",
+        "HISTORY_EMPTY": "Completa una sesión para ver los resultados por libro.",
+        "STATUS": {
+          "IN_PROGRESS": "En progreso",
+          "COMPLETED": "Completada",
+          "ABANDONED": "Abandonada"
+        },
         "EMPTY_TITLE": "Ninguna pregunta coincide con estos filtros",
         "EMPTY_DESCRIPTION": "Elige otro libro o etiqueta, o cambia la búsqueda.",
         "SELECT_ANSWER": "Elige una respuesta",
@@ -747,6 +764,7 @@
     }
   },
   "COMMON": {
+    "PREVIEW": "Vista previa",
     "SAVE": "Guardar",
     "CANCEL": "Cancelar",
     "BACK": "Volver",

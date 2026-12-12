@@ -196,11 +196,15 @@ export class LearnFeedService {
           if (!updated) {
             throw new Error(`Could not record last seen for feed entry ${entry.id}.`);
           }
-          await this.domainSync.save(
-            entry.domain,
-            { ...entry.sourceRow, ...changes } as unknown as Domain,
-            true,
-          );
+          if (!this.configService.isLocalSampleDataEnabled()) {
+            void this.domainSync.save(
+              entry.domain,
+              { ...entry.sourceRow, ...changes } as unknown as Domain,
+              true,
+            ).catch(error =>
+              console.warn(`Could not queue last-seen sync for ${entry.domain}/${entry.id}:`, error),
+            );
+          }
         } else {
           const updated = await this.localDBService.indexedDB.table(tableName).update(key, changes);
           if (!updated) {

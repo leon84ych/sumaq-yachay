@@ -38,7 +38,7 @@
     }
   </div>
 
-  <p>{{ row().description }}</p>
+  <p class="book-event-entry-card__description">{{ row().description }}</p>
 
   @if (splitTags(row().tags).length > 0) {
     <div class="book-event-entry-card__tags">
@@ -59,6 +59,16 @@
     (retryRequested)="retryRequested.emit(row())"
   />
   <app-domain-entry-footer
+    [questionDraft]="{
+      bookId: row().bookId,
+      sourceDomain: 'BOOK_EVENTS',
+      sourceRowId: row().id,
+      sourceTerm: row().event,
+      sourceText: row().description,
+      page: row().page,
+      tags: row().tags,
+      bookName: bookName() || row().book || ''
+    }"
     [contributor]="row().contributor"
     [page]="row().page"
     [showDelete]="

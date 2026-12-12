@@ -2,7 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ConfigService } from '../../../core/services/config/config.service';
-import { QuestionAttemptService } from '../../domain/questions/services/question-attempt.service';
+import {
+  QUIZ_HISTORY_PREVIEW_LENGTH,
+  QuestionAttemptService,
+  QuestionBookHistory,
+} from '../../domain/questions/services/question-attempt.service';
 import {
   QuestionPracticeFilters,
   QuestionPracticeItem,
@@ -38,7 +42,27 @@ export class QuestionPracticeComponent {
   readonly answerCorrect = signal<boolean | null>(null);
   private searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
   private requestVersion = 0;
+  readonly activeTab = signal<'quiz' | 'history'>('quiz');
+  readonly history = signal<QuestionBookHistory[]>([]);
+  readonly expandedBookId = signal<string | null>(null);
+  private sessionIds = new Map<string, string>();
 
+  readonly filteredHistory = computed(() => {
+    const query = this.searchQuery().trim().toLocaleLowerCase();
+    if (!query) return this.history();
+    return this.history().filter((book) => {
+      const searchable = [
+        book.bookName,
+        book.bookAuthor,
+        ...book.sessions.flatMap((session) =>
+          session.items.flatMap((item) => [item.preview, item.sourceDomain, item.sourceTerm ?? '']),
+        ),
+      ]
+        .join(' ')
+        .toLocaleLowerCase();
+      return searchable.includes(query);
+    });
+  });
   readonly currentQuestion = computed(() => this.questions()[this.currentIndex()] ?? null);
   readonly currentOptions = computed(() => {
     const question = this.currentQuestion();
@@ -67,6 +91,7 @@ export class QuestionPracticeComponent {
   private scheduleSearch(query: string): void {
     ++this.requestVersion;
     if (this.searchDebounceTimer) clearTimeout(this.searchDebounceTimer);
+    if (this.activeTab() === 'history') return;
     this.questions.set([]);
     this.currentIndex.set(0);
     this.resetAnswerState();
@@ -89,6 +114,7 @@ export class QuestionPracticeComponent {
       const questions = await this.practiceService.loadRandomBatch(filters);
       if (requestVersion !== this.requestVersion) return;
       this.questions.set(questions);
+      this.sessionIds = await this.attemptService.startBatch(questions);
       this.currentIndex.set(0);
       this.resetAnswerState();
     } catch (error) {
@@ -147,12 +173,19 @@ export class QuestionPracticeComponent {
     try {
       await this.attemptService.record({
         questionId: question.id,
+        sessionId: this.sessionIds.get(question.id),
         bookId: question.bookId,
         bookRow: question.bookRow,
         timestamp: new Date().toISOString(),
         userResponse,
         isCorrect,
         type: question.type,
+        questionPreview: question.question
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, QUIZ_HISTORY_PREVIEW_LENGTH),
+        sourceDomain: question.sourceDomain,
+        sourceTerm: question.sourceTerm,
       });
       this.answerCorrect.set(isCorrect);
       this.answerRevealed.set(true);
@@ -164,6 +197,19 @@ export class QuestionPracticeComponent {
     } finally {
       this.isSaving.set(false);
     }
+  }
+
+  async selectTab(tab: 'quiz' | 'history'): Promise<void> {
+    this.activeTab.set(tab);
+    if (tab === 'history') {
+      this.history.set(await this.attemptService.history());
+    } else if (this.searchQuery().trim()) {
+      await this.refreshSample();
+    }
+  }
+
+  toggleBook(bookId: string): void {
+    this.expandedBookId.update((current) => (current === bookId ? null : bookId));
   }
 
   private resetAnswerState(): void {

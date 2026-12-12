@@ -114,7 +114,7 @@ describe('DomainEntryReviewService', () => {
   });
 
   it('does not change the in-memory count when persistence fails', async () => {
-    saveRecord.mockRejectedValue(new Error('sync failed'));
+    updateRecord.mockResolvedValue(0);
     const record: Record<string, unknown> = {
       id: 'entry-1',
       bookId: 'book-1',
@@ -126,7 +126,7 @@ describe('DomainEntryReviewService', () => {
         { domain: 'PASSAGES', record },
         'forgotten',
       ),
-    ).rejects.toThrow('sync failed');
+    ).rejects.toThrow('Could not update forgotten count for feed record entry-1.');
 
     expect(record['forgotten']).toBe(1);
   });
