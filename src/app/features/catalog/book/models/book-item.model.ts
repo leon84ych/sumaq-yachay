@@ -1,5 +1,4 @@
-import { SyncStatus } from "../../../domain/shared/model/domain-shared-model";
-
+import { SyncStatus } from '../../../domain/shared/model/domain-shared-model';
 
 export type SyncState = 'synced' | 'pending' | 'error';
 export const THEMA_VERSION = '1.7' as const;
@@ -42,10 +41,14 @@ export function normalizeThema(value: unknown): BookThema {
   }
   const compact = parsed as Record<string, unknown>;
   const version = compact['version'] ?? compact['v'];
-  if (version !== THEMA_VERSION) throw new TypeError(`Unsupported Thema version: ${String(version)}`);
-  const mainSubject = String(compact['mainSubject'] ?? compact['m'] ?? '').trim().toUpperCase();
-  const additionalSubjects = normalizeCodeArray(compact['additionalSubjects'] ?? compact['a'])
-    .filter(code => code !== mainSubject);
+  if (version !== THEMA_VERSION)
+    throw new TypeError(`Unsupported Thema version: ${String(version)}`);
+  const mainSubject = String(compact['mainSubject'] ?? compact['m'] ?? '')
+    .trim()
+    .toUpperCase();
+  const additionalSubjects = normalizeCodeArray(
+    compact['additionalSubjects'] ?? compact['a'],
+  ).filter((code) => code !== mainSubject);
   const qualifiers = normalizeCodeArray(compact['qualifiers'] ?? compact['q']);
   return { version: THEMA_VERSION, mainSubject, additionalSubjects, qualifiers };
 }
@@ -65,84 +68,95 @@ export function serializeThema(value: BookThema): string {
 
 function normalizeCodeArray(value: unknown): string[] {
   return Array.isArray(value)
-    ? [...new Set(value
-      .filter((code): code is string => typeof code === 'string')
-      .map(code => code.trim().toUpperCase())
-      .filter(Boolean))]
+    ? [
+        ...new Set(
+          value
+            .filter((code): code is string => typeof code === 'string')
+            .map((code) => code.trim().toUpperCase())
+            .filter(Boolean),
+        ),
+      ]
     : [];
 }
-
 
 /**
  * Specific model for book with GAS Google Sheets integration
  */
 
 export interface BookRaw extends Record<string, unknown> {
-  id: string;               // Permanent unique catalog ID; cannot be changed
+  id: string; // Permanent unique catalog ID; cannot be changed
   isbn?: string | number | null; // Sheets may return a numeric ISBN
-  thema?: string | null;    // Compact Thema JSON sent to/from GAS
-  name: string;             // Human-readable title
-  author: string;           // Entity schema author
-  language: string;         // Primary language of the book
-  language2?: string;       // Optional secondary language of the book
+  thema?: string | BookThema | null; // Compact JSON or structured Thema value
+  name: string; // Human-readable title
+  subtitle?: string; // Optional subtitle supplied by lookup
+  author: string; // Entity schema author
+  publisher?: string; // Optional publisher supplied by lookup
+  language: string; // Primary language of the book
+  language2?: string; // Optional secondary language of the book
   year?: number | string | null; // Sheets may return a numeric year
-  country?: string;           // Optional country of publication
-  description?: string;     // Optional context
-  source?: string;          // Optional source URL
-  active: boolean;          // Active flag in Master Index
-  page: number;             // Last page read; updated manually by the user
-  pages: number;            // Total number of pages in the book
-  updatedAt: string;        // ISO-8601 timestamp
-  count: number;            // Count of related items
-  syncStatus?: string;      // Local sync tracking flag
-  row: number;              // Row number in Master Index (1-based, for display only)
+  country?: string; // Optional country of publication
+  description?: string; // Optional context
+  rawCategories?: string[]; // Provider categories used for Thema suggestions
+  workKey?: string; // Open Library work identifier
+  coverUrl?: string; // Third-party cover URL hint
+  source?: string; // Optional source URL
+  active: boolean; // Active flag in Master Index
+  page: number; // Last page read; updated manually by the user
+  pages: number; // Total number of pages in the book
+  updatedAt: string; // ISO-8601 timestamp
+  count: number; // Count of related items
+  syncStatus?: string; // Local sync tracking flag
+  row: number; // Row number in Master Index (1-based, for display only)
 }
 
 /**
  * Tuple representing the values of a book row to be sent to GAS
  */
 export type BookRawValues = [
-  string,   //id
-  string,   //isbn
-  string,   //thema JSON
-  string,   //name
-  string,   //author     
-  string,   //language
-  string,   //language2
+  string, //id
+  string, //isbn
+  string, //thema JSON
+  string, //name
+  string, //author
+  string, //language
+  string, //language2
   number | '', //year
-  string,   //country
-  string,   //description
-  string,   //source
-  boolean,  //active
-  number,   //page
-  number,   //pages
-  string,   //updatedAt
-  number,   //count
-  string,   //syncStatus
+  string, //country
+  string, //description
+  string, //source
+  boolean, //active
+  number, //page
+  number, //pages
+  string, //updatedAt
+  number, //count
+  string, //syncStatus
 ];
-
-
 
 /**
  * Specific record model for book
  */
 export interface BookRecord {
-  id: string;               // Permanent unique catalog ID; cannot be changed
-  isbn: string;              // ISBN of the book
-  thema: BookThema;          // Thema 1.7 classification
-  name: string;             // Human-readable title
-  author: string;           // Entity schema author
-  language: string;          // Primary language of the book
-  language2?: string;        // Optional secondary language of the book
-  year?: number;             // Optional publication year
-  country?: string;          // ISO 3166-1 alpha-3 country code
-  description?: string;     // Optional context
-  source?: string;          // Optional source URL
-  active: boolean;          // Active flag in Master Index
-  page: number;             // Last page read; updated manually by the user
-  pages: number;            // Total number of pages in the book
-  updatedAt: string;        // ISO-8601 timestamp
-  count: number;            // Count of related items
-  syncStatus?: SyncStatus;   // Local sync tracking flag
-  row: number;              // Row number in Master Index (1-based, for display only)
+  id: string; // Permanent unique catalog ID; cannot be changed
+  isbn: string; // ISBN of the book
+  thema: BookThema; // Thema 1.7 classification
+  name: string; // Human-readable title
+  subtitle?: string; // Optional subtitle supplied by lookup
+  author: string; // Entity schema author
+  publisher?: string; // Optional publisher supplied by lookup
+  language: string; // Primary language of the book
+  language2?: string; // Optional secondary language of the book
+  year?: number; // Optional publication year
+  country?: string; // ISO 3166-1 alpha-3 country code
+  description?: string; // Optional context
+  rawCategories?: string[]; // Provider categories used for Thema suggestions
+  workKey?: string; // Open Library work identifier
+  coverUrl?: string; // Third-party cover URL hint
+  source?: string; // Optional source URL
+  active: boolean; // Active flag in Master Index
+  page: number; // Last page read; updated manually by the user
+  pages: number; // Total number of pages in the book
+  updatedAt: string; // ISO-8601 timestamp
+  count: number; // Count of related items
+  syncStatus?: SyncStatus; // Local sync tracking flag
+  row: number; // Row number in Master Index (1-based, for display only)
 }

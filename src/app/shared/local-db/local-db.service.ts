@@ -15,10 +15,16 @@ import { NoteRecord } from '../../features/domain/notes/model/notes-model';
 import { BookRecord } from '../../features/catalog/book/models/book-item.model';
 import { TagRecord } from '../tag-picker/tag-picker.model';
 import { QuestionAttempt } from '../../features/domain/questions/model/question-attempt.model';
-import { getLocalSampleDomainData, LOCAL_SAMPLE_BOOKS, LOCAL_SAMPLE_DOMAIN_TABLES, normalizeSampleDomainRow } from '../../core/services/storage/local-sample-data';
+import {
+  getLocalSampleDomainData,
+  LOCAL_SAMPLE_BOOKS,
+  LOCAL_SAMPLE_DOMAIN_TABLES,
+  normalizeSampleDomainRow,
+} from '../../core/services/storage/local-sample-data';
 import { Domain } from '../../features/domain/shared/model/domain-shared-model';
 import type { ThemaStandard } from '../thema/thema.service';
 import { normalizeThema } from '../../features/catalog/book/models/book-item.model';
+import type { BookLookupCacheEntry } from '../book-lookup/book-lookup.models';
 
 export interface PendingDomainWrite {
   domain: string;
@@ -87,52 +93,85 @@ export class IndexedDB extends Dexie {
   notes!: Table<NoteRecord, [string, string]>;
   questionAttempts!: Table<QuestionAttempt, number>;
   tags!: Table<TagRecord, string>;
-  metadata!: Table<{ key: string; lastBookRow?: number; targetId?: string; leaseOwner?: string; leaseExpiresAt?: number }, string>;
+  metadata!: Table<
+    {
+      key: string;
+      lastBookRow?: number;
+      targetId?: string;
+      leaseOwner?: string;
+      leaseExpiresAt?: number;
+    },
+    string
+  >;
   languages!: Table<{ key: string; name: string }, string>;
   conceptCategories!: Table<{ bookId: string; key: string; name: string }, [string, string]>;
   pendingDomainWrites!: Table<PendingDomainWrite, [string, string, string]>;
   themaStandards!: Table<ThemaStandard, string>;
+  bookLookupCache!: Table<BookLookupCacheEntry, string>;
 
   constructor(databaseName = 'LocalDB') {
     super(databaseName);
     this.version(1).stores(VERSION_ONE_STORES);
-    this.version(2).stores({ questionAttempts: '++id, questionId, bookId, bookRow, timestamp, type' });
+    this.version(2).stores({
+      questionAttempts: '++id, questionId, bookId, bookRow, timestamp, type',
+    });
     this.version(3).stores({ metadata: 'key' });
     this.version(4).stores({ languages: 'key' });
     this.version(5).stores({ pendingDomainWrites: '[domain+bookId+id], [domain+state], bookId' });
-    this.version(6).stores({ notes: '[bookId+id], bookId, id, bookRow, itemRow, title, type, *tags' });
-    this.version(7).stores({
-      characters: '[bookId+id], bookId, id, bookRow, itemRow, roleType, nature, *tags',
-    }).upgrade(async (transaction) => {
-      await transaction.table('characters').toCollection().modify(migrateCharacterRole);
-      await transaction.table<PendingDomainWrite>('pendingDomainWrites')
-        .toCollection().modify((write) => {
-          if (write.domain === 'CHARACTER') migrateCharacterRole(write.record);
-        });
+    this.version(6).stores({
+      notes: '[bookId+id], bookId, id, bookRow, itemRow, title, type, *tags',
     });
-    this.version(8).stores({}).upgrade(async (transaction) => {
-      await transaction.table('characters').toCollection().modify(migrateCharacterSource);
-      await transaction.table<PendingDomainWrite>('pendingDomainWrites')
-        .toCollection().modify((write) => {
-          if (write.domain === 'CHARACTER') migrateCharacterSource(write.record);
-        });
-    });
-    this.version(9).stores({ conceptCategories: '[bookId+key], bookId' });
-    this.version(10).stores({}).upgrade(async (transaction) => {
-      await transaction.table('indexes').toCollection()
-        .filter((record: IndexRecord) => !record.name)
-        .delete();
-      await transaction.table<PendingDomainWrite>('pendingDomainWrites')
-        .toCollection()
-        .filter((write) => write.domain === 'INDEX')
-        .delete();
-    });
-    this.version(11).stores({ themaStandards: 'id, version, language' });
-    this.version(12).stores({}).upgrade(async (transaction) => {
-      await transaction.table('books').toCollection().modify(record => {
-        if (!record['thema']) record['thema'] = normalizeThema(undefined);
+    this.version(7)
+      .stores({
+        characters: '[bookId+id], bookId, id, bookRow, itemRow, roleType, nature, *tags',
+      })
+      .upgrade(async (transaction) => {
+        await transaction.table('characters').toCollection().modify(migrateCharacterRole);
+        await transaction
+          .table<PendingDomainWrite>('pendingDomainWrites')
+          .toCollection()
+          .modify((write) => {
+            if (write.domain === 'CHARACTER') migrateCharacterRole(write.record);
+          });
       });
-    });
+    this.version(8)
+      .stores({})
+      .upgrade(async (transaction) => {
+        await transaction.table('characters').toCollection().modify(migrateCharacterSource);
+        await transaction
+          .table<PendingDomainWrite>('pendingDomainWrites')
+          .toCollection()
+          .modify((write) => {
+            if (write.domain === 'CHARACTER') migrateCharacterSource(write.record);
+          });
+      });
+    this.version(9).stores({ conceptCategories: '[bookId+key], bookId' });
+    this.version(10)
+      .stores({})
+      .upgrade(async (transaction) => {
+        await transaction
+          .table('indexes')
+          .toCollection()
+          .filter((record: IndexRecord) => !record.name)
+          .delete();
+        await transaction
+          .table<PendingDomainWrite>('pendingDomainWrites')
+          .toCollection()
+          .filter((write) => write.domain === 'INDEX')
+          .delete();
+      });
+    this.version(11).stores({ themaStandards: 'id, version, language' });
+    this.version(12)
+      .stores({})
+      .upgrade(async (transaction) => {
+        await transaction
+          .table('books')
+          .toCollection()
+          .modify((record) => {
+            if (!record['thema']) record['thema'] = normalizeThema(undefined);
+          });
+      });
+    this.version(13).stores({ bookLookupCache: 'isbn, cachedAt' });
   }
 }
 
@@ -143,8 +182,9 @@ export class LocalDBService {
 
   seedLocalSampleData(): Promise<void> {
     if (!this.sampleSeedPromise) {
-      this.sampleSeedPromise = this.seedSamples()
-        .finally(() => { this.sampleSeedPromise = null; });
+      this.sampleSeedPromise = this.seedSamples().finally(() => {
+        this.sampleSeedPromise = null;
+      });
     }
     return this.sampleSeedPromise;
   }
@@ -152,7 +192,9 @@ export class LocalDBService {
   private async seedSamples(): Promise<void> {
     const db = this.indexedDB;
     if (await db.metadata.get('sample-data-seeded')) return;
-    const data = await Promise.all(LOCAL_SAMPLE_BOOKS.map((book) => getLocalSampleDomainData(book.id)));
+    const data = await Promise.all(
+      LOCAL_SAMPLE_BOOKS.map((book) => getLocalSampleDomainData(book.id)),
+    );
     await db.transaction('rw', db.tables, async () => {
       if (await db.metadata.get('sample-data-seeded')) return;
       for (const [bookIndex, book] of LOCAL_SAMPLE_BOOKS.entries()) {
@@ -176,7 +218,9 @@ export class LocalDBService {
               ...(domain === 'INDEX' && row['parentId']
                 ? { parentId: `${book.id}-${String(row['parentId'])}` }
                 : {}),
-              ...(domain === 'QUESTIONS' ? { options: row['options'] ?? [], aiGenerated: row['aiGenerated'] ?? false } : {}),
+              ...(domain === 'QUESTIONS'
+                ? { options: row['options'] ?? [], aiGenerated: row['aiGenerated'] ?? false }
+                : {}),
             };
           });
           const existing = await table.bulkGet(records.map((record) => [book.id, record.id]));
@@ -186,7 +230,7 @@ export class LocalDBService {
       const books = await db.books.toArray();
       await db.metadata.put({
         key: 'sample-data-seeded',
-        lastBookRow: Math.max(0, ...books.map(book => book.row)),
+        lastBookRow: Math.max(0, ...books.map((book) => book.row)),
       });
     });
   }

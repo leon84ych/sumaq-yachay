@@ -18,9 +18,31 @@ describe('Google Drive adapters', () => {
     metaSheetId: 0,
   };
   const catalogHeaders = [
-    'id', 'isbn', 'thema_primary', 'thema_secondary', 'raw_categories', 'schema_ver',
-    'book_folder_id', 'book_sheet_id', 'name', 'author', 'language', 'language2', 'year',
-    'country', 'description', 'source', 'active', 'page', 'pages', 'updatedAt', 'count',
+    'id',
+    'isbn',
+    'thema_primary',
+    'thema_secondary',
+    'raw_categories',
+    'schema_ver',
+    'book_folder_id',
+    'book_sheet_id',
+    'name',
+    'subtitle',
+    'author',
+    'publisher',
+    'language',
+    'language2',
+    'year',
+    'country',
+    'description',
+    'work_key',
+    'cover_url',
+    'source',
+    'active',
+    'page',
+    'pages',
+    'updatedAt',
+    'count',
     'syncStatus',
   ];
 
@@ -32,15 +54,15 @@ describe('Google Drive adapters', () => {
     let catalogValues: unknown[][] = [catalogHeaders];
     let lastUpdate: unknown[][] | undefined;
     const api = {
-      sheets: vi.fn(async (
-        spreadsheetId: string,
-        path: string,
-        init?: RequestInit,
-      ) => {
+      sheets: vi.fn(async (spreadsheetId: string, path: string, init?: RequestInit) => {
         if (path.includes('/values/') && init?.method === 'PUT') {
           const body = JSON.parse(String(init.body));
           lastUpdate = body.values;
-          catalogValues.push(...body.values);
+          if (decodeURIComponent(path).includes('!1:1')) {
+            catalogValues[0] = body.values[0];
+          } else {
+            catalogValues.push(...body.values);
+          }
           return {};
         }
         if (path.includes('/values/')) return { values: catalogValues };
@@ -55,10 +77,12 @@ describe('Google Drive adapters', () => {
         spreadsheetId: 'book-sheet',
       }),
     };
-    TestBed.configureTestingModule({ providers: [
-      { provide: GoogleApiClientService, useValue: api },
-      { provide: GoogleDriveBootstrapService, useValue: bootstrap },
-    ] });
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: GoogleApiClientService, useValue: api },
+        { provide: GoogleDriveBootstrapService, useValue: bootstrap },
+      ],
+    });
     const service = TestBed.inject(GoogleDriveBookApiService);
 
     const raw = {
@@ -67,7 +91,9 @@ describe('Google Drive adapters', () => {
       subject: 'FBA',
       topic: 'Modern fiction',
       name: 'Book',
+      subtitle: 'A subtitle',
       author: 'Author',
+      publisher: 'Publisher',
       language: 'English',
       active: true,
       page: 3,
@@ -76,32 +102,121 @@ describe('Google Drive adapters', () => {
       count: 0,
       syncStatus: 'pending',
       row: 0,
+      rawCategories: ['Modern fiction', 'Literature'],
+      workKey: '/works/OL1W',
+      coverUrl: 'https://example.test/cover.jpg',
+      thema: {
+        version: '1.7',
+        mainSubject: 'FBA',
+        additionalSubjects: ['FBC'],
+        qualifiers: [],
+      },
     };
     await service.saveBook(raw.id, 0, raw);
 
     expect(bootstrap.ensureBookStorage).toHaveBeenCalledWith('book-1');
-    expect(lastUpdate?.[0]).toEqual(expect.arrayContaining([
-      'FBA',
-      '["Modern fiction"]',
-      '{"subject":"FBA","topic":"Modern fiction"}',
-      'book-folder',
-      'book-sheet',
-    ]));
+    expect(lastUpdate?.[0]).toEqual(
+      expect.arrayContaining([
+        'FBA',
+        '["FBC"]',
+        '["Modern fiction","Literature"]',
+        '/works/OL1W',
+        'https://example.test/cover.jpg',
+        'book-folder',
+        'book-sheet',
+      ]),
+    );
     expect(catalogValues).toHaveLength(2);
+  });
+
+  it('appends missing catalog headers without replacing existing columns', async () => {
+    const existingHeaders = ['id', 'legacy_column', 'name'];
+    let headerWrite: unknown[] | undefined;
+    const api = {
+      sheets: vi.fn(async (_spreadsheetId: string, path: string, init?: RequestInit) => {
+        const decodedPath = decodeURIComponent(path);
+        if (decodedPath.includes('!1:1') && init?.method === 'PUT') {
+          headerWrite = JSON.parse(String(init.body)).values[0];
+          return {};
+        }
+        if (decodedPath.includes('!1:1')) return { values: [existingHeaders] };
+        if (path.includes('/values/')) return { values: [existingHeaders] };
+        return {};
+      }),
+      drive: vi.fn(),
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: GoogleApiClientService, useValue: api },
+        {
+          provide: GoogleDriveBootstrapService,
+          useValue: {
+            ensureLayout: vi.fn().mockResolvedValue(layout),
+            ensureBookStorage: vi.fn().mockResolvedValue({
+              folderId: 'folder',
+              spreadsheetId: 'sheet',
+            }),
+          },
+        },
+      ],
+    });
+
+    await TestBed.inject(GoogleDriveBookApiService).saveBook('book-1', 0, {
+      id: 'book-1',
+      name: 'Book',
+      thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] },
+    });
+
+    expect(headerWrite?.slice(0, 3)).toEqual(existingHeaders);
+    expect(headerWrite).toEqual(
+      expect.arrayContaining([
+        'thema_primary',
+        'thema_secondary',
+        'raw_categories',
+        'schema_ver',
+        'work_key',
+        'cover_url',
+      ]),
+    );
   });
 
   it('reads all book tabs with one batchGet call', async () => {
     const catalogRow = [
-      'book-1', '', 'FBA', '[]', '{"subject":"FBA","topic":""}', '1',
-      'folder-1', 'sheet-1', 'Book', 'Author', 'English', '', '', '', '', '',
-      true, 0, 100, '', 0, 'synced',
+      'book-1',
+      '',
+      'FBA',
+      '[]',
+      '{"subject":"FBA","topic":""}',
+      '1',
+      'folder-1',
+      'sheet-1',
+      'Book',
+      '',
+      'Author',
+      '',
+      'English',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      true,
+      0,
+      100,
+      '',
+      0,
+      'synced',
     ];
     const batchGet = vi.fn().mockResolvedValue({
       valueRanges: [
-        { values: [
-          ['schema_ver', 'bookId', 'bookFolderId', 'bookSheetId', 'createdAt', 'updatedAt'],
-          ['1', 'book-1', 'folder-1', 'sheet-1', 'created', 'updated'],
-        ] },
+        {
+          values: [
+            ['schema_ver', 'bookId', 'bookFolderId', 'bookSheetId', 'createdAt', 'updatedAt'],
+            ['1', 'book-1', 'folder-1', 'sheet-1', 'created', 'updated'],
+          ],
+        },
         { values: [['id'], ['node-1']] },
         { values: [['id']] },
       ],
@@ -125,10 +240,12 @@ describe('Google Drive adapters', () => {
         return {};
       }),
     };
-    TestBed.configureTestingModule({ providers: [
-      { provide: GoogleApiClientService, useValue: api },
-      { provide: GoogleDriveBootstrapService, useValue: { ensureLayout: async () => layout } },
-    ] });
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: GoogleApiClientService, useValue: api },
+        { provide: GoogleDriveBootstrapService, useValue: { ensureLayout: async () => layout } },
+      ],
+    });
     const service = TestBed.inject(GoogleDriveBookApiService);
 
     const response = await service.getBookInfo(2);
@@ -147,11 +264,7 @@ describe('Google Drive adapters', () => {
     let appended = 0;
     const updates: string[] = [];
     const api = {
-      sheets: vi.fn(async (
-        _spreadsheetId: string,
-        path: string,
-        init?: RequestInit,
-      ) => {
+      sheets: vi.fn(async (_spreadsheetId: string, path: string, init?: RequestInit) => {
         if (path === '') {
           return {
             spreadsheetId: 'sheet-1',
@@ -163,14 +276,10 @@ describe('Google Drive adapters', () => {
         if (path.includes('/values/') && path.includes(':append')) {
           appended++;
           const headers = values.get('CONCEPTS')?.[0] ?? ['id', 'term', 'tags'];
-          values.set('CONCEPTS', [
-            headers,
-            ['concept-1', 'Term', '#tag'],
-          ]);
+          values.set('CONCEPTS', [headers, ['concept-1', 'Term', '#tag']]);
           return {};
         }
-        if (path.includes('/values/') && path.includes("'CONCEPTS'") &&
-          path.includes('A%3AZ')) {
+        if (path.includes('/values/') && path.includes("'CONCEPTS'") && path.includes('A%3AZ')) {
           return { values: values.get('CONCEPTS') ?? [] };
         }
         if (path === ':batchUpdate') {
@@ -181,10 +290,7 @@ describe('Google Drive adapters', () => {
         if (path.includes('/values/')) {
           if (path.includes("'books'")) {
             return {
-              values: [
-                catalogHeaders,
-                ['book-1', '', '', '[]', '{}', '1', '', 'sheet-1'],
-              ],
+              values: [catalogHeaders, ['book-1', '', '', '[]', '{}', '1', '', 'sheet-1']],
             };
           }
           const range = decodeURIComponent(
@@ -204,13 +310,18 @@ describe('Google Drive adapters', () => {
         throw new Error(`Unexpected path ${path}`);
       }),
     };
-    TestBed.configureTestingModule({ providers: [
-      { provide: GoogleApiClientService, useValue: api },
-      { provide: GoogleDriveBootstrapService, useValue: { ensureLayout: async () => layout } },
-      { provide: GoogleAuthService, useValue: {
-        currentUser: signal({ email: 'reader@example.com', name: 'Reader', picture: '' }),
-      } },
-    ] });
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: GoogleApiClientService, useValue: api },
+        { provide: GoogleDriveBootstrapService, useValue: { ensureLayout: async () => layout } },
+        {
+          provide: GoogleAuthService,
+          useValue: {
+            currentUser: signal({ email: 'reader@example.com', name: 'Reader', picture: '' }),
+          },
+        },
+      ],
+    });
     const service = TestBed.inject(GoogleDriveDomainApiService);
 
     await service.addDomainItem(2, 'book-1', 'CONCEPTS', {
@@ -227,6 +338,6 @@ describe('Google Drive adapters', () => {
       term: 'Updated term',
       tags: '#tag',
     });
-    expect(updates.some(range => range.includes("'CONCEPTS'!A2:C2"))).toBe(true);
+    expect(updates.some((range) => range.includes("'CONCEPTS'!A2:C2"))).toBe(true);
   });
 });

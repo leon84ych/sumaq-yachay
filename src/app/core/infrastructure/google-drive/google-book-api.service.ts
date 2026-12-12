@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { BookRaw } from '../../../features/catalog/book/models/book-item.model';
+import { BookRaw, THEMA_VERSION } from '../../../features/catalog/book/models/book-item.model';
 import { parseSyncStatus } from '../gas/gas-utils-mappers.mapper';
 import {
   BookInfoRaw,
@@ -47,7 +47,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
       pageSize,
       totalRows: rows.length,
       totalPages: Math.ceil(rows.length / pageSize),
-      rows: rows.slice(start, start + pageSize).map(row => row.values as TRaw),
+      rows: rows.slice(start, start + pageSize).map((row) => row.values as TRaw),
     });
   }
 
@@ -66,20 +66,24 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     const layout = await this.bootstrap.ensureLayout();
     const storage = await this.bootstrap.ensureBookStorage(id);
     const rows = await this.readCatalogRows(layout.catalogSpreadsheetId);
-    const existing = rows.find(row => String(row.values['id']) === id);
-    const values = this.catalogValues(rowData, storage.folderId, storage.spreadsheetId);
+    const headers = await this.ensureCatalogHeaders(layout.catalogSpreadsheetId);
+    const existing = rows.find((row) => String(row.values['id']) === id);
+    const values = this.catalogValues(rowData, storage.folderId, storage.spreadsheetId, headers);
     const targetRow = existing?.row ?? rows.length + 2;
     const range = `${quoteSheetTitle(CATALOG_SHEET_NAME)}!A${targetRow}:${this.columnLetter(values.length)}${targetRow}`;
 
-    await this.api.sheets(layout.catalogSpreadsheetId,
-      `/values/${encodeURIComponent(range)}?valueInputOption=RAW`, {
+    await this.api.sheets(
+      layout.catalogSpreadsheetId,
+      `/values/${encodeURIComponent(range)}?valueInputOption=RAW`,
+      {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ range, values: [values] }),
-      });
+      },
+    );
     await this.migrateMetaIfNeeded(storage.spreadsheetId, id, storage.folderId);
 
-    const raw = this.valuesToBook(values, targetRow);
+    const raw = this.valuesToBook(values, targetRow, headers);
     return this.success(raw as TRaw);
   }
 
@@ -108,8 +112,9 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
 
   async getBookInfo(row: number): Promise<GASResponseRaw<BookInfoRaw>> {
     const layout = await this.bootstrap.ensureLayout();
-    const catalogRow = (await this.readCatalogRows(layout.catalogSpreadsheetId))
-      .find(item => item.row === row);
+    const catalogRow = (await this.readCatalogRows(layout.catalogSpreadsheetId)).find(
+      (item) => item.row === row,
+    );
     if (!catalogRow) throw new Error(`Catalog row ${row} was not found.`);
     const bookSheetId = String(catalogRow.values['book_sheet_id'] ?? '');
     if (!bookSheetId) return this.success({ id: {} as BookRaw, sheets: [] });
@@ -120,11 +125,12 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     );
 
     const spreadsheet = await this.api.sheets<GoogleSpreadsheet>(bookSheetId, '');
-    const sheets = (spreadsheet.sheets ?? [])
-      .filter(sheet => sheet.properties.title !== META_SHEET_NAME);
+    const sheets = (spreadsheet.sheets ?? []).filter(
+      (sheet) => sheet.properties.title !== META_SHEET_NAME,
+    );
     const ranges = [
       `${quoteSheetTitle(META_SHEET_NAME)}!A:Z`,
-      ...sheets.map(sheet => `${quoteSheetTitle(sheet.properties.title)}!A:A`),
+      ...sheets.map((sheet) => `${quoteSheetTitle(sheet.properties.title)}!A:A`),
     ];
     const params = new URLSearchParams();
     for (const range of ranges) params.append('ranges', range);
@@ -161,7 +167,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
   }
 
   private async readCatalogRows(spreadsheetId: string): Promise<CatalogRow[]> {
-    const range = `${quoteSheetTitle(CATALOG_SHEET_NAME)}!A:Z`;
+    const range = `${quoteSheetTitle(CATALOG_SHEET_NAME)}!A:ZZ`;
     const response = await this.api.sheets<GoogleValueRange>(
       spreadsheetId,
       `/values/${encodeURIComponent(range)}`,
@@ -180,23 +186,28 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     rowData: Record<string, unknown>,
     folderId: string,
     spreadsheetId: string,
+    headers: string[],
   ): unknown[] {
-    const subject = String(rowData['subject'] ?? '');
-    const topic = String(rowData['topic'] ?? '');
+    const thema = this.parseThema(rowData['thema']);
+    const rawCategories = this.parseRawCategories(
+      rowData['rawCategories'] ?? rowData['raw_categories'],
+    );
     const values: Record<string, unknown> = {
       ...rowData,
-      thema_primary: subject,
-      thema_secondary: JSON.stringify(topic ? [topic] : []),
-      raw_categories: JSON.stringify({ subject, topic }),
+      thema_primary: thema.mainSubject,
+      thema_secondary: JSON.stringify(thema.additionalSubjects.slice(0, 2)),
+      raw_categories: JSON.stringify(rawCategories),
       schema_ver: CURRENT_SCHEMA_VERSION,
+      work_key: rowData['workKey'] ?? rowData['work_key'] ?? '',
+      cover_url: rowData['coverUrl'] ?? rowData['cover_url'] ?? '',
       book_folder_id: folderId,
       book_sheet_id: spreadsheetId,
     };
-    return CATALOG_HEADERS.map(header => values[header] ?? '');
+    return headers.map((header) => values[header] ?? '');
   }
 
-  private valuesToBook(values: unknown[], row: number): BookRaw {
-    return this.valuesToBookRecord(this.recordFromValues([...CATALOG_HEADERS], values), row);
+  private valuesToBook(values: unknown[], row: number, headers: string[]): BookRaw {
+    return this.valuesToBookRecord(this.recordFromValues(headers, values), row);
   }
 
   private valuesToBookRecord(record: Record<string, unknown>, row: number): BookRaw {
@@ -210,6 +221,12 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
       ...record,
       id: String(record['id'] ?? ''),
       isbn: String(record['isbn'] ?? ''),
+      thema: {
+        version: THEMA_VERSION,
+        mainSubject: subject,
+        additionalSubjects: secondary,
+        qualifiers: [],
+      },
       subject,
       topic,
       name: String(record['name'] ?? ''),
@@ -225,6 +242,9 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
       pages: Number(record['pages'] ?? 0),
       count: Number(record['count'] ?? 0),
       syncStatus: String(record['syncStatus'] ?? 'synced'),
+      rawCategories: this.parseRawCategories(record['raw_categories']),
+      workKey: String(record['work_key'] ?? ''),
+      coverUrl: String(record['cover_url'] ?? ''),
     } as unknown as BookRaw;
   }
 
@@ -232,6 +252,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     if (typeof value !== 'string' || !value.trim()) return { subject: '', topic: '' };
     try {
       const parsed = JSON.parse(value) as Record<string, unknown>;
+      if (Array.isArray(parsed)) return { subject: '', topic: '' };
       return {
         subject: String(parsed['subject'] ?? ''),
         topic: String(parsed['topic'] ?? ''),
@@ -241,12 +262,81 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     }
   }
 
-  private async findCatalogRow(
-    spreadsheetId: string,
-    id: string,
-  ): Promise<CatalogRow | undefined> {
-    return (await this.readCatalogRows(spreadsheetId))
-      .find(row => String(row.values['id']) === id);
+  private async ensureCatalogHeaders(spreadsheetId: string): Promise<string[]> {
+    const range = `${quoteSheetTitle(CATALOG_SHEET_NAME)}!1:1`;
+    const response = await this.api.sheets<GoogleValueRange>(
+      spreadsheetId,
+      `/values/${encodeURIComponent(range)}`,
+    );
+    const existing = (response.values?.[0] ?? []).map(String);
+    const headers = [...new Set([...existing, ...CATALOG_HEADERS])];
+    if (headers.length !== existing.length) {
+      await this.api.sheets(
+        spreadsheetId,
+        `/values/${encodeURIComponent(range)}?valueInputOption=RAW`,
+        {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ range, values: [headers] }),
+        },
+      );
+    }
+    return headers;
+  }
+
+  private parseThema(value: unknown): {
+    mainSubject: string;
+    additionalSubjects: string[];
+  } {
+    let parsed = value;
+    if (typeof parsed === 'string' && parsed.trim()) {
+      try {
+        parsed = JSON.parse(parsed);
+      } catch {
+        parsed = {};
+      }
+    }
+    const thema = parsed as Record<string, unknown>;
+    return {
+      mainSubject: String(thema?.['mainSubject'] ?? thema?.['m'] ?? '')
+        .trim()
+        .toUpperCase(),
+      additionalSubjects: (Array.isArray(thema?.['additionalSubjects'])
+        ? thema['additionalSubjects']
+        : Array.isArray(thema?.['a'])
+          ? thema['a']
+          : []
+      )
+        .map(String)
+        .map((code) => code.trim().toUpperCase())
+        .filter(Boolean),
+    };
+  }
+
+  private parseRawCategories(value: unknown): string[] {
+    if (Array.isArray(value)) return value.map(String).filter(Boolean);
+    if (typeof value !== 'string' || !value.trim()) return [];
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed)) return parsed.map(String).filter(Boolean);
+      if (typeof parsed === 'object' && parsed !== null) {
+        return Object.values(parsed as Record<string, unknown>).filter(
+          (entry): entry is string => typeof entry === 'string' && !!entry.trim(),
+        );
+      }
+      return [];
+    } catch {
+      return value
+        .split(/[|,;]/)
+        .map((entry) => entry.trim())
+        .filter(Boolean);
+    }
+  }
+
+  private async findCatalogRow(spreadsheetId: string, id: string): Promise<CatalogRow | undefined> {
+    return (await this.readCatalogRows(spreadsheetId)).find(
+      (row) => String(row.values['id']) === id,
+    );
   }
 
   private async deleteCatalogRow(
@@ -258,11 +348,13 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        requests: [{
-          deleteDimension: {
-            range: { sheetId, dimension: 'ROWS', startIndex: row - 1, endIndex: row },
+        requests: [
+          {
+            deleteDimension: {
+              range: { sheetId, dimension: 'ROWS', startIndex: row - 1, endIndex: row },
+            },
           },
-        }],
+        ],
       }),
     });
   }
@@ -278,7 +370,14 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     );
     const record = this.sheetRecord(meta);
     if (String(record['schema_ver'] ?? '') === CURRENT_SCHEMA_VERSION) return;
-    const headers = ['schema_ver', 'bookId', 'bookFolderId', 'bookSheetId', 'createdAt', 'updatedAt'];
+    const headers = [
+      'schema_ver',
+      'bookId',
+      'bookFolderId',
+      'bookSheetId',
+      'createdAt',
+      'updatedAt',
+    ];
     const now = new Date().toISOString();
     await this.api.sheets(
       spreadsheetId,
@@ -287,14 +386,17 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          values: [[...headers], [
-            CURRENT_SCHEMA_VERSION,
-            bookId,
-            folderId,
-            spreadsheetId,
-            String(record['createdAt'] ?? now),
-            now,
-          ]],
+          values: [
+            [...headers],
+            [
+              CURRENT_SCHEMA_VERSION,
+              bookId,
+              folderId,
+              spreadsheetId,
+              String(record['createdAt'] ?? now),
+              now,
+            ],
+          ],
         }),
       },
     );
@@ -306,10 +408,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     return this.recordFromValues(values[0].map(String), values[1]);
   }
 
-  private recordFromValues(
-    headers: string[],
-    values: unknown[],
-  ): Record<string, unknown> {
+  private recordFromValues(headers: string[], values: unknown[]): Record<string, unknown> {
     return Object.fromEntries(headers.map((header, index) => [header, values[index] ?? '']));
   }
 

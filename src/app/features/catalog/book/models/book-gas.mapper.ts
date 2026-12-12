@@ -1,52 +1,83 @@
-import { Injectable } from "@angular/core";
-import { GASMapperInterface } from "../../../../core/infrastructure/gas/gas-mapper-interface";
-import { BookRaw, BookRawValues, BookRecord, normalizeBookIsbn, normalizeBookYear, normalizeThema, serializeThema } from "./book-item.model";
-import { parseSyncStatus } from "../../../../core/infrastructure/gas/gas-utils-mappers.mapper";
-import { normalizeCountryValue } from "../../../../shared/country/country.service";
+import { Injectable } from '@angular/core';
+import { GASMapperInterface } from '../../../../core/infrastructure/gas/gas-mapper-interface';
+import {
+  BookRaw,
+  BookRawValues,
+  BookRecord,
+  normalizeBookIsbn,
+  normalizeBookYear,
+  normalizeThema,
+  serializeThema,
+} from './book-item.model';
+import { parseSyncStatus } from '../../../../core/infrastructure/gas/gas-utils-mappers.mapper';
+import { normalizeCountryValue } from '../../../../shared/country/country.service';
 
 @Injectable({ providedIn: 'root' })
 export class BookGASMapper implements GASMapperInterface<BookRecord, BookRaw, BookRawValues> {
+  toRecord(raw: BookRaw): BookRecord {
+    return {
+      ...raw,
+      isbn: normalizeBookIsbn(raw.isbn),
+      language2: raw.language2?.trim() || '',
+      year: normalizeBookYear(raw.year),
+      country: normalizeCountryValue(raw.country),
+      thema: normalizeThema(raw.thema),
+      rawCategories: parseRawCategories(raw.rawCategories ?? raw['raw_categories']),
+      subtitle: String(raw.subtitle ?? ''),
+      publisher: String(raw.publisher ?? ''),
+      workKey: String(raw.workKey ?? raw['work_key'] ?? ''),
+      coverUrl: String(raw.coverUrl ?? raw['cover_url'] ?? ''),
+      syncStatus: parseSyncStatus(raw.syncStatus),
+    };
 
-    toRecord(raw: BookRaw): BookRecord {
-        return {
-            ...raw,
-            isbn: normalizeBookIsbn(raw.isbn),
-            language2: raw.language2?.trim() || '',
-            year: normalizeBookYear(raw.year),
-            country: normalizeCountryValue(raw.country),
-            thema: normalizeThema(raw.thema),
-            syncStatus: parseSyncStatus(raw.syncStatus),
+    function parseRawCategories(value: unknown): string[] {
+      if (Array.isArray(value)) return value.map(String).filter(Boolean);
+      if (typeof value !== 'string' || !value.trim()) return [];
+      try {
+        const parsed = JSON.parse(value);
+        if (Array.isArray(parsed)) return parsed.map(String).filter(Boolean);
+        if (typeof parsed === 'object' && parsed !== null) {
+          return Object.values(parsed as Record<string, unknown>).filter(
+            (entry): entry is string => typeof entry === 'string' && !!entry.trim(),
+          );
         }
+        return [];
+      } catch {
+        return value
+          .split(/[|,;]/)
+          .map((entry) => entry.trim())
+          .filter(Boolean);
+      }
     }
+  }
 
-    toRaw(record: BookRecord): BookRaw {
-        return {
-            ...record,
-            thema: serializeThema(record.thema),
-        };
-    }
+  toRaw(record: BookRecord): BookRaw {
+    return {
+      ...record,
+      thema: serializeThema(record.thema),
+    };
+  }
 
-    toRowValues(item: BookRecord): BookRawValues {
-        // Genera el arreglo posicional exacto para las columnas de Google Sheets
-        return [
-            item.id,
-            item.isbn || '',
-            serializeThema(item.thema),
-            item.name || '',
-            item.author || '',
-            item.language || '',
-            item.language2?.trim() || '',
-            item.year ?? '',
-            normalizeCountryValue(item.country),
-            item.description || '',
-            item.source || 'PDF',
-            item.active ?? true,
-            item.page ?? 0,
-            item.pages ?? 0,
-            item.updatedAt || new Date().toISOString(),
-            item.count ?? 0,
-            item.syncStatus || 'pending',
-        ];
-    }
-    
+  toRowValues(item: BookRecord): BookRawValues {
+    // Genera el arreglo posicional exacto para las columnas de Google Sheets
+    return [
+      item.id,
+      item.isbn || '',
+      serializeThema(item.thema),
+      item.name || '',
+      item.author || '',
+      item.language || '',
+      item.language2?.trim() || '',
+      item.year ?? '',
+      normalizeCountryValue(item.country),
+      item.description || '',
+      item.source || 'PDF',
+      item.active ?? true,
+      item.page ?? 0,
+      item.pages ?? 0,
+      item.updatedAt || new Date().toISOString(),
+      item.count ?? 0,
+      item.syncStatus || 'pending',
+    ];
+  }
 }

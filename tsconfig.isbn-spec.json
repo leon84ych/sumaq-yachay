@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "include": [
+    "src/**/*.d.ts",
+    "src/app/shared/book-lookup/**/*.spec.ts",
+    "src/app/features/catalog/book/components/book-form-modal/book-form-modal.component.spec.ts",
+    "src/app/core/infrastructure/google-drive/google-drive-adapter.service.spec.ts"
+  ]
+}

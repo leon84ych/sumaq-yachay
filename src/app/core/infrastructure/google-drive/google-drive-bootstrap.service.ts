@@ -34,7 +34,7 @@ export class GoogleDriveBootstrapService {
 
   async ensureLayout(): Promise<DriveLayout> {
     if (!this.layoutPromise) {
-      this.layoutPromise = this.withBootstrapLock(() => this.bootstrap()).catch(error => {
+      this.layoutPromise = this.withBootstrapLock(() => this.bootstrap()).catch((error) => {
         this.layoutPromise = null;
         throw error;
       });
@@ -69,11 +69,14 @@ export class GoogleDriveBootstrapService {
   }
 
   async findBookById(bookId: string): Promise<DriveFile | undefined> {
-    const files = await this.findFiles([
-      { key: 'app', value: DRIVE_APP },
-      { key: 'kind', value: 'book-sheet' },
-      { key: 'bookId', value: bookId },
-    ], GOOGLE_MIME_SPREADSHEET);
+    const files = await this.findFiles(
+      [
+        { key: 'app', value: DRIVE_APP },
+        { key: 'kind', value: 'book-sheet' },
+        { key: 'bookId', value: bookId },
+      ],
+      GOOGLE_MIME_SPREADSHEET,
+    );
     return files[0];
   }
 
@@ -120,7 +123,7 @@ export class GoogleDriveBootstrapService {
         },
       });
     }
-    if (!spreadsheet.sheets?.some(sheet => sheet.properties.title === CATALOG_SHEET_NAME)) {
+    if (!spreadsheet.sheets?.some((sheet) => sheet.properties.title === CATALOG_SHEET_NAME)) {
       requests.push({ addSheet: { properties: { title: CATALOG_SHEET_NAME } } });
     }
     if (requests.length) {
@@ -149,7 +152,7 @@ export class GoogleDriveBootstrapService {
     folderId: string,
   ): Promise<void> {
     const spreadsheet = await this.api.sheets<GoogleSpreadsheet>(spreadsheetId, '');
-    const titles = new Set(spreadsheet.sheets?.map(sheet => sheet.properties.title) ?? []);
+    const titles = new Set(spreadsheet.sheets?.map((sheet) => sheet.properties.title) ?? []);
     const requests: unknown[] = [];
     if (!titles.has(META_SHEET_NAME) && spreadsheet.sheets?.[0]) {
       requests.push({
@@ -177,9 +180,12 @@ export class GoogleDriveBootstrapService {
     await this.ensureHeaders(spreadsheetId, META_SHEET_NAME, [...META_HEADERS]);
     await this.ensureHeaders(spreadsheetId, BASE_BOOK_DOMAIN, headersForDomain(BASE_BOOK_DOMAIN));
     const now = new Date().toISOString();
-    await this.ensureMeta(spreadsheetId, [
-      [CURRENT_SCHEMA_VERSION, bookId, folderId, spreadsheetId, now, now],
-    ], META_SHEET_NAME, [...META_HEADERS]);
+    await this.ensureMeta(
+      spreadsheetId,
+      [[CURRENT_SCHEMA_VERSION, bookId, folderId, spreadsheetId, now, now]],
+      META_SHEET_NAME,
+      [...META_HEADERS],
+    );
   }
 
   private async ensureHeaders(
@@ -189,16 +195,21 @@ export class GoogleDriveBootstrapService {
   ): Promise<void> {
     const range = `${quoteSheetTitle(sheet)}!1:1`;
     let response: { values?: unknown[][] } = {};
-    response = await this.api.sheets<{ values?: unknown[][] }>(
+    response = await this.api
+      .sheets<{ values?: unknown[][] }>(spreadsheetId, `/values/${encodeURIComponent(range)}`)
+      .catch(() => ({}));
+    const existing = (response.values?.[0] ?? []).map(String);
+    const merged = [...new Set([...existing, ...headers])];
+    if (existing.length === merged.length) return;
+    await this.api.sheets(
       spreadsheetId,
-      `/values/${encodeURIComponent(range)}`,
-    ).catch(() => ({}));
-    if ((response.values?.[0] ?? []).length > 0) return;
-    await this.api.sheets(spreadsheetId, `/values/${encodeURIComponent(range)}?valueInputOption=RAW`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ range, values: [headers] }),
-    });
+      `/values/${encodeURIComponent(range)}?valueInputOption=RAW`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ range, values: [merged] }),
+      },
+    );
   }
 
   private async ensureMeta(
@@ -213,11 +224,15 @@ export class GoogleDriveBootstrapService {
       `/values/${encodeURIComponent(range)}`,
     );
     if (existing.values?.length) return;
-    await this.api.sheets(spreadsheetId, `/values/${encodeURIComponent(range)}?valueInputOption=RAW`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ range, values }),
-    });
+    await this.api.sheets(
+      spreadsheetId,
+      `/values/${encodeURIComponent(range)}?valueInputOption=RAW`,
+      {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ range, values }),
+      },
+    );
   }
 
   private async findOrCreateFile(input: {
@@ -252,8 +267,8 @@ export class GoogleDriveBootstrapService {
     const query = [
       'trashed=false',
       `mimeType='${mimeType}'`,
-      ...properties.map(property =>
-        `appProperties has { key='${property.key}' and value='${property.value}' }`,
+      ...properties.map(
+        (property) => `appProperties has { key='${property.key}' and value='${property.value}' }`,
       ),
       ...(parentId ? [`'${parentId}' in parents`] : []),
     ].join(' and ');
@@ -268,7 +283,8 @@ export class GoogleDriveBootstrapService {
   }
 
   private sheetId(spreadsheet: GoogleSpreadsheet, title: string): number {
-    const id = spreadsheet.sheets?.find(sheet => sheet.properties.title === title)?.properties.sheetId;
+    const id = spreadsheet.sheets?.find((sheet) => sheet.properties.title === title)?.properties
+      .sheetId;
     if (id === undefined) throw new Error(`Google Sheet tab "${title}" was not created.`);
     return id;
   }
