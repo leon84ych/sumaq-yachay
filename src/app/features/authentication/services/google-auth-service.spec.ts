@@ -1,79 +1,70 @@
 // @vitest-environment jsdom
 
-import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
-import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GoogleAuthService } from './google-auth-service';
 
-@Component({ template: '' })
-class BookPageComponent {}
-
-function createToken(expirationSeconds: number): string {
-  const encode = (value: unknown): string =>
-    btoa(JSON.stringify(value))
-      .replaceAll('+', '-')
-      .replaceAll('/', '_')
-      .replaceAll('=', '');
-
-  return `${encode({ alg: 'none' })}.${encode({
-    name: 'Previous User',
-    email: 'previous@example.com',
-    picture: 'https://example.com/avatar.png',
-    exp: expirationSeconds,
-  })}.signature`;
-}
-
-describe('GoogleAuthService', () => {
-  beforeAll(() => {
-    TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
-  });
+describe('GoogleAuthService GIS OAuth', () => {
+  let callback: ((response: { access_token?: string; expires_in?: number }) => void) | undefined;
+  let requestAccessToken: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
+    callback = undefined;
+    requestAccessToken = vi.fn();
+    vi.stubGlobal('google', {
+      accounts: {
+        oauth2: {
+          initTokenClient: vi.fn((config: { callback: typeof callback }) => {
+            callback = config.callback;
+            return { requestAccessToken };
+          }),
+          revoke: vi.fn(),
+        },
+      },
+    });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({
+        user: {
+          displayName: 'Reader',
+          emailAddress: 'reader@example.com',
+          photoLink: 'https://example.com/avatar.png',
+        },
+      }), { status: 200 }),
+    ));
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule.withRoutes([
-          { path: 'book', component: BookPageComponent },
-        ]),
+      providers: [
+        { provide: Router, useValue: { navigateByUrl: vi.fn().mockResolvedValue(true) } },
       ],
     });
-    localStorage.clear();
   });
 
-  it('clears an expired persisted Google token and restores sign-in state', () => {
-    localStorage.setItem('g_id_token', createToken(Math.floor(Date.now() / 1000) - 60));
-
+  it('keeps the access token in memory and never persists it in localStorage', async () => {
     const service = TestBed.inject(GoogleAuthService);
+    service.initializeGoogleIdentity();
+    service.signIn();
+
+    expect(requestAccessToken).toHaveBeenCalledOnce();
+    callback?.({ access_token: 'memory-token', expires_in: 3600 });
+    await vi.waitFor(() => expect(service.isSignedIn()).toBe(true));
+
+    expect(service.idToken()).toBe('memory-token');
+    expect(localStorage.length).toBe(0);
+    await vi.waitFor(() => expect(service.currentUser()).not.toBeNull());
+    expect(service.currentUser()).toMatchObject({ email: 'reader@example.com' });
+  });
+
+  it('clears an expired/unauthorized token and requests a clean reconnect', () => {
+    const service = TestBed.inject(GoogleAuthService);
+    service.initializeGoogleIdentity();
+    service.signIn();
+    callback?.({ access_token: 'expired-token', expires_in: 3600 });
+    service.handleUnauthorized();
 
     expect(service.idToken()).toBeNull();
     expect(service.currentUser()).toBeNull();
-    expect(service.isSignedIn()).toBe(false);
-    expect(localStorage.getItem('g_id_token')).toBeNull();
-  });
-
-  it('deletes all authentication state when the session is cleared', () => {
-    localStorage.setItem('g_id_token', createToken(Math.floor(Date.now() / 1000) + 60));
-    const service = TestBed.inject(GoogleAuthService);
-
-    service.clearSession();
-
-    expect(service.idToken()).toBeNull();
-    expect(service.currentUser()).toBeNull();
-    expect(service.isSignedIn()).toBe(false);
-    expect(localStorage.getItem('g_id_token')).toBeNull();
-  });
-
-  it('redirects to the book after a valid credential is accepted', async () => {
-    const token = createToken(Math.floor(Date.now() / 1000) + 60);
-    const service = TestBed.inject(GoogleAuthService);
-    const router = TestBed.inject(Router);
-
-    service['handleCredentialResponse'](token);
-
-    expect(service.isSignedIn()).toBe(true);
-    await vi.waitFor(() => expect(router.url).toBe('/book'));
+    expect(service.reconnectRequired()).toBe(true);
+    expect(requestAccessToken).toHaveBeenCalledTimes(2);
   });
 });
