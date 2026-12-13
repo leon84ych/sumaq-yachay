@@ -193,6 +193,7 @@
         [ariaLabel]="'DOMAINS.BOOK_EVENTS.TAGS' | transloco"
         inputId="book-event-tags"
         [bookRow]="form().bookRow() ?? 0"
+        [bookId]="form().bookId()"
         [value]="form().newTags()"
         (valueChange)="form().newTags.set($event)"
       />
