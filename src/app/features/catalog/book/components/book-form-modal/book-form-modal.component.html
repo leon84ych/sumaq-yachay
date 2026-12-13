@@ -20,7 +20,7 @@
         [attr.aria-label]="'COMMON.CLOSE' | transloco"
         (click)="requestClose()"
       >
-        âœ•
+        ✕
       </button>
     </div>
 
@@ -96,6 +96,52 @@
         }
       </div>
 
+      @if (lookupState() === 'empty' && hasValidIsbnForAiFallback()) {
+        <section class="ai-lookup-fallback" aria-labelledby="ai-lookup-title">
+          <div class="ai-lookup-heading">
+            <div>
+              <h3 id="ai-lookup-title">{{ 'BOOK.MODAL.AI_LOOKUP_TITLE' | transloco }}</h3>
+              <p>{{ 'BOOK.MODAL.AI_LOOKUP_DESCRIPTION' | transloco }}</p>
+            </div>
+            <button type="button" class="btn btn-secondary" (click)="copyAiLookupPrompt()">
+              {{
+                (aiPromptCopied() ? 'BOOK.MODAL.AI_PROMPT_COPIED' : 'BOOK.MODAL.COPY_AI_PROMPT')
+                  | transloco
+              }}
+            </button>
+          </div>
+          <label for="ai-book-prompt">{{ 'BOOK.MODAL.AI_PROMPT_LABEL' | transloco }}</label>
+          <textarea
+            id="ai-book-prompt"
+            class="form-control ai-prompt"
+            readonly
+            rows="9"
+            [value]="aiLookupPrompt()"
+          ></textarea>
+
+          <label for="ai-book-json">{{ 'BOOK.MODAL.AI_JSON_LABEL' | transloco }}</label>
+          <textarea
+            id="ai-book-json"
+            class="form-control"
+            rows="10"
+            [value]="aiJson()"
+            [placeholder]="'BOOK.MODAL.AI_JSON_PLACEHOLDER' | transloco"
+            (input)="aiJson.set($any($event.target).value)"
+          ></textarea>
+          @if (aiImportError(); as error) {
+            <p class="field-error" role="alert">{{ error | transloco }}</p>
+          }
+          <button
+            type="button"
+            class="btn btn-primary ai-import-button"
+            [disabled]="!aiJson().trim()"
+            (click)="applyAiLookupJson()"
+          >
+            {{ 'BOOK.MODAL.APPLY_AI_JSON' | transloco }}
+          </button>
+        </section>
+      }
+
       <!-- Name Field -->
       <div class="form-group">
         <label for="name"
@@ -125,7 +171,7 @@
       </div>
 
       <!-- Thema Classification -->
-      <div class="form-group">
+      <div class="form-group form-wide">
         <div class="thema-heading">
           <span>{{ 'BOOK.THEMA.TITLE' | transloco: { version: themaVersion } }}</span>
           <a [href]="themaStandardUrl" target="_blank" rel="noopener noreferrer">
@@ -145,7 +191,7 @@
         }
       </div>
 
-      <div class="form-group">
+      <div class="form-group form-wide">
         <label for="thema-main-subject">
           {{ 'BOOK.THEMA.MAIN_SUBJECT' | transloco }} <span class="required">*</span>
         </label>
@@ -186,7 +232,7 @@
         }
       </div>
 
-      <div class="form-group">
+      <div class="form-group form-wide">
         <label for="thema-qualifiers">{{ 'BOOK.THEMA.QUALIFIERS' | transloco }}</label>
         <app-thema-selector
           inputId="thema-qualifiers"
@@ -212,7 +258,7 @@
           @for (suggestion of suggestions(); track suggestion.code) {
             <div class="thema-suggestion">
               <span
-                ><strong>{{ suggestion.code }}</strong> â€” {{ suggestion.label }}</span
+                ><strong>{{ suggestion.code }}</strong> — {{ suggestion.label }}</span
               >
               <div class="suggestion-actions">
                 <button type="button" class="btn-link" (click)="selectPrimary(suggestion.code)">
@@ -296,23 +342,6 @@
       </div>
 
       <div class="form-group">
-        <label for="year">{{ 'BOOK.MODAL.YEAR_LABEL' | transloco }}</label>
-        <input
-          id="year"
-          type="number"
-          min="1"
-          max="9999"
-          step="1"
-          formControlName="year"
-          [placeholder]="'BOOK.MODAL.YEAR_PLACEHOLDER' | transloco"
-          class="form-control"
-        />
-        @if (form.get('year')?.touched && form.get('year')?.invalid) {
-          <span class="field-error">{{ 'BOOK.MODAL.YEAR_ERROR' | transloco }}</span>
-        }
-      </div>
-
-      <div class="form-group">
         <label for="country">{{ 'BOOK.MODAL.COUNTRY_LABEL' | transloco }}</label>
         <app-country-selector
           inputId="country"
@@ -339,6 +368,42 @@
       </div>
 
       <div class="form-group">
+        <label for="first-published-year">{{
+          'BOOK.MODAL.FIRST_PUBLISHED_YEAR_LABEL' | transloco
+        }}</label>
+        <input
+          id="first-published-year"
+          type="number"
+          min="1"
+          max="9999"
+          step="1"
+          formControlName="firstPublishedYear"
+          [placeholder]="'BOOK.MODAL.FIRST_PUBLISHED_YEAR_PLACEHOLDER' | transloco"
+          class="form-control"
+        />
+        @if (form.get('firstPublishedYear')?.touched && form.get('firstPublishedYear')?.invalid) {
+          <span class="field-error">{{ 'BOOK.MODAL.FIRST_PUBLISHED_YEAR_ERROR' | transloco }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="year">{{ 'BOOK.MODAL.YEAR_LABEL' | transloco }}</label>
+        <input
+          id="year"
+          type="number"
+          min="1"
+          max="9999"
+          step="1"
+          formControlName="year"
+          [placeholder]="'BOOK.MODAL.YEAR_PLACEHOLDER' | transloco"
+          class="form-control"
+        />
+        @if (form.get('year')?.touched && form.get('year')?.invalid) {
+          <span class="field-error">{{ 'BOOK.MODAL.YEAR_ERROR' | transloco }}</span>
+        }
+      </div>
+
+      <div class="form-group">
         <label for="work-key">{{ 'BOOK.MODAL.WORK_KEY_LABEL' | transloco }}</label>
         <input
           id="work-key"
@@ -349,7 +414,7 @@
         />
       </div>
 
-      <div class="form-group">
+      <div class="form-group form-wide">
         <label for="cover-url">{{ 'BOOK.MODAL.COVER_URL_LABEL' | transloco }}</label>
         <input
           id="cover-url"
@@ -405,7 +470,7 @@
       </div>
 
       <!-- Description Field -->
-      <div class="form-group">
+      <div class="form-group form-wide">
         <label for="description">{{ 'BOOK.MODAL.DESCRIPTION_LABEL' | transloco }}</label>
         <textarea
           id="description"
@@ -417,7 +482,7 @@
       </div>
 
       <!-- Learning status -->
-      <div class="form-group-checkbox">
+      <div class="form-group-checkbox form-wide">
         <label class="checkbox-label">
           <input type="checkbox" formControlName="studying" />
           <span>{{ 'BOOK.MODAL.STUDYING_LABEL' | transloco }}</span>

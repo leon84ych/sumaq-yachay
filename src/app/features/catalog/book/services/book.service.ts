@@ -16,7 +16,7 @@ import { DOCUMENT } from '@angular/common';
 import { BOOK_ENTRY_COUNT_UPDATED_EVENT } from './book-entry-count.events';
 
 const CONTENT_SEARCH_TERMS: Record<string, string[]> = {
-  indexes: ['index', 'ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­ndice'],
+  indexes: ['index', 'índice'],
   concepts: ['concepts', 'conceptos'],
   quotes: ['quotes', 'citas'],
   passages: ['passages', 'pasajes'],

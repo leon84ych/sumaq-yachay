@@ -16,6 +16,7 @@ describe('BookLookupService', () => {
         authors: 'Ada Author',
         publisher: 'Open Publisher',
         publishedYear: 2000,
+        firstPublishedYear: 1984,
         language: 'English',
         pageCount: 100,
         description: 'Short description',
@@ -40,6 +41,7 @@ describe('BookLookupService', () => {
     expect(result.description).toBe('A much richer Google Books description.');
     expect(result.rawCategories).toEqual(['Computer Science', 'Computers']);
     expect(result.workKey).toBe('/works/OL1W');
+    expect(result.firstPublishedYear).toBe(1984);
   });
 
   it('returns partial or empty results without adding Authorization headers', async () => {
@@ -58,6 +60,9 @@ describe('BookLookupService', () => {
         ),
       )
       .mockResolvedValueOnce(new Response(JSON.stringify({ totalItems: 0 }), { status: 200 }));
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ docs: [{ first_publish_year: 1900 }] }), { status: 200 }),
+    );
     vi.stubGlobal('fetch', fetchMock);
     const service = new BookLookupService();
 

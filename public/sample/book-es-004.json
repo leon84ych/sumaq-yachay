@@ -2,9 +2,9 @@
     "NOTES":  [
                   {
                       "id":  "sample-note-01",
-                      "title":  "Memoria y diÃ¡logo",
+                      "title":  "Memoria y diálogo",
                       "type":  "Idea",
-                      "text":  "Observar cÃ³mo las conversaciones reconstruyen el pasado desde perspectivas distintas.",
+                      "text":  "Observar cómo las conversaciones reconstruyen el pasado desde perspectivas distintas.",
                       "color":  "#52796f",
                       "page":  "1",
                       "tags":  [
@@ -15,9 +15,9 @@
                   },
                   {
                       "id":  "sample-note-02",
-                      "title":  "Desencanto polÃ­tico",
+                      "title":  "Desencanto político",
                       "type":  "Critic",
-                      "text":  "Relacionar la desilusiÃ³n personal de los personajes con el contexto polÃ­tico que recuerdan.",
+                      "text":  "Relacionar la desilusión personal de los personajes con el contexto político que recuerdan.",
                       "color":  "#a44a3f",
                       "page":  "2",
                       "tags":  [
@@ -44,7 +44,7 @@
                   {
                       "id":  "sample-index-01",
                       "parentId":  "",
-                      "name":  "ReconstrucciÃ³n del pasado mediante el diÃ¡logo",
+                      "name":  "Reconstrucción del pasado mediante el diálogo",
                       "page":  "1",
                       "tags":  [
                                    "#memoria"
@@ -55,7 +55,7 @@
                   {
                       "id":  "sample-index-02",
                       "parentId":  "",
-                      "name":  "Crisis personal y desilusiÃ³n polÃ­tica",
+                      "name":  "Crisis personal y desilusión política",
                       "page":  "2",
                       "tags":  [
                                    "#desencanto"
@@ -77,7 +77,7 @@
                   {
                       "id":  "sample-index-04",
                       "parentId":  "sample-index-01",
-                      "name":  "Control polÃ­tico, vigilancia y obediencia",
+                      "name":  "Control político, vigilancia y obediencia",
                       "page":  "4",
                       "tags":  [
                                    "#autoritarismo"
@@ -91,7 +91,7 @@
                       "name":  "Intereses privados y estructuras de poder",
                       "page":  "5",
                       "tags":  [
-                                   "#corrupciÃ³n"
+                                   "#corrupción"
                                ],
                       "contributor":  "leon84ych",
                       "syncStatus":  "pending"
@@ -99,7 +99,7 @@
                   {
                       "id":  "sample-index-06",
                       "parentId":  "sample-index-02",
-                      "name":  "Dependencia, clase social y subordinaciÃ³n",
+                      "name":  "Dependencia, clase social y subordinación",
                       "page":  "6",
                       "tags":  [
                                    "#desigualdad"
@@ -110,7 +110,7 @@
                   {
                       "id":  "sample-index-07",
                       "parentId":  "sample-index-04",
-                      "name":  "JerarquÃ­as sociales y tensiones urbanas",
+                      "name":  "Jerarquías sociales y tensiones urbanas",
                       "page":  "7",
                       "tags":  [
                                    "#sociedad"
@@ -121,7 +121,7 @@
                   {
                       "id":  "sample-index-08",
                       "parentId":  "sample-index-02",
-                      "name":  "MÃºltiples voces y tiempos narrativos",
+                      "name":  "Múltiples voces y tiempos narrativos",
                       "page":  "8",
                       "tags":  [
                                    "#perspectiva"
@@ -132,7 +132,7 @@
                   {
                       "id":  "sample-index-09",
                       "parentId":  "sample-index-03",
-                      "name":  "SuperposiciÃ³n temporal y causalidad",
+                      "name":  "Superposición temporal y causalidad",
                       "page":  "9",
                       "tags":  [
                                    "#tiempo"
@@ -158,7 +158,7 @@
                           "name":  "Santiago Zavala",
                           "roleType":  "protagonist",
                           "nature":  "fictitious",
-                          "description":  "Personaje central cuya conversaciÃ³n con Ambrosio permite reconstruir experiencias familiares, polÃ­ticas y personales marcadas por el desencanto.",
+                          "description":  "Personaje central cuya conversación con Ambrosio permite reconstruir experiencias familiares, políticas y personales marcadas por el desencanto.",
                           "role":  "",
                           "page":  "144",
                           "tags":  [
@@ -175,7 +175,7 @@
                           "name":  "Ambrosio",
                           "roleType":  "protagonist",
                           "nature":  "fictitious",
-                          "description":  "Personaje cuya conversaciÃ³n con Santiago conecta experiencias personales con relaciones de dependencia, poder y desigualdad social.",
+                          "description":  "Personaje cuya conversación con Santiago conecta experiencias personales con relaciones de dependencia, poder y desigualdad social.",
                           "role":  "",
                           "page":  "101",
                           "tags":  [
@@ -189,14 +189,14 @@
                       },
                       {
                           "id":  "sample-character-03",
-                          "name":  "Don FermÃ­n Zavala",
+                          "name":  "Don Fermín Zavala",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Padre de Santiago y figura importante para comprender las tensiones familiares, econÃ³micas y polÃ­ticas que rodean al protagonista.",
+                          "description":  "Padre de Santiago y figura importante para comprender las tensiones familiares, económicas y políticas que rodean al protagonista.",
                           "role":  "Padre",
                           "page":  "9",
                           "tags":  [
-                                       "#fermÃ­n-zavala",
+                                       "#fermín-zavala",
                                        "#familia",
                                        "#poder"
                                    ],
@@ -206,16 +206,16 @@
                       },
                       {
                           "id":  "sample-character-04",
-                          "name":  "Cayo BermÃºdez",
+                          "name":  "Cayo Bermúdez",
                           "roleType":  "antagonist",
                           "nature":  "fictitious",
-                          "description":  "Figura vinculada con los mecanismos de poder polÃ­tico, represiÃ³n, influencia y corrupciÃ³n examinados por la novela.",
+                          "description":  "Figura vinculada con los mecanismos de poder político, represión, influencia y corrupción examinados por la novela.",
                           "role":  "",
                           "page":  "206",
                           "tags":  [
-                                       "#cayo-bermÃºdez",
+                                       "#cayo-bermúdez",
                                        "#autoritarismo",
-                                       "#corrupciÃ³n"
+                                       "#corrupción"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending",
@@ -243,7 +243,7 @@
                           "name":  "Hortensia",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Personaje relacionado con los cÃ­rculos de poder y con distintas conexiones personales que forman parte de la compleja reconstrucciÃ³n narrativa.",
+                          "description":  "Personaje relacionado con los círculos de poder y con distintas conexiones personales que forman parte de la compleja reconstrucción narrativa.",
                           "role":  "",
                           "page":  "203",
                           "tags":  [
@@ -260,7 +260,7 @@
                           "name":  "Carlitos",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Personaje relacionado con el entorno periodÃ­stico y personal de Santiago durante su vida adulta.",
+                          "description":  "Personaje relacionado con el entorno periodístico y personal de Santiago durante su vida adulta.",
                           "role":  "Periodista",
                           "page":  "75",
                           "tags":  [
@@ -277,7 +277,7 @@
                           "name":  "Ana",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Esposa de Santiago, vinculada con su vida cotidiana y con la dimensiÃ³n personal de su desencanto.",
+                          "description":  "Esposa de Santiago, vinculada con su vida cotidiana y con la dimensión personal de su desencanto.",
                           "role":  "",
                           "page":  "80",
                           "tags":  [
@@ -291,16 +291,16 @@
                       },
                       {
                           "id":  "sample-character-09",
-                          "name":  "AÃ­da",
+                          "name":  "Aída",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Personaje asociado con la juventud de Santiago y con su acercamiento a discusiones polÃ­ticas e ideolÃ³gicas.",
+                          "description":  "Personaje asociado con la juventud de Santiago y con su acercamiento a discusiones políticas e ideológicas.",
                           "role":  "",
                           "page":  "32",
                           "tags":  [
-                                       "#aÃ­da",
+                                       "#aída",
                                        "#juventud",
-                                       "#polÃ­tica"
+                                       "#política"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending",
@@ -311,12 +311,12 @@
                           "name":  "Jacobo",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Personaje relacionado con el ambiente juvenil y polÃ­tico que forma parte de las experiencias de Santiago.",
+                          "description":  "Personaje relacionado con el ambiente juvenil y político que forma parte de las experiencias de Santiago.",
                           "role":  "",
                           "page":  "90",
                           "tags":  [
                                        "#jacobo",
-                                       "#polÃ­tica",
+                                       "#política",
                                        "#juventud"
                                    ],
                           "contributor":  "leon84ych",
@@ -328,12 +328,12 @@
                      {
                          "id":  "sample-concept-01",
                          "term":  "Autoritarismo",
-                         "definition":  "Sistema o prÃ¡ctica polÃ­tica caracterizada por la concentraciÃ³n del poder y la reducciÃ³n de los espacios efectivos de oposiciÃ³n.",
-                         "category":  "Tema polÃ­tico",
+                         "definition":  "Sistema o práctica política caracterizada por la concentración del poder y la reducción de los espacios efectivos de oposición.",
+                         "category":  "Tema político",
                          "page":  "35",
                          "tags":  [
                                       "#poder",
-                                      "#polÃ­tica",
+                                      "#política",
                                       "#autoritarismo"
                                   ],
                          "syncStatus":  "pending",
@@ -341,14 +341,14 @@
                      },
                      {
                          "id":  "sample-concept-02",
-                         "term":  "CorrupciÃ³n",
+                         "term":  "Corrupción",
                          "definition":  "Uso del poder, la influencia o los recursos institucionales en beneficio de intereses particulares.",
-                         "category":  "Tema polÃ­tico",
+                         "category":  "Tema político",
                          "page":  "152",
                          "tags":  [
                                       "#poder",
                                       "#instituciones",
-                                      "#corrupciÃ³n"
+                                      "#corrupción"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -356,7 +356,7 @@
                      {
                          "id":  "sample-concept-03",
                          "term":  "Desencanto",
-                         "definition":  "PÃ©rdida de expectativas o ideales frente a una realidad percibida como degradada, limitada o contradictoria.",
+                         "definition":  "Pérdida de expectativas o ideales frente a una realidad percibida como degradada, limitada o contradictoria.",
                          "category":  "Tema",
                          "page":  "127",
                          "tags":  [
@@ -369,28 +369,28 @@
                      },
                      {
                          "id":  "sample-concept-04",
-                         "term":  "FragmentaciÃ³n temporal",
-                         "definition":  "TÃ©cnica narrativa que presenta acontecimientos de diferentes momentos sin seguir una progresiÃ³n cronolÃ³gica simple.",
-                         "category":  "TÃ©cnica narrativa",
+                         "term":  "Fragmentación temporal",
+                         "definition":  "Técnica narrativa que presenta acontecimientos de diferentes momentos sin seguir una progresión cronológica simple.",
+                         "category":  "Técnica narrativa",
                          "page":  "239",
                          "tags":  [
                                       "#tiempo",
                                       "#estructura",
-                                      "#fragmentaciÃ³n-temporal"
+                                      "#fragmentación-temporal"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
                      },
                      {
                          "id":  "sample-concept-05",
-                         "term":  "PolifonÃ­a narrativa",
-                         "definition":  "ConstrucciÃ³n de una narraciÃ³n mediante mÃºltiples voces y perspectivas que interactÃºan y ofrecen interpretaciones diferentes.",
-                         "category":  "TÃ©cnica narrativa",
+                         "term":  "Polifonía narrativa",
+                         "definition":  "Construcción de una narración mediante múltiples voces y perspectivas que interactúan y ofrecen interpretaciones diferentes.",
+                         "category":  "Técnica narrativa",
                          "page":  "135",
                          "tags":  [
                                       "#voces",
                                       "#perspectiva",
-                                      "#polifonÃ­a"
+                                      "#polifonía"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -398,7 +398,7 @@
                      {
                          "id":  "sample-concept-06",
                          "term":  "Desigualdad social",
-                         "definition":  "DistribuciÃ³n desigual de recursos, oportunidades, influencia y poder entre diferentes grupos sociales.",
+                         "definition":  "Distribución desigual de recursos, oportunidades, influencia y poder entre diferentes grupos sociales.",
                          "category":  "Tema social",
                          "page":  "70",
                          "tags":  [
@@ -427,10 +427,10 @@
                          "id":  "sample-concept-08",
                          "term":  "Poder informal",
                          "definition":  "Influencia ejercida mediante contactos, favores, lealtades y relaciones personales fuera de procedimientos institucionales transparentes.",
-                         "category":  "Tema polÃ­tico",
+                         "category":  "Tema político",
                          "page":  "204",
                          "tags":  [
-                                      "#corrupciÃ³n",
+                                      "#corrupción",
                                       "#influencia",
                                       "#poder-informal"
                                   ],
@@ -440,7 +440,7 @@
                      {
                          "id":  "sample-concept-09",
                          "term":  "Crisis de identidad",
-                         "definition":  "Conflicto entre la imagen que una persona tiene de sÃ­ misma y las condiciones familiares, sociales o polÃ­ticas que influyen en su vida.",
+                         "definition":  "Conflicto entre la imagen que una persona tiene de sí misma y las condiciones familiares, sociales o políticas que influyen en su vida.",
                          "category":  "Tema",
                          "page":  "117",
                          "tags":  [
@@ -454,11 +454,11 @@
                      {
                          "id":  "sample-concept-10",
                          "term":  "Responsabilidad social",
-                         "definition":  "Problema relacionado con la participaciÃ³n individual en estructuras sociales y polÃ­ticas que producen efectos sobre otras personas.",
-                         "category":  "Tema Ã©tico",
+                         "definition":  "Problema relacionado con la participación individual en estructuras sociales y políticas que producen efectos sobre otras personas.",
+                         "category":  "Tema ético",
                          "page":  "237",
                          "tags":  [
-                                      "#Ã©tica",
+                                      "#ética",
                                       "#sociedad",
                                       "#responsabilidad-social"
                                   ],
@@ -470,9 +470,9 @@
                     {
                         "id":  "sample-glosary-01",
                         "term":  "autoritarismo",
-                        "definition":  "Forma de ejercicio del poder que privilegia la autoridad concentrada y restringe la oposiciÃ³n efectiva.",
+                        "definition":  "Forma de ejercicio del poder que privilegia la autoridad concentrada y restringe la oposición efectiva.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Derivado de autoridad, procedente del latÃ­n auctoritas.",
+                        "etymology":  "Derivado de autoridad, procedente del latín auctoritas.",
                         "synonyms":  [
                                          "autocracia",
                                          "despotismo"
@@ -481,7 +481,7 @@
                         "page":  "242",
                         "tags":  [
                                      "#autoritarismo",
-                                     "#polÃ­tica"
+                                     "#política"
                                  ],
                         "contributor":  "leon84ych",
                         "syncStatus":  "pending",
@@ -489,18 +489,18 @@
                     },
                     {
                         "id":  "sample-glosary-02",
-                        "term":  "corrupciÃ³n",
-                        "definition":  "Uso indebido de una posiciÃ³n de poder o confianza para obtener beneficios particulares.",
+                        "term":  "corrupción",
+                        "definition":  "Uso indebido de una posición de poder o confianza para obtener beneficios particulares.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n corruptio, relacionado con deterioro o alteraciÃ³n.",
+                        "etymology":  "Del latín corruptio, relacionado con deterioro o alteración.",
                         "synonyms":  [
                                          "soborno",
                                          "venalidad"
                                      ],
-                        "contextSentence":  "La corrupciÃ³n puede convertir las relaciones personales en instrumentos de acceso al poder.",
+                        "contextSentence":  "La corrupción puede convertir las relaciones personales en instrumentos de acceso al poder.",
                         "page":  "130",
                         "tags":  [
-                                     "#corrupciÃ³n",
+                                     "#corrupción",
                                      "#poder"
                                  ],
                         "contributor":  "leon84ych",
@@ -509,18 +509,18 @@
                     },
                     {
                         "id":  "sample-glosary-03",
-                        "term":  "oligarquÃ­a",
-                        "definition":  "Sistema o grupo en el que el poder se concentra en un nÃºmero reducido de personas.",
+                        "term":  "oligarquía",
+                        "definition":  "Sistema o grupo en el que el poder se concentra en un número reducido de personas.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del griego oligarkhia, formado por tÃ©rminos relacionados con pocos y gobierno.",
+                        "etymology":  "Del griego oligarkhia, formado por términos relacionados con pocos y gobierno.",
                         "synonyms":  [
-                                         "Ã©lite gobernante",
-                                         "minorÃ­a dominante"
+                                         "élite gobernante",
+                                         "minoría dominante"
                                      ],
-                        "contextSentence":  "Una oligarquÃ­a puede conservar influencia mediante redes econÃ³micas, familiares y polÃ­ticas.",
+                        "contextSentence":  "Una oligarquía puede conservar influencia mediante redes económicas, familiares y políticas.",
                         "page":  "211",
                         "tags":  [
-                                     "#oligarquÃ­a",
+                                     "#oligarquía",
                                      "#poder"
                                  ],
                         "contributor":  "leon84ych",
@@ -529,18 +529,18 @@
                     },
                     {
                         "id":  "sample-glosary-04",
-                        "term":  "represiÃ³n",
-                        "definition":  "AcciÃ³n de contener o perseguir conductas, grupos o ideas mediante mecanismos de coerciÃ³n.",
+                        "term":  "represión",
+                        "definition":  "Acción de contener o perseguir conductas, grupos o ideas mediante mecanismos de coerción.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n repressio, relacionado con contener o hacer retroceder.",
+                        "etymology":  "Del latín repressio, relacionado con contener o hacer retroceder.",
                         "synonyms":  [
-                                         "coerciÃ³n",
-                                         "persecuciÃ³n"
+                                         "coerción",
+                                         "persecución"
                                      ],
-                        "contextSentence":  "La represiÃ³n transforma el desacuerdo polÃ­tico en un riesgo personal.",
+                        "contextSentence":  "La represión transforma el desacuerdo político en un riesgo personal.",
                         "page":  "180",
                         "tags":  [
-                                     "#represiÃ³n",
+                                     "#represión",
                                      "#autoritarismo"
                                  ],
                         "contributor":  "leon84ych",
@@ -550,14 +550,14 @@
                     {
                         "id":  "sample-glosary-05",
                         "term":  "desencanto",
-                        "definition":  "PÃ©rdida de una ilusiÃ³n, expectativa o confianza anteriormente sostenida.",
+                        "definition":  "Pérdida de una ilusión, expectativa o confianza anteriormente sostenida.",
                         "partOfSpeech":  "Noun",
                         "etymology":  "Formado por des- y encanto.",
                         "synonyms":  [
-                                         "desilusiÃ³n",
-                                         "decepciÃ³n"
+                                         "desilusión",
+                                         "decepción"
                                      ],
-                        "contextSentence":  "El desencanto personal puede crecer cuando las expectativas polÃ­ticas chocan repetidamente con la realidad.",
+                        "contextSentence":  "El desencanto personal puede crecer cuando las expectativas políticas chocan repetidamente con la realidad.",
                         "page":  "188",
                         "tags":  [
                                      "#desencanto",
@@ -570,18 +570,18 @@
                     {
                         "id":  "sample-glosary-06",
                         "term":  "clientelismo",
-                        "definition":  "PrÃ¡ctica polÃ­tica basada en el intercambio de favores, recursos o protecciÃ³n por apoyo y lealtad.",
+                        "definition":  "Práctica política basada en el intercambio de favores, recursos o protección por apoyo y lealtad.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Derivado de cliente, del latÃ­n cliens, asociado histÃ³ricamente con relaciones de dependencia y protecciÃ³n.",
+                        "etymology":  "Derivado de cliente, del latín cliens, asociado históricamente con relaciones de dependencia y protección.",
                         "synonyms":  [
-                                         "favoritismo polÃ­tico",
+                                         "favoritismo político",
                                          "patronazgo"
                                      ],
                         "contextSentence":  "El clientelismo sustituye reglas impersonales por obligaciones construidas mediante favores.",
                         "page":  "130",
                         "tags":  [
                                      "#clientelismo",
-                                     "#polÃ­tica"
+                                     "#política"
                                  ],
                         "contributor":  "leon84ych",
                         "syncStatus":  "pending",
@@ -589,19 +589,19 @@
                     },
                     {
                         "id":  "sample-glosary-07",
-                        "term":  "polifonÃ­a",
-                        "definition":  "Presencia simultÃ¡nea o entrelazada de distintas voces dentro de una obra.",
+                        "term":  "polifonía",
+                        "definition":  "Presencia simultánea o entrelazada de distintas voces dentro de una obra.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del griego, a partir de elementos relacionados con mÃºltiples y voz.",
+                        "etymology":  "Del griego, a partir de elementos relacionados con múltiples y voz.",
                         "synonyms":  [
                                          "multiplicidad de voces",
                                          "pluralidad narrativa"
                                      ],
-                        "contextSentence":  "La polifonÃ­a permite reconstruir un acontecimiento desde experiencias y perspectivas diferentes.",
+                        "contextSentence":  "La polifonía permite reconstruir un acontecimiento desde experiencias y perspectivas diferentes.",
                         "page":  "238",
                         "tags":  [
-                                     "#polifonÃ­a",
-                                     "#narraciÃ³n"
+                                     "#polifonía",
+                                     "#narración"
                                  ],
                         "contributor":  "leon84ych",
                         "syncStatus":  "pending",
@@ -609,18 +609,18 @@
                     },
                     {
                         "id":  "sample-glosary-08",
-                        "term":  "fragmentaciÃ³n",
-                        "definition":  "OrganizaciÃ³n de una narraciÃ³n mediante partes discontinuas o desplazamientos de tiempo, voz y perspectiva.",
+                        "term":  "fragmentación",
+                        "definition":  "Organización de una narración mediante partes discontinuas o desplazamientos de tiempo, voz y perspectiva.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Derivado del latÃ­n fragmentum, relacionado con una parte separada.",
+                        "etymology":  "Derivado del latín fragmentum, relacionado con una parte separada.",
                         "synonyms":  [
                                          "discontinuidad",
-                                         "segmentaciÃ³n"
+                                         "segmentación"
                                      ],
-                        "contextSentence":  "La fragmentaciÃ³n exige que el lector reconstruya relaciones temporales que no aparecen ordenadas de manera lineal.",
+                        "contextSentence":  "La fragmentación exige que el lector reconstruya relaciones temporales que no aparecen ordenadas de manera lineal.",
                         "page":  "240",
                         "tags":  [
-                                     "#fragmentaciÃ³n",
+                                     "#fragmentación",
                                      "#estructura"
                                  ],
                         "contributor":  "leon84ych",
@@ -629,18 +629,18 @@
                     },
                     {
                         "id":  "sample-glosary-09",
-                        "term":  "jerarquÃ­a",
-                        "definition":  "OrganizaciÃ³n de personas o grupos segÃºn diferentes niveles de autoridad, prestigio o posiciÃ³n.",
+                        "term":  "jerarquía",
+                        "definition":  "Organización de personas o grupos según diferentes niveles de autoridad, prestigio o posición.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del griego hierarkhia, tÃ©rmino relacionado originalmente con autoridad sagrada.",
+                        "etymology":  "Del griego hierarkhia, término relacionado originalmente con autoridad sagrada.",
                         "synonyms":  [
-                                         "gradaciÃ³n",
+                                         "gradación",
                                          "orden de autoridad"
                                      ],
-                        "contextSentence":  "La jerarquÃ­a social determina quiÃ©n puede ejercer influencia y quiÃ©n depende de decisiones ajenas.",
+                        "contextSentence":  "La jerarquía social determina quién puede ejercer influencia y quién depende de decisiones ajenas.",
                         "page":  "9",
                         "tags":  [
-                                     "#jerarquÃ­a",
+                                     "#jerarquía",
                                      "#sociedad"
                                  ],
                         "contributor":  "leon84ych",
@@ -650,14 +650,14 @@
                     {
                         "id":  "sample-glosary-10",
                         "term":  "complicidad",
-                        "definition":  "ParticipaciÃ³n o cooperaciÃ³n, directa o indirecta, en una acciÃ³n realizada por otras personas.",
+                        "definition":  "Participación o cooperación, directa o indirecta, en una acción realizada por otras personas.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n complex, relacionado con estar unido o implicado.",
+                        "etymology":  "Del latín complex, relacionado con estar unido o implicado.",
                         "synonyms":  [
                                          "connivencia",
-                                         "colaboraciÃ³n"
+                                         "colaboración"
                                      ],
-                        "contextSentence":  "La complicidad puede surgir tanto de una acciÃ³n deliberada como de la aceptaciÃ³n silenciosa de ciertos abusos.",
+                        "contextSentence":  "La complicidad puede surgir tanto de una acción deliberada como de la aceptación silenciosa de ciertos abusos.",
                         "page":  "249",
                         "tags":  [
                                      "#complicidad",
@@ -671,14 +671,14 @@
     "PASSAGES":  [
                      {
                          "id":  "sample-passage-01",
-                         "title":  "La conversaciÃ³n",
-                         "passageText":  "Dos hombres compartÃ­an una mesa mientras el pasado entraba y salÃ­a de la conversaciÃ³n. Cada respuesta abrÃ­a un recuerdo diferente y lo que parecÃ­a una charla terminaba convirtiÃ©ndose en una investigaciÃ³n de sus propias vidas.",
-                         "book":  "ConversaciÃ³n en La Catedral",
+                         "title":  "La conversación",
+                         "passageText":  "Dos hombres compartían una mesa mientras el pasado entraba y salía de la conversación. Cada respuesta abría un recuerdo diferente y lo que parecía una charla terminaba convirtiéndose en una investigación de sus propias vidas.",
+                         "book":  "Conversación en La Catedral",
                          "author":  "Mario Vargas Llosa",
                          "page":  "4",
                          "tags":  [
                                       "#muestra",
-                                      "#conversaciÃ³n",
+                                      "#conversación",
                                       "#memoria"
                                   ],
                          "contributor":  "leon84ych",
@@ -687,8 +687,8 @@
                      {
                          "id":  "sample-passage-02",
                          "title":  "El poder invisible",
-                         "passageText":  "Las decisiones parecÃ­an tomarse lejos de quienes sufrÃ­an sus consecuencias. Un nombre pronunciado en una oficina podÃ­a modificar una vida sin necesidad de explicar quiÃ©n habÃ­a dado realmente la orden.",
-                         "book":  "ConversaciÃ³n en La Catedral",
+                         "passageText":  "Las decisiones parecían tomarse lejos de quienes sufrían sus consecuencias. Un nombre pronunciado en una oficina podía modificar una vida sin necesidad de explicar quién había dado realmente la orden.",
+                         "book":  "Conversación en La Catedral",
                          "author":  "Mario Vargas Llosa",
                          "page":  "137",
                          "tags":  [
@@ -702,8 +702,8 @@
                      {
                          "id":  "sample-passage-03",
                          "title":  "La familia",
-                         "passageText":  "La casa ofrecÃ­a seguridad y al mismo tiempo imponÃ­a expectativas. Alejarse de ella significaba ganar independencia, pero tambiÃ©n descubrir cuÃ¡nto de la familia continuaba viajando dentro de uno.",
-                         "book":  "ConversaciÃ³n en La Catedral",
+                         "passageText":  "La casa ofrecía seguridad y al mismo tiempo imponía expectativas. Alejarse de ella significaba ganar independencia, pero también descubrir cuánto de la familia continuaba viajando dentro de uno.",
+                         "book":  "Conversación en La Catedral",
                          "author":  "Mario Vargas Llosa",
                          "page":  "178",
                          "tags":  [
@@ -717,8 +717,8 @@
                      {
                          "id":  "sample-passage-04",
                          "title":  "Una ciudad dividida",
-                         "passageText":  "Las mismas calles conducÃ­an a mundos sociales distintos. La distancia podÃ­a medirse en pocas cuadras y, sin embargo, significar diferencias enormes de dinero, influencia y oportunidad.",
-                         "book":  "ConversaciÃ³n en La Catedral",
+                         "passageText":  "Las mismas calles conducían a mundos sociales distintos. La distancia podía medirse en pocas cuadras y, sin embargo, significar diferencias enormes de dinero, influencia y oportunidad.",
+                         "book":  "Conversación en La Catedral",
                          "author":  "Mario Vargas Llosa",
                          "page":  "8",
                          "tags":  [
@@ -732,13 +732,13 @@
                      {
                          "id":  "sample-passage-05",
                          "title":  "El favor",
-                         "passageText":  "Nada se presentaba abiertamente como una orden. HabÃ­a recomendaciones, favores pendientes y nombres importantes, hasta que la diferencia entre ayuda y obligaciÃ³n resultaba imposible de distinguir.",
-                         "book":  "ConversaciÃ³n en La Catedral",
+                         "passageText":  "Nada se presentaba abiertamente como una orden. Había recomendaciones, favores pendientes y nombres importantes, hasta que la diferencia entre ayuda y obligación resultaba imposible de distinguir.",
+                         "book":  "Conversación en La Catedral",
                          "author":  "Mario Vargas Llosa",
                          "page":  "21",
                          "tags":  [
                                       "#muestra",
-                                      "#corrupciÃ³n",
+                                      "#corrupción",
                                       "#influencia"
                                   ],
                          "contributor":  "leon84ych",
@@ -747,13 +747,13 @@
                      {
                          "id":  "sample-passage-06",
                          "title":  "Voces superpuestas",
-                         "passageText":  "Una voz comenzaba en el presente y otra parecÃ­a responder desde aÃ±os atrÃ¡s. Los diÃ¡logos se cruzaban hasta que comprender una frase exigÃ­a reconocer tambiÃ©n el tiempo desde el cual habÃ­a sido pronunciada.",
-                         "book":  "ConversaciÃ³n en La Catedral",
+                         "passageText":  "Una voz comenzaba en el presente y otra parecía responder desde años atrás. Los diálogos se cruzaban hasta que comprender una frase exigía reconocer también el tiempo desde el cual había sido pronunciada.",
+                         "book":  "Conversación en La Catedral",
                          "author":  "Mario Vargas Llosa",
                          "page":  "1",
                          "tags":  [
                                       "#muestra",
-                                      "#polifonÃ­a",
+                                      "#polifonía",
                                       "#tiempo"
                                   ],
                          "contributor":  "leon84ych",
@@ -762,8 +762,8 @@
                      {
                          "id":  "sample-passage-07",
                          "title":  "El desencanto",
-                         "passageText":  "HabÃ­a imaginado que rechazar ciertas ventajas bastarÃ­a para sentirse libre de ellas. Con los aÃ±os descubriÃ³ que renunciar a un privilegio no borraba automÃ¡ticamente las estructuras que lo habÃ­an producido.",
-                         "book":  "ConversaciÃ³n en La Catedral",
+                         "passageText":  "Había imaginado que rechazar ciertas ventajas bastaría para sentirse libre de ellas. Con los años descubrió que renunciar a un privilegio no borraba automáticamente las estructuras que lo habían producido.",
+                         "book":  "Conversación en La Catedral",
                          "author":  "Mario Vargas Llosa",
                          "page":  "33",
                          "tags":  [
@@ -776,15 +776,15 @@
                      },
                      {
                          "id":  "sample-passage-08",
-                         "title":  "La memoria polÃ­tica",
-                         "passageText":  "El paÃ­s que cada uno recordaba no era exactamente el mismo. Para unos, determinados aÃ±os significaban estabilidad; para otros, miedo, silencio y puertas que convenÃ­a no tocar.",
-                         "book":  "ConversaciÃ³n en La Catedral",
+                         "title":  "La memoria política",
+                         "passageText":  "El país que cada uno recordaba no era exactamente el mismo. Para unos, determinados años significaban estabilidad; para otros, miedo, silencio y puertas que convenía no tocar.",
+                         "book":  "Conversación en La Catedral",
                          "author":  "Mario Vargas Llosa",
                          "page":  "22",
                          "tags":  [
                                       "#muestra",
                                       "#memoria",
-                                      "#polÃ­tica"
+                                      "#política"
                                   ],
                          "contributor":  "leon84ych",
                          "syncStatus":  "pending"
@@ -792,8 +792,8 @@
                      {
                          "id":  "sample-passage-09",
                          "title":  "Responsabilidad",
-                         "passageText":  "Era sencillo seÃ±alar al hombre que firmaba una orden. MÃ¡s difÃ­cil resultaba seguir la cadena de silencios, obediencias, beneficios y pequeÃ±as decisiones que permitÃ­an que esa orden se volviera realidad.",
-                         "book":  "ConversaciÃ³n en La Catedral",
+                         "passageText":  "Era sencillo señalar al hombre que firmaba una orden. Más difícil resultaba seguir la cadena de silencios, obediencias, beneficios y pequeñas decisiones que permitían que esa orden se volviera realidad.",
+                         "book":  "Conversación en La Catedral",
                          "author":  "Mario Vargas Llosa",
                          "page":  "15",
                          "tags":  [
@@ -807,8 +807,8 @@
                      {
                          "id":  "sample-passage-10",
                          "title":  "Pasado y presente",
-                         "passageText":  "La conversaciÃ³n avanzaba hacia atrÃ¡s y hacia adelante. El presente formulaba preguntas y el pasado respondÃ­a con hechos incompletos, versiones contradictorias y consecuencias que todavÃ­a seguÃ­an abiertas.",
-                         "book":  "ConversaciÃ³n en La Catedral",
+                         "passageText":  "La conversación avanzaba hacia atrás y hacia adelante. El presente formulaba preguntas y el pasado respondía con hechos incompletos, versiones contradictorias y consecuencias que todavía seguían abiertas.",
+                         "book":  "Conversación en La Catedral",
                          "author":  "Mario Vargas Llosa",
                          "page":  "172",
                          "tags":  [
@@ -828,12 +828,12 @@
                        "nature":  "real",
                        "coordinates":  "-12.0464,-77.0428",
                        "color":  "#7B858B",
-                       "description":  "Ciudad principal del universo narrativo y espacio desde el cual se exploran las divisiones sociales, la polÃ­tica y la vida cotidiana peruana.",
-                       "source":  "ConversaciÃ³n en La Catedral",
+                       "description":  "Ciudad principal del universo narrativo y espacio desde el cual se exploran las divisiones sociales, la política y la vida cotidiana peruana.",
+                       "source":  "Conversación en La Catedral",
                        "page":  "248",
                        "tags":  [
                                     "#lima",
-                                    "#perÃº",
+                                    "#perú",
                                     "#sociedad"
                                 ],
                        "contributor":  "leon84ych",
@@ -841,17 +841,17 @@
                    },
                    {
                        "id":  "sample-place-02",
-                       "name":  "PerÃº",
+                       "name":  "Perú",
                        "type":  "country",
                        "nature":  "real",
                        "coordinates":  "-9.1900,-75.0152",
                        "color":  "#B24C4C",
-                       "description":  "Contexto nacional de los conflictos polÃ­ticos, sociales y personales examinados por la novela.",
-                       "source":  "ConversaciÃ³n en La Catedral",
+                       "description":  "Contexto nacional de los conflictos políticos, sociales y personales examinados por la novela.",
+                       "source":  "Conversación en La Catedral",
                        "page":  "209",
                        "tags":  [
-                                    "#perÃº",
-                                    "#polÃ­tica",
+                                    "#perú",
+                                    "#política",
                                     "#sociedad"
                                 ],
                        "contributor":  "leon84ych",
@@ -864,12 +864,12 @@
                        "nature":  "real",
                        "coordinates":  "",
                        "color":  "#8B6F5A",
-                       "description":  "Establecimiento limeÃ±o asociado con la extensa conversaciÃ³n entre Santiago y Ambrosio que estructura la reconstrucciÃ³n del pasado.",
-                       "source":  "ConversaciÃ³n en La Catedral",
+                       "description":  "Establecimiento limeño asociado con la extensa conversación entre Santiago y Ambrosio que estructura la reconstrucción del pasado.",
+                       "source":  "Conversación en La Catedral",
                        "page":  "177",
                        "tags":  [
                                     "#la-catedral",
-                                    "#conversaciÃ³n",
+                                    "#conversación",
                                     "#memoria"
                                 ],
                        "contributor":  "leon84ych",
@@ -882,8 +882,8 @@
                        "nature":  "real",
                        "coordinates":  "-12.0582,-77.0834",
                        "color":  "#8C3D3D",
-                       "description":  "Universidad vinculada con la etapa juvenil y polÃ­tica de Santiago.",
-                       "source":  "ConversaciÃ³n en La Catedral",
+                       "description":  "Universidad vinculada con la etapa juvenil y política de Santiago.",
+                       "source":  "Conversación en La Catedral",
                        "page":  "111",
                        "tags":  [
                                     "#san-marcos",
@@ -900,8 +900,8 @@
                        "nature":  "real",
                        "coordinates":  "-12.1211,-77.0297",
                        "color":  "#668A85",
-                       "description":  "Distrito limeÃ±o Ãºtil para contextualizar el entorno social y urbano asociado con sectores acomodados de la ciudad.",
-                       "source":  "Contexto de estudio para ConversaciÃ³n en La Catedral",
+                       "description":  "Distrito limeño útil para contextualizar el entorno social y urbano asociado con sectores acomodados de la ciudad.",
+                       "source":  "Contexto de estudio para Conversación en La Catedral",
                        "page":  "231",
                        "tags":  [
                                     "#miraflores",
@@ -913,16 +913,16 @@
                    },
                    {
                        "id":  "sample-place-06",
-                       "name":  "RedacciÃ³n periodÃ­stica",
+                       "name":  "Redacción periodística",
                        "type":  "institution",
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#64727B",
-                       "description":  "Entrada analÃ­tica de muestra que representa el ambiente profesional relacionado con el trabajo periodÃ­stico de Santiago.",
-                       "source":  "Contexto analÃ­tico de muestra para ConversaciÃ³n en La Catedral",
+                       "description":  "Entrada analítica de muestra que representa el ambiente profesional relacionado con el trabajo periodístico de Santiago.",
+                       "source":  "Contexto analítico de muestra para Conversación en La Catedral",
                        "page":  "241",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#periodismo",
                                     "#santiago"
                                 ],
@@ -936,11 +936,11 @@
                        "nature":  "fictional",
                        "coordinates":  "",
                        "color":  "#A27C5B",
-                       "description":  "Entrada analÃ­tica de muestra para el espacio familiar asociado con Santiago, su padre y las tensiones entre privilegio, autoridad e independencia.",
-                       "source":  "Contexto analÃ­tico de muestra para ConversaciÃ³n en La Catedral",
+                       "description":  "Entrada analítica de muestra para el espacio familiar asociado con Santiago, su padre y las tensiones entre privilegio, autoridad e independencia.",
+                       "source":  "Contexto analítico de muestra para Conversación en La Catedral",
                        "page":  "137",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#familia-zavala",
                                     "#santiago"
                                 ],
@@ -949,16 +949,16 @@
                    },
                    {
                        "id":  "sample-place-08",
-                       "name":  "Lima polÃ­tica",
+                       "name":  "Lima política",
                        "type":  "region",
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#62646A",
-                       "description":  "Entrada explÃ­citamente analÃ­tica que representa las oficinas, contactos, cÃ­rculos de influencia y redes informales vinculadas con el poder polÃ­tico.",
-                       "source":  "Contexto analÃ­tico de muestra para ConversaciÃ³n en La Catedral",
+                       "description":  "Entrada explícitamente analítica que representa las oficinas, contactos, círculos de influencia y redes informales vinculadas con el poder político.",
+                       "source":  "Contexto analítico de muestra para Conversación en La Catedral",
                        "page":  "121",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#lima",
                                     "#poder"
                                 ],
@@ -972,11 +972,11 @@
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#987B62",
-                       "description":  "Entrada explÃ­citamente analÃ­tica que representa espacios urbanos vinculados con trabajadores, desigualdad y formas de vida alejadas del entorno privilegiado de Santiago.",
-                       "source":  "Contexto analÃ­tico de muestra para ConversaciÃ³n en La Catedral",
+                       "description":  "Entrada explícitamente analítica que representa espacios urbanos vinculados con trabajadores, desigualdad y formas de vida alejadas del entorno privilegiado de Santiago.",
+                       "source":  "Contexto analítico de muestra para Conversación en La Catedral",
                        "page":  "51",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#lima",
                                     "#desigualdad"
                                 ],
@@ -990,11 +990,11 @@
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#6F6580",
-                       "description":  "Entrada analÃ­tica que representa la superposiciÃ³n de lugares y tiempos producida mientras los personajes reconstruyen acontecimientos mediante la conversaciÃ³n.",
-                       "source":  "Contexto analÃ­tico de muestra para ConversaciÃ³n en La Catedral",
+                       "description":  "Entrada analítica que representa la superposición de lugares y tiempos producida mientras los personajes reconstruyen acontecimientos mediante la conversación.",
+                       "source":  "Contexto analítico de muestra para Conversación en La Catedral",
                        "page":  "219",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#memoria",
                                     "#tiempo"
                                 ],
@@ -1005,38 +1005,38 @@
     "QUOTES":  [
                    {
                        "id":  "sample-quote-01",
-                       "quote":  "Una conversaciÃ³n puede convertirse en una investigaciÃ³n cuando cada recuerdo modifica la pregunta anterior.",
-                       "analysis":  "ReflexiÃ³n original sobre diÃ¡logo, memoria y reconstrucciÃ³n del pasado.",
+                       "quote":  "Una conversación puede convertirse en una investigación cuando cada recuerdo modifica la pregunta anterior.",
+                       "analysis":  "Reflexión original sobre diálogo, memoria y reconstrucción del pasado.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "189",
                        "tags":  [
                                     "#muestra",
-                                    "#conversaciÃ³n",
+                                    "#conversación",
                                     "#memoria"
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Una conversaciÃ³n puede convertirse en una investigaciÃ³n cuando cada recuerdo modifica la pregunta…"
+                       "title":  "Una conversación puede convertirse en una investigación cuando cada recuerdo modifica la pregunta…"
                    },
                    {
                        "id":  "sample-quote-02",
-                       "quote":  "La corrupciÃ³n mÃ¡s resistente no siempre necesita Ã³rdenes explÃ­citas; puede vivir de favores, silencios y expectativas.",
-                       "analysis":  "ReflexiÃ³n original sobre redes informales de poder y corrupciÃ³n.",
+                       "quote":  "La corrupción más resistente no siempre necesita órdenes explícitas; puede vivir de favores, silencios y expectativas.",
+                       "analysis":  "Reflexión original sobre redes informales de poder y corrupción.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "95",
                        "tags":  [
                                     "#muestra",
-                                    "#corrupciÃ³n",
+                                    "#corrupción",
                                     "#poder"
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "La corrupciÃ³n mÃ¡s resistente no siempre necesita Ã³rdenes explÃ­citas; puede vivir de favores, sil…"
+                       "title":  "La corrupción más resistente no siempre necesita órdenes explícitas; puede vivir de favores, sil…"
                    },
                    {
                        "id":  "sample-quote-03",
-                       "quote":  "El privilegio continÃºa influyendo incluso cuando alguien intenta rechazarlo.",
-                       "analysis":  "ReflexiÃ³n original sobre clase social, identidad y herencia familiar.",
+                       "quote":  "El privilegio continúa influyendo incluso cuando alguien intenta rechazarlo.",
+                       "analysis":  "Reflexión original sobre clase social, identidad y herencia familiar.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "244",
                        "tags":  [
@@ -1046,12 +1046,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "El privilegio continÃºa influyendo incluso cuando alguien intenta rechazarlo"
+                       "title":  "El privilegio continúa influyendo incluso cuando alguien intenta rechazarlo"
                    },
                    {
                        "id":  "sample-quote-04",
-                       "quote":  "Un rÃ©gimen autoritario tambiÃ©n gobierna mediante los lÃ­mites que las personas aprenden a imponerse a sÃ­ mismas.",
-                       "analysis":  "ReflexiÃ³n original sobre autoritarismo, miedo y autocontrol social.",
+                       "quote":  "Un régimen autoritario también gobierna mediante los límites que las personas aprenden a imponerse a sí mismas.",
+                       "analysis":  "Reflexión original sobre autoritarismo, miedo y autocontrol social.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "24",
                        "tags":  [
@@ -1061,12 +1061,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Un rÃ©gimen autoritario tambiÃ©n gobierna mediante los lÃ­mites que las personas aprenden a imponers…"
+                       "title":  "Un régimen autoritario también gobierna mediante los límites que las personas aprenden a imponers…"
                    },
                    {
                        "id":  "sample-quote-05",
-                       "quote":  "La memoria reorganiza el pasado segÃºn las preguntas que el presente todavÃ­a no ha resuelto.",
-                       "analysis":  "ReflexiÃ³n original sobre memoria, temporalidad e interpretaciÃ³n.",
+                       "quote":  "La memoria reorganiza el pasado según las preguntas que el presente todavía no ha resuelto.",
+                       "analysis":  "Reflexión original sobre memoria, temporalidad e interpretación.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "52",
                        "tags":  [
@@ -1076,12 +1076,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "La memoria reorganiza el pasado segÃºn las preguntas que el presente todavÃ­a no ha resuelto"
+                       "title":  "La memoria reorganiza el pasado según las preguntas que el presente todavía no ha resuelto"
                    },
                    {
                        "id":  "sample-quote-06",
                        "quote":  "Una ciudad puede contener mundos separados por pocas calles y por enormes distancias sociales.",
-                       "analysis":  "ReflexiÃ³n original sobre desigualdad y divisiÃ³n urbana.",
+                       "analysis":  "Reflexión original sobre desigualdad y división urbana.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "58",
                        "tags":  [
@@ -1096,7 +1096,7 @@
                    {
                        "id":  "sample-quote-07",
                        "quote":  "El desencanto comienza cuando las explicaciones heredadas dejan de coincidir con la experiencia.",
-                       "analysis":  "ReflexiÃ³n original sobre crisis personal, identidad y desilusiÃ³n polÃ­tica.",
+                       "analysis":  "Reflexión original sobre crisis personal, identidad y desilusión política.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "236",
                        "tags":  [
@@ -1111,12 +1111,12 @@
                    {
                        "id":  "sample-quote-08",
                        "quote":  "Varias voces pueden acercarnos a la verdad precisamente porque ninguna logra poseerla por completo.",
-                       "analysis":  "ReflexiÃ³n original sobre polifonÃ­a narrativa y multiplicidad de perspectivas.",
+                       "analysis":  "Reflexión original sobre polifonía narrativa y multiplicidad de perspectivas.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "235",
                        "tags":  [
                                     "#muestra",
-                                    "#polifonÃ­a",
+                                    "#polifonía",
                                     "#perspectiva"
                                 ],
                        "syncStatus":  "pending",
@@ -1125,8 +1125,8 @@
                    },
                    {
                        "id":  "sample-quote-09",
-                       "quote":  "El poder se vuelve difÃ­cil de localizar cuando circula a travÃ©s de relaciones personales y no solamente de instituciones.",
-                       "analysis":  "ReflexiÃ³n original sobre influencia, clientelismo y poder informal.",
+                       "quote":  "El poder se vuelve difícil de localizar cuando circula a través de relaciones personales y no solamente de instituciones.",
+                       "analysis":  "Reflexión original sobre influencia, clientelismo y poder informal.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "236",
                        "tags":  [
@@ -1136,12 +1136,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "El poder se vuelve difÃ­cil de localizar cuando circula a travÃ©s de relaciones personales y no sola…"
+                       "title":  "El poder se vuelve difícil de localizar cuando circula a través de relaciones personales y no sola…"
                    },
                    {
                        "id":  "sample-quote-10",
-                       "quote":  "Comprender una sociedad exige mirar no solo a quienes mandan, sino tambiÃ©n a quienes obedecen, resisten, callan o se benefician.",
-                       "analysis":  "ReflexiÃ³n original sobre responsabilidad social y funcionamiento de las estructuras de poder.",
+                       "quote":  "Comprender una sociedad exige mirar no solo a quienes mandan, sino también a quienes obedecen, resisten, callan o se benefician.",
+                       "analysis":  "Reflexión original sobre responsabilidad social y funcionamiento de las estructuras de poder.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "85",
                        "tags":  [
@@ -1151,14 +1151,14 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Comprender una sociedad exige mirar no solo a quienes mandan, sino tambiÃ©n a quienes obedecen, resi…"
+                       "title":  "Comprender una sociedad exige mirar no solo a quienes mandan, sino también a quienes obedecen, resi…"
                    }
                ],
     "QUESTIONS":  [
                       {
                           "id":  "sample-question-01",
-                          "question":  "Verdadero o falso: el Ã­ndice relaciona el capÃ­tulo Â«La conversaciÃ³nÂ» con el tema Â«MemoriaÂ».",
-                          "answer":  "Verdadero. El Ã­ndice relaciona Â«La conversaciÃ³nÂ» con Â«MemoriaÂ». ReconstrucciÃ³n del pasado mediante el diÃ¡logo",
+                          "question":  "Verdadero o falso: el índice relaciona el capítulo «La conversación» con el tema «Memoria».",
+                          "answer":  "Verdadero. El índice relaciona «La conversación» con «Memoria». Reconstrucción del pasado mediante el diálogo",
                           "type":  "true-false",
                           "options":  [
                                           {
@@ -1174,9 +1174,9 @@
                                       ],
                           "sourceDomain":  "INDEX",
                           "sourceRowId":  "sample-index-01",
-                          "sourceTerm":  "La conversaciÃ³n",
+                          "sourceTerm":  "La conversación",
                           "bookRow":  14,
-                          "bookName":  "ConversaciÃ³n en La Catedral",
+                          "bookName":  "Conversación en La Catedral",
                           "difficulty":  "easy",
                           "aiGenerated":  false,
                           "page":  "153",
@@ -1188,8 +1188,8 @@
                       },
                       {
                           "id":  "sample-question-02",
-                          "question":  "Â¿QuÃ© concepto se define asÃ­: Â«Sistema o prÃ¡ctica polÃ­tica caracterizada por la concentraciÃ³n del poder y la reducciÃ³n de los espacios efectivos de oposiciÃ³n.Â»?",
-                          "answer":  "Autoritarismo: Sistema o prÃ¡ctica polÃ­tica caracterizada por la concentraciÃ³n del poder y la reducciÃ³n de los espacios efectivos de oposiciÃ³n.",
+                          "question":  "¿Qué concepto se define así: «Sistema o práctica política caracterizada por la concentración del poder y la reducción de los espacios efectivos de oposición.»?",
+                          "answer":  "Autoritarismo: Sistema o práctica política caracterizada por la concentración del poder y la reducción de los espacios efectivos de oposición.",
                           "type":  "multiple-choice",
                           "options":  [
                                           {
@@ -1199,7 +1199,7 @@
                                           },
                                           {
                                               "id":  "option-2",
-                                              "text":  "CorrupciÃ³n",
+                                              "text":  "Corrupción",
                                               "isCorrect":  false
                                           },
                                           {
@@ -1209,7 +1209,7 @@
                                           },
                                           {
                                               "id":  "option-4",
-                                              "text":  "FragmentaciÃ³n temporal",
+                                              "text":  "Fragmentación temporal",
                                               "isCorrect":  false
                                           }
                                       ],
@@ -1217,13 +1217,13 @@
                           "sourceRowId":  "sample-concept-01",
                           "sourceTerm":  "Autoritarismo",
                           "bookRow":  14,
-                          "bookName":  "ConversaciÃ³n en La Catedral",
+                          "bookName":  "Conversación en La Catedral",
                           "difficulty":  "easy",
                           "aiGenerated":  false,
                           "page":  "35",
                           "tags":  [
                                        "#poder",
-                                       "#polÃ­tica",
+                                       "#política",
                                        "#autoritarismo"
                                    ],
                           "contributor":  "leon84ych",
@@ -1231,7 +1231,7 @@
                       },
                       {
                           "id":  "sample-question-03",
-                          "question":  "Â¿QuÃ© personaje se describe asÃ­: Â«Personaje central cuya conversaciÃ³n con Ambrosio permite reconstruir experiencias familiares, polÃ­ticas y personales marcadas por Â»?",
+                          "question":  "¿Qué personaje se describe así: «Personaje central cuya conversación con Ambrosio permite reconstruir experiencias familiares, políticas y personales marcadas por »?",
                           "answer":  "Santiago Zavala",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1247,12 +1247,12 @@
                                           },
                                           {
                                               "id":  "option-3",
-                                              "text":  "Don FermÃ­n Zavala",
+                                              "text":  "Don Fermín Zavala",
                                               "isCorrect":  false
                                           },
                                           {
                                               "id":  "option-4",
-                                              "text":  "Cayo BermÃºdez",
+                                              "text":  "Cayo Bermúdez",
                                               "isCorrect":  false
                                           }
                                       ],
@@ -1260,7 +1260,7 @@
                           "sourceRowId":  "sample-character-01",
                           "sourceTerm":  "Santiago Zavala",
                           "bookRow":  14,
-                          "bookName":  "ConversaciÃ³n en La Catedral",
+                          "bookName":  "Conversación en La Catedral",
                           "difficulty":  "easy",
                           "aiGenerated":  false,
                           "page":  "144",
@@ -1274,13 +1274,13 @@
                       },
                       {
                           "id":  "sample-question-04",
-                          "question":  "Â¿QuÃ© lugar se describe asÃ­: Â«Ciudad principal del universo narrativo y espacio desde el cual se exploran las divisiones sociales, la polÃ­tica y la vida cotidiaÂ»?",
+                          "question":  "¿Qué lugar se describe así: «Ciudad principal del universo narrativo y espacio desde el cual se exploran las divisiones sociales, la política y la vida cotidia»?",
                           "answer":  "Lima",
                           "type":  "multiple-choice",
                           "options":  [
                                           {
                                               "id":  "option-1",
-                                              "text":  "PerÃº",
+                                              "text":  "Perú",
                                               "isCorrect":  false
                                           },
                                           {
@@ -1303,13 +1303,13 @@
                           "sourceRowId":  "sample-place-01",
                           "sourceTerm":  "Lima",
                           "bookRow":  14,
-                          "bookName":  "ConversaciÃ³n en La Catedral",
+                          "bookName":  "Conversación en La Catedral",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
                           "page":  "248",
                           "tags":  [
                                        "#lima",
-                                       "#perÃº",
+                                       "#perú",
                                        "#sociedad"
                                    ],
                           "contributor":  "leon84ych",
@@ -1317,20 +1317,20 @@
                       },
                       {
                           "id":  "sample-question-05",
-                          "question":  "Â¿QuÃ© interpretaciÃ³n ofrece esta cita: Â«Una conversaciÃ³n puede convertirse en una investigaciÃ³n cuando cada recuerdo modifica la pregunta anterior.Â»?",
-                          "answer":  "ReflexiÃ³n original sobre diÃ¡logo, memoria y reconstrucciÃ³n del pasado.",
+                          "question":  "¿Qué interpretación ofrece esta cita: «Una conversación puede convertirse en una investigación cuando cada recuerdo modifica la pregunta anterior.»?",
+                          "answer":  "Reflexión original sobre diálogo, memoria y reconstrucción del pasado.",
                           "type":  "open",
                           "sourceDomain":  "QUOTES",
                           "sourceRowId":  "sample-quote-01",
-                          "sourceTerm":  "Una conversaciÃ³n puede convertirse en una investigaciÃ³n cuando cada recuerdo modifica la pregunta anterior.",
+                          "sourceTerm":  "Una conversación puede convertirse en una investigación cuando cada recuerdo modifica la pregunta anterior.",
                           "bookRow":  14,
-                          "bookName":  "ConversaciÃ³n en La Catedral",
+                          "bookName":  "Conversación en La Catedral",
                           "page":  "189",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
                           "tags":  [
                                        "#muestra",
-                                       "#conversaciÃ³n",
+                                       "#conversación",
                                        "#memoria"
                                    ],
                           "contributor":  "leon84ych",
@@ -1338,20 +1338,20 @@
                       },
                       {
                           "id":  "sample-question-06",
-                          "question":  "Â¿QuÃ© idea se desarrolla en el pasaje Â«La conversaciÃ³nÂ»?",
-                          "answer":  "Dos hombres compartÃ­an una mesa mientras el pasado entraba y salÃ­a de la conversaciÃ³n. Cada respuesta abrÃ­a un recuerdo diferente y lo que parecÃ­a una charla terminaba convirtiÃ©ndose en una investigaciÃ³n de sus propias vidas.",
+                          "question":  "¿Qué idea se desarrolla en el pasaje «La conversación»?",
+                          "answer":  "Dos hombres compartían una mesa mientras el pasado entraba y salía de la conversación. Cada respuesta abría un recuerdo diferente y lo que parecía una charla terminaba convirtiéndose en una investigación de sus propias vidas.",
                           "type":  "open",
                           "sourceDomain":  "PASSAGES",
                           "sourceRowId":  "sample-passage-01",
-                          "sourceTerm":  "La conversaciÃ³n",
+                          "sourceTerm":  "La conversación",
                           "bookRow":  14,
-                          "bookName":  "ConversaciÃ³n en La Catedral",
+                          "bookName":  "Conversación en La Catedral",
                           "page":  "4",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
                           "tags":  [
                                        "#muestra",
-                                       "#conversaciÃ³n",
+                                       "#conversación",
                                        "#memoria"
                                    ],
                           "contributor":  "leon84ych",
@@ -1359,14 +1359,14 @@
                       },
                       {
                           "id":  "sample-question-07",
-                          "question":  "Â¿QuÃ© describe el evento de estudio Â«Evento de estudio 1: La conversaciÃ³n / MemoriaÂ»?",
-                          "answer":  "SÃ­ntesis de estudio para Â«La conversaciÃ³nÂ»: el Ã­ndice destaca Memoria (ReconstrucciÃ³n del pasado mediante el diÃ¡logo). La descripciÃ³n de Santiago Zavala (Â«Personaje central cuya conversaciÃ³n con Ambrosio permite reconstruir experiencias familiares, polÃ­ticas y personales marcadas por el desencanto.Â») se relaciona aquÃ­ con el concepto Autoritarismo (Â«Sistema o prÃ¡ctica polÃ­tica caracterizada por la concentraciÃ³n del poder y la reducciÃ³n de los espacios efectivos de oposiciÃ³n.Â»). Lima y el pasaje Â«La conversaciÃ³nÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                          "question":  "¿Qué describe el evento de estudio «Evento de estudio 1: La conversación / Memoria»?",
+                          "answer":  "Síntesis de estudio para «La conversación»: el índice destaca Memoria (Reconstrucción del pasado mediante el diálogo). La descripción de Santiago Zavala («Personaje central cuya conversación con Ambrosio permite reconstruir experiencias familiares, políticas y personales marcadas por el desencanto.») se relaciona aquí con el concepto Autoritarismo («Sistema o práctica política caracterizada por la concentración del poder y la reducción de los espacios efectivos de oposición.»). Lima y el pasaje «La conversación» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                           "type":  "open",
                           "sourceDomain":  "BOOK_EVENTS",
                           "sourceRowId":  "sample-book-event-01",
-                          "sourceTerm":  "Evento de estudio 1: La conversaciÃ³n / Memoria",
+                          "sourceTerm":  "Evento de estudio 1: La conversación / Memoria",
                           "bookRow":  14,
-                          "bookName":  "ConversaciÃ³n en La Catedral",
+                          "bookName":  "Conversación en La Catedral",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
                           "page":  "172",
@@ -1376,9 +1376,9 @@
                                        "#desencanto",
                                        "#autoritarismo",
                                        "#poder",
-                                       "#polÃ­tica",
+                                       "#política",
                                        "#lima",
-                                       "#perÃº",
+                                       "#perú",
                                        "#sociedad"
                                    ],
                           "contributor":  "leon84ych",
@@ -1386,13 +1386,13 @@
                       },
                       {
                           "id":  "sample-question-08",
-                          "question":  "Â¿QuÃ© relaciÃ³n se registra entre Santiago Zavala y Ambrosio?",
-                          "answer":  "comparaciÃ³n temÃ¡tica. Esta asociaciÃ³n de lectura vincula Santiago Zavala (Personaje central cuya conversaciÃ³n con Ambrosio permite reconstruir experiencias familiares, polÃ­ticas y personales marcadas por el desencanto.) con Ambrosio (Personaje cuya conversaciÃ³n con Santiago conecta experiencias personales con relaciones de dependencia, poder y desigualdad social.). El tema Â«MemoriaÂ» y el subtema Â«ReconstrucciÃ³n del pasado mediante el diÃ¡logoÂ» orientan la comparaciÃ³n; el pasaje Â«La conversaciÃ³nÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "question":  "¿Qué relación se registra entre Santiago Zavala y Ambrosio?",
+                          "answer":  "comparación temática. Esta asociación de lectura vincula Santiago Zavala (Personaje central cuya conversación con Ambrosio permite reconstruir experiencias familiares, políticas y personales marcadas por el desencanto.) con Ambrosio (Personaje cuya conversación con Santiago conecta experiencias personales con relaciones de dependencia, poder y desigualdad social.). El tema «Memoria» y el subtema «Reconstrucción del pasado mediante el diálogo» orientan la comparación; el pasaje «La conversación» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "type":  "open",
                           "sourceDomain":  "RELATIONS",
                           "sourceRowId":  "sample-character-relation-01",
                           "bookRow":  14,
-                          "bookName":  "ConversaciÃ³n en La Catedral",
+                          "bookName":  "Conversación en La Catedral",
                           "difficulty":  "hard",
                           "aiGenerated":  false,
                           "page":  "132",
@@ -1409,21 +1409,21 @@
                       },
                       {
                           "id":  "sample-question-09",
-                          "question":  "Â¿CÃ³mo se relacionan Â«AutoritarismoÂ» y Â«CorrupciÃ³nÂ» en el catÃ¡logo?",
-                          "answer":  "da contexto a. La definiciÃ³n de Â«AutoritarismoÂ» (Â«Sistema o prÃ¡ctica polÃ­tica caracterizada por la concentraciÃ³n del poder y la reducciÃ³n de los espacios efectivos de oposiciÃ³n.Â») puede leerse en relaciÃ³n con Â«CorrupciÃ³nÂ» (Â«Uso del poder, la influencia o los recursos institucionales en beneficio de intereses particulares.Â»). El tema Memoria y el subtema ReconstrucciÃ³n del pasado mediante el diÃ¡logo, junto con el pasaje Â«La conversaciÃ³nÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                          "question":  "¿Cómo se relacionan «Autoritarismo» y «Corrupción» en el catálogo?",
+                          "answer":  "da contexto a. La definición de «Autoritarismo» («Sistema o práctica política caracterizada por la concentración del poder y la reducción de los espacios efectivos de oposición.») puede leerse en relación con «Corrupción» («Uso del poder, la influencia o los recursos institucionales en beneficio de intereses particulares.»). El tema Memoria y el subtema Reconstrucción del pasado mediante el diálogo, junto con el pasaje «La conversación», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                           "type":  "open",
                           "sourceDomain":  "ASSOCIATIONS",
                           "sourceRowId":  "sample-concept-relation-01",
                           "bookRow":  14,
-                          "bookName":  "ConversaciÃ³n en La Catedral",
+                          "bookName":  "Conversación en La Catedral",
                           "difficulty":  "hard",
                           "aiGenerated":  false,
                           "page":  "217",
                           "tags":  [
                                        "#autoritarismo",
                                        "#poder",
-                                       "#polÃ­tica",
-                                       "#corrupciÃ³n",
+                                       "#política",
+                                       "#corrupción",
                                        "#instituciones",
                                        "#memoria"
                                    ],
@@ -1432,20 +1432,20 @@
                       },
                       {
                           "id":  "sample-question-10",
-                          "question":  "Define Â«autoritarismoÂ» segÃºn el glosario del libro.",
-                          "answer":  "Forma de ejercicio del poder que privilegia la autoridad concentrada y restringe la oposiciÃ³n efectiva.",
+                          "question":  "Define «autoritarismo» según el glosario del libro.",
+                          "answer":  "Forma de ejercicio del poder que privilegia la autoridad concentrada y restringe la oposición efectiva.",
                           "type":  "flashcard",
                           "sourceDomain":  "GLOSARY",
                           "sourceRowId":  "sample-glosary-01",
                           "sourceTerm":  "autoritarismo",
                           "bookRow":  14,
-                          "bookName":  "ConversaciÃ³n en La Catedral",
+                          "bookName":  "Conversación en La Catedral",
                           "page":  "242",
                           "difficulty":  "hard",
                           "aiGenerated":  false,
                           "tags":  [
                                        "#autoritarismo",
-                                       "#polÃ­tica"
+                                       "#política"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending"
@@ -1460,12 +1460,12 @@
                                                           "book-es-004-sample-character-03"
                                                       ],
                             "placeId":  "book-es-004-sample-place-01",
-                            "dateLabel":  "La conversaciÃ³n",
+                            "dateLabel":  "La conversación",
                             "eventOrder":  1,
-                            "event":  "Evento de estudio 1: La conversaciÃ³n / Memoria",
-                            "description":  "SÃ­ntesis de estudio para Â«La conversaciÃ³nÂ»: el Ã­ndice destaca Memoria (ReconstrucciÃ³n del pasado mediante el diÃ¡logo). La descripciÃ³n de Santiago Zavala (Â«Personaje central cuya conversaciÃ³n con Ambrosio permite reconstruir experiencias familiares, polÃ­ticas y personales marcadas por el desencanto.Â») se relaciona aquÃ­ con el concepto Autoritarismo (Â«Sistema o prÃ¡ctica polÃ­tica caracterizada por la concentraciÃ³n del poder y la reducciÃ³n de los espacios efectivos de oposiciÃ³n.Â»). Lima y el pasaje Â«La conversaciÃ³nÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "event":  "Evento de estudio 1: La conversación / Memoria",
+                            "description":  "Síntesis de estudio para «La conversación»: el índice destaca Memoria (Reconstrucción del pasado mediante el diálogo). La descripción de Santiago Zavala («Personaje central cuya conversación con Ambrosio permite reconstruir experiencias familiares, políticas y personales marcadas por el desencanto.») se relaciona aquí con el concepto Autoritarismo («Sistema o práctica política caracterizada por la concentración del poder y la reducción de los espacios efectivos de oposición.»). Lima y el pasaje «La conversación» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#6A994E",
-                            "book":  "ConversaciÃ³n en La Catedral",
+                            "book":  "Conversación en La Catedral",
                             "author":  "Mario Vargas Llosa",
                             "page":  "172",
                             "tags":  [
@@ -1474,9 +1474,9 @@
                                          "#desencanto",
                                          "#autoritarismo",
                                          "#poder",
-                                         "#polÃ­tica",
+                                         "#política",
                                          "#lima",
-                                         "#perÃº",
+                                         "#perú",
                                          "#sociedad"
                                      ],
                             "contributor":  "leon84ych",
@@ -1493,20 +1493,20 @@
                             "dateLabel":  "Santiago Zavala",
                             "eventOrder":  2,
                             "event":  "Evento de estudio 2: Santiago Zavala / Desencanto",
-                            "description":  "SÃ­ntesis de estudio para Â«Santiago ZavalaÂ»: el Ã­ndice destaca Desencanto (Crisis personal y desilusiÃ³n polÃ­tica). La descripciÃ³n de Don FermÃ­n Zavala (Â«Padre de Santiago y figura importante para comprender las tensiones familiares, econÃ³micas y polÃ­ticas que rodean al protagonista.Â») se relaciona aquÃ­ con el concepto Desencanto (Â«PÃ©rdida de expectativas o ideales frente a una realidad percibida como degradada, limitada o contradictoria.Â»). PerÃº y el pasaje Â«El poder invisibleÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "description":  "Síntesis de estudio para «Santiago Zavala»: el índice destaca Desencanto (Crisis personal y desilusión política). La descripción de Don Fermín Zavala («Padre de Santiago y figura importante para comprender las tensiones familiares, económicas y políticas que rodean al protagonista.») se relaciona aquí con el concepto Desencanto («Pérdida de expectativas o ideales frente a una realidad percibida como degradada, limitada o contradictoria.»). Perú y el pasaje «El poder invisible» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#B56576",
-                            "book":  "ConversaciÃ³n en La Catedral",
+                            "book":  "Conversación en La Catedral",
                             "author":  "Mario Vargas Llosa",
                             "page":  "168",
                             "tags":  [
                                          "#desencanto",
-                                         "#fermÃ­n-zavala",
+                                         "#fermín-zavala",
                                          "#familia",
                                          "#poder",
                                          "#identidad",
                                          "#sociedad",
-                                         "#perÃº",
-                                         "#polÃ­tica"
+                                         "#perú",
+                                         "#política"
                                      ],
                             "contributor":  "leon84ych",
                             "syncStatus":  "pending"
@@ -1522,9 +1522,9 @@
                             "dateLabel":  "La familia Zavala",
                             "eventOrder":  3,
                             "event":  "Evento de estudio 3: La familia Zavala / Familia",
-                            "description":  "SÃ­ntesis de estudio para Â«La familia ZavalaÂ»: el Ã­ndice destaca Familia (Conflicto generacional, privilegio y autoridad). La descripciÃ³n de Amalia (Â«Personaje cuyas experiencias permiten observar relaciones de clase, dependencia y vulnerabilidad dentro del entramado social de la novela.Â») se relaciona aquÃ­ con el concepto PolifonÃ­a narrativa (Â«ConstrucciÃ³n de una narraciÃ³n mediante mÃºltiples voces y perspectivas que interactÃºan y ofrecen interpretaciones diferentes.Â»). La Catedral y el pasaje Â«La familiaÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "description":  "Síntesis de estudio para «La familia Zavala»: el índice destaca Familia (Conflicto generacional, privilegio y autoridad). La descripción de Amalia («Personaje cuyas experiencias permiten observar relaciones de clase, dependencia y vulnerabilidad dentro del entramado social de la novela.») se relaciona aquí con el concepto Polifonía narrativa («Construcción de una narración mediante múltiples voces y perspectivas que interactúan y ofrecen interpretaciones diferentes.»). La Catedral y el pasaje «La familia» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#A44A3F",
-                            "book":  "ConversaciÃ³n en La Catedral",
+                            "book":  "Conversación en La Catedral",
                             "author":  "Mario Vargas Llosa",
                             "page":  "94",
                             "tags":  [
@@ -1532,11 +1532,11 @@
                                          "#amalia",
                                          "#clase-social",
                                          "#desigualdad",
-                                         "#polifonÃ­a",
+                                         "#polifonía",
                                          "#voces",
                                          "#perspectiva",
                                          "#la-catedral",
-                                         "#conversaciÃ³n",
+                                         "#conversación",
                                          "#memoria"
                                      ],
                             "contributor":  "leon84ych",
@@ -1553,9 +1553,9 @@
                             "dateLabel":  "El poder",
                             "eventOrder":  4,
                             "event":  "Evento de estudio 4: El poder / Autoritarismo",
-                            "description":  "SÃ­ntesis de estudio para Â«El poderÂ»: el Ã­ndice destaca Autoritarismo (Control polÃ­tico, vigilancia y obediencia). La descripciÃ³n de Carlitos (Â«Personaje relacionado con el entorno periodÃ­stico y personal de Santiago durante su vida adulta.Â») se relaciona aquÃ­ con el concepto Memoria (Â«Proceso mediante el cual los personajes reconstruyen acontecimientos y relaciones pasadas desde las preocupaciones del presente.Â»). San Marcos y el pasaje Â«Una ciudad divididaÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "description":  "Síntesis de estudio para «El poder»: el índice destaca Autoritarismo (Control político, vigilancia y obediencia). La descripción de Carlitos («Personaje relacionado con el entorno periodístico y personal de Santiago durante su vida adulta.») se relaciona aquí con el concepto Memoria («Proceso mediante el cual los personajes reconstruyen acontecimientos y relaciones pasadas desde las preocupaciones del presente.»). San Marcos y el pasaje «Una ciudad dividida» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#D17B49",
-                            "book":  "ConversaciÃ³n en La Catedral",
+                            "book":  "Conversación en La Catedral",
                             "author":  "Mario Vargas Llosa",
                             "page":  "73",
                             "tags":  [
@@ -1578,11 +1578,11 @@
                           "id":  "sample-character-relation-01",
                           "sourceCharacterId":  "book-es-004-sample-character-01",
                           "targetCharacterId":  "book-es-004-sample-character-02",
-                          "relationType":  "comparaciÃ³n temÃ¡tica",
+                          "relationType":  "comparación temática",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Santiago Zavala (Personaje central cuya conversaciÃ³n con Ambrosio permite reconstruir experiencias familiares, polÃ­ticas y personales marcadas por el desencanto.) con Ambrosio (Personaje cuya conversaciÃ³n con Santiago conecta experiencias personales con relaciones de dependencia, poder y desigualdad social.). El tema Â«MemoriaÂ» y el subtema Â«ReconstrucciÃ³n del pasado mediante el diÃ¡logoÂ» orientan la comparaciÃ³n; el pasaje Â«La conversaciÃ³nÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Santiago Zavala (Personaje central cuya conversación con Ambrosio permite reconstruir experiencias familiares, políticas y personales marcadas por el desencanto.) con Ambrosio (Personaje cuya conversación con Santiago conecta experiencias personales con relaciones de dependencia, poder y desigualdad social.). El tema «Memoria» y el subtema «Reconstrucción del pasado mediante el diálogo» orientan la comparación; el pasaje «La conversación» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#6A994E",
-                          "book":  "ConversaciÃ³n en La Catedral",
+                          "book":  "Conversación en La Catedral",
                           "author":  "Mario Vargas Llosa",
                           "page":  "132",
                           "tags":  [
@@ -1602,18 +1602,18 @@
                           "targetCharacterId":  "book-es-004-sample-character-04",
                           "relationType":  "perspectivas en contraste",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Don FermÃ­n Zavala (Padre de Santiago y figura importante para comprender las tensiones familiares, econÃ³micas y polÃ­ticas que rodean al protagonista.) con Cayo BermÃºdez (Figura vinculada con los mecanismos de poder polÃ­tico, represiÃ³n, influencia y corrupciÃ³n examinados por la novela.). El tema Â«DesencantoÂ» y el subtema Â«Crisis personal y desilusiÃ³n polÃ­ticaÂ» orientan la comparaciÃ³n; el pasaje Â«El poder invisibleÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Don Fermín Zavala (Padre de Santiago y figura importante para comprender las tensiones familiares, económicas y políticas que rodean al protagonista.) con Cayo Bermúdez (Figura vinculada con los mecanismos de poder político, represión, influencia y corrupción examinados por la novela.). El tema «Desencanto» y el subtema «Crisis personal y desilusión política» orientan la comparación; el pasaje «El poder invisible» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#B56576",
-                          "book":  "ConversaciÃ³n en La Catedral",
+                          "book":  "Conversación en La Catedral",
                           "author":  "Mario Vargas Llosa",
                           "page":  "182",
                           "tags":  [
-                                       "#fermÃ­n-zavala",
+                                       "#fermín-zavala",
                                        "#familia",
                                        "#poder",
-                                       "#cayo-bermÃºdez",
+                                       "#cayo-bermúdez",
                                        "#autoritarismo",
-                                       "#corrupciÃ³n",
+                                       "#corrupción",
                                        "#desencanto"
                                    ],
                           "contributor":  "leon84ych",
@@ -1625,9 +1625,9 @@
                           "targetCharacterId":  "book-es-004-sample-character-06",
                           "relationType":  "contexto narrativo compartido",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Amalia (Personaje cuyas experiencias permiten observar relaciones de clase, dependencia y vulnerabilidad dentro del entramado social de la novela.) con Hortensia (Personaje relacionado con los cÃ­rculos de poder y con distintas conexiones personales que forman parte de la compleja reconstrucciÃ³n narrativa.). El tema Â«FamiliaÂ» y el subtema Â«Conflicto generacional, privilegio y autoridadÂ» orientan la comparaciÃ³n; el pasaje Â«La familiaÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Amalia (Personaje cuyas experiencias permiten observar relaciones de clase, dependencia y vulnerabilidad dentro del entramado social de la novela.) con Hortensia (Personaje relacionado con los círculos de poder y con distintas conexiones personales que forman parte de la compleja reconstrucción narrativa.). El tema «Familia» y el subtema «Conflicto generacional, privilegio y autoridad» orientan la comparación; el pasaje «La familia» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#A44A3F",
-                          "book":  "ConversaciÃ³n en La Catedral",
+                          "book":  "Conversación en La Catedral",
                           "author":  "Mario Vargas Llosa",
                           "page":  "62",
                           "tags":  [
@@ -1646,11 +1646,11 @@
                           "id":  "sample-character-relation-04",
                           "sourceCharacterId":  "book-es-004-sample-character-07",
                           "targetCharacterId":  "book-es-004-sample-character-08",
-                          "relationType":  "asociaciÃ³n interpretativa",
+                          "relationType":  "asociación interpretativa",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Carlitos (Personaje relacionado con el entorno periodÃ­stico y personal de Santiago durante su vida adulta.) con Ana (Esposa de Santiago, vinculada con su vida cotidiana y con la dimensiÃ³n personal de su desencanto.). El tema Â«AutoritarismoÂ» y el subtema Â«Control polÃ­tico, vigilancia y obedienciaÂ» orientan la comparaciÃ³n; el pasaje Â«Una ciudad divididaÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Carlitos (Personaje relacionado con el entorno periodístico y personal de Santiago durante su vida adulta.) con Ana (Esposa de Santiago, vinculada con su vida cotidiana y con la dimensión personal de su desencanto.). El tema «Autoritarismo» y el subtema «Control político, vigilancia y obediencia» orientan la comparación; el pasaje «Una ciudad dividida» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#D17B49",
-                          "book":  "ConversaciÃ³n en La Catedral",
+                          "book":  "Conversación en La Catedral",
                           "author":  "Mario Vargas Llosa",
                           "page":  "221",
                           "tags":  [
@@ -1672,16 +1672,16 @@
                              "targetConceptId":  "book-es-004-sample-concept-02",
                              "relationType":  "da contexto a",
                              "directed":  true,
-                             "description":  "La definiciÃ³n de Â«AutoritarismoÂ» (Â«Sistema o prÃ¡ctica polÃ­tica caracterizada por la concentraciÃ³n del poder y la reducciÃ³n de los espacios efectivos de oposiciÃ³n.Â») puede leerse en relaciÃ³n con Â«CorrupciÃ³nÂ» (Â«Uso del poder, la influencia o los recursos institucionales en beneficio de intereses particulares.Â»). El tema Memoria y el subtema ReconstrucciÃ³n del pasado mediante el diÃ¡logo, junto con el pasaje Â«La conversaciÃ³nÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Autoritarismo» («Sistema o práctica política caracterizada por la concentración del poder y la reducción de los espacios efectivos de oposición.») puede leerse en relación con «Corrupción» («Uso del poder, la influencia o los recursos institucionales en beneficio de intereses particulares.»). El tema Memoria y el subtema Reconstrucción del pasado mediante el diálogo, junto con el pasaje «La conversación», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#735D78",
-                             "book":  "ConversaciÃ³n en La Catedral",
+                             "book":  "Conversación en La Catedral",
                              "author":  "Mario Vargas Llosa",
                              "page":  "217",
                              "tags":  [
                                           "#autoritarismo",
                                           "#poder",
-                                          "#polÃ­tica",
-                                          "#corrupciÃ³n",
+                                          "#política",
+                                          "#corrupción",
                                           "#instituciones",
                                           "#memoria"
                                       ],
@@ -1694,16 +1694,16 @@
                              "targetConceptId":  "book-es-004-sample-concept-04",
                              "relationType":  "ofrece una perspectiva sobre",
                              "directed":  false,
-                             "description":  "La definiciÃ³n de Â«DesencantoÂ» (Â«PÃ©rdida de expectativas o ideales frente a una realidad percibida como degradada, limitada o contradictoria.Â») puede leerse en relaciÃ³n con Â«FragmentaciÃ³n temporalÂ» (Â«TÃ©cnica narrativa que presenta acontecimientos de diferentes momentos sin seguir una progresiÃ³n cronolÃ³gica simple.Â»). El tema Desencanto y el subtema Crisis personal y desilusiÃ³n polÃ­tica, junto con el pasaje Â«El poder invisibleÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Desencanto» («Pérdida de expectativas o ideales frente a una realidad percibida como degradada, limitada o contradictoria.») puede leerse en relación con «Fragmentación temporal» («Técnica narrativa que presenta acontecimientos de diferentes momentos sin seguir una progresión cronológica simple.»). El tema Desencanto y el subtema Crisis personal y desilusión política, junto con el pasaje «El poder invisible», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#2F6690",
-                             "book":  "ConversaciÃ³n en La Catedral",
+                             "book":  "Conversación en La Catedral",
                              "author":  "Mario Vargas Llosa",
                              "page":  "7",
                              "tags":  [
                                           "#desencanto",
                                           "#identidad",
                                           "#sociedad",
-                                          "#fragmentaciÃ³n-temporal",
+                                          "#fragmentación-temporal",
                                           "#tiempo",
                                           "#estructura"
                                       ],
@@ -1716,13 +1716,13 @@
                              "targetConceptId":  "book-es-004-sample-concept-06",
                              "relationType":  "contrasta con",
                              "directed":  false,
-                             "description":  "La definiciÃ³n de Â«PolifonÃ­a narrativaÂ» (Â«ConstrucciÃ³n de una narraciÃ³n mediante mÃºltiples voces y perspectivas que interactÃºan y ofrecen interpretaciones diferentes.Â») puede leerse en relaciÃ³n con Â«Desigualdad socialÂ» (Â«DistribuciÃ³n desigual de recursos, oportunidades, influencia y poder entre diferentes grupos sociales.Â»). El tema Familia y el subtema Conflicto generacional, privilegio y autoridad, junto con el pasaje Â«La familiaÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Polifonía narrativa» («Construcción de una narración mediante múltiples voces y perspectivas que interactúan y ofrecen interpretaciones diferentes.») puede leerse en relación con «Desigualdad social» («Distribución desigual de recursos, oportunidades, influencia y poder entre diferentes grupos sociales.»). El tema Familia y el subtema Conflicto generacional, privilegio y autoridad, junto con el pasaje «La familia», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#A44A3F",
-                             "book":  "ConversaciÃ³n en La Catedral",
+                             "book":  "Conversación en La Catedral",
                              "author":  "Mario Vargas Llosa",
                              "page":  "222",
                              "tags":  [
-                                          "#polifonÃ­a",
+                                          "#polifonía",
                                           "#voces",
                                           "#perspectiva",
                                           "#desigualdad-social",
@@ -1739,9 +1739,9 @@
                              "targetConceptId":  "book-es-004-sample-concept-08",
                              "relationType":  "complementa",
                              "directed":  true,
-                             "description":  "La definiciÃ³n de Â«MemoriaÂ» (Â«Proceso mediante el cual los personajes reconstruyen acontecimientos y relaciones pasadas desde las preocupaciones del presente.Â») puede leerse en relaciÃ³n con Â«Poder informalÂ» (Â«Influencia ejercida mediante contactos, favores, lealtades y relaciones personales fuera de procedimientos institucionales transparentes.Â»). El tema Autoritarismo y el subtema Control polÃ­tico, vigilancia y obediencia, junto con el pasaje Â«Una ciudad divididaÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Memoria» («Proceso mediante el cual los personajes reconstruyen acontecimientos y relaciones pasadas desde las preocupaciones del presente.») puede leerse en relación con «Poder informal» («Influencia ejercida mediante contactos, favores, lealtades y relaciones personales fuera de procedimientos institucionales transparentes.»). El tema Autoritarismo y el subtema Control político, vigilancia y obediencia, junto con el pasaje «Una ciudad dividida», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#5C4D7D",
-                             "book":  "ConversaciÃ³n en La Catedral",
+                             "book":  "Conversación en La Catedral",
                              "author":  "Mario Vargas Llosa",
                              "page":  "135",
                              "tags":  [
@@ -1749,7 +1749,7 @@
                                           "#pasado",
                                           "#tiempo",
                                           "#poder-informal",
-                                          "#corrupciÃ³n",
+                                          "#corrupción",
                                           "#influencia",
                                           "#autoritarismo"
                                       ],

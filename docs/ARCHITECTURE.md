@@ -1,4 +1,4 @@
-# Architecture Overview â€” sumaq-yachay
+# Architecture Overview — sumaq-yachay
 
 `sumaq-yachay` is a lightweight, client-heavy web application designed for personal knowledge management and learning. It leverages **Google Sheets** as a cloud-hosted content management system, supports either direct **Google Drive/Sheets API** access or a **Google Drive API** proxy, uses **Angular** for reactive user interfaces, and **IndexedDB** (via **Dexie.js**) for an offline-first local data layer.
 
@@ -58,8 +58,8 @@ appropriate GIS identity-token or OAuth flow.
 ## Architectural Layers & Responsibilities
 
 ### 1. Data Source Layer (Google Sheets)
-* **Master Index Sheet (Catalog):** Serves as the central directory of study entries (`subject`, `topic`, `name`, `author`, `description`, `source`, `active`). A reserved first row holds the linked **Domain Data Spreadsheet ID** â€” this value is configured manually inside Google Sheets only. It is never surfaced in the Catalog UI and cannot be created, edited, or deleted through the app, for security reasons (see *Security & Privacy Considerations*).
-* **Domain Data Sheets:** Individual named tabs (e.g. `Words`, `Concepts`, `Relations`) inside the linked Domain Data Spreadsheet. A sheet is no longer classified by an explicit `Type` column â€” the **tab/sheet name itself** determines which schema and component renders its rows.
+* **Master Index Sheet (Catalog):** Serves as the central directory of study entries (`subject`, `topic`, `name`, `author`, `description`, `source`, `active`). A reserved first row holds the linked **Domain Data Spreadsheet ID** — this value is configured manually inside Google Sheets only. It is never surfaced in the Catalog UI and cannot be created, edited, or deleted through the app, for security reasons (see *Security & Privacy Considerations*).
+* **Domain Data Sheets:** Individual named tabs (e.g. `Words`, `Concepts`, `Relations`) inside the linked Domain Data Spreadsheet. A sheet is no longer classified by an explicit `Type` column — the **tab/sheet name itself** determines which schema and component renders its rows.
   * **Words & Definitions:** Key-value style tables with word terms, phonetic guides, and definitions.
   * **Concepts & Multiple Definitions:** One-to-many structures linking a single concept to multiple explanatory records.
   * **Concept Relations:** Edge-list tables defining relational structures between nodes/concepts for dynamic rendering.
@@ -74,7 +74,7 @@ The application injects provider-neutral book and domain ports. The selected ada
 For the Drive configuration:
 * **Serverless Execution:** Runs directly inside the user's Google account context.
 * **Identity-Verified Requests:** Every `GET`/`POST` call carries the caller's Google ID token (issued client-side by Google Identity Services). Google Drive verifies the token before touching `SpreadsheetApp`; requests with a missing/invalid token are rejected.
-* **Auto-Provisioning:** Resolves the Master Index Spreadsheet **for the verified identity**, creating it automatically on first use. When a user creates their first Catalog item, the linked Domain Data Spreadsheet is likewise created on demand if it doesn't already exist â€” no manual template copying required.
+* **Auto-Provisioning:** Resolves the Master Index Spreadsheet **for the verified identity**, creating it automatically on first use. When a user creates their first Catalog item, the linked Domain Data Spreadsheet is likewise created on demand if it doesn't already exist — no manual template copying required.
 * **Unified Payload Generation:**
   * Parses the Master Index Sheet.
   * Extracts records from all active linked Google Sheets via `SpreadsheetApp`.
@@ -139,7 +139,7 @@ Because this architecture relies on free-tier consumer Google accounts (`@gmail.
 | **Google Drive API Fetch Quota** | ~20,000 calls / day | Offline-first architecture limits fetches to app boot or manual user sync. |
 | **CORS / HTTP Redirects** | `302 Redirect` on Drive endpoints | Use standard `GET` requests; rely on native browser redirect following. |
 | **LocalStorage Storage Limit** | ~5 MB maximum | Abandoned in favor of IndexedDB (>250 MB browser allocation). |
-| **Read Latency (Drive Fetch)** | 1.5s â€“ 4.0s average response | Decoupled UI rendering from API response via IndexedDB caching. |
+| **Read Latency (Drive Fetch)** | 1.5s – 4.0s average response | Decoupled UI rendering from API response via IndexedDB caching. |
 
 ---
 
@@ -149,7 +149,7 @@ Because this architecture relies on free-tier consumer Google accounts (`@gmail.
 * **Zero Central Backend:** No intermediary backend server stores, tracks, or routes user data.
 * **Identity-Verified Endpoint:** Every request must carry a valid Google ID token (from Google Identity Services sign-in); Google Drive verifies it before any Sheets access. This replaces the earlier "secret URL" trust model with per-request identity verification.
 * **SheetID Isolation:** The Domain Data Spreadsheet ID is resolved internally by Google Drive (from its own reserved config row) and is never sent to, stored by, or accepted from the Angular client. This prevents an attacker from guessing or substituting another user's Sheet ID to read foreign data.
-* **Auto-Provisioning Scope:** Files are only ever created for, and scoped to, the verified identity making the request â€” auto-provisioning never creates or touches another user's Master Index or Domain Data files.
+* **Auto-Provisioning Scope:** Files are only ever created for, and scoped to, the verified identity making the request — auto-provisioning never creates or touches another user's Master Index or Domain Data files.
 
 ---
 

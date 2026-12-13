@@ -5,6 +5,8 @@ import { parseIsbn } from './isbn';
 const OPEN_LIBRARY_URL =
   'https://openlibrary.org/api/books?bibkeys=ISBN:<isbn>&format=json&jscmd=data';
 const GOOGLE_BOOKS_URL = 'https://www.googleapis.com/books/v1/volumes?q=isbn:<isbn>';
+const OPEN_LIBRARY_SEARCH_URL =
+  'https://openlibrary.org/search.json?isbn=<isbn>&fields=first_publish_year';
 const LOOKUP_TIMEOUT_MS = 4_000;
 
 @Injectable({ providedIn: 'root' })
@@ -13,11 +15,44 @@ export class BookLookupService {
     const isbn = parseIsbn(value);
     if (!isbn) return null;
 
-    const [openLibrary, googleBooks] = await Promise.all([
+    const [openLibrary, googleBooks, openLibraryFirstYear] = await Promise.all([
       this.fetchOpenLibrary(isbn.value),
       this.fetchGoogleBooks(isbn.value),
+      this.fetchOpenLibraryFirstPublishedYear(isbn.value),
     ]);
-    return mergeBookLookup(isbn.value, openLibrary, googleBooks);
+    return mergeBookLookup(
+      isbn.value,
+      openLibrary
+        ? {
+            ...openLibrary,
+            firstPublishedYear: openLibrary.firstPublishedYear ?? openLibraryFirstYear,
+          }
+        : openLibraryFirstYear
+          ? ({
+              title: '',
+              subtitle: '',
+              authors: '',
+              publisher: '',
+              language: '',
+              description: '',
+              rawCategories: [],
+              workKey: '',
+              coverUrl: '',
+              firstPublishedYear: openLibraryFirstYear,
+            } satisfies OpenLibraryLookup)
+          : null,
+      googleBooks,
+    );
+  }
+
+  private async fetchOpenLibraryFirstPublishedYear(isbn: string): Promise<number | undefined> {
+    const payload = await this.fetchJson<{ docs?: Array<Record<string, unknown>> }>(
+      OPEN_LIBRARY_SEARCH_URL.replace('<isbn>', encodeURIComponent(isbn)),
+    );
+    const candidates = (payload?.docs ?? [])
+      .map((doc) => year(doc['first_publish_year']))
+      .filter((candidate): candidate is number => candidate !== undefined);
+    return candidates.length ? Math.min(...candidates) : undefined;
   }
 
   private async fetchOpenLibrary(isbn: string): Promise<OpenLibraryLookup | null> {
@@ -42,6 +77,7 @@ export class BookLookupService {
         .filter(Boolean)
         .join(', '),
       publishedYear: year(entry['publish_date']),
+      firstPublishedYear: year(entry['first_publish_date'] ?? entry['first_publish_year']),
       pageCount: positiveInteger(entry['number_of_pages']),
       language:
         array(entry['languages'])
@@ -108,6 +144,7 @@ export function mergeBookLookup(
     authors: cleaner(openLibrary?.authors, googleBooks?.authors),
     publisher: cleaner(openLibrary?.publisher, googleBooks?.publisher),
     publishedYear: openLibrary?.publishedYear ?? googleBooks?.publishedYear,
+    firstPublishedYear: openLibrary?.firstPublishedYear,
     pageCount: openLibrary?.pageCount ?? googleBooks?.pageCount,
     language: language(cleaner(openLibrary?.language, googleBooks?.language)),
     description:

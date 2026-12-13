@@ -63,20 +63,20 @@ This diagram illustrates how data flows from the UI down to the local database, 
 
 ```text
  [ Angular UI Component ]
-          â”‚
-          â–¼ (Calls)
-   [ DomainService ]  â”€â”€(Queries cache first)â”€â”€> [ Local Dexie DB ]
-          â”‚
-          â–¼ (If online / refresh required)
+          │
+          ▼ (Calls)
+   [ DomainService ]  ──(Queries cache first)──> [ Local Dexie DB ]
+          │
+          ▼ (If online / refresh required)
  [ DomainBackendAdapter ] (Interface Contract)
-          â”‚
-          â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â” (Pluggable Implementation)
-          â–¼                         â–¼
+          │
+          ├─────────────────────────┐ (Pluggable Implementation)
+          ▼                         ▼
    [ GasBackendAdapter ]    [ MongoBackendAdapter / SpringBootAdapter ]
    - Translates to Row      - Sends native Record / JSON
    - Handles Google Auth    - Talks to external REST/gRPC API
-          â”‚
-          â–¼
+          │
+          ▼
  [ Google Drive API (Drive) ]
 ```
 
@@ -85,20 +85,20 @@ This diagram demonstrates the **Zero-Latency / Optimistic Save** pattern where r
 
 ```text
  [ User Input (Form / UI) ]
-          â”‚
-          â–¼
+          │
+          ▼
  [ Domain Mapper (index-mapper.service.ts) ]
-   - Converts UI payload â”€â”€> Internal [Domain]Record (tags as arrays: ["#a", "#b"])
-          â”‚
-          â–¼
+   - Converts UI payload ──> Internal [Domain]Record (tags as arrays: ["#a", "#b"])
+          │
+          ▼
  [ Local Dexie DB ] (Saves immediately with syncStatus: 'pending')
-          â”‚
-          â–¼
+          │
+          ▼
  [ DomainBackendAdapter ]
-   - Maps Record â”€â”€> Infrastructure DTO / Row format (tags: "#a|#b")
+   - Maps Record ──> Infrastructure DTO / Row format (tags: "#a|#b")
    - Injects Google Auth Token (idToken)
-          â”‚
-          â–¼
+          │
+          ▼
  [ Drive Web App Router (routePost) ]
    - Updates target spreadsheet cells
 ```
@@ -109,22 +109,22 @@ This diagram demonstrates the **Zero-Latency / Optimistic Save** pattern where r
 
 ```text
 src/app/
-â”œâ”€â”€ core/
-â”‚   â””â”€â”€ infrastructure/
-â”‚       â””â”€â”€ gas/                        <-- Pluggable Backend Infra Package
-â”‚           â”œâ”€â”€ gas-backend.adapter.ts  <-- Implements DomainBackendAdapter (handles Rows)
-â”‚           â””â”€â”€ gas-api.service.ts      <-- Low-level HTTP requests to Drive endpoints
-â””â”€â”€ features/
-    â””â”€â”€ catalog-detail/
-        â””â”€â”€ domains/
-            â””â”€â”€ domain-index/
-                â”œâ”€â”€ models/
-                â”‚   â”œâ”€â”€ index-record.ts   <-- Internal Record model (tags: string[])
-                â”‚   â””â”€â”€ index-row.ts      <-- @deprecated Infra DTO model (tags: string)
-                â”œâ”€â”€ services/
-                â”‚   â”œâ”€â”€ index-mapper.service.ts  <-- Bidirectional transformation (Record <-> Row)
-                â”‚   â””â”€â”€ domain-index.service.ts  <-- Consumes Records & interacts with Dexie
-                â””â”€â”€ components/           <-- UI components
+├── core/
+│   └── infrastructure/
+│       └── gas/                        <-- Pluggable Backend Infra Package
+│           ├── gas-backend.adapter.ts  <-- Implements DomainBackendAdapter (handles Rows)
+│           └── gas-api.service.ts      <-- Low-level HTTP requests to Drive endpoints
+└── features/
+    └── catalog-detail/
+        └── domains/
+            └── domain-index/
+                ├── models/
+                │   ├── index-record.ts   <-- Internal Record model (tags: string[])
+                │   └── index-row.ts      <-- @deprecated Infra DTO model (tags: string)
+                ├── services/
+                │   ├── index-mapper.service.ts  <-- Bidirectional transformation (Record <-> Row)
+                │   └── domain-index.service.ts  <-- Consumes Records & interacts with Dexie
+                └── components/           <-- UI components
 ```
 
 ---

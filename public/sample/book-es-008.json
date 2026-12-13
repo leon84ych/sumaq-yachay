@@ -4,7 +4,7 @@
                       "id":  "sample-note-01",
                       "title":  "Un encuentro incierto",
                       "type":  "Idea",
-                      "text":  "Seguir cÃ³mo el encuentro inicial mezcla atracciÃ³n, incertidumbre y descubrimiento.",
+                      "text":  "Seguir cómo el encuentro inicial mezcla atracción, incertidumbre y descubrimiento.",
                       "color":  "#52796f",
                       "page":  "1",
                       "tags":  [
@@ -17,7 +17,7 @@
                       "id":  "sample-note-02",
                       "title":  "Identidad y soledad",
                       "type":  "Critic",
-                      "text":  "Considerar cÃ³mo la inseguridad y la soledad influyen en la bÃºsqueda de identidad.",
+                      "text":  "Considerar cómo la inseguridad y la soledad influyen en la búsqueda de identidad.",
                       "color":  "#a44a3f",
                       "page":  "2",
                       "tags":  [
@@ -44,7 +44,7 @@
                   {
                       "id":  "sample-index-01",
                       "parentId":  "",
-                      "name":  "AtracciÃ³n, incertidumbre y descubrimiento emocional",
+                      "name":  "Atracción, incertidumbre y descubrimiento emocional",
                       "page":  "1",
                       "tags":  [
                                    "#encuentro"
@@ -55,7 +55,7 @@
                   {
                       "id":  "sample-index-02",
                       "parentId":  "",
-                      "name":  "Soledad, inseguridad y bÃºsqueda de sentido",
+                      "name":  "Soledad, inseguridad y búsqueda de sentido",
                       "page":  "2",
                       "tags":  [
                                    "#identidad"
@@ -66,7 +66,7 @@
                   {
                       "id":  "sample-index-03",
                       "parentId":  "sample-index-01",
-                      "name":  "ContradicciÃ³n emocional y dificultad de conocer al otro",
+                      "name":  "Contradicción emocional y dificultad de conocer al otro",
                       "page":  "3",
                       "tags":  [
                                    "#misterio"
@@ -91,7 +91,7 @@
                       "name":  "Soledad individual dentro de la ciudad moderna",
                       "page":  "5",
                       "tags":  [
-                                   "#alienaciÃ³n"
+                                   "#alienación"
                                ],
                       "contributor":  "leon84ych",
                       "syncStatus":  "pending"
@@ -99,7 +99,7 @@
                   {
                       "id":  "sample-index-06",
                       "parentId":  "sample-index-02",
-                      "name":  "PersecuciÃ³n, obsesiÃ³n y construcciÃ³n de una realidad amenazante",
+                      "name":  "Persecución, obsesión y construcción de una realidad amenazante",
                       "page":  "6",
                       "tags":  [
                                    "#paranoia"
@@ -110,10 +110,10 @@
                   {
                       "id":  "sample-index-07",
                       "parentId":  "sample-index-04",
-                      "name":  "InvestigaciÃ³n compulsiva y pÃ©rdida de lÃ­mites",
+                      "name":  "Investigación compulsiva y pérdida de límites",
                       "page":  "7",
                       "tags":  [
-                                   "#obsesiÃ³n"
+                                   "#obsesión"
                                ],
                       "contributor":  "leon84ych",
                       "syncStatus":  "pending"
@@ -132,7 +132,7 @@
                   {
                       "id":  "sample-index-09",
                       "parentId":  "sample-index-03",
-                      "name":  "HeroÃ­smo, muerte y transformaciÃ³n de la memoria",
+                      "name":  "Heroísmo, muerte y transformación de la memoria",
                       "page":  "9",
                       "tags":  [
                                    "#memoria"
@@ -143,10 +143,10 @@
                   {
                       "id":  "sample-index-10",
                       "parentId":  "sample-index-06",
-                      "name":  "Amor, destrucciÃ³n, soledad y necesidad de sentido",
+                      "name":  "Amor, destrucción, soledad y necesidad de sentido",
                       "page":  "10",
                       "tags":  [
-                                   "#condiciÃ³n-humana"
+                                   "#condición-humana"
                                ],
                       "contributor":  "leon84ych",
                       "syncStatus":  "pending"
@@ -155,14 +155,14 @@
     "CHARACTER":  [
                       {
                           "id":  "sample-character-01",
-                          "name":  "MartÃ­n",
+                          "name":  "Martín",
                           "roleType":  "protagonist",
                           "nature":  "fictitious",
-                          "description":  "Joven solitario e inseguro cuya relaciÃ³n con Alejandra constituye uno de los principales ejes emocionales y psicolÃ³gicos de la novela.",
+                          "description":  "Joven solitario e inseguro cuya relación con Alejandra constituye uno de los principales ejes emocionales y psicológicos de la novela.",
                           "role":  "",
                           "page":  "18",
                           "tags":  [
-                                       "#martÃ­n",
+                                       "#martín",
                                        "#soledad",
                                        "#identidad"
                                    ],
@@ -175,7 +175,7 @@
                           "name":  "Alejandra Vidal Olmos",
                           "roleType":  "protagonist",
                           "nature":  "fictitious",
-                          "description":  "Figura central y compleja cuya historia personal y familiar conecta amor, identidad, destrucciÃ³n, memoria y decadencia.",
+                          "description":  "Figura central y compleja cuya historia personal y familiar conecta amor, identidad, destrucción, memoria y decadencia.",
                           "role":  "",
                           "page":  "205",
                           "tags":  [
@@ -192,12 +192,12 @@
                           "name":  "Fernando Vidal Olmos",
                           "roleType":  "protagonist",
                           "nature":  "fictitious",
-                          "description":  "Padre de Alejandra y figura central del Informe sobre ciegos, dominado por una investigaciÃ³n obsesiva y una visiÃ³n paranoica de la realidad.",
+                          "description":  "Padre de Alejandra y figura central del Informe sobre ciegos, dominado por una investigación obsesiva y una visión paranoica de la realidad.",
                           "role":  "",
                           "page":  "149",
                           "tags":  [
                                        "#fernando",
-                                       "#obsesiÃ³n",
+                                       "#obsesión",
                                        "#paranoia"
                                    ],
                           "contributor":  "leon84ych",
@@ -215,7 +215,7 @@
                           "tags":  [
                                        "#bruno",
                                        "#memoria",
-                                       "#reflexiÃ³n"
+                                       "#reflexión"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending",
@@ -240,15 +240,15 @@
                       },
                       {
                           "id":  "sample-character-06",
-                          "name":  "MolinarÃ­",
+                          "name":  "Molinarí",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Personaje perteneciente al entorno social y laboral con el que MartÃ­n entra en contacto durante su trayectoria.",
+                          "description":  "Personaje perteneciente al entorno social y laboral con el que Martín entra en contacto durante su trayectoria.",
                           "role":  "",
                           "page":  "110",
                           "tags":  [
-                                       "#molinarÃ­",
-                                       "#martÃ­n",
+                                       "#molinarí",
+                                       "#martín",
                                        "#sociedad"
                                    ],
                           "contributor":  "leon84ych",
@@ -260,12 +260,12 @@
                           "name":  "Bucich",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Personaje relacionado con el recorrido de MartÃ­n y con una dimensiÃ³n mÃ¡s concreta y cotidiana de la experiencia humana.",
-                          "role":  "CompaÃ±ero",
+                          "description":  "Personaje relacionado con el recorrido de Martín y con una dimensión más concreta y cotidiana de la experiencia humana.",
+                          "role":  "Compañero",
                           "page":  "145",
                           "tags":  [
                                        "#bucich",
-                                       "#martÃ­n",
+                                       "#martín",
                                        "#viaje"
                                    ],
                           "contributor":  "leon84ych",
@@ -277,12 +277,12 @@
                           "name":  "El investigador obsesivo",
                           "roleType":  "supporting",
                           "nature":  "inspired",
-                          "description":  "Figura analÃ­tica de muestra que representa una conciencia capaz de transformar coincidencias, temores y observaciones en las piezas de un sistema total de explicaciÃ³n.",
+                          "description":  "Figura analítica de muestra que representa una conciencia capaz de transformar coincidencias, temores y observaciones en las piezas de un sistema total de explicación.",
                           "role":  "",
                           "page":  "53",
                           "tags":  [
-                                       "#muestra-analÃ­tica",
-                                       "#obsesiÃ³n",
+                                       "#muestra-analítica",
+                                       "#obsesión",
                                        "#paranoia"
                                    ],
                           "contributor":  "leon84ych",
@@ -294,11 +294,11 @@
                           "name":  "El heredero del pasado",
                           "roleType":  "supporting",
                           "nature":  "inspired",
-                          "description":  "Figura analÃ­tica de muestra que representa a los personajes condicionados por historias familiares y nacionales anteriores a su propia existencia.",
+                          "description":  "Figura analítica de muestra que representa a los personajes condicionados por historias familiares y nacionales anteriores a su propia existencia.",
                           "role":  "",
                           "page":  "216",
                           "tags":  [
-                                       "#muestra-analÃ­tica",
+                                       "#muestra-analítica",
                                        "#historia",
                                        "#herencia"
                                    ],
@@ -311,13 +311,13 @@
                           "name":  "El observador solitario",
                           "roleType":  "supporting",
                           "nature":  "inspired",
-                          "description":  "Figura analÃ­tica de muestra que representa la mirada aislada desde la cual los personajes intentan comprender una realidad emocional e histÃ³ricamente compleja.",
+                          "description":  "Figura analítica de muestra que representa la mirada aislada desde la cual los personajes intentan comprender una realidad emocional e históricamente compleja.",
                           "role":  "",
                           "page":  "68",
                           "tags":  [
-                                       "#muestra-analÃ­tica",
+                                       "#muestra-analítica",
                                        "#soledad",
-                                       "#percepciÃ³n"
+                                       "#percepción"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending",
@@ -327,14 +327,14 @@
     "CONCEPTS":  [
                      {
                          "id":  "sample-concept-01",
-                         "term":  "AlienaciÃ³n",
-                         "definition":  "Experiencia de separaciÃ³n respecto de otras personas, de la sociedad o de una comprensiÃ³n estable de uno mismo.",
+                         "term":  "Alienación",
+                         "definition":  "Experiencia de separación respecto de otras personas, de la sociedad o de una comprensión estable de uno mismo.",
                          "category":  "Tema existencial",
                          "page":  "47",
                          "tags":  [
                                       "#soledad",
                                       "#identidad",
-                                      "#alienaciÃ³n"
+                                      "#alienación"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -342,12 +342,12 @@
                      {
                          "id":  "sample-concept-02",
                          "term":  "Paranoia",
-                         "definition":  "PatrÃ³n de pensamiento caracterizado por una desconfianza extrema y por la interpretaciÃ³n amenazante de acontecimientos y relaciones.",
-                         "category":  "Tema psicolÃ³gico",
+                         "definition":  "Patrón de pensamiento caracterizado por una desconfianza extrema y por la interpretación amenazante de acontecimientos y relaciones.",
+                         "category":  "Tema psicológico",
                          "page":  "130",
                          "tags":  [
-                                      "#psicologÃ­a",
-                                      "#percepciÃ³n",
+                                      "#psicología",
+                                      "#percepción",
                                       "#paranoia"
                                   ],
                          "syncStatus":  "pending",
@@ -355,28 +355,28 @@
                      },
                      {
                          "id":  "sample-concept-03",
-                         "term":  "ObsesiÃ³n",
-                         "definition":  "ConcentraciÃ³n persistente de la atenciÃ³n sobre una idea, persona o interpretaciÃ³n hasta convertirla en el centro dominante de la experiencia.",
-                         "category":  "Tema psicolÃ³gico",
+                         "term":  "Obsesión",
+                         "definition":  "Concentración persistente de la atención sobre una idea, persona o interpretación hasta convertirla en el centro dominante de la experiencia.",
+                         "category":  "Tema psicológico",
                          "page":  "55",
                          "tags":  [
                                       "#mente",
-                                      "#percepciÃ³n",
-                                      "#obsesiÃ³n"
+                                      "#percepción",
+                                      "#obsesión"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
                      },
                      {
                          "id":  "sample-concept-04",
-                         "term":  "Memoria histÃ³rica",
-                         "definition":  "RelaciÃ³n entre el presente y los acontecimientos del pasado que continÃºan influyendo sobre la identidad individual y colectiva.",
-                         "category":  "Tema histÃ³rico",
+                         "term":  "Memoria histórica",
+                         "definition":  "Relación entre el presente y los acontecimientos del pasado que continúan influyendo sobre la identidad individual y colectiva.",
+                         "category":  "Tema histórico",
                          "page":  "179",
                          "tags":  [
                                       "#argentina",
                                       "#historia",
-                                      "#memoria-histÃ³rica"
+                                      "#memoria-histórica"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -384,7 +384,7 @@
                      {
                          "id":  "sample-concept-05",
                          "term":  "Decadencia familiar",
-                         "definition":  "Deterioro material, emocional o simbÃ³lico de una familia anteriormente asociada con una posiciÃ³n determinada dentro de la sociedad.",
+                         "definition":  "Deterioro material, emocional o simbólico de una familia anteriormente asociada con una posición determinada dentro de la sociedad.",
                          "category":  "Tema",
                          "page":  "50",
                          "tags":  [
@@ -398,8 +398,8 @@
                      {
                          "id":  "sample-concept-06",
                          "term":  "Identidad argentina",
-                         "definition":  "Problema histÃ³rico y cultural relacionado con las mÃºltiples tradiciones, conflictos y memorias que participan en la construcciÃ³n de una identidad nacional.",
-                         "category":  "Tema histÃ³rico",
+                         "definition":  "Problema histórico y cultural relacionado con las múltiples tradiciones, conflictos y memorias que participan en la construcción de una identidad nacional.",
+                         "category":  "Tema histórico",
                          "page":  "58",
                          "tags":  [
                                       "#argentina",
@@ -411,14 +411,14 @@
                      },
                      {
                          "id":  "sample-concept-07",
-                         "term":  "Amor y destrucciÃ³n",
-                         "definition":  "TensiÃ³n entre la necesidad de conexiÃ³n afectiva y las fuerzas psicolÃ³gicas capaces de transformar esa conexiÃ³n en sufrimiento.",
-                         "category":  "Tema psicolÃ³gico",
+                         "term":  "Amor y destrucción",
+                         "definition":  "Tensión entre la necesidad de conexión afectiva y las fuerzas psicológicas capaces de transformar esa conexión en sufrimiento.",
+                         "category":  "Tema psicológico",
                          "page":  "203",
                          "tags":  [
                                       "#amor",
                                       "#conflicto",
-                                      "#amor-destrucciÃ³n"
+                                      "#amor-destrucción"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -427,11 +427,11 @@
                          "id":  "sample-concept-08",
                          "term":  "Subjetividad",
                          "definition":  "Experiencia del mundo condicionada por la perspectiva, los recuerdos, las emociones y las interpretaciones particulares de una conciencia.",
-                         "category":  "Concepto filosÃ³fico",
+                         "category":  "Concepto filosófico",
                          "page":  "47",
                          "tags":  [
                                       "#conciencia",
-                                      "#percepciÃ³n",
+                                      "#percepción",
                                       "#subjetividad"
                                   ],
                          "syncStatus":  "pending",
@@ -439,28 +439,28 @@
                      },
                      {
                          "id":  "sample-concept-09",
-                         "term":  "Descenso simbÃ³lico",
-                         "definition":  "Movimiento narrativo o psicolÃ³gico hacia espacios cada vez mÃ¡s oscuros o profundos como forma de exploraciÃ³n de una conciencia perturbada.",
-                         "category":  "Concepto analÃ­tico",
+                         "term":  "Descenso simbólico",
+                         "definition":  "Movimiento narrativo o psicológico hacia espacios cada vez más oscuros o profundos como forma de exploración de una conciencia perturbada.",
+                         "category":  "Concepto analítico",
                          "page":  "197",
                          "tags":  [
                                       "#simbolismo",
-                                      "#psicologÃ­a",
-                                      "#descenso-simbÃ³lico"
+                                      "#psicología",
+                                      "#descenso-simbólico"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
                      },
                      {
                          "id":  "sample-concept-10",
-                         "term":  "HÃ©roe y memoria",
-                         "definition":  "Problema relacionado con la manera en que personas, derrotas y conflictos histÃ³ricos son transformados posteriormente en sÃ­mbolos colectivos.",
-                         "category":  "Concepto histÃ³rico",
+                         "term":  "Héroe y memoria",
+                         "definition":  "Problema relacionado con la manera en que personas, derrotas y conflictos históricos son transformados posteriormente en símbolos colectivos.",
+                         "category":  "Concepto histórico",
                          "page":  "83",
                          "tags":  [
                                       "#historia",
                                       "#memoria",
-                                      "#hÃ©roe-memoria"
+                                      "#héroe-memoria"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -470,18 +470,18 @@
                     {
                         "id":  "sample-glosary-01",
                         "term":  "paranoia",
-                        "definition":  "PatrÃ³n de pensamiento marcado por sospechas intensas y por la interpretaciÃ³n de acontecimientos como amenazas o persecuciones.",
+                        "definition":  "Patrón de pensamiento marcado por sospechas intensas y por la interpretación de acontecimientos como amenazas o persecuciones.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del griego paranoia, relacionado con alteraciÃ³n o desviaciÃ³n del pensamiento.",
+                        "etymology":  "Del griego paranoia, relacionado con alteración o desviación del pensamiento.",
                         "synonyms":  [
                                          "suspicacia extrema",
                                          "desconfianza"
                                      ],
-                        "contextSentence":  "La paranoia puede convertir coincidencias independientes en piezas aparentes de una misma conspiraciÃ³n.",
+                        "contextSentence":  "La paranoia puede convertir coincidencias independientes en piezas aparentes de una misma conspiración.",
                         "page":  "202",
                         "tags":  [
                                      "#paranoia",
-                                     "#psicologÃ­a"
+                                     "#psicología"
                                  ],
                         "contributor":  "leon84ych",
                         "syncStatus":  "pending",
@@ -489,18 +489,18 @@
                     },
                     {
                         "id":  "sample-glosary-02",
-                        "term":  "alienaciÃ³n",
-                        "definition":  "Estado de extraÃ±amiento respecto de las demÃ¡s personas, la sociedad o la propia identidad.",
+                        "term":  "alienación",
+                        "definition":  "Estado de extrañamiento respecto de las demás personas, la sociedad o la propia identidad.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n alienare, relacionado con separar o hacer ajeno.",
+                        "etymology":  "Del latín alienare, relacionado con separar o hacer ajeno.",
                         "synonyms":  [
-                                         "extraÃ±amiento",
+                                         "extrañamiento",
                                          "aislamiento"
                                      ],
-                        "contextSentence":  "La alienaciÃ³n puede convertir una gran ciudad en un espacio profundamente solitario.",
+                        "contextSentence":  "La alienación puede convertir una gran ciudad en un espacio profundamente solitario.",
                         "page":  "153",
                         "tags":  [
-                                     "#alienaciÃ³n",
+                                     "#alienación",
                                      "#soledad"
                                  ],
                         "contributor":  "leon84ych",
@@ -509,18 +509,18 @@
                     },
                     {
                         "id":  "sample-glosary-03",
-                        "term":  "obsesiÃ³n",
-                        "definition":  "Idea o preocupaciÃ³n persistente que concentra de manera dominante la atenciÃ³n de una persona.",
+                        "term":  "obsesión",
+                        "definition":  "Idea o preocupación persistente que concentra de manera dominante la atención de una persona.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n obsessio, asociado histÃ³ricamente con asedio.",
+                        "etymology":  "Del latín obsessio, asociado históricamente con asedio.",
                         "synonyms":  [
-                                         "fijaciÃ³n",
-                                         "preocupaciÃ³n"
+                                         "fijación",
+                                         "preocupación"
                                      ],
-                        "contextSentence":  "La obsesiÃ³n transforma una pregunta limitada en un sistema capaz de absorber toda experiencia posterior.",
+                        "contextSentence":  "La obsesión transforma una pregunta limitada en un sistema capaz de absorber toda experiencia posterior.",
                         "page":  "136",
                         "tags":  [
-                                     "#obsesiÃ³n",
+                                     "#obsesión",
                                      "#mente"
                                  ],
                         "contributor":  "leon84ych",
@@ -530,14 +530,14 @@
                     {
                         "id":  "sample-glosary-04",
                         "term":  "decadencia",
-                        "definition":  "Proceso de deterioro o pÃ©rdida respecto de una condiciÃ³n anterior.",
+                        "definition":  "Proceso de deterioro o pérdida respecto de una condición anterior.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n medieval decadentia, relacionado con caer o declinar.",
+                        "etymology":  "Del latín medieval decadentia, relacionado con caer o declinar.",
                         "synonyms":  [
                                          "declive",
                                          "deterioro"
                                      ],
-                        "contextSentence":  "La decadencia familiar puede manifestarse tanto en pÃ©rdidas materiales como en relaciones deterioradas.",
+                        "contextSentence":  "La decadencia familiar puede manifestarse tanto en pérdidas materiales como en relaciones deterioradas.",
                         "page":  "127",
                         "tags":  [
                                      "#decadencia",
@@ -550,14 +550,14 @@
                     {
                         "id":  "sample-glosary-05",
                         "term":  "simbolismo",
-                        "definition":  "Uso de objetos, espacios, imÃ¡genes o acontecimientos para sugerir significados adicionales a su funciÃ³n inmediata.",
+                        "definition":  "Uso de objetos, espacios, imágenes o acontecimientos para sugerir significados adicionales a su función inmediata.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Derivado de sÃ­mbolo, procedente del griego symbolon.",
+                        "etymology":  "Derivado de símbolo, procedente del griego symbolon.",
                         "synonyms":  [
-                                         "representaciÃ³n",
-                                         "figuraciÃ³n"
+                                         "representación",
+                                         "figuración"
                                      ],
-                        "contextSentence":  "El simbolismo permite convertir un espacio fÃ­sico en una representaciÃ³n de conflictos psicolÃ³gicos.",
+                        "contextSentence":  "El simbolismo permite convertir un espacio físico en una representación de conflictos psicológicos.",
                         "page":  "119",
                         "tags":  [
                                      "#simbolismo",
@@ -569,18 +569,18 @@
                     },
                     {
                         "id":  "sample-glosary-06",
-                        "term":  "subterrÃ¡neo",
-                        "definition":  "Que estÃ¡ situado debajo de la superficie de la tierra.",
+                        "term":  "subterráneo",
+                        "definition":  "Que está situado debajo de la superficie de la tierra.",
                         "partOfSpeech":  "Adjective",
-                        "etymology":  "Del latÃ­n subterraneus, formado por elementos relacionados con debajo y tierra.",
+                        "etymology":  "Del latín subterraneus, formado por elementos relacionados con debajo y tierra.",
                         "synonyms":  [
                                          "soterrado",
                                          "subsuelo"
                                      ],
-                        "contextSentence":  "El espacio subterrÃ¡neo puede adquirir una dimensiÃ³n simbÃ³lica de descenso hacia zonas ocultas de la conciencia.",
+                        "contextSentence":  "El espacio subterráneo puede adquirir una dimensión simbólica de descenso hacia zonas ocultas de la conciencia.",
                         "page":  "136",
                         "tags":  [
-                                     "#subterrÃ¡neo",
+                                     "#subterráneo",
                                      "#simbolismo"
                                  ],
                         "contributor":  "leon84ych",
@@ -590,14 +590,14 @@
                     {
                         "id":  "sample-glosary-07",
                         "term":  "linaje",
-                        "definition":  "SucesiÃ³n de antepasados y descendientes pertenecientes a una misma familia.",
+                        "definition":  "Sucesión de antepasados y descendientes pertenecientes a una misma familia.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Relacionado con lÃ­nea y con la idea de descendencia familiar.",
+                        "etymology":  "Relacionado con línea y con la idea de descendencia familiar.",
                         "synonyms":  [
                                          "estirpe",
-                                         "genealogÃ­a"
+                                         "genealogía"
                                      ],
-                        "contextSentence":  "El linaje conecta conflictos Ã­ntimos con una historia familiar anterior a los personajes actuales.",
+                        "contextSentence":  "El linaje conecta conflictos íntimos con una historia familiar anterior a los personajes actuales.",
                         "page":  "52",
                         "tags":  [
                                      "#linaje",
@@ -609,19 +609,19 @@
                     },
                     {
                         "id":  "sample-glosary-08",
-                        "term":  "introspecciÃ³n",
-                        "definition":  "ObservaciÃ³n y examen de los propios pensamientos, emociones y procesos mentales.",
+                        "term":  "introspección",
+                        "definition":  "Observación y examen de los propios pensamientos, emociones y procesos mentales.",
                         "partOfSpeech":  "Noun",
                         "etymology":  "Formado a partir de elementos latinos relacionados con mirar hacia dentro.",
                         "synonyms":  [
-                                         "autoanÃ¡lisis",
-                                         "reflexiÃ³n"
+                                         "autoanálisis",
+                                         "reflexión"
                                      ],
-                        "contextSentence":  "La introspecciÃ³n puede revelar conflictos interiores sin proporcionar una soluciÃ³n inmediata para ellos.",
+                        "contextSentence":  "La introspección puede revelar conflictos interiores sin proporcionar una solución inmediata para ellos.",
                         "page":  "135",
                         "tags":  [
-                                     "#introspecciÃ³n",
-                                     "#psicologÃ­a"
+                                     "#introspección",
+                                     "#psicología"
                                  ],
                         "contributor":  "leon84ych",
                         "syncStatus":  "pending",
@@ -630,14 +630,14 @@
                     {
                         "id":  "sample-glosary-09",
                         "term":  "fatalidad",
-                        "definition":  "SensaciÃ³n o condiciÃ³n de que determinados acontecimientos negativos resultan inevitables.",
+                        "definition":  "Sensación o condición de que determinados acontecimientos negativos resultan inevitables.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n fatalitas, relacionado con destino.",
+                        "etymology":  "Del latín fatalitas, relacionado con destino.",
                         "synonyms":  [
                                          "destino",
                                          "inevitabilidad"
                                      ],
-                        "contextSentence":  "La fatalidad transforma ciertos acontecimientos en seÃ±ales de un desenlace que parece imposible evitar.",
+                        "contextSentence":  "La fatalidad transforma ciertos acontecimientos en señales de un desenlace que parece imposible evitar.",
                         "page":  "50",
                         "tags":  [
                                      "#fatalidad",
@@ -649,18 +649,18 @@
                     },
                     {
                         "id":  "sample-glosary-10",
-                        "term":  "heroÃ­smo",
-                        "definition":  "Conducta o representaciÃ³n asociada con valor extraordinario, sacrificio o acciones consideradas dignas de admiraciÃ³n.",
+                        "term":  "heroísmo",
+                        "definition":  "Conducta o representación asociada con valor extraordinario, sacrificio o acciones consideradas dignas de admiración.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Derivado de hÃ©roe, procedente del griego heros.",
+                        "etymology":  "Derivado de héroe, procedente del griego heros.",
                         "synonyms":  [
                                          "valor",
                                          "grandeza"
                                      ],
-                        "contextSentence":  "El heroÃ­smo histÃ³rico depende tambiÃ©n de la forma en que las generaciones posteriores recuerdan derrotas y sacrificios.",
+                        "contextSentence":  "El heroísmo histórico depende también de la forma en que las generaciones posteriores recuerdan derrotas y sacrificios.",
                         "page":  "10",
                         "tags":  [
-                                     "#heroÃ­smo",
+                                     "#heroísmo",
                                      "#historia"
                                  ],
                         "contributor":  "leon84ych",
@@ -672,8 +672,8 @@
                      {
                          "id":  "sample-passage-01",
                          "title":  "La ciudad y el muchacho",
-                         "passageText":  "La ciudad continuaba alrededor de Ã©l con una seguridad que no encontraba dentro de sÃ­ mismo. Miles de personas cruzaban las calles mientras su propia existencia parecÃ­a depender de una pregunta que nadie mÃ¡s podÃ­a escuchar.",
-                         "book":  "Sobre hÃ©roes y tumbas",
+                         "passageText":  "La ciudad continuaba alrededor de él con una seguridad que no encontraba dentro de sí mismo. Miles de personas cruzaban las calles mientras su propia existencia parecía depender de una pregunta que nadie más podía escuchar.",
+                         "book":  "Sobre héroes y tumbas",
                          "author":  "Ernesto Sabato",
                          "page":  "98",
                          "tags":  [
@@ -687,8 +687,8 @@
                      {
                          "id":  "sample-passage-02",
                          "title":  "Alejandra",
-                         "passageText":  "Cada encuentro parecÃ­a revelar algo y ocultar otra cosa. Cuanto mÃ¡s intentaba comprenderla, mÃ¡s evidente se volvÃ­a que una persona podÃ­a contener regiones enteras inaccesibles para quienes la amaban.",
-                         "book":  "Sobre hÃ©roes y tumbas",
+                         "passageText":  "Cada encuentro parecía revelar algo y ocultar otra cosa. Cuanto más intentaba comprenderla, más evidente se volvía que una persona podía contener regiones enteras inaccesibles para quienes la amaban.",
+                         "book":  "Sobre héroes y tumbas",
                          "author":  "Ernesto Sabato",
                          "page":  "154",
                          "tags":  [
@@ -702,8 +702,8 @@
                      {
                          "id":  "sample-passage-03",
                          "title":  "La casa familiar",
-                         "passageText":  "Los objetos parecÃ­an conservar una memoria mÃ¡s antigua que sus habitantes. FotografÃ­as, muebles y habitaciones permitÃ­an imaginar generaciones que todavÃ­a condicionaban a quienes caminaban entre ellos.",
-                         "book":  "Sobre hÃ©roes y tumbas",
+                         "passageText":  "Los objetos parecían conservar una memoria más antigua que sus habitantes. Fotografías, muebles y habitaciones permitían imaginar generaciones que todavía condicionaban a quienes caminaban entre ellos.",
+                         "book":  "Sobre héroes y tumbas",
                          "author":  "Ernesto Sabato",
                          "page":  "117",
                          "tags":  [
@@ -716,14 +716,14 @@
                      },
                      {
                          "id":  "sample-passage-04",
-                         "title":  "La investigaciÃ³n",
-                         "passageText":  "Una coincidencia condujo a otra y despuÃ©s a una tercera. Muy pronto dejÃ³ de buscar explicaciones alternativas, porque cada nuevo detalle parecÃ­a incorporarse por sÃ­ solo al sistema que habÃ­a construido.",
-                         "book":  "Sobre hÃ©roes y tumbas",
+                         "title":  "La investigación",
+                         "passageText":  "Una coincidencia condujo a otra y después a una tercera. Muy pronto dejó de buscar explicaciones alternativas, porque cada nuevo detalle parecía incorporarse por sí solo al sistema que había construido.",
+                         "book":  "Sobre héroes y tumbas",
                          "author":  "Ernesto Sabato",
                          "page":  "14",
                          "tags":  [
                                       "#muestra",
-                                      "#obsesiÃ³n",
+                                      "#obsesión",
                                       "#paranoia"
                                   ],
                          "contributor":  "leon84ych",
@@ -732,8 +732,8 @@
                      {
                          "id":  "sample-passage-05",
                          "title":  "El descenso",
-                         "passageText":  "Cada tramo hacia abajo reducÃ­a la presencia del mundo exterior. La oscuridad transformaba ruidos ordinarios en seÃ±ales y convertÃ­a el espacio en una prolongaciÃ³n de una conciencia dominada por el miedo.",
-                         "book":  "Sobre hÃ©roes y tumbas",
+                         "passageText":  "Cada tramo hacia abajo reducía la presencia del mundo exterior. La oscuridad transformaba ruidos ordinarios en señales y convertía el espacio en una prolongación de una conciencia dominada por el miedo.",
+                         "book":  "Sobre héroes y tumbas",
                          "author":  "Ernesto Sabato",
                          "page":  "234",
                          "tags":  [
@@ -746,14 +746,14 @@
                      },
                      {
                          "id":  "sample-passage-06",
-                         "title":  "Los hÃ©roes",
-                         "passageText":  "Las generaciones posteriores recibÃ­an nombres, derrotas y gestos convertidos en sÃ­mbolos. Entre el hombre que habÃ­a vivido y el hÃ©roe recordado se extendÃ­a todo el trabajo silencioso de la memoria colectiva.",
-                         "book":  "Sobre hÃ©roes y tumbas",
+                         "title":  "Los héroes",
+                         "passageText":  "Las generaciones posteriores recibían nombres, derrotas y gestos convertidos en símbolos. Entre el hombre que había vivido y el héroe recordado se extendía todo el trabajo silencioso de la memoria colectiva.",
+                         "book":  "Sobre héroes y tumbas",
                          "author":  "Ernesto Sabato",
                          "page":  "188",
                          "tags":  [
                                       "#muestra",
-                                      "#hÃ©roes",
+                                      "#héroes",
                                       "#historia"
                                   ],
                          "contributor":  "leon84ych",
@@ -763,7 +763,7 @@
                          "id":  "sample-passage-07",
                          "title":  "Una historia heredada",
                          "passageText":  "Nadie comienza completamente desde cero. A veces heredamos propiedades o apellidos; otras veces recibimos derrotas, silencios y preguntas que fueron formuladas mucho antes de nuestro nacimiento.",
-                         "book":  "Sobre hÃ©roes y tumbas",
+                         "book":  "Sobre héroes y tumbas",
                          "author":  "Ernesto Sabato",
                          "page":  "210",
                          "tags":  [
@@ -777,8 +777,8 @@
                      {
                          "id":  "sample-passage-08",
                          "title":  "Amor y distancia",
-                         "passageText":  "Amar a otra persona no eliminaba la distancia entre dos conciencias. En ocasiones solamente hacÃ­a esa distancia mÃ¡s visible porque aumentaba el deseo de atravesarla.",
-                         "book":  "Sobre hÃ©roes y tumbas",
+                         "passageText":  "Amar a otra persona no eliminaba la distancia entre dos conciencias. En ocasiones solamente hacía esa distancia más visible porque aumentaba el deseo de atravesarla.",
+                         "book":  "Sobre héroes y tumbas",
                          "author":  "Ernesto Sabato",
                          "page":  "83",
                          "tags":  [
@@ -792,8 +792,8 @@
                      {
                          "id":  "sample-passage-09",
                          "title":  "Buenos Aires interior",
-                         "passageText":  "La ciudad existÃ­a afuera con sus avenidas y edificios, pero cada personaje parecÃ­a recorrer tambiÃ©n otra ciudad formada por recuerdos, temores, pÃ©rdidas y encuentros imposibles de colocar en un mapa.",
-                         "book":  "Sobre hÃ©roes y tumbas",
+                         "passageText":  "La ciudad existía afuera con sus avenidas y edificios, pero cada personaje parecía recorrer también otra ciudad formada por recuerdos, temores, pérdidas y encuentros imposibles de colocar en un mapa.",
+                         "book":  "Sobre héroes y tumbas",
                          "author":  "Ernesto Sabato",
                          "page":  "217",
                          "tags":  [
@@ -806,14 +806,14 @@
                      },
                      {
                          "id":  "sample-passage-10",
-                         "title":  "DespuÃ©s de la oscuridad",
-                         "passageText":  "Comprender el sufrimiento no significaba justificarlo. Tal vez aprender a vivir consistÃ­a menos en resolver definitivamente la oscuridad que en descubrir quÃ© vÃ­nculos podÃ­an sobrevivir a su presencia.",
-                         "book":  "Sobre hÃ©roes y tumbas",
+                         "title":  "Después de la oscuridad",
+                         "passageText":  "Comprender el sufrimiento no significaba justificarlo. Tal vez aprender a vivir consistía menos en resolver definitivamente la oscuridad que en descubrir qué vínculos podían sobrevivir a su presencia.",
+                         "book":  "Sobre héroes y tumbas",
                          "author":  "Ernesto Sabato",
                          "page":  "49",
                          "tags":  [
                                       "#muestra",
-                                      "#condiciÃ³n-humana",
+                                      "#condición-humana",
                                       "#esperanza"
                                   ],
                          "contributor":  "leon84ych",
@@ -828,8 +828,8 @@
                        "nature":  "real",
                        "coordinates":  "-34.6037,-58.3816",
                        "color":  "#586A78",
-                       "description":  "Principal entorno urbano de la novela y espacio fundamental para sus exploraciones de soledad, identidad, historia y conflicto psicolÃ³gico.",
-                       "source":  "Sobre hÃ©roes y tumbas",
+                       "description":  "Principal entorno urbano de la novela y espacio fundamental para sus exploraciones de soledad, identidad, historia y conflicto psicológico.",
+                       "source":  "Sobre héroes y tumbas",
                        "page":  "213",
                        "tags":  [
                                     "#buenos-aires",
@@ -846,8 +846,8 @@
                        "nature":  "real",
                        "coordinates":  "-38.4161,-63.6167",
                        "color":  "#75AADB",
-                       "description":  "Contexto nacional para las dimensiones histÃ³ricas, sociales y culturales examinadas por la novela.",
-                       "source":  "Sobre hÃ©roes y tumbas",
+                       "description":  "Contexto nacional para las dimensiones históricas, sociales y culturales examinadas por la novela.",
+                       "source":  "Sobre héroes y tumbas",
                        "page":  "69",
                        "tags":  [
                                     "#argentina",
@@ -864,11 +864,11 @@
                        "nature":  "fictional",
                        "coordinates":  "",
                        "color":  "#796859",
-                       "description":  "Entrada analÃ­tica de muestra para el espacio familiar asociado con Alejandra, Fernando y la memoria de su linaje.",
-                       "source":  "Contexto analÃ­tico de muestra para Sobre hÃ©roes y tumbas",
+                       "description":  "Entrada analítica de muestra para el espacio familiar asociado con Alejandra, Fernando y la memoria de su linaje.",
+                       "source":  "Contexto analítico de muestra para Sobre héroes y tumbas",
                        "page":  "160",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#vidal-olmos",
                                     "#familia"
                                 ],
@@ -882,8 +882,8 @@
                        "nature":  "real",
                        "coordinates":  "-34.6261,-58.3697",
                        "color":  "#61785D",
-                       "description":  "Espacio pÃºblico de Buenos Aires asociado con encuentros y con la geografÃ­a urbana de la novela.",
-                       "source":  "Contexto de estudio para Sobre hÃ©roes y tumbas",
+                       "description":  "Espacio público de Buenos Aires asociado con encuentros y con la geografía urbana de la novela.",
+                       "source":  "Contexto de estudio para Sobre héroes y tumbas",
                        "page":  "198",
                        "tags":  [
                                     "#parque-lezama",
@@ -900,8 +900,8 @@
                        "nature":  "real",
                        "coordinates":  "-46.5000,-68.0000",
                        "color":  "#6B8178",
-                       "description":  "Amplia regiÃ³n del sur argentino relevante para el horizonte geogrÃ¡fico y simbÃ³lico de determinados desplazamientos de la novela.",
-                       "source":  "Contexto de estudio para Sobre hÃ©roes y tumbas",
+                       "description":  "Amplia región del sur argentino relevante para el horizonte geográfico y simbólico de determinados desplazamientos de la novela.",
+                       "source":  "Contexto de estudio para Sobre héroes y tumbas",
                        "page":  "200",
                        "tags":  [
                                     "#patagonia",
@@ -918,12 +918,12 @@
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#3F434A",
-                       "description":  "Entrada analÃ­tica que representa los espacios subterrÃ¡neos asociados con el descenso psicolÃ³gico y la visiÃ³n paranoica desarrollada en una secciÃ³n central de la novela.",
-                       "source":  "Contexto analÃ­tico de muestra para Sobre hÃ©roes y tumbas",
+                       "description":  "Entrada analítica que representa los espacios subterráneos asociados con el descenso psicológico y la visión paranoica desarrollada en una sección central de la novela.",
+                       "source":  "Contexto analítico de muestra para Sobre héroes y tumbas",
                        "page":  "169",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
-                                    "#subterrÃ¡neo",
+                                    "#muestra-analítica",
+                                    "#subterráneo",
                                     "#paranoia"
                                 ],
                        "contributor":  "leon84ych",
@@ -936,11 +936,11 @@
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#45495A",
-                       "description":  "Entrada analÃ­tica que representa la dimensiÃ³n oscura y psicolÃ³gica de la ciudad percibida por personajes atravesados por soledad, miedo y obsesiÃ³n.",
-                       "source":  "Contexto analÃ­tico de muestra para Sobre hÃ©roes y tumbas",
+                       "description":  "Entrada analítica que representa la dimensión oscura y psicológica de la ciudad percibida por personajes atravesados por soledad, miedo y obsesión.",
+                       "source":  "Contexto analítico de muestra para Sobre héroes y tumbas",
                        "page":  "127",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#buenos-aires",
                                     "#oscuridad"
                                 ],
@@ -949,16 +949,16 @@
                    },
                    {
                        "id":  "sample-place-08",
-                       "name":  "Argentina histÃ³rica",
+                       "name":  "Argentina histórica",
                        "type":  "region",
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#8C7258",
-                       "description":  "Entrada analÃ­tica que representa el territorio nacional como espacio de memoria, conflictos polÃ­ticos y construcciÃ³n de identidad.",
-                       "source":  "Contexto analÃ­tico de muestra para Sobre hÃ©roes y tumbas",
+                       "description":  "Entrada analítica que representa el territorio nacional como espacio de memoria, conflictos políticos y construcción de identidad.",
+                       "source":  "Contexto analítico de muestra para Sobre héroes y tumbas",
                        "page":  "177",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#argentina",
                                     "#memoria"
                                 ],
@@ -972,13 +972,13 @@
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#574F63",
-                       "description":  "Entrada explÃ­citamente analÃ­tica que representa la conciencia obsesiva como un territorio de interpretaciones, temores y conexiones potencialmente interminables.",
-                       "source":  "Contexto analÃ­tico de muestra para Sobre hÃ©roes y tumbas",
+                       "description":  "Entrada explícitamente analítica que representa la conciencia obsesiva como un territorio de interpretaciones, temores y conexiones potencialmente interminables.",
+                       "source":  "Contexto analítico de muestra para Sobre héroes y tumbas",
                        "page":  "211",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
-                                    "#psicologÃ­a",
-                                    "#obsesiÃ³n"
+                                    "#muestra-analítica",
+                                    "#psicología",
+                                    "#obsesión"
                                 ],
                        "contributor":  "leon84ych",
                        "syncStatus":  "pending"
@@ -990,11 +990,11 @@
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#756650",
-                       "description":  "Entrada analÃ­tica que representa la superposiciÃ³n de historia, heroÃ­smo, derrota, identidad y memoria colectiva.",
-                       "source":  "Contexto analÃ­tico de muestra para Sobre hÃ©roes y tumbas",
+                       "description":  "Entrada analítica que representa la superposición de historia, heroísmo, derrota, identidad y memoria colectiva.",
+                       "source":  "Contexto analítico de muestra para Sobre héroes y tumbas",
                        "page":  "203",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#historia",
                                     "#memoria"
                                 ],
@@ -1006,7 +1006,7 @@
                    {
                        "id":  "sample-quote-01",
                        "quote":  "Una ciudad puede estar llena de personas y seguir siendo el escenario perfecto de una soledad absoluta.",
-                       "analysis":  "ReflexiÃ³n original sobre alienaciÃ³n y experiencia urbana.",
+                       "analysis":  "Reflexión original sobre alienación y experiencia urbana.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "45",
                        "tags":  [
@@ -1021,13 +1021,13 @@
                    {
                        "id":  "sample-quote-02",
                        "quote":  "Amar a alguien no garantiza comprender las regiones de su vida que permanecen cerradas para nosotros.",
-                       "analysis":  "ReflexiÃ³n original sobre amor, misterio e imposibilidad de conocer completamente al otro.",
+                       "analysis":  "Reflexión original sobre amor, misterio e imposibilidad de conocer completamente al otro.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "180",
                        "tags":  [
                                     "#muestra",
                                     "#amor",
-                                    "#comprensiÃ³n"
+                                    "#comprensión"
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
@@ -1036,7 +1036,7 @@
                    {
                        "id":  "sample-quote-03",
                        "quote":  "La paranoia convierte las coincidencias en argumentos y los argumentos en un mundo completo.",
-                       "analysis":  "ReflexiÃ³n original sobre pensamiento paranoico y construcciÃ³n subjetiva de la realidad.",
+                       "analysis":  "Reflexión original sobre pensamiento paranoico y construcción subjetiva de la realidad.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "156",
                        "tags":  [
@@ -1050,8 +1050,8 @@
                    },
                    {
                        "id":  "sample-quote-04",
-                       "quote":  "Las familias tambiÃ©n heredan silencios, derrotas y preguntas que nunca fueron resueltas.",
-                       "analysis":  "ReflexiÃ³n original sobre memoria familiar y herencia psicolÃ³gica.",
+                       "quote":  "Las familias también heredan silencios, derrotas y preguntas que nunca fueron resueltas.",
+                       "analysis":  "Reflexión original sobre memoria familiar y herencia psicológica.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "221",
                        "tags":  [
@@ -1061,12 +1061,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Las familias tambiÃ©n heredan silencios, derrotas y preguntas que nunca fueron resueltas"
+                       "title":  "Las familias también heredan silencios, derrotas y preguntas que nunca fueron resueltas"
                    },
                    {
                        "id":  "sample-quote-05",
                        "quote":  "Descender hacia la oscuridad exterior puede convertirse en una forma de descender hacia la propia conciencia.",
-                       "analysis":  "ReflexiÃ³n original sobre el simbolismo del descenso y la exploraciÃ³n psicolÃ³gica.",
+                       "analysis":  "Reflexión original sobre el simbolismo del descenso y la exploración psicológica.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "187",
                        "tags":  [
@@ -1080,23 +1080,23 @@
                    },
                    {
                        "id":  "sample-quote-06",
-                       "quote":  "Un hÃ©roe histÃ³rico es tambiÃ©n una construcciÃ³n realizada por quienes necesitan recordar su pasado.",
-                       "analysis":  "ReflexiÃ³n original sobre heroÃ­smo, historia y memoria colectiva.",
+                       "quote":  "Un héroe histórico es también una construcción realizada por quienes necesitan recordar su pasado.",
+                       "analysis":  "Reflexión original sobre heroísmo, historia y memoria colectiva.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "224",
                        "tags":  [
                                     "#muestra",
-                                    "#heroÃ­smo",
+                                    "#heroísmo",
                                     "#historia"
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Un hÃ©roe histÃ³rico es tambiÃ©n una construcciÃ³n realizada por quienes necesitan recordar su pasad…"
+                       "title":  "Un héroe histórico es también una construcción realizada por quienes necesitan recordar su pasad…"
                    },
                    {
                        "id":  "sample-quote-07",
-                       "quote":  "El pasado de un paÃ­s puede sobrevivir dentro de personas que nunca estuvieron presentes cuando ocurriÃ³.",
-                       "analysis":  "ReflexiÃ³n original sobre memoria histÃ³rica, herencia e identidad nacional.",
+                       "quote":  "El pasado de un país puede sobrevivir dentro de personas que nunca estuvieron presentes cuando ocurrió.",
+                       "analysis":  "Reflexión original sobre memoria histórica, herencia e identidad nacional.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "134",
                        "tags":  [
@@ -1106,27 +1106,27 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "El pasado de un paÃ­s puede sobrevivir dentro de personas que nunca estuvieron presentes cuando ocur…"
+                       "title":  "El pasado de un país puede sobrevivir dentro de personas que nunca estuvieron presentes cuando ocur…"
                    },
                    {
                        "id":  "sample-quote-08",
-                       "quote":  "La obsesiÃ³n deja de buscar la verdad cuando necesita que toda evidencia confirme el mismo temor.",
-                       "analysis":  "ReflexiÃ³n original sobre obsesiÃ³n, paranoia e interpretaciÃ³n.",
+                       "quote":  "La obsesión deja de buscar la verdad cuando necesita que toda evidencia confirme el mismo temor.",
+                       "analysis":  "Reflexión original sobre obsesión, paranoia e interpretación.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "129",
                        "tags":  [
                                     "#muestra",
-                                    "#obsesiÃ³n",
-                                    "#interpretaciÃ³n"
+                                    "#obsesión",
+                                    "#interpretación"
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "La obsesiÃ³n deja de buscar la verdad cuando necesita que toda evidencia confirme el mismo temor"
+                       "title":  "La obsesión deja de buscar la verdad cuando necesita que toda evidencia confirme el mismo temor"
                    },
                    {
                        "id":  "sample-quote-09",
                        "quote":  "La identidad individual carga historias que comenzaron antes de que el individuo pudiera elegirlas.",
-                       "analysis":  "ReflexiÃ³n original sobre identidad, familia e historia.",
+                       "analysis":  "Reflexión original sobre identidad, familia e historia.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "236",
                        "tags":  [
@@ -1140,25 +1140,25 @@
                    },
                    {
                        "id":  "sample-quote-10",
-                       "quote":  "Reconocer la oscuridad humana no obliga a renunciar a la posibilidad de encontrar un vÃ­nculo dentro de ella.",
-                       "analysis":  "ReflexiÃ³n original sobre la condiciÃ³n humana, sufrimiento y posibilidad de conexiÃ³n.",
+                       "quote":  "Reconocer la oscuridad humana no obliga a renunciar a la posibilidad de encontrar un vínculo dentro de ella.",
+                       "analysis":  "Reflexión original sobre la condición humana, sufrimiento y posibilidad de conexión.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "164",
                        "tags":  [
                                     "#muestra",
-                                    "#condiciÃ³n-humana",
-                                    "#conexiÃ³n"
+                                    "#condición-humana",
+                                    "#conexión"
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Reconocer la oscuridad humana no obliga a renunciar a la posibilidad de encontrar un vÃ­nculo dentro…"
+                       "title":  "Reconocer la oscuridad humana no obliga a renunciar a la posibilidad de encontrar un vínculo dentro…"
                    }
                ],
     "QUESTIONS":  [
                       {
                           "id":  "sample-question-01",
-                          "question":  "Verdadero o falso: el Ã­ndice relaciona el capÃ­tulo Â«El dragÃ³n y la princesaÂ» con el tema Â«EncuentroÂ».",
-                          "answer":  "Verdadero. El Ã­ndice relaciona Â«El dragÃ³n y la princesaÂ» con Â«EncuentroÂ». AtracciÃ³n, incertidumbre y descubrimiento emocional",
+                          "question":  "Verdadero o falso: el índice relaciona el capítulo «El dragón y la princesa» con el tema «Encuentro».",
+                          "answer":  "Verdadero. El índice relaciona «El dragón y la princesa» con «Encuentro». Atracción, incertidumbre y descubrimiento emocional",
                           "type":  "true-false",
                           "options":  [
                                           {
@@ -1174,9 +1174,9 @@
                                       ],
                           "sourceDomain":  "INDEX",
                           "sourceRowId":  "sample-index-01",
-                          "sourceTerm":  "El dragÃ³n y la princesa",
+                          "sourceTerm":  "El dragón y la princesa",
                           "bookRow":  18,
-                          "bookName":  "Sobre hÃ©roes y tumbas",
+                          "bookName":  "Sobre héroes y tumbas",
                           "difficulty":  "easy",
                           "aiGenerated":  false,
                           "page":  "71",
@@ -1188,13 +1188,13 @@
                       },
                       {
                           "id":  "sample-question-02",
-                          "question":  "Â¿QuÃ© concepto se define asÃ­: Â«Experiencia de separaciÃ³n respecto de otras personas, de la sociedad o de una comprensiÃ³n estable de uno mismo.Â»?",
-                          "answer":  "AlienaciÃ³n: Experiencia de separaciÃ³n respecto de otras personas, de la sociedad o de una comprensiÃ³n estable de uno mismo.",
+                          "question":  "¿Qué concepto se define así: «Experiencia de separación respecto de otras personas, de la sociedad o de una comprensión estable de uno mismo.»?",
+                          "answer":  "Alienación: Experiencia de separación respecto de otras personas, de la sociedad o de una comprensión estable de uno mismo.",
                           "type":  "multiple-choice",
                           "options":  [
                                           {
                                               "id":  "option-1",
-                                              "text":  "AlienaciÃ³n",
+                                              "text":  "Alienación",
                                               "isCorrect":  true
                                           },
                                           {
@@ -1204,35 +1204,35 @@
                                           },
                                           {
                                               "id":  "option-3",
-                                              "text":  "ObsesiÃ³n",
+                                              "text":  "Obsesión",
                                               "isCorrect":  false
                                           },
                                           {
                                               "id":  "option-4",
-                                              "text":  "Memoria histÃ³rica",
+                                              "text":  "Memoria histórica",
                                               "isCorrect":  false
                                           }
                                       ],
                           "sourceDomain":  "CONCEPTS",
                           "sourceRowId":  "sample-concept-01",
-                          "sourceTerm":  "AlienaciÃ³n",
+                          "sourceTerm":  "Alienación",
                           "bookRow":  18,
-                          "bookName":  "Sobre hÃ©roes y tumbas",
+                          "bookName":  "Sobre héroes y tumbas",
                           "difficulty":  "easy",
                           "aiGenerated":  false,
                           "page":  "47",
                           "tags":  [
                                        "#soledad",
                                        "#identidad",
-                                       "#alienaciÃ³n"
+                                       "#alienación"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending"
                       },
                       {
                           "id":  "sample-question-03",
-                          "question":  "Â¿QuÃ© personaje se describe asÃ­: Â«Joven solitario e inseguro cuya relaciÃ³n con Alejandra constituye uno de los principales ejes emocionales y psicolÃ³gicos de la novÂ»?",
-                          "answer":  "MartÃ­n",
+                          "question":  "¿Qué personaje se describe así: «Joven solitario e inseguro cuya relación con Alejandra constituye uno de los principales ejes emocionales y psicológicos de la nov»?",
+                          "answer":  "Martín",
                           "type":  "multiple-choice",
                           "options":  [
                                           {
@@ -1242,7 +1242,7 @@
                                           },
                                           {
                                               "id":  "option-2",
-                                              "text":  "MartÃ­n",
+                                              "text":  "Martín",
                                               "isCorrect":  true
                                           },
                                           {
@@ -1258,14 +1258,14 @@
                                       ],
                           "sourceDomain":  "CHARACTER",
                           "sourceRowId":  "sample-character-01",
-                          "sourceTerm":  "MartÃ­n",
+                          "sourceTerm":  "Martín",
                           "bookRow":  18,
-                          "bookName":  "Sobre hÃ©roes y tumbas",
+                          "bookName":  "Sobre héroes y tumbas",
                           "difficulty":  "easy",
                           "aiGenerated":  false,
                           "page":  "18",
                           "tags":  [
-                                       "#martÃ­n",
+                                       "#martín",
                                        "#soledad",
                                        "#identidad"
                                    ],
@@ -1274,7 +1274,7 @@
                       },
                       {
                           "id":  "sample-question-04",
-                          "question":  "Â¿QuÃ© lugar se describe asÃ­: Â«Principal entorno urbano de la novela y espacio fundamental para sus exploraciones de soledad, identidad, historia y conflicto psiÂ»?",
+                          "question":  "¿Qué lugar se describe así: «Principal entorno urbano de la novela y espacio fundamental para sus exploraciones de soledad, identidad, historia y conflicto psi»?",
                           "answer":  "Buenos Aires",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1303,7 +1303,7 @@
                           "sourceRowId":  "sample-place-01",
                           "sourceTerm":  "Buenos Aires",
                           "bookRow":  18,
-                          "bookName":  "Sobre hÃ©roes y tumbas",
+                          "bookName":  "Sobre héroes y tumbas",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
                           "page":  "213",
@@ -1317,14 +1317,14 @@
                       },
                       {
                           "id":  "sample-question-05",
-                          "question":  "Â¿QuÃ© interpretaciÃ³n ofrece esta cita: Â«Una ciudad puede estar llena de personas y seguir siendo el escenario perfecto de una soledad absoluta.Â»?",
-                          "answer":  "ReflexiÃ³n original sobre alienaciÃ³n y experiencia urbana.",
+                          "question":  "¿Qué interpretación ofrece esta cita: «Una ciudad puede estar llena de personas y seguir siendo el escenario perfecto de una soledad absoluta.»?",
+                          "answer":  "Reflexión original sobre alienación y experiencia urbana.",
                           "type":  "open",
                           "sourceDomain":  "QUOTES",
                           "sourceRowId":  "sample-quote-01",
                           "sourceTerm":  "Una ciudad puede estar llena de personas y seguir siendo el escenario perfecto de una soledad absoluta.",
                           "bookRow":  18,
-                          "bookName":  "Sobre hÃ©roes y tumbas",
+                          "bookName":  "Sobre héroes y tumbas",
                           "page":  "45",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
@@ -1338,14 +1338,14 @@
                       },
                       {
                           "id":  "sample-question-06",
-                          "question":  "Â¿QuÃ© idea se desarrolla en el pasaje Â«La ciudad y el muchachoÂ»?",
-                          "answer":  "La ciudad continuaba alrededor de Ã©l con una seguridad que no encontraba dentro de sÃ­ mismo. Miles de personas cruzaban las calles mientras su propia existencia parecÃ­a depender de una pregunta que nadie mÃ¡s podÃ­a escuchar.",
+                          "question":  "¿Qué idea se desarrolla en el pasaje «La ciudad y el muchacho»?",
+                          "answer":  "La ciudad continuaba alrededor de él con una seguridad que no encontraba dentro de sí mismo. Miles de personas cruzaban las calles mientras su propia existencia parecía depender de una pregunta que nadie más podía escuchar.",
                           "type":  "open",
                           "sourceDomain":  "PASSAGES",
                           "sourceRowId":  "sample-passage-01",
                           "sourceTerm":  "La ciudad y el muchacho",
                           "bookRow":  18,
-                          "bookName":  "Sobre hÃ©roes y tumbas",
+                          "bookName":  "Sobre héroes y tumbas",
                           "page":  "98",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
@@ -1359,23 +1359,23 @@
                       },
                       {
                           "id":  "sample-question-07",
-                          "question":  "Â¿QuÃ© describe el evento de estudio Â«Evento de estudio 1: El dragÃ³n y la princesa / EncuentroÂ»?",
-                          "answer":  "SÃ­ntesis de estudio para Â«El dragÃ³n y la princesaÂ»: el Ã­ndice destaca Encuentro (AtracciÃ³n, incertidumbre y descubrimiento emocional). La descripciÃ³n de MartÃ­n (Â«Joven solitario e inseguro cuya relaciÃ³n con Alejandra constituye uno de los principales ejes emocionales y psicolÃ³gicos de la novela.Â») se relaciona aquÃ­ con el concepto AlienaciÃ³n (Â«Experiencia de separaciÃ³n respecto de otras personas, de la sociedad o de una comprensiÃ³n estable de uno mismo.Â»). Buenos Aires y el pasaje Â«La ciudad y el muchachoÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                          "question":  "¿Qué describe el evento de estudio «Evento de estudio 1: El dragón y la princesa / Encuentro»?",
+                          "answer":  "Síntesis de estudio para «El dragón y la princesa»: el índice destaca Encuentro (Atracción, incertidumbre y descubrimiento emocional). La descripción de Martín («Joven solitario e inseguro cuya relación con Alejandra constituye uno de los principales ejes emocionales y psicológicos de la novela.») se relaciona aquí con el concepto Alienación («Experiencia de separación respecto de otras personas, de la sociedad o de una comprensión estable de uno mismo.»). Buenos Aires y el pasaje «La ciudad y el muchacho» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                           "type":  "open",
                           "sourceDomain":  "BOOK_EVENTS",
                           "sourceRowId":  "sample-book-event-01",
-                          "sourceTerm":  "Evento de estudio 1: El dragÃ³n y la princesa / Encuentro",
+                          "sourceTerm":  "Evento de estudio 1: El dragón y la princesa / Encuentro",
                           "bookRow":  18,
-                          "bookName":  "Sobre hÃ©roes y tumbas",
+                          "bookName":  "Sobre héroes y tumbas",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
                           "page":  "151",
                           "tags":  [
                                        "#encuentro",
-                                       "#martÃ­n",
+                                       "#martín",
                                        "#soledad",
                                        "#identidad",
-                                       "#alienaciÃ³n",
+                                       "#alienación",
                                        "#buenos-aires",
                                        "#argentina",
                                        "#ciudad"
@@ -1385,18 +1385,18 @@
                       },
                       {
                           "id":  "sample-question-08",
-                          "question":  "Â¿QuÃ© relaciÃ³n se registra entre MartÃ­n y Alejandra Vidal Olmos?",
-                          "answer":  "comparaciÃ³n temÃ¡tica. Esta asociaciÃ³n de lectura vincula MartÃ­n (Joven solitario e inseguro cuya relaciÃ³n con Alejandra constituye uno de los principales ejes emocionales y psicolÃ³gicos de la novela.) con Alejandra Vidal Olmos (Figura central y compleja cuya historia personal y familiar conecta amor, identidad, destrucciÃ³n, memoria y decadencia.). El tema Â«EncuentroÂ» y el subtema Â«AtracciÃ³n, incertidumbre y descubrimiento emocionalÂ» orientan la comparaciÃ³n; el pasaje Â«La ciudad y el muchachoÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "question":  "¿Qué relación se registra entre Martín y Alejandra Vidal Olmos?",
+                          "answer":  "comparación temática. Esta asociación de lectura vincula Martín (Joven solitario e inseguro cuya relación con Alejandra constituye uno de los principales ejes emocionales y psicológicos de la novela.) con Alejandra Vidal Olmos (Figura central y compleja cuya historia personal y familiar conecta amor, identidad, destrucción, memoria y decadencia.). El tema «Encuentro» y el subtema «Atracción, incertidumbre y descubrimiento emocional» orientan la comparación; el pasaje «La ciudad y el muchacho» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "type":  "open",
                           "sourceDomain":  "RELATIONS",
                           "sourceRowId":  "sample-character-relation-01",
                           "bookRow":  18,
-                          "bookName":  "Sobre hÃ©roes y tumbas",
+                          "bookName":  "Sobre héroes y tumbas",
                           "difficulty":  "hard",
                           "aiGenerated":  false,
                           "page":  "81",
                           "tags":  [
-                                       "#martÃ­n",
+                                       "#martín",
                                        "#soledad",
                                        "#identidad",
                                        "#alejandra",
@@ -1409,23 +1409,23 @@
                       },
                       {
                           "id":  "sample-question-09",
-                          "question":  "Â¿CÃ³mo se relacionan Â«AlienaciÃ³nÂ» y Â«ParanoiaÂ» en el catÃ¡logo?",
-                          "answer":  "da contexto a. La definiciÃ³n de Â«AlienaciÃ³nÂ» (Â«Experiencia de separaciÃ³n respecto de otras personas, de la sociedad o de una comprensiÃ³n estable de uno mismo.Â») puede leerse en relaciÃ³n con Â«ParanoiaÂ» (Â«PatrÃ³n de pensamiento caracterizado por una desconfianza extrema y por la interpretaciÃ³n amenazante de acontecimientos y relaciones.Â»). El tema Encuentro y el subtema AtracciÃ³n, incertidumbre y descubrimiento emocional, junto con el pasaje Â«La ciudad y el muchachoÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                          "question":  "¿Cómo se relacionan «Alienación» y «Paranoia» en el catálogo?",
+                          "answer":  "da contexto a. La definición de «Alienación» («Experiencia de separación respecto de otras personas, de la sociedad o de una comprensión estable de uno mismo.») puede leerse en relación con «Paranoia» («Patrón de pensamiento caracterizado por una desconfianza extrema y por la interpretación amenazante de acontecimientos y relaciones.»). El tema Encuentro y el subtema Atracción, incertidumbre y descubrimiento emocional, junto con el pasaje «La ciudad y el muchacho», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                           "type":  "open",
                           "sourceDomain":  "ASSOCIATIONS",
                           "sourceRowId":  "sample-concept-relation-01",
                           "bookRow":  18,
-                          "bookName":  "Sobre hÃ©roes y tumbas",
+                          "bookName":  "Sobre héroes y tumbas",
                           "difficulty":  "hard",
                           "aiGenerated":  false,
                           "page":  "35",
                           "tags":  [
-                                       "#alienaciÃ³n",
+                                       "#alienación",
                                        "#soledad",
                                        "#identidad",
                                        "#paranoia",
-                                       "#psicologÃ­a",
-                                       "#percepciÃ³n",
+                                       "#psicología",
+                                       "#percepción",
                                        "#encuentro"
                                    ],
                           "contributor":  "leon84ych",
@@ -1433,20 +1433,20 @@
                       },
                       {
                           "id":  "sample-question-10",
-                          "question":  "Define Â«paranoiaÂ» segÃºn el glosario del libro.",
-                          "answer":  "PatrÃ³n de pensamiento marcado por sospechas intensas y por la interpretaciÃ³n de acontecimientos como amenazas o persecuciones.",
+                          "question":  "Define «paranoia» según el glosario del libro.",
+                          "answer":  "Patrón de pensamiento marcado por sospechas intensas y por la interpretación de acontecimientos como amenazas o persecuciones.",
                           "type":  "flashcard",
                           "sourceDomain":  "GLOSARY",
                           "sourceRowId":  "sample-glosary-01",
                           "sourceTerm":  "paranoia",
                           "bookRow":  18,
-                          "bookName":  "Sobre hÃ©roes y tumbas",
+                          "bookName":  "Sobre héroes y tumbas",
                           "page":  "202",
                           "difficulty":  "hard",
                           "aiGenerated":  false,
                           "tags":  [
                                        "#paranoia",
-                                       "#psicologÃ­a"
+                                       "#psicología"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending"
@@ -1461,20 +1461,20 @@
                                                           "book-es-008-sample-character-03"
                                                       ],
                             "placeId":  "book-es-008-sample-place-01",
-                            "dateLabel":  "El dragÃ³n y la princesa",
+                            "dateLabel":  "El dragón y la princesa",
                             "eventOrder":  1,
-                            "event":  "Evento de estudio 1: El dragÃ³n y la princesa / Encuentro",
-                            "description":  "SÃ­ntesis de estudio para Â«El dragÃ³n y la princesaÂ»: el Ã­ndice destaca Encuentro (AtracciÃ³n, incertidumbre y descubrimiento emocional). La descripciÃ³n de MartÃ­n (Â«Joven solitario e inseguro cuya relaciÃ³n con Alejandra constituye uno de los principales ejes emocionales y psicolÃ³gicos de la novela.Â») se relaciona aquÃ­ con el concepto AlienaciÃ³n (Â«Experiencia de separaciÃ³n respecto de otras personas, de la sociedad o de una comprensiÃ³n estable de uno mismo.Â»). Buenos Aires y el pasaje Â«La ciudad y el muchachoÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "event":  "Evento de estudio 1: El dragón y la princesa / Encuentro",
+                            "description":  "Síntesis de estudio para «El dragón y la princesa»: el índice destaca Encuentro (Atracción, incertidumbre y descubrimiento emocional). La descripción de Martín («Joven solitario e inseguro cuya relación con Alejandra constituye uno de los principales ejes emocionales y psicológicos de la novela.») se relaciona aquí con el concepto Alienación («Experiencia de separación respecto de otras personas, de la sociedad o de una comprensión estable de uno mismo.»). Buenos Aires y el pasaje «La ciudad y el muchacho» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#6A994E",
-                            "book":  "Sobre hÃ©roes y tumbas",
+                            "book":  "Sobre héroes y tumbas",
                             "author":  "Ernesto Sabato",
                             "page":  "151",
                             "tags":  [
                                          "#encuentro",
-                                         "#martÃ­n",
+                                         "#martín",
                                          "#soledad",
                                          "#identidad",
-                                         "#alienaciÃ³n",
+                                         "#alienación",
                                          "#buenos-aires",
                                          "#argentina",
                                          "#ciudad"
@@ -1490,21 +1490,21 @@
                                                           "book-es-008-sample-character-05"
                                                       ],
                             "placeId":  "book-es-008-sample-place-02",
-                            "dateLabel":  "MartÃ­n",
+                            "dateLabel":  "Martín",
                             "eventOrder":  2,
-                            "event":  "Evento de estudio 2: MartÃ­n / Identidad",
-                            "description":  "SÃ­ntesis de estudio para Â«MartÃ­nÂ»: el Ã­ndice destaca Identidad (Soledad, inseguridad y bÃºsqueda de sentido). La descripciÃ³n de Fernando Vidal Olmos (Â«Padre de Alejandra y figura central del Informe sobre ciegos, dominado por una investigaciÃ³n obsesiva y una visiÃ³n paranoica de la realidad.Â») se relaciona aquÃ­ con el concepto ObsesiÃ³n (Â«ConcentraciÃ³n persistente de la atenciÃ³n sobre una idea, persona o interpretaciÃ³n hasta convertirla en el centro dominante de la experiencia.Â»). Argentina y el pasaje Â«AlejandraÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "event":  "Evento de estudio 2: Martín / Identidad",
+                            "description":  "Síntesis de estudio para «Martín»: el índice destaca Identidad (Soledad, inseguridad y búsqueda de sentido). La descripción de Fernando Vidal Olmos («Padre de Alejandra y figura central del Informe sobre ciegos, dominado por una investigación obsesiva y una visión paranoica de la realidad.») se relaciona aquí con el concepto Obsesión («Concentración persistente de la atención sobre una idea, persona o interpretación hasta convertirla en el centro dominante de la experiencia.»). Argentina y el pasaje «Alejandra» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#D17B49",
-                            "book":  "Sobre hÃ©roes y tumbas",
+                            "book":  "Sobre héroes y tumbas",
                             "author":  "Ernesto Sabato",
                             "page":  "32",
                             "tags":  [
                                          "#identidad",
                                          "#fernando",
-                                         "#obsesiÃ³n",
+                                         "#obsesión",
                                          "#paranoia",
                                          "#mente",
-                                         "#percepciÃ³n",
+                                         "#percepción",
                                          "#argentina",
                                          "#historia"
                                      ],
@@ -1522,9 +1522,9 @@
                             "dateLabel":  "Alejandra",
                             "eventOrder":  3,
                             "event":  "Evento de estudio 3: Alejandra / Misterio",
-                            "description":  "SÃ­ntesis de estudio para Â«AlejandraÂ»: el Ã­ndice destaca Misterio (ContradicciÃ³n emocional y dificultad de conocer al otro). La descripciÃ³n de Georgina (Â«Figura vinculada con la historia familiar de los Vidal Olmos y con las complejas relaciones que rodean a Fernando y Alejandra.Â») se relaciona aquÃ­ con el concepto Decadencia familiar (Â«Deterioro material, emocional o simbÃ³lico de una familia anteriormente asociada con una posiciÃ³n determinada dentro de la sociedad.Â»). Casa de los Vidal Olmos y el pasaje Â«La casa familiarÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "description":  "Síntesis de estudio para «Alejandra»: el índice destaca Misterio (Contradicción emocional y dificultad de conocer al otro). La descripción de Georgina («Figura vinculada con la historia familiar de los Vidal Olmos y con las complejas relaciones que rodean a Fernando y Alejandra.») se relaciona aquí con el concepto Decadencia familiar («Deterioro material, emocional o simbólico de una familia anteriormente asociada con una posición determinada dentro de la sociedad.»). Casa de los Vidal Olmos y el pasaje «La casa familiar» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#3A7D44",
-                            "book":  "Sobre hÃ©roes y tumbas",
+                            "book":  "Sobre héroes y tumbas",
                             "author":  "Ernesto Sabato",
                             "page":  "220",
                             "tags":  [
@@ -1533,7 +1533,7 @@
                                          "#familia",
                                          "#pasado",
                                          "#decadencia-familiar",
-                                         "#muestra-analÃ­tica",
+                                         "#muestra-analítica",
                                          "#vidal-olmos"
                                      ],
                             "contributor":  "leon84ych",
@@ -1550,17 +1550,17 @@
                             "dateLabel":  "Los Vidal Olmos",
                             "eventOrder":  4,
                             "event":  "Evento de estudio 4: Los Vidal Olmos / Familia",
-                            "description":  "SÃ­ntesis de estudio para Â«Los Vidal OlmosÂ»: el Ã­ndice destaca Familia (Herencia, decadencia y memoria familiar). La descripciÃ³n de Bucich (Â«Personaje relacionado con el recorrido de MartÃ­n y con una dimensiÃ³n mÃ¡s concreta y cotidiana de la experiencia humana.Â») se relaciona aquÃ­ con el concepto Amor y destrucciÃ³n (Â«TensiÃ³n entre la necesidad de conexiÃ³n afectiva y las fuerzas psicolÃ³gicas capaces de transformar esa conexiÃ³n en sufrimiento.Â»). Parque Lezama y el pasaje Â«La investigaciÃ³nÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "description":  "Síntesis de estudio para «Los Vidal Olmos»: el índice destaca Familia (Herencia, decadencia y memoria familiar). La descripción de Bucich («Personaje relacionado con el recorrido de Martín y con una dimensión más concreta y cotidiana de la experiencia humana.») se relaciona aquí con el concepto Amor y destrucción («Tensión entre la necesidad de conexión afectiva y las fuerzas psicológicas capaces de transformar esa conexión en sufrimiento.»). Parque Lezama y el pasaje «La investigación» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#735D78",
-                            "book":  "Sobre hÃ©roes y tumbas",
+                            "book":  "Sobre héroes y tumbas",
                             "author":  "Ernesto Sabato",
                             "page":  "74",
                             "tags":  [
                                          "#familia",
                                          "#bucich",
-                                         "#martÃ­n",
+                                         "#martín",
                                          "#viaje",
-                                         "#amor-destrucciÃ³n",
+                                         "#amor-destrucción",
                                          "#amor",
                                          "#conflicto",
                                          "#parque-lezama",
@@ -1576,15 +1576,15 @@
                           "id":  "sample-character-relation-01",
                           "sourceCharacterId":  "book-es-008-sample-character-01",
                           "targetCharacterId":  "book-es-008-sample-character-02",
-                          "relationType":  "comparaciÃ³n temÃ¡tica",
+                          "relationType":  "comparación temática",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula MartÃ­n (Joven solitario e inseguro cuya relaciÃ³n con Alejandra constituye uno de los principales ejes emocionales y psicolÃ³gicos de la novela.) con Alejandra Vidal Olmos (Figura central y compleja cuya historia personal y familiar conecta amor, identidad, destrucciÃ³n, memoria y decadencia.). El tema Â«EncuentroÂ» y el subtema Â«AtracciÃ³n, incertidumbre y descubrimiento emocionalÂ» orientan la comparaciÃ³n; el pasaje Â«La ciudad y el muchachoÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Martín (Joven solitario e inseguro cuya relación con Alejandra constituye uno de los principales ejes emocionales y psicológicos de la novela.) con Alejandra Vidal Olmos (Figura central y compleja cuya historia personal y familiar conecta amor, identidad, destrucción, memoria y decadencia.). El tema «Encuentro» y el subtema «Atracción, incertidumbre y descubrimiento emocional» orientan la comparación; el pasaje «La ciudad y el muchacho» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#6A994E",
-                          "book":  "Sobre hÃ©roes y tumbas",
+                          "book":  "Sobre héroes y tumbas",
                           "author":  "Ernesto Sabato",
                           "page":  "81",
                           "tags":  [
-                                       "#martÃ­n",
+                                       "#martín",
                                        "#soledad",
                                        "#identidad",
                                        "#alejandra",
@@ -1601,18 +1601,18 @@
                           "targetCharacterId":  "book-es-008-sample-character-04",
                           "relationType":  "perspectivas en contraste",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Fernando Vidal Olmos (Padre de Alejandra y figura central del Informe sobre ciegos, dominado por una investigaciÃ³n obsesiva y una visiÃ³n paranoica de la realidad.) con Bruno (Personaje reflexivo que aporta una perspectiva importante sobre Alejandra, su familia y las relaciones entre pasado, experiencia y memoria.). El tema Â«IdentidadÂ» y el subtema Â«Soledad, inseguridad y bÃºsqueda de sentidoÂ» orientan la comparaciÃ³n; el pasaje Â«AlejandraÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Fernando Vidal Olmos (Padre de Alejandra y figura central del Informe sobre ciegos, dominado por una investigación obsesiva y una visión paranoica de la realidad.) con Bruno (Personaje reflexivo que aporta una perspectiva importante sobre Alejandra, su familia y las relaciones entre pasado, experiencia y memoria.). El tema «Identidad» y el subtema «Soledad, inseguridad y búsqueda de sentido» orientan la comparación; el pasaje «Alejandra» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#D17B49",
-                          "book":  "Sobre hÃ©roes y tumbas",
+                          "book":  "Sobre héroes y tumbas",
                           "author":  "Ernesto Sabato",
                           "page":  "141",
                           "tags":  [
                                        "#fernando",
-                                       "#obsesiÃ³n",
+                                       "#obsesión",
                                        "#paranoia",
                                        "#bruno",
                                        "#memoria",
-                                       "#reflexiÃ³n",
+                                       "#reflexión",
                                        "#identidad"
                                    ],
                           "contributor":  "leon84ych",
@@ -1624,17 +1624,17 @@
                           "targetCharacterId":  "book-es-008-sample-character-06",
                           "relationType":  "contexto narrativo compartido",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Georgina (Figura vinculada con la historia familiar de los Vidal Olmos y con las complejas relaciones que rodean a Fernando y Alejandra.) con MolinarÃ­ (Personaje perteneciente al entorno social y laboral con el que MartÃ­n entra en contacto durante su trayectoria.). El tema Â«MisterioÂ» y el subtema Â«ContradicciÃ³n emocional y dificultad de conocer al otroÂ» orientan la comparaciÃ³n; el pasaje Â«La casa familiarÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Georgina (Figura vinculada con la historia familiar de los Vidal Olmos y con las complejas relaciones que rodean a Fernando y Alejandra.) con Molinarí (Personaje perteneciente al entorno social y laboral con el que Martín entra en contacto durante su trayectoria.). El tema «Misterio» y el subtema «Contradicción emocional y dificultad de conocer al otro» orientan la comparación; el pasaje «La casa familiar» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#3A7D44",
-                          "book":  "Sobre hÃ©roes y tumbas",
+                          "book":  "Sobre héroes y tumbas",
                           "author":  "Ernesto Sabato",
                           "page":  "218",
                           "tags":  [
                                        "#georgina",
                                        "#familia",
                                        "#pasado",
-                                       "#molinarÃ­",
-                                       "#martÃ­n",
+                                       "#molinarí",
+                                       "#martín",
                                        "#sociedad",
                                        "#misterio"
                                    ],
@@ -1645,19 +1645,19 @@
                           "id":  "sample-character-relation-04",
                           "sourceCharacterId":  "book-es-008-sample-character-07",
                           "targetCharacterId":  "book-es-008-sample-character-08",
-                          "relationType":  "asociaciÃ³n interpretativa",
+                          "relationType":  "asociación interpretativa",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Bucich (Personaje relacionado con el recorrido de MartÃ­n y con una dimensiÃ³n mÃ¡s concreta y cotidiana de la experiencia humana.) con El investigador obsesivo (Figura analÃ­tica de muestra que representa una conciencia capaz de transformar coincidencias, temores y observaciones en las piezas de un sistema total de explicaciÃ³n.). El tema Â«FamiliaÂ» y el subtema Â«Herencia, decadencia y memoria familiarÂ» orientan la comparaciÃ³n; el pasaje Â«La investigaciÃ³nÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Bucich (Personaje relacionado con el recorrido de Martín y con una dimensión más concreta y cotidiana de la experiencia humana.) con El investigador obsesivo (Figura analítica de muestra que representa una conciencia capaz de transformar coincidencias, temores y observaciones en las piezas de un sistema total de explicación.). El tema «Familia» y el subtema «Herencia, decadencia y memoria familiar» orientan la comparación; el pasaje «La investigación» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#735D78",
-                          "book":  "Sobre hÃ©roes y tumbas",
+                          "book":  "Sobre héroes y tumbas",
                           "author":  "Ernesto Sabato",
                           "page":  "76",
                           "tags":  [
                                        "#bucich",
-                                       "#martÃ­n",
+                                       "#martín",
                                        "#viaje",
-                                       "#muestra-analÃ­tica",
-                                       "#obsesiÃ³n",
+                                       "#muestra-analítica",
+                                       "#obsesión",
                                        "#paranoia",
                                        "#familia"
                                    ],
@@ -1672,18 +1672,18 @@
                              "targetConceptId":  "book-es-008-sample-concept-02",
                              "relationType":  "da contexto a",
                              "directed":  true,
-                             "description":  "La definiciÃ³n de Â«AlienaciÃ³nÂ» (Â«Experiencia de separaciÃ³n respecto de otras personas, de la sociedad o de una comprensiÃ³n estable de uno mismo.Â») puede leerse en relaciÃ³n con Â«ParanoiaÂ» (Â«PatrÃ³n de pensamiento caracterizado por una desconfianza extrema y por la interpretaciÃ³n amenazante de acontecimientos y relaciones.Â»). El tema Encuentro y el subtema AtracciÃ³n, incertidumbre y descubrimiento emocional, junto con el pasaje Â«La ciudad y el muchachoÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Alienación» («Experiencia de separación respecto de otras personas, de la sociedad o de una comprensión estable de uno mismo.») puede leerse en relación con «Paranoia» («Patrón de pensamiento caracterizado por una desconfianza extrema y por la interpretación amenazante de acontecimientos y relaciones.»). El tema Encuentro y el subtema Atracción, incertidumbre y descubrimiento emocional, junto con el pasaje «La ciudad y el muchacho», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#735D78",
-                             "book":  "Sobre hÃ©roes y tumbas",
+                             "book":  "Sobre héroes y tumbas",
                              "author":  "Ernesto Sabato",
                              "page":  "35",
                              "tags":  [
-                                          "#alienaciÃ³n",
+                                          "#alienación",
                                           "#soledad",
                                           "#identidad",
                                           "#paranoia",
-                                          "#psicologÃ­a",
-                                          "#percepciÃ³n",
+                                          "#psicología",
+                                          "#percepción",
                                           "#encuentro"
                                       ],
                              "contributor":  "leon84ych",
@@ -1695,16 +1695,16 @@
                              "targetConceptId":  "book-es-008-sample-concept-04",
                              "relationType":  "ofrece una perspectiva sobre",
                              "directed":  false,
-                             "description":  "La definiciÃ³n de Â«ObsesiÃ³nÂ» (Â«ConcentraciÃ³n persistente de la atenciÃ³n sobre una idea, persona o interpretaciÃ³n hasta convertirla en el centro dominante de la experiencia.Â») puede leerse en relaciÃ³n con Â«Memoria histÃ³ricaÂ» (Â«RelaciÃ³n entre el presente y los acontecimientos del pasado que continÃºan influyendo sobre la identidad individual y colectiva.Â»). El tema Identidad y el subtema Soledad, inseguridad y bÃºsqueda de sentido, junto con el pasaje Â«AlejandraÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Obsesión» («Concentración persistente de la atención sobre una idea, persona o interpretación hasta convertirla en el centro dominante de la experiencia.») puede leerse en relación con «Memoria histórica» («Relación entre el presente y los acontecimientos del pasado que continúan influyendo sobre la identidad individual y colectiva.»). El tema Identidad y el subtema Soledad, inseguridad y búsqueda de sentido, junto con el pasaje «Alejandra», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#2F6690",
-                             "book":  "Sobre hÃ©roes y tumbas",
+                             "book":  "Sobre héroes y tumbas",
                              "author":  "Ernesto Sabato",
                              "page":  "73",
                              "tags":  [
-                                          "#obsesiÃ³n",
+                                          "#obsesión",
                                           "#mente",
-                                          "#percepciÃ³n",
-                                          "#memoria-histÃ³rica",
+                                          "#percepción",
+                                          "#memoria-histórica",
                                           "#argentina",
                                           "#historia",
                                           "#identidad"
@@ -1718,9 +1718,9 @@
                              "targetConceptId":  "book-es-008-sample-concept-06",
                              "relationType":  "contrasta con",
                              "directed":  false,
-                             "description":  "La definiciÃ³n de Â«Decadencia familiarÂ» (Â«Deterioro material, emocional o simbÃ³lico de una familia anteriormente asociada con una posiciÃ³n determinada dentro de la sociedad.Â») puede leerse en relaciÃ³n con Â«Identidad argentinaÂ» (Â«Problema histÃ³rico y cultural relacionado con las mÃºltiples tradiciones, conflictos y memorias que participan en la construcciÃ³n de una identidad nacional.Â»). El tema Misterio y el subtema ContradicciÃ³n emocional y dificultad de conocer al otro, junto con el pasaje Â«La casa familiarÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Decadencia familiar» («Deterioro material, emocional o simbólico de una familia anteriormente asociada con una posición determinada dentro de la sociedad.») puede leerse en relación con «Identidad argentina» («Problema histórico y cultural relacionado con las múltiples tradiciones, conflictos y memorias que participan en la construcción de una identidad nacional.»). El tema Misterio y el subtema Contradicción emocional y dificultad de conocer al otro, junto con el pasaje «La casa familiar», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#A44A3F",
-                             "book":  "Sobre hÃ©roes y tumbas",
+                             "book":  "Sobre héroes y tumbas",
                              "author":  "Ernesto Sabato",
                              "page":  "144",
                              "tags":  [
@@ -1741,18 +1741,18 @@
                              "targetConceptId":  "book-es-008-sample-concept-08",
                              "relationType":  "complementa",
                              "directed":  true,
-                             "description":  "La definiciÃ³n de Â«Amor y destrucciÃ³nÂ» (Â«TensiÃ³n entre la necesidad de conexiÃ³n afectiva y las fuerzas psicolÃ³gicas capaces de transformar esa conexiÃ³n en sufrimiento.Â») puede leerse en relaciÃ³n con Â«SubjetividadÂ» (Â«Experiencia del mundo condicionada por la perspectiva, los recuerdos, las emociones y las interpretaciones particulares de una conciencia.Â»). El tema Familia y el subtema Herencia, decadencia y memoria familiar, junto con el pasaje Â«La investigaciÃ³nÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Amor y destrucción» («Tensión entre la necesidad de conexión afectiva y las fuerzas psicológicas capaces de transformar esa conexión en sufrimiento.») puede leerse en relación con «Subjetividad» («Experiencia del mundo condicionada por la perspectiva, los recuerdos, las emociones y las interpretaciones particulares de una conciencia.»). El tema Familia y el subtema Herencia, decadencia y memoria familiar, junto con el pasaje «La investigación», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#5C4D7D",
-                             "book":  "Sobre hÃ©roes y tumbas",
+                             "book":  "Sobre héroes y tumbas",
                              "author":  "Ernesto Sabato",
                              "page":  "217",
                              "tags":  [
-                                          "#amor-destrucciÃ³n",
+                                          "#amor-destrucción",
                                           "#amor",
                                           "#conflicto",
                                           "#subjetividad",
                                           "#conciencia",
-                                          "#percepciÃ³n",
+                                          "#percepción",
                                           "#familia"
                                       ],
                              "contributor":  "leon84ych",

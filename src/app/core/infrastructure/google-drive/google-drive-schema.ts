@@ -28,6 +28,7 @@ export const CATALOG_HEADERS = [
   'language',
   'language2',
   'year',
+  'firstPublishedYear',
   'country',
   'description',
   'work_key',

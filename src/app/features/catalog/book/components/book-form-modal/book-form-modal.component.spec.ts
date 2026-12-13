@@ -207,6 +207,7 @@ describe('Book ISBN handling', () => {
       authors: 'Lookup author',
       publisher: 'Lookup publisher',
       publishedYear: 2000,
+      firstPublishedYear: 1984,
       pageCount: 220,
       language: 'English',
       description: 'Lookup description',
@@ -231,6 +232,140 @@ describe('Book ISBN handling', () => {
     expect(fixture.componentInstance.form.controls.author.value).toBe('Manual author');
     expect(fixture.componentInstance.form.controls.themaMainSubject.value).toBe('');
     expect(fixture.componentInstance.suggestions().map((item) => item.code)).toEqual(['FBA']);
+  });
+
+  it('imports validated book JSON after an unsuccessful ISBN lookup', async () => {
+    const fixture = TestBed.createComponent(BookFormModalComponent);
+    fixture.detectChanges();
+    fixture.componentInstance.form.controls.isbn.setValue('9780306406157');
+    fixture.componentInstance.lookupState.set('empty');
+    fixture.componentInstance.aiJson.set(
+      JSON.stringify({
+        id: 'aiBook',
+        isbn: '9780306406157',
+        name: 'AI title',
+        subtitle: 'AI subtitle',
+        author: 'AI author',
+        publisher: 'AI publisher',
+        language: 'English',
+        year: 2025,
+        firstPublishedYear: 1883,
+        country: 'USA',
+        description: 'Verified description',
+        pages: 320,
+        rawCategories: ['Science'],
+        workKey: '/works/OL1W',
+        coverUrl: 'https://example.test/cover.jpg',
+        thema: {
+          version: '1.7',
+          mainSubject: 'FBA',
+        },
+      }),
+    );
+
+    await fixture.componentInstance.applyAiLookupJson();
+
+    expect(fixture.componentInstance.aiImportError()).toBeNull();
+    expect(fixture.componentInstance.form.controls.name.value).toBe('AI title');
+    expect(fixture.componentInstance.form.controls.themaMainSubject.value).toBe('FBA');
+    expect(fixture.componentInstance.lookupState()).toBe('success');
+    expect(fixture.componentInstance.form.controls.firstPublishedYear.value).toBe(1883);
+  });
+
+  it('rejects AI JSON with an ISBN mismatch or invalid Thema code', async () => {
+    const fixture = TestBed.createComponent(BookFormModalComponent);
+    fixture.detectChanges();
+    fixture.componentInstance.form.controls.isbn.setValue('9780306406157');
+    fixture.componentInstance.aiJson.set(
+      JSON.stringify({
+        id: 'validBook',
+        isbn: '9780306406157',
+        thema: {
+          version: '1.7',
+          mainSubject: 'INVALID',
+        },
+      }),
+    );
+
+    await fixture.componentInstance.applyAiLookupJson();
+    expect(fixture.componentInstance.aiImportError()).toBe('BOOK.MODAL.AI_JSON_THEMA_ERROR');
+
+    fixture.componentInstance.aiJson.set(
+      JSON.stringify({
+        id: 'anotherValidBook',
+        isbn: '9783161484100',
+        thema: { version: '1.7', mainSubject: 'FBA' },
+      }),
+    );
+    await fixture.componentInstance.applyAiLookupJson();
+    expect(fixture.componentInstance.aiImportError()).toBe('BOOK.MODAL.AI_JSON_ISBN_ERROR');
+  });
+
+  it('rejects non-ASCII or duplicate AI-generated book IDs', async () => {
+    const fixture = TestBed.createComponent(BookFormModalComponent);
+    fixture.componentRef.setInput('existingIds', ['cienAnosDeSoledad']);
+    fixture.detectChanges();
+    fixture.componentInstance.form.controls.isbn.setValue('9780306406157');
+    fixture.componentInstance.aiJson.set(
+      JSON.stringify({
+        id: 'cienAñosDeSoledad',
+        isbn: '9780306406157',
+        thema: { version: '1.7', mainSubject: 'FBA' },
+      }),
+    );
+
+    await fixture.componentInstance.applyAiLookupJson();
+    expect(fixture.componentInstance.aiImportError()).toBe('BOOK.MODAL.AI_JSON_ID_ERROR');
+
+    fixture.componentInstance.aiJson.set(
+      JSON.stringify({
+        id: 'cienAnosDeSoledad',
+        isbn: '9780306406157',
+        thema: { version: '1.7', mainSubject: 'FBA' },
+      }),
+    );
+    await fixture.componentInstance.applyAiLookupJson();
+    expect(fixture.componentInstance.aiImportError()).toBe('BOOK.MODAL.AI_JSON_ID_DUPLICATE_ERROR');
+  });
+
+  it('instructs AI to omit empty values and IDs remain private to the catalog', () => {
+    const fixture = TestBed.createComponent(BookFormModalComponent);
+    fixture.componentInstance.form.controls.isbn.setValue('9780306406157');
+
+    const prompt = fixture.componentInstance.aiLookupPrompt();
+
+    expect(prompt).toContain('Omit every field whose value is unknown or empty');
+    expect(prompt).toContain('bare commas');
+    expect(prompt).toContain('exactly {"error":"not found"}');
+    expect(prompt).toContain(
+      'Never return web-search summaries, source descriptions, introductions, apologies, prose, citations, or language.',
+    );
+    expect(prompt).not.toContain('Existing book ids');
+  });
+
+  it('rejects AI JSON that contains explicit empty values', async () => {
+    const fixture = TestBed.createComponent(BookFormModalComponent);
+    fixture.componentInstance.aiJson.set(
+      JSON.stringify({
+        id: 'validBook',
+        name: 'Valid title',
+        subtitle: '',
+        thema: { version: '1.7', mainSubject: 'FBA' },
+      }),
+    );
+
+    await fixture.componentInstance.applyAiLookupJson();
+
+    expect(fixture.componentInstance.aiImportError()).toBe('BOOK.MODAL.AI_JSON_EMPTY_FIELD_ERROR');
+  });
+
+  it('shows an explicit not-found error from the AI', async () => {
+    const fixture = TestBed.createComponent(BookFormModalComponent);
+    fixture.componentInstance.aiJson.set('{"error":"not found"}');
+
+    await fixture.componentInstance.applyAiLookupJson();
+
+    expect(fixture.componentInstance.aiImportError()).toBe('BOOK.MODAL.AI_JSON_NOT_FOUND');
   });
 
   it('rejects an existing catalog ID without treating the edited ID as a duplicate', () => {

@@ -17,32 +17,32 @@ Questions are part of the domain feature tree, not a separate top-level `feature
 
 ```text
 src/app/features/domain/domain-questions/
-â”œâ”€â”€ components/
-â”‚   â”œâ”€â”€ question-form/
-â”‚   â””â”€â”€ question-generator/
-â”œâ”€â”€ domain-questions/
-â”‚   â””â”€â”€ question.component.ts|html|css
-â”œâ”€â”€ model/
-â”‚   â”œâ”€â”€ domain-question-row.model.ts
-â”‚   â””â”€â”€ question-attempt.model.ts
-â”œâ”€â”€ practice/
-â”‚   â””â”€â”€ question-practice.component.ts|html|css
-â””â”€â”€ services/
-  â”œâ”€â”€ domain-questions.service.ts
-  â”œâ”€â”€ question-practice.service.ts
-  â””â”€â”€ question-attempt.service.ts
+├── components/
+│   ├── question-form/
+│   └── question-generator/
+├── domain-questions/
+│   └── question.component.ts|html|css
+├── model/
+│   ├── domain-question-row.model.ts
+│   └── question-attempt.model.ts
+├── practice/
+│   └── question-practice.component.ts|html|css
+└── services/
+  ├── domain-questions.service.ts
+  ├── question-practice.service.ts
+  └── question-attempt.service.ts
 
 src/app/features/catalog-detail/
-â”œâ”€â”€ components/sheet-view-resolver/
-â”œâ”€â”€ models/domain-sheet-config.ts
-â””â”€â”€ services/domain-data.service.ts
+├── components/sheet-view-resolver/
+├── models/domain-sheet-config.ts
+└── services/domain-data.service.ts
 
 src/app/core/services/storage/
-â””â”€â”€ app-db.service.ts
+└── app-db.service.ts
 
 src/app/features/learn/
-â”œâ”€â”€ learn/                   # /learn route
-â””â”€â”€ services/learn-feed.service.ts
+├── learn/                   # /learn route
+└── services/learn-feed.service.ts
 ```
 
 The current QUESTIONS tab is rendered by `SheetViewResolverComponent` using `QuestionsComponent`. The component supports listing, searching, adding, editing, and deleting questions. `QuestionGeneratorComponent` can generate a question from a domain entry using the browser AI service.

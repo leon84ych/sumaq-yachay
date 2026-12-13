@@ -223,6 +223,8 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
       language2: String(record['language2'] ?? ''),
       row,
       description: String(record['description'] ?? ''),
+      year: Number(record['year'] ?? 0) || undefined,
+      firstPublishedYear: Number(record['firstPublishedYear'] ?? 0) || undefined,
       source: String(record['source'] ?? ''),
       studying: this.boolean(record['studying']),
       updatedAt: String(record['updatedAt'] ?? ''),

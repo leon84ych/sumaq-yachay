@@ -1,12 +1,12 @@
-# Learning Visual Components Specification â€” sumaq-yachay
+# Learning Visual Components Specification — sumaq-yachay
 
 This specification outlines the technical design, spreadsheet schemas, IndexedDB database models, use cases, and recommended implementation order for the visual learning components in `sumaq-yachay`.
 
-> **Sheet-Name-Driven Rendering:** Each component below corresponds to a Google Sheet **tab name** (e.g. `Definitions`, `ProcessSequence`, `Relations`) rather than an explicit `type` column â€” the Angular dispatcher picks the matching view based on that name. The `sheetId` field in the Dexie.js schemas below is a **local sync key equal to the source tab name**; it is not the Google Spreadsheet ID. The actual Domain Data Spreadsheet ID is resolved only inside Google Drive and is never transmitted to the client (see [BACKEND_ARCHITECTURE.md](./BACKEND_ARCHITECTURE.md#-sheetid-security-model)).
+> **Sheet-Name-Driven Rendering:** Each component below corresponds to a Google Sheet **tab name** (e.g. `Definitions`, `ProcessSequence`, `Relations`) rather than an explicit `type` column — the Angular dispatcher picks the matching view based on that name. The `sheetId` field in the Dexie.js schemas below is a **local sync key equal to the source tab name**; it is not the Google Spreadsheet ID. The actual Domain Data Spreadsheet ID is resolved only inside Google Drive and is never transmitted to the client (see [BACKEND_ARCHITECTURE.md](./BACKEND_ARCHITECTURE.md#-sheetid-security-model)).
 
 ---
 
-## ðŸŽ¯ Component Catalog & Specifications
+## 🎯 Component Catalog & Specifications
 
 ### 1. Definitions & Glossary (`DefinitionsView`)
 * **Best For Learning:** Vocabulary building, domain taxonomies, key terminology, and flashcard-style reviews.
@@ -95,7 +95,7 @@ This specification outlines the technical design, spreadsheet schemas, IndexedDB
 * **Use Case:** Mapping relationships between Microservices principles (e.g., *Service Discovery* `depends_on` *Health Checks*).
 * **Google Sheet Schema:**
   * `sourceNode` (String, Required)
-  * `relationship` (String, Required â€” e.g., `depends_on`, `implements`, `contradicts`)
+  * `relationship` (String, Required — e.g., `depends_on`, `implements`, `contradicts`)
   * `targetNode` (String, Required)
   * `contextNote` (String, Optional)
   * `sourceBook` (String, Required)
@@ -121,7 +121,7 @@ This specification outlines the technical design, spreadsheet schemas, IndexedDB
 * **Use Case:** Displaying a collapsible chapter tree for a technical book like *Designing Data-Intensive Applications*.
 * **Google Sheet Schema:**
   * `nodeId` (String, Required)
-  * `parentNodeId` (String, Optional â€” Empty for root nodes)
+  * `parentNodeId` (String, Optional — Empty for root nodes)
   * `topicTitle` (String, Required)
   * `summary` (String, Optional)
   * `sourceBook` (String, Required)
@@ -194,7 +194,7 @@ This specification outlines the technical design, spreadsheet schemas, IndexedDB
 
 ---
 
-## ðŸ› ï¸ Combined Dexie.js Database Class
+## 🛠️ Combined Dexie.js Database Class
 
 ```typescript
 import Dexie, { Table } from 'dexie';
@@ -227,10 +227,10 @@ export const db = new SumaqYachayDB();
 
 ---
 
-## ðŸš€ Suggested Implementation Order
+## 🚀 Suggested Implementation Order
 
 ```
-[ Phase 1: Foundational ] â”€â”€> [ Phase 2: Structural ] â”€â”€> [ Phase 3: Visual & Complex ]
+[ Phase 1: Foundational ] ──> [ Phase 2: Structural ] ──> [ Phase 3: Visual & Complex ]
   - Definitions                 - Process Sequence          - Relational Graph
   - Quotes                      - Timeline                  - Mind Map
                                 - Comparison Matrix

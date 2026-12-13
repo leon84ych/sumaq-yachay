@@ -17,7 +17,7 @@
   background: var(--surface);
   border-radius: var(--radius-lg);
   width: 100%;
-  max-width: 540px;
+  max-width: 980px;
   max-height: calc(100dvh - 2rem);
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--border);
@@ -74,11 +74,20 @@
 
 .modal-form {
   padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem 1.25rem;
   min-height: 0;
   overflow-y: auto;
+}
+
+.form-wide,
+.request-error,
+.ai-lookup-fallback,
+.thema-suggestions,
+.modal-footer {
+  grid-column: 1 / -1;
 }
 
 .btn:focus-visible,
@@ -240,6 +249,59 @@ textarea.form-control {
   font-weight: 500;
 }
 
+.ai-lookup-fallback {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle, #f8fafc);
+}
+
+.ai-lookup-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ai-lookup-heading h3,
+.ai-lookup-heading p {
+  margin: 0;
+}
+
+.ai-lookup-heading h3 {
+  font-size: 1rem;
+}
+
+.ai-lookup-heading p {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.ai-prompt {
+  font-family: monospace;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+}
+
+.ai-import-button {
+  justify-self: end;
+}
+
+@media (max-width: 640px) {
+  .ai-lookup-heading {
+    flex-direction: column;
+  }
+
+  .ai-import-button {
+    width: 100%;
+  }
+}
+
 .form-group-checkbox {
   margin-top: 0.25rem;
 }
@@ -333,7 +395,28 @@ textarea.form-control {
   color: #d97706;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 700px) {
+  .modal-overlay {
+    padding: 0.5rem;
+  }
+
+  .modal-dialog {
+    max-height: calc(100dvh - 1rem);
+  }
+
+  .modal-form {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .form-wide,
+  .request-error,
+  .ai-lookup-fallback,
+  .thema-suggestions,
+  .modal-footer {
+    grid-column: 1;
+  }
+
   .modal-form {
     padding: 1rem;
   }

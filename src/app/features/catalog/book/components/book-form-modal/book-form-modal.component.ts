@@ -55,6 +55,9 @@ export class BookFormModalComponent {
   readonly lookupState = signal<'idle' | 'loading' | 'success' | 'empty'>('idle');
   readonly lookupResult = signal<BookLookupResult | null>(null);
   readonly suggestions = signal<ThemaSuggestion[]>([]);
+  readonly aiPromptCopied = signal(false);
+  readonly aiJson = signal('');
+  readonly aiImportError = signal<string | null>(null);
   private lastAutoLookupIsbn = '';
   private rawCategories: string[] = [];
   private initialFormState = '';
@@ -92,6 +95,7 @@ export class BookFormModalComponent {
       language: ['', Validators.required],
       language2: [''],
       year: [null as number | null, [Validators.min(1), Validators.max(9999)]],
+      firstPublishedYear: [null as number | null, [Validators.min(1), Validators.max(9999)]],
       country: ['', [Validators.pattern(/^[A-Z]{3}$/)]],
       page: [0],
       pages: [0],
@@ -118,6 +122,9 @@ export class BookFormModalComponent {
       this.lookupState.set('idle');
       this.lookupResult.set(null);
       this.suggestions.set([]);
+      this.aiPromptCopied.set(false);
+      this.aiJson.set('');
+      this.aiImportError.set(null);
       this.lastAutoLookupIsbn = '';
       this.rawCategories = item?.rawCategories ?? [];
       if (item) {
@@ -137,6 +144,7 @@ export class BookFormModalComponent {
           language: item.language,
           language2: item.language2 ?? '',
           year: item.year ?? null,
+          firstPublishedYear: item.firstPublishedYear ?? null,
           country: item.country ?? '',
           page: item.page ?? 0,
           pages: item.pages ?? 0,
@@ -164,6 +172,7 @@ export class BookFormModalComponent {
           language: '',
           language2: '',
           year: null,
+          firstPublishedYear: null,
           country: '',
           page: 0,
           pages: 0,
@@ -220,6 +229,8 @@ export class BookFormModalComponent {
       language: formValue.language!.trim(),
       language2: formValue.language2?.trim() || '',
       year: formValue.year == null ? undefined : Number(formValue.year),
+      firstPublishedYear:
+        formValue.firstPublishedYear == null ? undefined : Number(formValue.firstPublishedYear),
       country: formValue.country?.trim() || '',
       description: formValue.description || '',
       rawCategories: this.rawCategories,
@@ -282,6 +293,74 @@ export class BookFormModalComponent {
     this.suggestions.set(await this.themaSuggestions.suggest(text, this.rawCategories));
   }
 
+  hasValidIsbnForAiFallback(): boolean {
+    return !!parseIsbn(this.form.controls.isbn.value);
+  }
+
+  aiLookupPrompt(): string {
+    const isbn = parseIsbn(this.form.controls.isbn.value)?.value ?? '';
+    return [
+      'Research the book identified by ISBN below and return exactly one valid JSON object.',
+      'Your entire response must be only one JSON object: the verified book object described below, or exactly {"error":"not found"} when the book cannot be verified.',
+      'Never return web-search summaries, source descriptions, introductions, apologies, prose, citations, or language. Any response containing non-JSON text is invalid.',
+      'Do not include Markdown, comments, explanations, citations, or code fences.',
+      'Use only verified bibliographic information. Omit every field whose value is unknown or empty; do not include empty strings, null values, empty arrays, bare commas, or placeholders such as "subtitle":,. A field that is present must contain a meaningful verified value.',
+      'The response must parse as strict JSON. All property names and string values must use double quotes; do not use JavaScript object syntax, trailing commas, undefined, NaN, or single quotes.',
+      'The country must be an ISO 3166-1 alpha-3 code. Use a valid integer for year, firstPublishedYear, and pages. Distinguish the ISBN edition publication year from the original first publication year of the work when that information is verifiable.',
+      'The id is the permanent Google Drive folder name for this book. Generate it as camelCase from name, normalized to ASCII characters only: remove accents, ñ, punctuation, spaces, and non-English letters. The id must match ^[a-z][a-zA-Z0-9]*$. The application will report a collision so the user can choose another ID.',
+      'For Thema, use valid Thema 1.7 codes only: at most one mainSubject, at most two additionalSubjects, and any valid qualifiers.',
+      'Do not include reading progress, dates, studying status, or personal information.',
+      `ISBN: ${isbn}`,
+      'Allowed fields and types: id string, isbn string, name string, subtitle string, author string, publisher string, language string, language2 string, year integer, firstPublishedYear integer, country string, description string, pages integer, source string, rawCategories string array, workKey string, coverUrl string, and thema object.',
+      `The isbn field, when included, must be "${isbn}". The thema object must contain version "1.7"; include mainSubject, additionalSubjects, and qualifiers only when each contains a verified value.`,
+    ].join('\n\n');
+  }
+
+  async copyAiLookupPrompt(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.aiLookupPrompt());
+      this.aiPromptCopied.set(true);
+      this.aiImportError.set(null);
+    } catch {
+      this.aiImportError.set('BOOK.MODAL.AI_PROMPT_COPY_ERROR');
+    }
+  }
+
+  async applyAiLookupJson(): Promise<void> {
+    this.aiImportError.set(null);
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(this.unwrapJson(this.aiJson()));
+    } catch {
+      this.aiImportError.set('BOOK.MODAL.AI_JSON_INVALID');
+      return;
+    }
+    if (this.isAiNotFoundResponse(parsed)) {
+      this.aiImportError.set('BOOK.MODAL.AI_JSON_NOT_FOUND');
+      return;
+    }
+    if (!this.applyAiBookData(parsed)) return;
+    const result: BookLookupResult = {
+      isbn: this.form.controls.isbn.value?.trim() ?? '',
+      title: this.form.controls.name.value ?? '',
+      subtitle: this.form.controls.subtitle.value ?? '',
+      authors: this.form.controls.author.value ?? '',
+      publisher: this.form.controls.publisher.value ?? '',
+      publishedYear: this.form.controls.year.value ?? undefined,
+      firstPublishedYear: this.form.controls.firstPublishedYear.value ?? undefined,
+      pageCount: Number(this.form.controls.pages.value) || undefined,
+      language: this.form.controls.language.value ?? '',
+      description: this.form.controls.description.value ?? '',
+      rawCategories: this.rawCategories,
+      workKey: this.form.controls.workKey.value ?? '',
+      coverUrl: this.form.controls.coverUrl.value ?? '',
+      sources: { openLibrary: false, googleBooks: false },
+    };
+    this.lookupResult.set(result);
+    await this.scoreThema();
+    this.lookupState.set('success');
+  }
+
   selectPrimary(code: string): void {
     this.form.controls.themaMainSubject.setValue(code);
     this.form.controls.themaMainSubject.markAsDirty();
@@ -323,11 +402,163 @@ export class BookFormModalComponent {
     this.fillControl(this.form.controls.author, result.authors, overwrite);
     this.fillControl(this.form.controls.publisher, result.publisher, overwrite);
     this.fillControl(this.form.controls.year, result.publishedYear, overwrite);
+    this.fillControl(this.form.controls.firstPublishedYear, result.firstPublishedYear, overwrite);
     this.fillControl(this.form.controls.pages, result.pageCount, overwrite);
     this.fillControl(this.form.controls.language, result.language, overwrite);
     this.fillControl(this.form.controls.description, result.description, overwrite);
     this.fillControl(this.form.controls.workKey, result.workKey, overwrite);
     this.fillControl(this.form.controls.coverUrl, result.coverUrl, overwrite);
+  }
+
+  private applyAiBookData(value: unknown): boolean {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      this.aiImportError.set('BOOK.MODAL.AI_JSON_SHAPE_ERROR');
+      return false;
+    }
+    const data = value as Record<string, unknown>;
+    if (this.hasEmptyJsonValue(data)) {
+      this.aiImportError.set('BOOK.MODAL.AI_JSON_EMPTY_FIELD_ERROR');
+      return false;
+    }
+    const thema = data['thema'];
+    if (!thema || typeof thema !== 'object' || Array.isArray(thema)) {
+      this.aiImportError.set('BOOK.MODAL.AI_JSON_SHAPE_ERROR');
+      return false;
+    }
+    const themaData = thema as Record<string, unknown>;
+    const mainSubject = this.readString(themaData['mainSubject']).toUpperCase();
+    const additionalSubjects = this.readStringArray(themaData['additionalSubjects']).slice(0, 2);
+    const qualifiers = this.readStringArray(themaData['qualifiers']);
+    if (
+      themaData['version'] !== THEMA_VERSION ||
+      (mainSubject && !this.themaService.isValidSubject(mainSubject)) ||
+      additionalSubjects.some((code) => !this.themaService.isValidSubject(code)) ||
+      qualifiers.some((code) => !this.themaService.isValidQualifier(code))
+    ) {
+      this.aiImportError.set('BOOK.MODAL.AI_JSON_THEMA_ERROR');
+      return false;
+    }
+    const year = this.readOptionalInteger(data['year'], 1, 9999);
+    const firstPublishedYear = this.readOptionalInteger(data['firstPublishedYear'], 1, 9999);
+    const pages = this.readOptionalInteger(data['pages'], 0, Number.MAX_SAFE_INTEGER);
+    const country = this.readString(data['country']).toUpperCase();
+    if (
+      (data['year'] !== undefined &&
+        data['year'] !== null &&
+        data['year'] !== '' &&
+        year === undefined) ||
+      (data['firstPublishedYear'] !== undefined &&
+        data['firstPublishedYear'] !== null &&
+        data['firstPublishedYear'] !== '' &&
+        firstPublishedYear === undefined) ||
+      (data['pages'] !== undefined &&
+        data['pages'] !== null &&
+        data['pages'] !== '' &&
+        pages === undefined) ||
+      (country && !/^[A-Z]{3}$/.test(country))
+    ) {
+      this.aiImportError.set('BOOK.MODAL.AI_JSON_VALUE_ERROR');
+      return false;
+    }
+
+    const expectedIsbn = parseIsbn(this.form.controls.isbn.value)?.value;
+    const importedIsbn = this.readString(data['isbn']);
+    const importedId = this.readString(data['id']);
+    if (!/^[a-z][a-zA-Z0-9]*$/.test(importedId)) {
+      this.aiImportError.set('BOOK.MODAL.AI_JSON_ID_ERROR');
+      return false;
+    }
+    if (
+      this.existingIds().some(
+        (id) => id.trim().toLocaleLowerCase() === importedId.toLocaleLowerCase(),
+      )
+    ) {
+      this.aiImportError.set('BOOK.MODAL.AI_JSON_ID_DUPLICATE_ERROR');
+      return false;
+    }
+    const values: Partial<ReturnType<typeof this.form.getRawValue>> = {
+      id: importedId,
+      isbn: importedIsbn || this.form.controls.isbn.value,
+      name: this.readString(data['name']),
+      subtitle: this.readString(data['subtitle']),
+      author: this.readString(data['author']),
+      publisher: this.readString(data['publisher']),
+      language: this.readString(data['language']),
+      language2: this.readString(data['language2']),
+      year: year ?? null,
+      firstPublishedYear: firstPublishedYear ?? null,
+      country,
+      description: this.readString(data['description']),
+      pages: pages ?? 0,
+      source: this.readString(data['source']),
+      workKey: this.readString(data['workKey']),
+      coverUrl: this.readString(data['coverUrl']),
+      themaMainSubject: mainSubject,
+      themaAdditionalSubjects: additionalSubjects,
+      themaQualifiers: qualifiers,
+    };
+    if (expectedIsbn && importedIsbn && parseIsbn(importedIsbn)?.value !== expectedIsbn) {
+      this.aiImportError.set('BOOK.MODAL.AI_JSON_ISBN_ERROR');
+      return false;
+    }
+    this.form.patchValue(values);
+    this.form.markAsDirty();
+    this.rawCategories = this.readStringArray(data['rawCategories'], false);
+    return true;
+  }
+
+  private unwrapJson(value: string): string {
+    const trimmed = value.trim();
+    return trimmed.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  }
+
+  private isAiNotFoundResponse(value: unknown): boolean {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+    const record = value as Record<string, unknown>;
+    return Object.keys(record).length === 1 && record['error'] === 'not found';
+  }
+
+  private hasEmptyJsonValue(value: unknown): boolean {
+    if (value === null || value === undefined) return true;
+    if (typeof value === 'string') return value.trim().length === 0;
+    if (Array.isArray(value)) {
+      return value.length === 0 || value.some((item) => this.hasEmptyJsonValue(item));
+    }
+    if (typeof value === 'object') {
+      const values = Object.values(value as Record<string, unknown>);
+      return values.length === 0 || values.some((item) => this.hasEmptyJsonValue(item));
+    }
+    return false;
+  }
+
+  private readString(value: unknown): string {
+    return typeof value === 'string' ? value.trim() : '';
+  }
+
+  private readStringArray(value: unknown, uppercase = true): string[] {
+    return Array.isArray(value)
+      ? [
+          ...new Set(
+            value
+              .filter((item): item is string => typeof item === 'string')
+              .map((item) => {
+                const normalized = item.trim();
+                return uppercase ? normalized.toUpperCase() : normalized;
+              })
+              .filter(Boolean),
+          ),
+        ]
+      : [];
+  }
+
+  private readOptionalInteger(
+    value: unknown,
+    minimum: number,
+    maximum: number,
+  ): number | undefined {
+    if (value === '' || value === null || value === undefined) return undefined;
+    const parsed = typeof value === 'number' ? value : Number(value);
+    return Number.isInteger(parsed) && parsed >= minimum && parsed <= maximum ? parsed : undefined;
   }
 
   private fillControl(control: AbstractControl, value: unknown, overwrite: boolean): void {

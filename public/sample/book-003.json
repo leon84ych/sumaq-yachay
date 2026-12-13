@@ -189,7 +189,7 @@
                       },
                       {
                           "id":  "sample-character-03",
-                          "name":  "Odette de CrÃ©cy",
+                          "name":  "Odette de Crécy",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
                           "description":  "A central figure in Swann\u0027s romantic life whose relationship with him becomes intertwined with desire, uncertainty, and social aspiration.",
@@ -291,7 +291,7 @@
                       },
                       {
                           "id":  "sample-character-09",
-                          "name":  "FranÃ§oise",
+                          "name":  "Françoise",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
                           "description":  "A longtime servant associated with Marcel\u0027s family whose presence links domestic routines, social observation, and continuity across time.",
@@ -895,7 +895,7 @@
                    },
                    {
                        "id":  "sample-place-05",
-                       "name":  "MÃ©sÃ©glise",
+                       "name":  "Méséglise",
                        "type":  "region",
                        "nature":  "fictional",
                        "coordinates":  "",
@@ -1157,8 +1157,8 @@
     "QUESTIONS":  [
                       {
                           "id":  "sample-question-01",
-                          "question":  "True or false: the index links the chapter â€œCombrayâ€ with the theme â€œMemory.â€",
-                          "answer":  "True. The index links â€œCombrayâ€ with â€œMemory.â€ Involuntary memory and sensory experience",
+                          "question":  "True or false: the index links the chapter “Combray” with the theme “Memory.”",
+                          "answer":  "True. The index links “Combray” with “Memory.” Involuntary memory and sensory experience",
                           "type":  "true-false",
                           "options":  [
                                           {
@@ -1188,7 +1188,7 @@
                       },
                       {
                           "id":  "sample-question-02",
-                          "question":  "Which concept is defined as: â€œThe unexpected recovery of past experience through a sensory impression rather than deliberate recollection.â€?",
+                          "question":  "Which concept is defined as: “The unexpected recovery of past experience through a sensory impression rather than deliberate recollection.”?",
                           "answer":  "Involuntary memory: The unexpected recovery of past experience through a sensory impression rather than deliberate recollection.",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1231,7 +1231,7 @@
                       },
                       {
                           "id":  "sample-question-03",
-                          "question":  "Which character is described as follows: â€œThe narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the wâ€?",
+                          "question":  "Which character is described as follows: “The narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the w”?",
                           "answer":  "Marcel",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1247,7 +1247,7 @@
                                           },
                                           {
                                               "id":  "option-3",
-                                              "text":  "Odette de CrÃ©cy",
+                                              "text":  "Odette de Crécy",
                                               "isCorrect":  false
                                           },
                                           {
@@ -1274,7 +1274,7 @@
                       },
                       {
                           "id":  "sample-question-04",
-                          "question":  "Which place is described as follows: â€œThe fictional town strongly associated with the narrator\u0027s childhood memories and early experiences.â€?",
+                          "question":  "Which place is described as follows: “The fictional town strongly associated with the narrator\u0027s childhood memories and early experiences.”?",
                           "answer":  "Combray",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1317,7 +1317,7 @@
                       },
                       {
                           "id":  "sample-question-05",
-                          "question":  "What interpretation is given for this quote: â€œThe past sometimes returns through sensation before the mind has found a name for it.â€?",
+                          "question":  "What interpretation is given for this quote: “The past sometimes returns through sensation before the mind has found a name for it.”?",
                           "answer":  "An original reflection on involuntary memory and sensory experience.",
                           "type":  "open",
                           "sourceDomain":  "QUOTES",
@@ -1338,7 +1338,7 @@
                       },
                       {
                           "id":  "sample-question-06",
-                          "question":  "What idea is explored in the passage â€œA Familiar Tasteâ€?",
+                          "question":  "What idea is explored in the passage “A Familiar Taste”?",
                           "answer":  "A familiar taste arrived before its explanation. For an instant the present seemed incomplete, as though another room and another afternoon were waiting just beyond conscious recollection.",
                           "type":  "open",
                           "sourceDomain":  "PASSAGES",
@@ -1359,8 +1359,8 @@
                       },
                       {
                           "id":  "sample-question-07",
-                          "question":  "What does the study event â€œStudy event 1: Combray / Memoryâ€ describe?",
-                          "answer":  "Study synthesis for â€œCombrayâ€: the index highlights Memory (Involuntary memory and sensory experience). The description of Marcel (â€œThe narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the work.â€) is considered here alongside Involuntary memory (â€œThe unexpected recovery of past experience through a sensory impression rather than deliberate recollection.â€). Combray and the passage â€œA Familiar Tasteâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                          "question":  "What does the study event “Study event 1: Combray / Memory” describe?",
+                          "answer":  "Study synthesis for “Combray”: the index highlights Memory (Involuntary memory and sensory experience). The description of Marcel (“The narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the work.”) is considered here alongside Involuntary memory (“The unexpected recovery of past experience through a sensory impression rather than deliberate recollection.”). Combray and the passage “A Familiar Taste” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                           "type":  "open",
                           "sourceDomain":  "BOOK_EVENTS",
                           "sourceRowId":  "sample-book-event-01",
@@ -1385,7 +1385,7 @@
                       {
                           "id":  "sample-question-08",
                           "question":  "What relationship is recorded between Marcel and Charles Swann?",
-                          "answer":  "thematic comparison. This reading association links Marcel (The narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the work.) with Charles Swann (A cultivated family acquaintance whose social life and relationship with Odette provide an important exploration of love and jealousy.). The theme â€œMemoryâ€ and subtheme â€œInvoluntary memory and sensory experienceâ€ guide the comparison; the passage â€œA Familiar Tasteâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "answer":  "thematic comparison. This reading association links Marcel (The narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the work.) with Charles Swann (A cultivated family acquaintance whose social life and relationship with Odette provide an important exploration of love and jealousy.). The theme “Memory” and subtheme “Involuntary memory and sensory experience” guide the comparison; the passage “A Familiar Taste” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "type":  "open",
                           "sourceDomain":  "RELATIONS",
                           "sourceRowId":  "sample-character-relation-01",
@@ -1407,8 +1407,8 @@
                       },
                       {
                           "id":  "sample-question-09",
-                          "question":  "How are â€œInvoluntary memoryâ€ and â€œSubjective timeâ€ connected in the catalog?",
-                          "answer":  "provides context for. The definition of â€œInvoluntary memoryâ€ (â€œThe unexpected recovery of past experience through a sensory impression rather than deliberate recollection.â€) can be read in relation to â€œSubjective timeâ€ (â€œThe experience of time as shaped by consciousness, memory, anticipation, and emotion rather than chronology alone.â€). The theme Memory and subtheme Involuntary memory and sensory experience, together with the passage â€œA Familiar Tasteâ€, place this conceptual connection in the bookâ€™s reading context.",
+                          "question":  "How are “Involuntary memory” and “Subjective time” connected in the catalog?",
+                          "answer":  "provides context for. The definition of “Involuntary memory” (“The unexpected recovery of past experience through a sensory impression rather than deliberate recollection.”) can be read in relation to “Subjective time” (“The experience of time as shaped by consciousness, memory, anticipation, and emotion rather than chronology alone.”). The theme Memory and subtheme Involuntary memory and sensory experience, together with the passage “A Familiar Taste”, place this conceptual connection in the book’s reading context.",
                           "type":  "open",
                           "sourceDomain":  "ASSOCIATIONS",
                           "sourceRowId":  "sample-concept-relation-01",
@@ -1429,7 +1429,7 @@
                       },
                       {
                           "id":  "sample-question-10",
-                          "question":  "Define â€œrecollectionâ€ in this bookâ€™s glossary.",
+                          "question":  "Define “recollection” in this book’s glossary.",
                           "answer":  "The act of bringing a past experience back into consciousness.",
                           "type":  "flashcard",
                           "sourceDomain":  "GLOSARY",
@@ -1460,7 +1460,7 @@
                             "dateLabel":  "Combray",
                             "eventOrder":  1,
                             "event":  "Study event 1: Combray / Memory",
-                            "description":  "Study synthesis for â€œCombrayâ€: the index highlights Memory (Involuntary memory and sensory experience). The description of Marcel (â€œThe narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the work.â€) is considered here alongside Involuntary memory (â€œThe unexpected recovery of past experience through a sensory impression rather than deliberate recollection.â€). Combray and the passage â€œA Familiar Tasteâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “Combray”: the index highlights Memory (Involuntary memory and sensory experience). The description of Marcel (“The narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the work.”) is considered here alongside Involuntary memory (“The unexpected recovery of past experience through a sensory impression rather than deliberate recollection.”). Combray and the passage “A Familiar Taste” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#2F6690",
                             "book":  "In Search of Lost Time",
                             "author":  "Marcel Proust",
@@ -1488,7 +1488,7 @@
                             "dateLabel":  "Combray",
                             "eventOrder":  2,
                             "event":  "Study event 2: Combray / Childhood",
-                            "description":  "Study synthesis for â€œCombrayâ€: the index highlights Childhood (Family, longing, and early perception). The description of Odette de CrÃ©cy (â€œA central figure in Swann\u0027s romantic life whose relationship with him becomes intertwined with desire, uncertainty, and social aspiration.â€) is considered here alongside Memory (â€œThe reconstruction and transformation of past experience within present consciousness.â€). Paris and the passage â€œThe Shape of Eveningâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “Combray”: the index highlights Childhood (Family, longing, and early perception). The description of Odette de Crécy (“A central figure in Swann\u0027s romantic life whose relationship with him becomes intertwined with desire, uncertainty, and social aspiration.”) is considered here alongside Memory (“The reconstruction and transformation of past experience within present consciousness.”). Paris and the passage “The Shape of Evening” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#C49A3A",
                             "book":  "In Search of Lost Time",
                             "author":  "Marcel Proust",
@@ -1518,7 +1518,7 @@
                             "dateLabel":  "Swann in Love",
                             "eventOrder":  3,
                             "event":  "Study event 3: Swann in Love / Love",
-                            "description":  "Study synthesis for â€œSwann in Loveâ€: the index highlights Love (Desire, jealousy, and obsession). The description of Gilberte Swann (â€œThe daughter of Charles Swann and Odette whose relationship with Marcel is important to his youthful emotional and social development.â€) is considered here alongside Social performance (â€œThe presentation of identity through manners, conversation, reputation, status, and participation in social groups.â€). Balbec and the passage â€œImagined Placesâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “Swann in Love”: the index highlights Love (Desire, jealousy, and obsession). The description of Gilberte Swann (“The daughter of Charles Swann and Odette whose relationship with Marcel is important to his youthful emotional and social development.”) is considered here alongside Social performance (“The presentation of identity through manners, conversation, reputation, status, and participation in social groups.”). Balbec and the passage “Imagined Places” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#B56576",
                             "book":  "In Search of Lost Time",
                             "author":  "Marcel Proust",
@@ -1548,7 +1548,7 @@
                             "dateLabel":  "Place-Names: The Name",
                             "eventOrder":  4,
                             "event":  "Study event 4: Place-Names: The Name / Imagination",
-                            "description":  "Study synthesis for â€œPlace-Names: The Nameâ€: the index highlights Imagination (Anticipation and imagined places). The description of Robert de Saint-Loup (â€œMarcel\u0027s friend and a member of the Guermantes family who connects personal friendship with the aristocratic social world.â€) is considered here alongside Perception (â€œThe subjective interpretation of people, objects, places, and experiences through changing states of consciousness.â€). Guermantes and the passage â€œSocial Distanceâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “Place-Names: The Name”: the index highlights Imagination (Anticipation and imagined places). The description of Robert de Saint-Loup (“Marcel\u0027s friend and a member of the Guermantes family who connects personal friendship with the aristocratic social world.”) is considered here alongside Perception (“The subjective interpretation of people, objects, places, and experiences through changing states of consciousness.”). Guermantes and the passage “Social Distance” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#D17B49",
                             "book":  "In Search of Lost Time",
                             "author":  "Marcel Proust",
@@ -1575,7 +1575,7 @@
                           "targetCharacterId":  "book-003-sample-character-02",
                           "relationType":  "thematic comparison",
                           "directed":  false,
-                          "description":  "This reading association links Marcel (The narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the work.) with Charles Swann (A cultivated family acquaintance whose social life and relationship with Odette provide an important exploration of love and jealousy.). The theme â€œMemoryâ€ and subtheme â€œInvoluntary memory and sensory experienceâ€ guide the comparison; the passage â€œA Familiar Tasteâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links Marcel (The narrator and central consciousness whose memories, perceptions, relationships, and artistic development organize much of the work.) with Charles Swann (A cultivated family acquaintance whose social life and relationship with Odette provide an important exploration of love and jealousy.). The theme “Memory” and subtheme “Involuntary memory and sensory experience” guide the comparison; the passage “A Familiar Taste” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#2F6690",
                           "book":  "In Search of Lost Time",
                           "author":  "Marcel Proust",
@@ -1597,7 +1597,7 @@
                           "targetCharacterId":  "book-003-sample-character-04",
                           "relationType":  "contrasting perspective",
                           "directed":  false,
-                          "description":  "This reading association links Odette de CrÃ©cy (A central figure in Swann\u0027s romantic life whose relationship with him becomes intertwined with desire, uncertainty, and social aspiration.) with Albertine Simonet (A major figure in Marcel\u0027s emotional life whose relationship with him develops themes of desire, jealousy, possession, and uncertainty.). The theme â€œChildhoodâ€ and subtheme â€œFamily, longing, and early perceptionâ€ guide the comparison; the passage â€œThe Shape of Eveningâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links Odette de Crécy (A central figure in Swann\u0027s romantic life whose relationship with him becomes intertwined with desire, uncertainty, and social aspiration.) with Albertine Simonet (A major figure in Marcel\u0027s emotional life whose relationship with him develops themes of desire, jealousy, possession, and uncertainty.). The theme “Childhood” and subtheme “Family, longing, and early perception” guide the comparison; the passage “The Shape of Evening” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#C49A3A",
                           "book":  "In Search of Lost Time",
                           "author":  "Marcel Proust",
@@ -1620,7 +1620,7 @@
                           "targetCharacterId":  "book-003-sample-character-06",
                           "relationType":  "shared narrative context",
                           "directed":  false,
-                          "description":  "This reading association links Gilberte Swann (The daughter of Charles Swann and Odette whose relationship with Marcel is important to his youthful emotional and social development.) with Baron de Charlus (A prominent aristocratic character through whom the narrative examines social performance, reputation, desire, and changing status.). The theme â€œLoveâ€ and subtheme â€œDesire, jealousy, and obsessionâ€ guide the comparison; the passage â€œImagined Placesâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links Gilberte Swann (The daughter of Charles Swann and Odette whose relationship with Marcel is important to his youthful emotional and social development.) with Baron de Charlus (A prominent aristocratic character through whom the narrative examines social performance, reputation, desire, and changing status.). The theme “Love” and subtheme “Desire, jealousy, and obsession” guide the comparison; the passage “Imagined Places” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#B56576",
                           "book":  "In Search of Lost Time",
                           "author":  "Marcel Proust",
@@ -1643,7 +1643,7 @@
                           "targetCharacterId":  "book-003-sample-character-08",
                           "relationType":  "interpretive pairing",
                           "directed":  false,
-                          "description":  "This reading association links Robert de Saint-Loup (Marcel\u0027s friend and a member of the Guermantes family who connects personal friendship with the aristocratic social world.) with Oriane de Guermantes (The Duchess of Guermantes and an important focus of Marcel\u0027s fascination with aristocratic society and social prestige.). The theme â€œImaginationâ€ and subtheme â€œAnticipation and imagined placesâ€ guide the comparison; the passage â€œSocial Distanceâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links Robert de Saint-Loup (Marcel\u0027s friend and a member of the Guermantes family who connects personal friendship with the aristocratic social world.) with Oriane de Guermantes (The Duchess of Guermantes and an important focus of Marcel\u0027s fascination with aristocratic society and social prestige.). The theme “Imagination” and subtheme “Anticipation and imagined places” guide the comparison; the passage “Social Distance” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#D17B49",
                           "book":  "In Search of Lost Time",
                           "author":  "Marcel Proust",
@@ -1667,7 +1667,7 @@
                              "targetConceptId":  "book-003-sample-concept-02",
                              "relationType":  "provides context for",
                              "directed":  true,
-                             "description":  "The definition of â€œInvoluntary memoryâ€ (â€œThe unexpected recovery of past experience through a sensory impression rather than deliberate recollection.â€) can be read in relation to â€œSubjective timeâ€ (â€œThe experience of time as shaped by consciousness, memory, anticipation, and emotion rather than chronology alone.â€). The theme Memory and subtheme Involuntary memory and sensory experience, together with the passage â€œA Familiar Tasteâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Involuntary memory” (“The unexpected recovery of past experience through a sensory impression rather than deliberate recollection.”) can be read in relation to “Subjective time” (“The experience of time as shaped by consciousness, memory, anticipation, and emotion rather than chronology alone.”). The theme Memory and subtheme Involuntary memory and sensory experience, together with the passage “A Familiar Taste”, place this conceptual connection in the book’s reading context.",
                              "color":  "#735D78",
                              "book":  "In Search of Lost Time",
                              "author":  "Marcel Proust",
@@ -1688,7 +1688,7 @@
                              "targetConceptId":  "book-003-sample-concept-04",
                              "relationType":  "offers a lens on",
                              "directed":  false,
-                             "description":  "The definition of â€œMemoryâ€ (â€œThe reconstruction and transformation of past experience within present consciousness.â€) can be read in relation to â€œJealousyâ€ (â€œAn emotional condition in which uncertainty about another person generates suspicion, interpretation, and attempts at control.â€). The theme Childhood and subtheme Family, longing, and early perception, together with the passage â€œThe Shape of Eveningâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Memory” (“The reconstruction and transformation of past experience within present consciousness.”) can be read in relation to “Jealousy” (“An emotional condition in which uncertainty about another person generates suspicion, interpretation, and attempts at control.”). The theme Childhood and subtheme Family, longing, and early perception, together with the passage “The Shape of Evening”, place this conceptual connection in the book’s reading context.",
                              "color":  "#2F6690",
                              "book":  "In Search of Lost Time",
                              "author":  "Marcel Proust",
@@ -1711,7 +1711,7 @@
                              "targetConceptId":  "book-003-sample-concept-06",
                              "relationType":  "contrasts with",
                              "directed":  false,
-                             "description":  "The definition of â€œSocial performanceâ€ (â€œThe presentation of identity through manners, conversation, reputation, status, and participation in social groups.â€) can be read in relation to â€œArtistic vocationâ€ (â€œThe gradual recognition of artistic creation as a means of understanding and transforming lived experience.â€). The theme Love and subtheme Desire, jealousy, and obsession, together with the passage â€œImagined Placesâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Social performance” (“The presentation of identity through manners, conversation, reputation, status, and participation in social groups.”) can be read in relation to “Artistic vocation” (“The gradual recognition of artistic creation as a means of understanding and transforming lived experience.”). The theme Love and subtheme Desire, jealousy, and obsession, together with the passage “Imagined Places”, place this conceptual connection in the book’s reading context.",
                              "color":  "#A44A3F",
                              "book":  "In Search of Lost Time",
                              "author":  "Marcel Proust",
@@ -1734,7 +1734,7 @@
                              "targetConceptId":  "book-003-sample-concept-08",
                              "relationType":  "complements",
                              "directed":  true,
-                             "description":  "The definition of â€œPerceptionâ€ (â€œThe subjective interpretation of people, objects, places, and experiences through changing states of consciousness.â€) can be read in relation to â€œSocial classâ€ (â€œThe organization of society through distinctions of status, prestige, family background, wealth, and cultural recognition.â€). The theme Imagination and subtheme Anticipation and imagined places, together with the passage â€œSocial Distanceâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Perception” (“The subjective interpretation of people, objects, places, and experiences through changing states of consciousness.”) can be read in relation to “Social class” (“The organization of society through distinctions of status, prestige, family background, wealth, and cultural recognition.”). The theme Imagination and subtheme Anticipation and imagined places, together with the passage “Social Distance”, place this conceptual connection in the book’s reading context.",
                              "color":  "#5C4D7D",
                              "book":  "In Search of Lost Time",
                              "author":  "Marcel Proust",

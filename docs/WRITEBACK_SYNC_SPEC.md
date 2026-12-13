@@ -1,10 +1,10 @@
-# Write-Back & Bi-Directional Sync Architecture Specification â€” sumaq-yachay
+# Write-Back & Bi-Directional Sync Architecture Specification — sumaq-yachay
 
 This specification describes the end-to-end technical architecture, performance thresholds, storage boundaries, and Angular form management strategies for enabling **two-way data synchronization** (reading from and writing back to Google Sheets) within `sumaq-yachay`.
 
 ---
 
-## ðŸ—ï¸ Architecture & Data Flow
+## 🏗️ Architecture & Data Flow
 
 ```
                              +------------------------+
@@ -39,7 +39,7 @@ This specification describes the end-to-end technical architecture, performance 
 
 ---
 
-## ðŸ” Google Drive API Backend (`doPost`)
+## 🔐 Google Drive API Backend (`doPost`)
 
 To handle write-back safely without concurrency collisions, the deployed Google Drive Web App implements `LockService` to serialize incoming update requests.
 
@@ -92,7 +92,7 @@ function doPost(e) {
 
 ---
 
-## ðŸ“ Angular Form Management & Validation Strategy
+## 📝 Angular Form Management & Validation Strategy
 
 Writing structured learning components (like process sequences, timelines, or relation nodes) back to spreadsheets requires strict client-side validation before queuing sync payloads.
 
@@ -188,7 +188,7 @@ export class DefinitionFormComponent {
 
 ---
 
-## âš¡ Performance Boundaries & Quotas Matrix
+## ⚡ Performance Boundaries & Quotas Matrix
 
 | Metric / Boundary | Limit / Constraint | Technical Impact & Mitigation |
 | :--- | :--- | :--- |
@@ -201,7 +201,7 @@ export class DefinitionFormComponent {
 
 ---
 
-## ðŸ”„ Offline Synchronization Queue Logic
+## 🔄 Offline Synchronization Queue Logic
 
 ```typescript
 export interface SyncQueueItem {

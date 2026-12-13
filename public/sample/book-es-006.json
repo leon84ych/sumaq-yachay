@@ -4,7 +4,7 @@
                       "id":  "sample-note-01",
                       "title":  "Conciencia de la mortalidad",
                       "type":  "Idea",
-                      "text":  "Observar cÃ³mo la proximidad de la muerte modifica la relaciÃ³n del protagonista con su cuerpo.",
+                      "text":  "Observar cómo la proximidad de la muerte modifica la relación del protagonista con su cuerpo.",
                       "color":  "#52796f",
                       "page":  "1",
                       "tags":  [
@@ -17,7 +17,7 @@
                       "id":  "sample-note-02",
                       "title":  "Fragmentos del pasado",
                       "type":  "Critic",
-                      "text":  "Comparar los recuerdos fragmentados para entender cÃ³mo se reconstruye una vida.",
+                      "text":  "Comparar los recuerdos fragmentados para entender cómo se reconstruye una vida.",
                       "color":  "#a44a3f",
                       "page":  "2",
                       "tags":  [
@@ -55,7 +55,7 @@
                   {
                       "id":  "sample-index-02",
                       "parentId":  "",
-                      "name":  "ReconstrucciÃ³n fragmentaria de una vida",
+                      "name":  "Reconstrucción fragmentaria de una vida",
                       "page":  "2",
                       "tags":  [
                                    "#memoria"
@@ -66,10 +66,10 @@
                   {
                       "id":  "sample-index-03",
                       "parentId":  "sample-index-01",
-                      "name":  "Idealismo, violencia y cambio polÃ­tico",
+                      "name":  "Idealismo, violencia y cambio político",
                       "page":  "3",
                       "tags":  [
-                                   "#revoluciÃ³n"
+                                   "#revolución"
                                ],
                       "contributor":  "leon84ych",
                       "syncStatus":  "pending"
@@ -77,7 +77,7 @@
                   {
                       "id":  "sample-index-04",
                       "parentId":  "sample-index-03",
-                      "name":  "AcumulaciÃ³n de influencia econÃ³mica y polÃ­tica",
+                      "name":  "Acumulación de influencia económica y política",
                       "page":  "4",
                       "tags":  [
                                    "#poder"
@@ -110,7 +110,7 @@
                   {
                       "id":  "sample-index-07",
                       "parentId":  "sample-index-02",
-                      "name":  "Alternancia de personas narrativas y percepciÃ³n del yo",
+                      "name":  "Alternancia de personas narrativas y percepción del yo",
                       "page":  "7",
                       "tags":  [
                                    "#conciencia"
@@ -124,7 +124,7 @@
                       "name":  "Historia individual e historia nacional",
                       "page":  "8",
                       "tags":  [
-                                   "#mÃ©xico"
+                                   "#méxico"
                                ],
                       "contributor":  "leon84ych",
                       "syncStatus":  "pending"
@@ -132,7 +132,7 @@
                   {
                       "id":  "sample-index-09",
                       "parentId":  "sample-index-08",
-                      "name":  "Elecciones, consecuencias y justificaciÃ³n retrospectiva",
+                      "name":  "Elecciones, consecuencias y justificación retrospectiva",
                       "page":  "9",
                       "tags":  [
                                    "#responsabilidad"
@@ -143,7 +143,7 @@
                   {
                       "id":  "sample-index-10",
                       "parentId":  "sample-index-04",
-                      "name":  "FragmentaciÃ³n temporal y reconstrucciÃ³n de la existencia",
+                      "name":  "Fragmentación temporal y reconstrucción de la existencia",
                       "page":  "10",
                       "tags":  [
                                    "#tiempo"
@@ -158,7 +158,7 @@
                           "name":  "Artemio Cruz",
                           "roleType":  "protagonist",
                           "nature":  "fictitious",
-                          "description":  "Figura central cuya agonÃ­a activa una reconstrucciÃ³n fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.",
+                          "description":  "Figura central cuya agonía activa una reconstrucción fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.",
                           "role":  "",
                           "page":  "215",
                           "tags":  [
@@ -192,7 +192,7 @@
                           "name":  "Teresa",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Hija de Artemio y Catalina, integrada en el entorno familiar que rodea los Ãºltimos momentos del protagonista.",
+                          "description":  "Hija de Artemio y Catalina, integrada en el entorno familiar que rodea los últimos momentos del protagonista.",
                           "role":  "",
                           "page":  "29",
                           "tags":  [
@@ -215,7 +215,7 @@
                           "tags":  [
                                        "#regina",
                                        "#amor",
-                                       "#revoluciÃ³n"
+                                       "#revolución"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending",
@@ -226,12 +226,12 @@
                           "name":  "Gonzalo Bernal",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Hermano de Catalina cuya relaciÃ³n con Artemio se vincula con acontecimientos de la RevoluciÃ³n y con tensiones posteriores dentro de la familia Bernal.",
+                          "description":  "Hermano de Catalina cuya relación con Artemio se vincula con acontecimientos de la Revolución y con tensiones posteriores dentro de la familia Bernal.",
                           "role":  "",
                           "page":  "164",
                           "tags":  [
                                        "#gonzalo-bernal",
-                                       "#revoluciÃ³n",
+                                       "#revolución",
                                        "#familia"
                                    ],
                           "contributor":  "leon84ych",
@@ -243,7 +243,7 @@
                           "name":  "Don Gamaliel Bernal",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Miembro de la familia Bernal asociado con un orden social y econÃ³mico que atraviesa importantes transformaciones histÃ³ricas.",
+                          "description":  "Miembro de la familia Bernal asociado con un orden social y económico que atraviesa importantes transformaciones históricas.",
                           "role":  "",
                           "page":  "201",
                           "tags":  [
@@ -277,7 +277,7 @@
                           "name":  "Lilia",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Personaje asociado con una etapa de la vida personal de Artemio y con su posiciÃ³n de riqueza y privilegio.",
+                          "description":  "Personaje asociado con una etapa de la vida personal de Artemio y con su posición de riqueza y privilegio.",
                           "role":  "",
                           "page":  "149",
                           "tags":  [
@@ -294,7 +294,7 @@
                           "name":  "Lorenzo Cruz",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Hijo de Artemio cuya historia forma parte de las pÃ©rdidas, expectativas y recuerdos familiares del protagonista.",
+                          "description":  "Hijo de Artemio cuya historia forma parte de las pérdidas, expectativas y recuerdos familiares del protagonista.",
                           "role":  "Hijo",
                           "page":  "180",
                           "tags":  [
@@ -311,7 +311,7 @@
                           "name":  "Gloria",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Personaje del entorno familiar de Artemio que forma parte de las relaciones presentes alrededor de su agonÃ­a.",
+                          "description":  "Personaje del entorno familiar de Artemio que forma parte de las relaciones presentes alrededor de su agonía.",
                           "role":  "",
                           "page":  "203",
                           "tags":  [
@@ -328,8 +328,8 @@
                      {
                          "id":  "sample-concept-01",
                          "term":  "Memoria fragmentaria",
-                         "definition":  "ReconstrucciÃ³n del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronolÃ³gico.",
-                         "category":  "TÃ©cnica narrativa",
+                         "definition":  "Reconstrucción del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronológico.",
+                         "category":  "Técnica narrativa",
                          "page":  "147",
                          "tags":  [
                                       "#memoria",
@@ -341,14 +341,14 @@
                      },
                      {
                          "id":  "sample-concept-02",
-                         "term":  "Perspectiva mÃºltiple",
+                         "term":  "Perspectiva múltiple",
                          "definition":  "Uso de diferentes personas y posiciones narrativas para representar distintas dimensiones de una misma conciencia y existencia.",
-                         "category":  "TÃ©cnica narrativa",
+                         "category":  "Técnica narrativa",
                          "page":  "204",
                          "tags":  [
                                       "#voz",
                                       "#conciencia",
-                                      "#perspectiva-mÃºltiple"
+                                      "#perspectiva-múltiple"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -356,8 +356,8 @@
                      {
                          "id":  "sample-concept-03",
                          "term":  "Mortalidad",
-                         "definition":  "Conciencia de la muerte y de los lÃ­mites fÃ­sicos de la existencia humana.",
-                         "category":  "Tema filosÃ³fico",
+                         "definition":  "Conciencia de la muerte y de los límites físicos de la existencia humana.",
+                         "category":  "Tema filosófico",
                          "page":  "65",
                          "tags":  [
                                       "#muerte",
@@ -370,11 +370,11 @@
                      {
                          "id":  "sample-concept-04",
                          "term":  "Poder",
-                         "definition":  "Capacidad de influir sobre personas, instituciones, recursos y decisiones mediante posiciÃ³n econÃ³mica, polÃ­tica o social.",
-                         "category":  "Tema polÃ­tico",
+                         "definition":  "Capacidad de influir sobre personas, instituciones, recursos y decisiones mediante posición económica, política o social.",
+                         "category":  "Tema político",
                          "page":  "245",
                          "tags":  [
-                                      "#polÃ­tica",
+                                      "#política",
                                       "#influencia",
                                       "#poder"
                                   ],
@@ -383,28 +383,28 @@
                      },
                      {
                          "id":  "sample-concept-05",
-                         "term":  "RevoluciÃ³n",
-                         "definition":  "TransformaciÃ³n polÃ­tica y social que funciona ademÃ¡s como contexto para examinar ideales, violencia, oportunidades y cambios de poder.",
-                         "category":  "Tema histÃ³rico",
+                         "term":  "Revolución",
+                         "definition":  "Transformación política y social que funciona además como contexto para examinar ideales, violencia, oportunidades y cambios de poder.",
+                         "category":  "Tema histórico",
                          "page":  "244",
                          "tags":  [
                                       "#historia",
-                                      "#mÃ©xico",
-                                      "#revoluciÃ³n"
+                                      "#méxico",
+                                      "#revolución"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
                      },
                      {
                          "id":  "sample-concept-06",
-                         "term":  "CorrupciÃ³n del ideal",
-                         "definition":  "Proceso mediante el cual ideales iniciales pueden ser desplazados por ambiciÃ³n, conveniencia, riqueza o bÃºsqueda de influencia.",
-                         "category":  "Tema Ã©tico",
+                         "term":  "Corrupción del ideal",
+                         "definition":  "Proceso mediante el cual ideales iniciales pueden ser desplazados por ambición, conveniencia, riqueza o búsqueda de influencia.",
+                         "category":  "Tema ético",
                          "page":  "83",
                          "tags":  [
                                       "#poder",
                                       "#responsabilidad",
-                                      "#corrupciÃ³n-del-ideal"
+                                      "#corrupción-del-ideal"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -412,8 +412,8 @@
                      {
                          "id":  "sample-concept-07",
                          "term":  "Identidad retrospectiva",
-                         "definition":  "ComprensiÃ³n del propio yo mediante la reinterpretaciÃ³n de decisiones, pÃ©rdidas y experiencias anteriores desde el presente.",
-                         "category":  "Tema filosÃ³fico",
+                         "definition":  "Comprensión del propio yo mediante la reinterpretación de decisiones, pérdidas y experiencias anteriores desde el presente.",
+                         "category":  "Tema filosófico",
                          "page":  "155",
                          "tags":  [
                                       "#identidad",
@@ -426,11 +426,11 @@
                      {
                          "id":  "sample-concept-08",
                          "term":  "Responsabilidad",
-                         "definition":  "Problema Ã©tico relacionado con las decisiones personales y las consecuencias que producen sobre otras personas.",
-                         "category":  "Tema Ã©tico",
+                         "definition":  "Problema ético relacionado con las decisiones personales y las consecuencias que producen sobre otras personas.",
+                         "category":  "Tema ético",
                          "page":  "116",
                          "tags":  [
-                                      "#Ã©tica",
+                                      "#ética",
                                       "#decisiones",
                                       "#responsabilidad"
                                   ],
@@ -440,11 +440,11 @@
                      {
                          "id":  "sample-concept-09",
                          "term":  "Historia personal e historia nacional",
-                         "definition":  "RelaciÃ³n entre la trayectoria de un individuo y las transformaciones polÃ­ticas, sociales y econÃ³micas de su paÃ­s.",
-                         "category":  "Concepto histÃ³rico",
+                         "definition":  "Relación entre la trayectoria de un individuo y las transformaciones políticas, sociales y económicas de su país.",
+                         "category":  "Concepto histórico",
                          "page":  "120",
                          "tags":  [
-                                      "#mÃ©xico",
+                                      "#méxico",
                                       "#historia",
                                       "#historia-personal"
                                   ],
@@ -454,8 +454,8 @@
                      {
                          "id":  "sample-concept-10",
                          "term":  "Tiempo no lineal",
-                         "definition":  "OrganizaciÃ³n narrativa en la que diferentes momentos de una vida aparecen segÃºn asociaciones, recuerdos y perspectivas en lugar de una secuencia cronolÃ³gica continua.",
-                         "category":  "TÃ©cnica narrativa",
+                         "definition":  "Organización narrativa en la que diferentes momentos de una vida aparecen según asociaciones, recuerdos y perspectivas en lugar de una secuencia cronológica continua.",
+                         "category":  "Técnica narrativa",
                          "page":  "218",
                          "tags":  [
                                       "#tiempo",
@@ -469,15 +469,15 @@
     "GLOSARY":  [
                     {
                         "id":  "sample-glosary-01",
-                        "term":  "agonÃ­a",
+                        "term":  "agonía",
                         "definition":  "Estado que precede a la muerte, especialmente cuando existe un deterioro intenso de las funciones vitales.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n agonia y del griego agonia, relacionado originalmente con lucha o combate.",
+                        "etymology":  "Del latín agonia y del griego agonia, relacionado originalmente con lucha o combate.",
                         "synonyms":  [
                                          "trance final",
                                          "declive"
                                      ],
-                        "contextSentence":  "La agonÃ­a convierte el cuerpo y la memoria en centros simultÃ¡neos de la experiencia.",
+                        "contextSentence":  "La agonía convierte el cuerpo y la memoria en centros simultáneos de la experiencia.",
                         "page":  "112",
                         "tags":  [
                                      "#mortalidad",
@@ -489,18 +489,18 @@
                     },
                     {
                         "id":  "sample-glosary-02",
-                        "term":  "revoluciÃ³n",
-                        "definition":  "Cambio profundo en la organizaciÃ³n polÃ­tica, social o econÃ³mica de una sociedad.",
+                        "term":  "revolución",
+                        "definition":  "Cambio profundo en la organización política, social o económica de una sociedad.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n revolutio, relacionado con giro o vuelta.",
+                        "etymology":  "Del latín revolutio, relacionado con giro o vuelta.",
                         "synonyms":  [
-                                         "transformaciÃ³n",
-                                         "insurrecciÃ³n"
+                                         "transformación",
+                                         "insurrección"
                                      ],
-                        "contextSentence":  "Una revoluciÃ³n puede modificar instituciones sin garantizar que todos sus ideales sobrevivan a la lucha por el poder.",
+                        "contextSentence":  "Una revolución puede modificar instituciones sin garantizar que todos sus ideales sobrevivan a la lucha por el poder.",
                         "page":  "76",
                         "tags":  [
-                                     "#revoluciÃ³n",
+                                     "#revolución",
                                      "#historia"
                                  ],
                         "contributor":  "leon84ych",
@@ -510,9 +510,9 @@
                     {
                         "id":  "sample-glosary-03",
                         "term":  "caciquismo",
-                        "definition":  "Sistema de influencia polÃ­tica o social basado en el poder de figuras locales o redes personales.",
+                        "definition":  "Sistema de influencia política o social basado en el poder de figuras locales o redes personales.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Derivado de cacique, tÃ©rmino de origen taÃ­no incorporado al espaÃ±ol.",
+                        "etymology":  "Derivado de cacique, término de origen taíno incorporado al español.",
                         "synonyms":  [
                                          "clientelismo",
                                          "dominio local"
@@ -521,7 +521,7 @@
                         "page":  "225",
                         "tags":  [
                                      "#poder",
-                                     "#polÃ­tica"
+                                     "#política"
                                  ],
                         "contributor":  "leon84ych",
                         "syncStatus":  "pending",
@@ -530,14 +530,14 @@
                     {
                         "id":  "sample-glosary-04",
                         "term":  "latifundio",
-                        "definition":  "Propiedad rural de gran extensiÃ³n concentrada en manos de un propietario o una entidad.",
+                        "definition":  "Propiedad rural de gran extensión concentrada en manos de un propietario o una entidad.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n latifundium, formado por elementos relacionados con amplio y propiedad rural.",
+                        "etymology":  "Del latín latifundium, formado por elementos relacionados con amplio y propiedad rural.",
                         "synonyms":  [
                                          "gran propiedad",
                                          "hacienda extensa"
                                      ],
-                        "contextSentence":  "El latifundio puede convertirse en una fuente de poder econÃ³mico y social dentro de una regiÃ³n.",
+                        "contextSentence":  "El latifundio puede convertirse en una fuente de poder económico y social dentro de una región.",
                         "page":  "198",
                         "tags":  [
                                      "#tierra",
@@ -549,15 +549,15 @@
                     },
                     {
                         "id":  "sample-glosary-05",
-                        "term":  "fragmentaciÃ³n",
-                        "definition":  "OrganizaciÃ³n de una narraciÃ³n mediante partes discontinuas, cambios de perspectiva o desplazamientos temporales.",
+                        "term":  "fragmentación",
+                        "definition":  "Organización de una narración mediante partes discontinuas, cambios de perspectiva o desplazamientos temporales.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Derivado del latÃ­n fragmentum, relacionado con una parte separada.",
+                        "etymology":  "Derivado del latín fragmentum, relacionado con una parte separada.",
                         "synonyms":  [
                                          "discontinuidad",
-                                         "segmentaciÃ³n"
+                                         "segmentación"
                                      ],
-                        "contextSentence":  "La fragmentaciÃ³n obliga al lector a reconstruir la trayectoria del protagonista a partir de momentos separados.",
+                        "contextSentence":  "La fragmentación obliga al lector a reconstruir la trayectoria del protagonista a partir de momentos separados.",
                         "page":  "242",
                         "tags":  [
                                      "#estructura",
@@ -570,14 +570,14 @@
                     {
                         "id":  "sample-glosary-06",
                         "term":  "conciencia",
-                        "definition":  "Capacidad de percibir la propia existencia, pensamientos, sensaciones y relaciÃ³n con el mundo.",
+                        "definition":  "Capacidad de percibir la propia existencia, pensamientos, sensaciones y relación con el mundo.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n conscientia, relacionado con conocimiento compartido o interior.",
+                        "etymology":  "Del latín conscientia, relacionado con conocimiento compartido o interior.",
                         "synonyms":  [
-                                         "percepciÃ³n",
+                                         "percepción",
                                          "autoconciencia"
                                      ],
-                        "contextSentence":  "La conciencia mezcla sensaciones presentes con recuerdos que alteran continuamente la percepciÃ³n del pasado.",
+                        "contextSentence":  "La conciencia mezcla sensaciones presentes con recuerdos que alteran continuamente la percepción del pasado.",
                         "page":  "189",
                         "tags":  [
                                      "#conciencia",
@@ -589,18 +589,18 @@
                     },
                     {
                         "id":  "sample-glosary-07",
-                        "term":  "oligarquÃ­a",
-                        "definition":  "ConcentraciÃ³n del poder polÃ­tico, econÃ³mico o social en un grupo reducido.",
+                        "term":  "oligarquía",
+                        "definition":  "Concentración del poder político, económico o social en un grupo reducido.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del griego oligarkhia, formado por tÃ©rminos relacionados con pocos y gobierno.",
+                        "etymology":  "Del griego oligarkhia, formado por términos relacionados con pocos y gobierno.",
                         "synonyms":  [
-                                         "Ã©lite",
-                                         "minorÃ­a dominante"
+                                         "élite",
+                                         "minoría dominante"
                                      ],
-                        "contextSentence":  "La oligarquÃ­a puede conservar influencia mediante la propiedad, las relaciones y el acceso privilegiado a las decisiones.",
+                        "contextSentence":  "La oligarquía puede conservar influencia mediante la propiedad, las relaciones y el acceso privilegiado a las decisiones.",
                         "page":  "124",
                         "tags":  [
-                                     "#oligarquÃ­a",
+                                     "#oligarquía",
                                      "#poder"
                                  ],
                         "contributor":  "leon84ych",
@@ -612,7 +612,7 @@
                         "term":  "memoria",
                         "definition":  "Facultad mediante la cual se conservan y recuperan experiencias, hechos e impresiones del pasado.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n memoria.",
+                        "etymology":  "Del latín memoria.",
                         "synonyms":  [
                                          "recuerdo",
                                          "remembranza"
@@ -630,14 +630,14 @@
                     {
                         "id":  "sample-glosary-09",
                         "term":  "mortalidad",
-                        "definition":  "CondiciÃ³n de todo ser vivo sujeto a la muerte.",
+                        "definition":  "Condición de todo ser vivo sujeto a la muerte.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n mortalitas, relacionado con la condiciÃ³n de ser mortal.",
+                        "etymology":  "Del latín mortalitas, relacionado con la condición de ser mortal.",
                         "synonyms":  [
                                          "finitud",
-                                         "condiciÃ³n mortal"
+                                         "condición mortal"
                                      ],
-                        "contextSentence":  "La mortalidad obliga a reconsiderar decisiones que anteriormente parecÃ­an justificarse solamente por el Ã©xito.",
+                        "contextSentence":  "La mortalidad obliga a reconsiderar decisiones que anteriormente parecían justificarse solamente por el éxito.",
                         "page":  "86",
                         "tags":  [
                                      "#mortalidad",
@@ -650,14 +650,14 @@
                     {
                         "id":  "sample-glosary-10",
                         "term":  "legado",
-                        "definition":  "Conjunto de bienes, consecuencias, ideas o influencias que una persona deja despuÃ©s de su vida.",
+                        "definition":  "Conjunto de bienes, consecuencias, ideas o influencias que una persona deja después de su vida.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n legatum, relacionado originalmente con una disposiciÃ³n testamentaria.",
+                        "etymology":  "Del latín legatum, relacionado originalmente con una disposición testamentaria.",
                         "synonyms":  [
                                          "herencia",
                                          "patrimonio"
                                      ],
-                        "contextSentence":  "El legado de una persona incluye tambiÃ©n consecuencias que no pueden medirse Ãºnicamente en propiedades.",
+                        "contextSentence":  "El legado de una persona incluye también consecuencias que no pueden medirse únicamente en propiedades.",
                         "page":  "40",
                         "tags":  [
                                      "#legado",
@@ -672,7 +672,7 @@
                      {
                          "id":  "sample-passage-01",
                          "title":  "El cuerpo",
-                         "passageText":  "El cuerpo imponÃ­a un presente del que ya no era posible escapar. Cada sensaciÃ³n interrumpÃ­a los recuerdos y recordaba que toda la riqueza acumulada dependÃ­a ahora de una respiraciÃ³n incierta.",
+                         "passageText":  "El cuerpo imponía un presente del que ya no era posible escapar. Cada sensación interrumpía los recuerdos y recordaba que toda la riqueza acumulada dependía ahora de una respiración incierta.",
                          "book":  "La muerte de Artemio Cruz",
                          "author":  "Carlos Fuentes",
                          "page":  "132",
@@ -687,7 +687,7 @@
                      {
                          "id":  "sample-passage-02",
                          "title":  "La memoria",
-                         "passageText":  "Los recuerdos no llegaron ordenados. Una habitaciÃ³n llamÃ³ a un rostro, el rostro a una decisiÃ³n y la decisiÃ³n a un momento que durante aÃ±os habÃ­a preferido interpretar de otra manera.",
+                         "passageText":  "Los recuerdos no llegaron ordenados. Una habitación llamó a un rostro, el rostro a una decisión y la decisión a un momento que durante años había preferido interpretar de otra manera.",
                          "book":  "La muerte de Artemio Cruz",
                          "author":  "Carlos Fuentes",
                          "page":  "195",
@@ -702,13 +702,13 @@
                      {
                          "id":  "sample-passage-03",
                          "title":  "El joven revolucionario",
-                         "passageText":  "La juventud habÃ­a convertido el futuro en una promesa colectiva. Muchos aÃ±os despuÃ©s, resultaba mÃ¡s difÃ­cil separar cuÃ¡nto de aquella promesa habÃ­a sobrevivido y cuÃ¡nto habÃ­a sido cambiado por conveniencia.",
+                         "passageText":  "La juventud había convertido el futuro en una promesa colectiva. Muchos años después, resultaba más difícil separar cuánto de aquella promesa había sobrevivido y cuánto había sido cambiado por conveniencia.",
                          "book":  "La muerte de Artemio Cruz",
                          "author":  "Carlos Fuentes",
                          "page":  "8",
                          "tags":  [
                                       "#muestra",
-                                      "#revoluciÃ³n",
+                                      "#revolución",
                                       "#idealismo"
                                   ],
                          "contributor":  "leon84ych",
@@ -717,14 +717,14 @@
                      {
                          "id":  "sample-passage-04",
                          "title":  "El precio del poder",
-                         "passageText":  "Cada nueva influencia parecÃ­a resolver una antigua inseguridad y crear otra dependencia. Con el tiempo, proteger lo conquistado exigiÃ³ tanta energÃ­a como habÃ­a requerido conseguirlo.",
+                         "passageText":  "Cada nueva influencia parecía resolver una antigua inseguridad y crear otra dependencia. Con el tiempo, proteger lo conquistado exigió tanta energía como había requerido conseguirlo.",
                          "book":  "La muerte de Artemio Cruz",
                          "author":  "Carlos Fuentes",
                          "page":  "75",
                          "tags":  [
                                       "#muestra",
                                       "#poder",
-                                      "#ambiciÃ³n"
+                                      "#ambición"
                                   ],
                          "contributor":  "leon84ych",
                          "syncStatus":  "pending"
@@ -732,7 +732,7 @@
                      {
                          "id":  "sample-passage-05",
                          "title":  "La familia",
-                         "passageText":  "Las personas alrededor de la cama compartÃ­an un apellido y recuerdos incompatibles. Cada una conocÃ­a una versiÃ³n distinta del hombre cuya vida parecÃ­a ahora concentrarse en pocas horas.",
+                         "passageText":  "Las personas alrededor de la cama compartían un apellido y recuerdos incompatibles. Cada una conocía una versión distinta del hombre cuya vida parecía ahora concentrarse en pocas horas.",
                          "book":  "La muerte de Artemio Cruz",
                          "author":  "Carlos Fuentes",
                          "page":  "15",
@@ -746,14 +746,14 @@
                      },
                      {
                          "id":  "sample-passage-06",
-                         "title":  "La elecciÃ³n",
-                         "passageText":  "En su momento la decisiÃ³n habÃ­a parecido inevitable. Vista desde el final, recuperaba todas las alternativas que entonces habÃ­an sido descartadas y cada una exigÃ­a una explicaciÃ³n.",
+                         "title":  "La elección",
+                         "passageText":  "En su momento la decisión había parecido inevitable. Vista desde el final, recuperaba todas las alternativas que entonces habían sido descartadas y cada una exigía una explicación.",
                          "book":  "La muerte de Artemio Cruz",
                          "author":  "Carlos Fuentes",
                          "page":  "69",
                          "tags":  [
                                       "#muestra",
-                                      "#decisiÃ³n",
+                                      "#decisión",
                                       "#responsabilidad"
                                   ],
                          "contributor":  "leon84ych",
@@ -762,7 +762,7 @@
                      {
                          "id":  "sample-passage-07",
                          "title":  "Varias voces",
-                         "passageText":  "El yo recordaba, el tÃº acusaba y otra voz reconstruÃ­a los hechos desde una distancia diferente. La identidad parecÃ­a repartida entre las maneras posibles de narrar una misma existencia.",
+                         "passageText":  "El yo recordaba, el tú acusaba y otra voz reconstruía los hechos desde una distancia diferente. La identidad parecía repartida entre las maneras posibles de narrar una misma existencia.",
                          "book":  "La muerte de Artemio Cruz",
                          "author":  "Carlos Fuentes",
                          "page":  "41",
@@ -777,13 +777,13 @@
                      {
                          "id":  "sample-passage-08",
                          "title":  "Historia privada",
-                         "passageText":  "Los grandes acontecimientos del paÃ­s habÃ­an dejado marcas privadas: propiedades adquiridas, amistades perdidas, alianzas nuevas y silencios familiares. La historia nacional tambiÃ©n habÃ­a ocurrido dentro de las casas.",
+                         "passageText":  "Los grandes acontecimientos del país habían dejado marcas privadas: propiedades adquiridas, amistades perdidas, alianzas nuevas y silencios familiares. La historia nacional también había ocurrido dentro de las casas.",
                          "book":  "La muerte de Artemio Cruz",
                          "author":  "Carlos Fuentes",
                          "page":  "220",
                          "tags":  [
                                       "#muestra",
-                                      "#mÃ©xico",
+                                      "#méxico",
                                       "#historia"
                                   ],
                          "contributor":  "leon84ych",
@@ -791,8 +791,8 @@
                      },
                      {
                          "id":  "sample-passage-09",
-                         "title":  "La justificaciÃ³n",
-                         "passageText":  "Durante aÃ±os encontrÃ³ razones suficientes para cada decisiÃ³n. Al acercarse el final, las razones seguÃ­an existiendo, pero habÃ­an perdido la capacidad de borrar sus consecuencias.",
+                         "title":  "La justificación",
+                         "passageText":  "Durante años encontró razones suficientes para cada decisión. Al acercarse el final, las razones seguían existiendo, pero habían perdido la capacidad de borrar sus consecuencias.",
                          "book":  "La muerte de Artemio Cruz",
                          "author":  "Carlos Fuentes",
                          "page":  "177",
@@ -807,7 +807,7 @@
                      {
                          "id":  "sample-passage-10",
                          "title":  "El final",
-                         "passageText":  "La vida dejÃ³ de parecer una lÃ­nea y se convirtiÃ³ en una habitaciÃ³n llena de momentos simultÃ¡neos. El joven, el soldado, el amante y el hombre poderoso parecÃ­an reunidos ante el mismo lÃ­mite.",
+                         "passageText":  "La vida dejó de parecer una línea y se convirtió en una habitación llena de momentos simultáneos. El joven, el soldado, el amante y el hombre poderoso parecían reunidos ante el mismo límite.",
                          "book":  "La muerte de Artemio Cruz",
                          "author":  "Carlos Fuentes",
                          "page":  "197",
@@ -823,25 +823,25 @@
     "PLACES":  [
                    {
                        "id":  "sample-place-01",
-                       "name":  "MÃ©xico",
+                       "name":  "México",
                        "type":  "country",
                        "nature":  "real",
                        "coordinates":  "23.6345,-102.5528",
                        "color":  "#6F8B61",
-                       "description":  "Contexto nacional dentro del cual se relacionan la trayectoria de Artemio Cruz y las transformaciones polÃ­ticas y sociales del paÃ­s.",
+                       "description":  "Contexto nacional dentro del cual se relacionan la trayectoria de Artemio Cruz y las transformaciones políticas y sociales del país.",
                        "source":  "La muerte de Artemio Cruz",
                        "page":  "42",
                        "tags":  [
-                                    "#mÃ©xico",
+                                    "#méxico",
                                     "#historia",
-                                    "#revoluciÃ³n"
+                                    "#revolución"
                                 ],
                        "contributor":  "leon84ych",
                        "syncStatus":  "pending"
                    },
                    {
                        "id":  "sample-place-02",
-                       "name":  "Ciudad de MÃ©xico",
+                       "name":  "Ciudad de México",
                        "type":  "city",
                        "nature":  "real",
                        "coordinates":  "19.4326,-99.1332",
@@ -850,7 +850,7 @@
                        "source":  "Contexto de estudio para La muerte de Artemio Cruz",
                        "page":  "224",
                        "tags":  [
-                                    "#ciudad-de-mÃ©xico",
+                                    "#ciudad-de-méxico",
                                     "#poder",
                                     "#sociedad"
                                 ],
@@ -864,12 +864,12 @@
                        "nature":  "real",
                        "coordinates":  "19.0414,-98.2063",
                        "color":  "#A07855",
-                       "description":  "RegiÃ³n mexicana asociada con acontecimientos y relaciones importantes dentro de la trayectoria histÃ³rica y familiar reconstruida por la novela.",
+                       "description":  "Región mexicana asociada con acontecimientos y relaciones importantes dentro de la trayectoria histórica y familiar reconstruida por la novela.",
                        "source":  "Contexto de estudio para La muerte de Artemio Cruz",
                        "page":  "62",
                        "tags":  [
                                     "#puebla",
-                                    "#mÃ©xico",
+                                    "#méxico",
                                     "#historia"
                                 ],
                        "contributor":  "leon84ych",
@@ -882,11 +882,11 @@
                        "nature":  "fictional",
                        "coordinates":  "",
                        "color":  "#8B6E5C",
-                       "description":  "Entrada analÃ­tica de muestra para el espacio domÃ©stico asociado con la enfermedad, la familia y los Ãºltimos momentos del protagonista.",
-                       "source":  "Contexto analÃ­tico de muestra para La muerte de Artemio Cruz",
+                       "description":  "Entrada analítica de muestra para el espacio doméstico asociado con la enfermedad, la familia y los últimos momentos del protagonista.",
+                       "source":  "Contexto analítico de muestra para La muerte de Artemio Cruz",
                        "page":  "22",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#artemio-cruz",
                                     "#familia"
                                 ],
@@ -900,11 +900,11 @@
                        "nature":  "fictional",
                        "coordinates":  "",
                        "color":  "#967249",
-                       "description":  "Entrada analÃ­tica de muestra que representa el entorno familiar, territorial y econÃ³mico relacionado con Catalina y la familia Bernal.",
-                       "source":  "Contexto analÃ­tico de muestra para La muerte de Artemio Cruz",
+                       "description":  "Entrada analítica de muestra que representa el entorno familiar, territorial y económico relacionado con Catalina y la familia Bernal.",
+                       "source":  "Contexto analítico de muestra para La muerte de Artemio Cruz",
                        "page":  "25",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#bernal",
                                     "#hacienda"
                                 ],
@@ -913,17 +913,17 @@
                    },
                    {
                        "id":  "sample-place-06",
-                       "name":  "MÃ©xico revolucionario",
+                       "name":  "México revolucionario",
                        "type":  "region",
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#8F4B3E",
-                       "description":  "Entrada analÃ­tica que representa los espacios de conflicto, transformaciÃ³n polÃ­tica y movilidad social asociados con la experiencia revolucionaria.",
-                       "source":  "Contexto analÃ­tico de muestra para La muerte de Artemio Cruz",
+                       "description":  "Entrada analítica que representa los espacios de conflicto, transformación política y movilidad social asociados con la experiencia revolucionaria.",
+                       "source":  "Contexto analítico de muestra para La muerte de Artemio Cruz",
                        "page":  "182",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
-                                    "#revoluciÃ³n",
+                                    "#muestra-analítica",
+                                    "#revolución",
                                     "#historia"
                                 ],
                        "contributor":  "leon84ych",
@@ -936,11 +936,11 @@
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#59656F",
-                       "description":  "Entrada analÃ­tica que representa la red de negocios, propiedades e intereses econÃ³micos relacionados con el poder adquirido por Artemio.",
-                       "source":  "Contexto analÃ­tico de muestra para La muerte de Artemio Cruz",
+                       "description":  "Entrada analítica que representa la red de negocios, propiedades e intereses económicos relacionados con el poder adquirido por Artemio.",
+                       "source":  "Contexto analítico de muestra para La muerte de Artemio Cruz",
                        "page":  "212",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#negocios",
                                     "#poder"
                                 ],
@@ -954,11 +954,11 @@
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#71627C",
-                       "description":  "Entrada analÃ­tica que representa la superposiciÃ³n de lugares y Ã©pocas producida por los recuerdos fragmentarios del protagonista.",
-                       "source":  "Contexto analÃ­tico de muestra para La muerte de Artemio Cruz",
+                       "description":  "Entrada analítica que representa la superposición de lugares y épocas producida por los recuerdos fragmentarios del protagonista.",
+                       "source":  "Contexto analítico de muestra para La muerte de Artemio Cruz",
                        "page":  "122",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#memoria",
                                     "#tiempo"
                                 ],
@@ -972,12 +972,12 @@
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#81714F",
-                       "description":  "Entrada analÃ­tica que representa los escenarios de movilizaciÃ³n, enfrentamiento y decisiones vinculados con el pasado revolucionario de Artemio.",
-                       "source":  "Contexto analÃ­tico de muestra para La muerte de Artemio Cruz",
+                       "description":  "Entrada analítica que representa los escenarios de movilización, enfrentamiento y decisiones vinculados con el pasado revolucionario de Artemio.",
+                       "source":  "Contexto analítico de muestra para La muerte de Artemio Cruz",
                        "page":  "215",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
-                                    "#revoluciÃ³n",
+                                    "#muestra-analítica",
+                                    "#revolución",
                                     "#artemio-cruz"
                                 ],
                        "contributor":  "leon84ych",
@@ -985,17 +985,17 @@
                    },
                    {
                        "id":  "sample-place-10",
-                       "name":  "MÃ©xico posrevolucionario",
+                       "name":  "México posrevolucionario",
                        "type":  "region",
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#647467",
-                       "description":  "Entrada analÃ­tica que representa el entorno social, econÃ³mico y polÃ­tico en el que los ideales revolucionarios conviven con nuevas estructuras de poder.",
-                       "source":  "Contexto analÃ­tico de muestra para La muerte de Artemio Cruz",
+                       "description":  "Entrada analítica que representa el entorno social, económico y político en el que los ideales revolucionarios conviven con nuevas estructuras de poder.",
+                       "source":  "Contexto analítico de muestra para La muerte de Artemio Cruz",
                        "page":  "202",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
-                                    "#mÃ©xico",
+                                    "#muestra-analítica",
+                                    "#méxico",
                                     "#poder"
                                 ],
                        "contributor":  "leon84ych",
@@ -1005,8 +1005,8 @@
     "QUOTES":  [
                    {
                        "id":  "sample-quote-01",
-                       "quote":  "Al final de una vida, las decisiones regresan acompaÃ±adas por las alternativas que alguna vez fueron descartadas.",
-                       "analysis":  "ReflexiÃ³n original sobre memoria, elecciÃ³n y responsabilidad.",
+                       "quote":  "Al final de una vida, las decisiones regresan acompañadas por las alternativas que alguna vez fueron descartadas.",
+                       "analysis":  "Reflexión original sobre memoria, elección y responsabilidad.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "202",
                        "tags":  [
@@ -1016,12 +1016,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Al final de una vida, las decisiones regresan acompaÃ±adas por las alternativas que alguna vez fuero…"
+                       "title":  "Al final de una vida, las decisiones regresan acompañadas por las alternativas que alguna vez fuero…"
                    },
                    {
                        "id":  "sample-quote-02",
-                       "quote":  "El poder puede cambiar las circunstancias de una persona sin resolver las contradicciones con las que comenzÃ³.",
-                       "analysis":  "ReflexiÃ³n original sobre poder, identidad y ambiciÃ³n.",
+                       "quote":  "El poder puede cambiar las circunstancias de una persona sin resolver las contradicciones con las que comenzó.",
+                       "analysis":  "Reflexión original sobre poder, identidad y ambición.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "122",
                        "tags":  [
@@ -1035,8 +1035,8 @@
                    },
                    {
                        "id":  "sample-quote-03",
-                       "quote":  "La memoria no organiza una vida como un archivo; la devuelve segÃºn las preguntas del presente.",
-                       "analysis":  "ReflexiÃ³n original sobre memoria fragmentaria y temporalidad.",
+                       "quote":  "La memoria no organiza una vida como un archivo; la devuelve según las preguntas del presente.",
+                       "analysis":  "Reflexión original sobre memoria fragmentaria y temporalidad.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "126",
                        "tags":  [
@@ -1046,27 +1046,27 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "La memoria no organiza una vida como un archivo; la devuelve segÃºn las preguntas del presente"
+                       "title":  "La memoria no organiza una vida como un archivo; la devuelve según las preguntas del presente"
                    },
                    {
                        "id":  "sample-quote-04",
-                       "quote":  "Una revoluciÃ³n puede abrir caminos nuevos sin garantizar que quienes los recorran conserven los ideales que los hicieron posibles.",
-                       "analysis":  "ReflexiÃ³n original sobre revoluciÃ³n, transformaciÃ³n y pÃ©rdida de ideales.",
+                       "quote":  "Una revolución puede abrir caminos nuevos sin garantizar que quienes los recorran conserven los ideales que los hicieron posibles.",
+                       "analysis":  "Reflexión original sobre revolución, transformación y pérdida de ideales.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "210",
                        "tags":  [
                                     "#muestra",
-                                    "#revoluciÃ³n",
+                                    "#revolución",
                                     "#idealismo"
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Una revoluciÃ³n puede abrir caminos nuevos sin garantizar que quienes los recorran conserven los ide…"
+                       "title":  "Una revolución puede abrir caminos nuevos sin garantizar que quienes los recorran conserven los ide…"
                    },
                    {
                        "id":  "sample-quote-05",
-                       "quote":  "La riqueza puede convertirse en una medida del Ã©xito y seguir siendo incapaz de medir una vida.",
-                       "analysis":  "ReflexiÃ³n original sobre poder econÃ³mico, Ã©xito y evaluaciÃ³n retrospectiva.",
+                       "quote":  "La riqueza puede convertirse en una medida del éxito y seguir siendo incapaz de medir una vida.",
+                       "analysis":  "Reflexión original sobre poder económico, éxito y evaluación retrospectiva.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "208",
                        "tags":  [
@@ -1076,12 +1076,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "La riqueza puede convertirse en una medida del Ã©xito y seguir siendo incapaz de medir una vida"
+                       "title":  "La riqueza puede convertirse en una medida del éxito y seguir siendo incapaz de medir una vida"
                    },
                    {
                        "id":  "sample-quote-06",
-                       "quote":  "El cuerpo recuerda sus lÃ­mites cuando la voluntad ya no puede imponerle una versiÃ³n conveniente de la realidad.",
-                       "analysis":  "ReflexiÃ³n original sobre mortalidad, corporalidad y control.",
+                       "quote":  "El cuerpo recuerda sus límites cuando la voluntad ya no puede imponerle una versión conveniente de la realidad.",
+                       "analysis":  "Reflexión original sobre mortalidad, corporalidad y control.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "34",
                        "tags":  [
@@ -1091,12 +1091,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "El cuerpo recuerda sus lÃ­mites cuando la voluntad ya no puede imponerle una versiÃ³n conveniente de…"
+                       "title":  "El cuerpo recuerda sus límites cuando la voluntad ya no puede imponerle una versión conveniente de…"
                    },
                    {
                        "id":  "sample-quote-07",
-                       "quote":  "Una misma vida cambia de significado cuando el yo que recuerda no coincide con el hombre que tomÃ³ la decisiÃ³n.",
-                       "analysis":  "ReflexiÃ³n original sobre identidad, memoria y distancia temporal.",
+                       "quote":  "Una misma vida cambia de significado cuando el yo que recuerda no coincide con el hombre que tomó la decisión.",
+                       "analysis":  "Reflexión original sobre identidad, memoria y distancia temporal.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "51",
                        "tags":  [
@@ -1106,12 +1106,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Una misma vida cambia de significado cuando el yo que recuerda no coincide con el hombre que tomÃ³ l…"
+                       "title":  "Una misma vida cambia de significado cuando el yo que recuerda no coincide con el hombre que tomó l…"
                    },
                    {
                        "id":  "sample-quote-08",
-                       "quote":  "La historia de un paÃ­s tambiÃ©n puede leerse en las oportunidades que algunos aprovecharon y otros nunca tuvieron.",
-                       "analysis":  "ReflexiÃ³n original sobre historia nacional, poder y desigualdad.",
+                       "quote":  "La historia de un país también puede leerse en las oportunidades que algunos aprovecharon y otros nunca tuvieron.",
+                       "analysis":  "Reflexión original sobre historia nacional, poder y desigualdad.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "138",
                        "tags":  [
@@ -1121,12 +1121,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "La historia de un paÃ­s tambiÃ©n puede leerse en las oportunidades que algunos aprovecharon y otros…"
+                       "title":  "La historia de un país también puede leerse en las oportunidades que algunos aprovecharon y otros…"
                    },
                    {
                        "id":  "sample-quote-09",
-                       "quote":  "Justificar una decisiÃ³n no elimina las consecuencias que esa decisiÃ³n dejÃ³ en otras personas.",
-                       "analysis":  "ReflexiÃ³n original sobre responsabilidad y autojustificaciÃ³n.",
+                       "quote":  "Justificar una decisión no elimina las consecuencias que esa decisión dejó en otras personas.",
+                       "analysis":  "Reflexión original sobre responsabilidad y autojustificación.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "108",
                        "tags":  [
@@ -1136,12 +1136,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Justificar una decisiÃ³n no elimina las consecuencias que esa decisiÃ³n dejÃ³ en otras personas"
+                       "title":  "Justificar una decisión no elimina las consecuencias que esa decisión dejó en otras personas"
                    },
                    {
                        "id":  "sample-quote-10",
-                       "quote":  "La muerte convierte el pasado en una pregunta cuyo Ãºltimo intÃ©rprete tambiÃ©n estÃ¡ desapareciendo.",
-                       "analysis":  "ReflexiÃ³n original sobre mortalidad, memoria e interpretaciÃ³n de la propia existencia.",
+                       "quote":  "La muerte convierte el pasado en una pregunta cuyo último intérprete también está desapareciendo.",
+                       "analysis":  "Reflexión original sobre mortalidad, memoria e interpretación de la propia existencia.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "159",
                        "tags":  [
@@ -1151,14 +1151,14 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "La muerte convierte el pasado en una pregunta cuyo Ãºltimo intÃ©rprete tambiÃ©n estÃ¡ desapareciendo"
+                       "title":  "La muerte convierte el pasado en una pregunta cuyo último intérprete también está desapareciendo"
                    }
                ],
     "QUESTIONS":  [
                       {
                           "id":  "sample-question-01",
-                          "question":  "Verdadero o falso: el Ã­ndice relaciona el capÃ­tulo Â«PresenteÂ» con el tema Â«MortalidadÂ».",
-                          "answer":  "Verdadero. El Ã­ndice relaciona Â«PresenteÂ» con Â«MortalidadÂ». Conciencia del cuerpo y proximidad de la muerte",
+                          "question":  "Verdadero o falso: el índice relaciona el capítulo «Presente» con el tema «Mortalidad».",
+                          "answer":  "Verdadero. El índice relaciona «Presente» con «Mortalidad». Conciencia del cuerpo y proximidad de la muerte",
                           "type":  "true-false",
                           "options":  [
                                           {
@@ -1188,13 +1188,13 @@
                       },
                       {
                           "id":  "sample-question-02",
-                          "question":  "Â¿QuÃ© concepto se define asÃ­: Â«ReconstrucciÃ³n del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronolÃ³gico.Â»?",
-                          "answer":  "Memoria fragmentaria: ReconstrucciÃ³n del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronolÃ³gico.",
+                          "question":  "¿Qué concepto se define así: «Reconstrucción del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronológico.»?",
+                          "answer":  "Memoria fragmentaria: Reconstrucción del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronológico.",
                           "type":  "multiple-choice",
                           "options":  [
                                           {
                                               "id":  "option-1",
-                                              "text":  "Perspectiva mÃºltiple",
+                                              "text":  "Perspectiva múltiple",
                                               "isCorrect":  false
                                           },
                                           {
@@ -1231,7 +1231,7 @@
                       },
                       {
                           "id":  "sample-question-03",
-                          "question":  "Â¿QuÃ© personaje se describe asÃ­: Â«Figura central cuya agonÃ­a activa una reconstrucciÃ³n fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poderÂ»?",
+                          "question":  "¿Qué personaje se describe así: «Figura central cuya agonía activa una reconstrucción fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder»?",
                           "answer":  "Artemio Cruz",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1274,18 +1274,18 @@
                       },
                       {
                           "id":  "sample-question-04",
-                          "question":  "Â¿QuÃ© lugar se describe asÃ­: Â«Contexto nacional dentro del cual se relacionan la trayectoria de Artemio Cruz y las transformaciones polÃ­ticas y sociales del paÃ­Â»?",
-                          "answer":  "MÃ©xico",
+                          "question":  "¿Qué lugar se describe así: «Contexto nacional dentro del cual se relacionan la trayectoria de Artemio Cruz y las transformaciones políticas y sociales del paí»?",
+                          "answer":  "México",
                           "type":  "multiple-choice",
                           "options":  [
                                           {
                                               "id":  "option-1",
-                                              "text":  "MÃ©xico",
+                                              "text":  "México",
                                               "isCorrect":  true
                                           },
                                           {
                                               "id":  "option-2",
-                                              "text":  "Ciudad de MÃ©xico",
+                                              "text":  "Ciudad de México",
                                               "isCorrect":  false
                                           },
                                           {
@@ -1301,28 +1301,28 @@
                                       ],
                           "sourceDomain":  "PLACES",
                           "sourceRowId":  "sample-place-01",
-                          "sourceTerm":  "MÃ©xico",
+                          "sourceTerm":  "México",
                           "bookRow":  16,
                           "bookName":  "La muerte de Artemio Cruz",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
                           "page":  "42",
                           "tags":  [
-                                       "#mÃ©xico",
+                                       "#méxico",
                                        "#historia",
-                                       "#revoluciÃ³n"
+                                       "#revolución"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending"
                       },
                       {
                           "id":  "sample-question-05",
-                          "question":  "Â¿QuÃ© interpretaciÃ³n ofrece esta cita: Â«Al final de una vida, las decisiones regresan acompaÃ±adas por las alternativas que alguna vez fueron descartadas.Â»?",
-                          "answer":  "ReflexiÃ³n original sobre memoria, elecciÃ³n y responsabilidad.",
+                          "question":  "¿Qué interpretación ofrece esta cita: «Al final de una vida, las decisiones regresan acompañadas por las alternativas que alguna vez fueron descartadas.»?",
+                          "answer":  "Reflexión original sobre memoria, elección y responsabilidad.",
                           "type":  "open",
                           "sourceDomain":  "QUOTES",
                           "sourceRowId":  "sample-quote-01",
-                          "sourceTerm":  "Al final de una vida, las decisiones regresan acompaÃ±adas por las alternativas que alguna vez fueron descartadas.",
+                          "sourceTerm":  "Al final de una vida, las decisiones regresan acompañadas por las alternativas que alguna vez fueron descartadas.",
                           "bookRow":  16,
                           "bookName":  "La muerte de Artemio Cruz",
                           "page":  "202",
@@ -1338,8 +1338,8 @@
                       },
                       {
                           "id":  "sample-question-06",
-                          "question":  "Â¿QuÃ© idea se desarrolla en el pasaje Â«El cuerpoÂ»?",
-                          "answer":  "El cuerpo imponÃ­a un presente del que ya no era posible escapar. Cada sensaciÃ³n interrumpÃ­a los recuerdos y recordaba que toda la riqueza acumulada dependÃ­a ahora de una respiraciÃ³n incierta.",
+                          "question":  "¿Qué idea se desarrolla en el pasaje «El cuerpo»?",
+                          "answer":  "El cuerpo imponía un presente del que ya no era posible escapar. Cada sensación interrumpía los recuerdos y recordaba que toda la riqueza acumulada dependía ahora de una respiración incierta.",
                           "type":  "open",
                           "sourceDomain":  "PASSAGES",
                           "sourceRowId":  "sample-passage-01",
@@ -1359,8 +1359,8 @@
                       },
                       {
                           "id":  "sample-question-07",
-                          "question":  "Â¿QuÃ© describe el evento de estudio Â«Evento de estudio 1: Presente / MortalidadÂ»?",
-                          "answer":  "SÃ­ntesis de estudio para Â«PresenteÂ»: el Ã­ndice destaca Mortalidad (Conciencia del cuerpo y proximidad de la muerte). La descripciÃ³n de Artemio Cruz (Â«Figura central cuya agonÃ­a activa una reconstrucciÃ³n fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.Â») se relaciona aquÃ­ con el concepto Memoria fragmentaria (Â«ReconstrucciÃ³n del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronolÃ³gico.Â»). MÃ©xico y el pasaje Â«El cuerpoÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                          "question":  "¿Qué describe el evento de estudio «Evento de estudio 1: Presente / Mortalidad»?",
+                          "answer":  "Síntesis de estudio para «Presente»: el índice destaca Mortalidad (Conciencia del cuerpo y proximidad de la muerte). La descripción de Artemio Cruz («Figura central cuya agonía activa una reconstrucción fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.») se relaciona aquí con el concepto Memoria fragmentaria («Reconstrucción del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronológico.»). México y el pasaje «El cuerpo» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                           "type":  "open",
                           "sourceDomain":  "BOOK_EVENTS",
                           "sourceRowId":  "sample-book-event-01",
@@ -1377,17 +1377,17 @@
                                        "#memoria",
                                        "#memoria-fragmentaria",
                                        "#tiempo",
-                                       "#mÃ©xico",
+                                       "#méxico",
                                        "#historia",
-                                       "#revoluciÃ³n"
+                                       "#revolución"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending"
                       },
                       {
                           "id":  "sample-question-08",
-                          "question":  "Â¿QuÃ© relaciÃ³n se registra entre Artemio Cruz y Catalina Bernal?",
-                          "answer":  "comparaciÃ³n temÃ¡tica. Esta asociaciÃ³n de lectura vincula Artemio Cruz (Figura central cuya agonÃ­a activa una reconstrucciÃ³n fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.) con Catalina Bernal (Esposa de Artemio, vinculada con la historia familiar, los conflictos emocionales y las consecuencias de las decisiones del protagonista.). El tema Â«MortalidadÂ» y el subtema Â«Conciencia del cuerpo y proximidad de la muerteÂ» orientan la comparaciÃ³n; el pasaje Â«El cuerpoÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "question":  "¿Qué relación se registra entre Artemio Cruz y Catalina Bernal?",
+                          "answer":  "comparación temática. Esta asociación de lectura vincula Artemio Cruz (Figura central cuya agonía activa una reconstrucción fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.) con Catalina Bernal (Esposa de Artemio, vinculada con la historia familiar, los conflictos emocionales y las consecuencias de las decisiones del protagonista.). El tema «Mortalidad» y el subtema «Conciencia del cuerpo y proximidad de la muerte» orientan la comparación; el pasaje «El cuerpo» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "type":  "open",
                           "sourceDomain":  "RELATIONS",
                           "sourceRowId":  "sample-character-relation-01",
@@ -1409,8 +1409,8 @@
                       },
                       {
                           "id":  "sample-question-09",
-                          "question":  "Â¿CÃ³mo se relacionan Â«Memoria fragmentariaÂ» y Â«Perspectiva mÃºltipleÂ» en el catÃ¡logo?",
-                          "answer":  "da contexto a. La definiciÃ³n de Â«Memoria fragmentariaÂ» (Â«ReconstrucciÃ³n del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronolÃ³gico.Â») puede leerse en relaciÃ³n con Â«Perspectiva mÃºltipleÂ» (Â«Uso de diferentes personas y posiciones narrativas para representar distintas dimensiones de una misma conciencia y existencia.Â»). El tema Mortalidad y el subtema Conciencia del cuerpo y proximidad de la muerte, junto con el pasaje Â«El cuerpoÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                          "question":  "¿Cómo se relacionan «Memoria fragmentaria» y «Perspectiva múltiple» en el catálogo?",
+                          "answer":  "da contexto a. La definición de «Memoria fragmentaria» («Reconstrucción del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronológico.») puede leerse en relación con «Perspectiva múltiple» («Uso de diferentes personas y posiciones narrativas para representar distintas dimensiones de una misma conciencia y existencia.»). El tema Mortalidad y el subtema Conciencia del cuerpo y proximidad de la muerte, junto con el pasaje «El cuerpo», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                           "type":  "open",
                           "sourceDomain":  "ASSOCIATIONS",
                           "sourceRowId":  "sample-concept-relation-01",
@@ -1423,7 +1423,7 @@
                                        "#memoria-fragmentaria",
                                        "#memoria",
                                        "#tiempo",
-                                       "#perspectiva-mÃºltiple",
+                                       "#perspectiva-múltiple",
                                        "#voz",
                                        "#conciencia",
                                        "#mortalidad"
@@ -1433,12 +1433,12 @@
                       },
                       {
                           "id":  "sample-question-10",
-                          "question":  "Define Â«agonÃ­aÂ» segÃºn el glosario del libro.",
+                          "question":  "Define «agonía» según el glosario del libro.",
                           "answer":  "Estado que precede a la muerte, especialmente cuando existe un deterioro intenso de las funciones vitales.",
                           "type":  "flashcard",
                           "sourceDomain":  "GLOSARY",
                           "sourceRowId":  "sample-glosary-01",
-                          "sourceTerm":  "agonÃ­a",
+                          "sourceTerm":  "agonía",
                           "bookRow":  16,
                           "bookName":  "La muerte de Artemio Cruz",
                           "page":  "112",
@@ -1464,7 +1464,7 @@
                             "dateLabel":  "Presente",
                             "eventOrder":  1,
                             "event":  "Evento de estudio 1: Presente / Mortalidad",
-                            "description":  "SÃ­ntesis de estudio para Â«PresenteÂ»: el Ã­ndice destaca Mortalidad (Conciencia del cuerpo y proximidad de la muerte). La descripciÃ³n de Artemio Cruz (Â«Figura central cuya agonÃ­a activa una reconstrucciÃ³n fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.Â») se relaciona aquÃ­ con el concepto Memoria fragmentaria (Â«ReconstrucciÃ³n del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronolÃ³gico.Â»). MÃ©xico y el pasaje Â«El cuerpoÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "description":  "Síntesis de estudio para «Presente»: el índice destaca Mortalidad (Conciencia del cuerpo y proximidad de la muerte). La descripción de Artemio Cruz («Figura central cuya agonía activa una reconstrucción fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.») se relaciona aquí con el concepto Memoria fragmentaria («Reconstrucción del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronológico.»). México y el pasaje «El cuerpo» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#5C4D7D",
                             "book":  "La muerte de Artemio Cruz",
                             "author":  "Carlos Fuentes",
@@ -1476,9 +1476,9 @@
                                          "#memoria",
                                          "#memoria-fragmentaria",
                                          "#tiempo",
-                                         "#mÃ©xico",
+                                         "#méxico",
                                          "#historia",
-                                         "#revoluciÃ³n"
+                                         "#revolución"
                                      ],
                             "contributor":  "leon84ych",
                             "syncStatus":  "pending"
@@ -1494,7 +1494,7 @@
                             "dateLabel":  "Memoria",
                             "eventOrder":  2,
                             "event":  "Evento de estudio 2: Memoria / Pasado",
-                            "description":  "SÃ­ntesis de estudio para Â«MemoriaÂ»: el Ã­ndice destaca Pasado (ReconstrucciÃ³n fragmentaria de una vida). La descripciÃ³n de Teresa (Â«Hija de Artemio y Catalina, integrada en el entorno familiar que rodea los Ãºltimos momentos del protagonista.Â») se relaciona aquÃ­ con el concepto Mortalidad (Â«Conciencia de la muerte y de los lÃ­mites fÃ­sicos de la existencia humana.Â»). Ciudad de MÃ©xico y el pasaje Â«La memoriaÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "description":  "Síntesis de estudio para «Memoria»: el índice destaca Pasado (Reconstrucción fragmentaria de una vida). La descripción de Teresa («Hija de Artemio y Catalina, integrada en el entorno familiar que rodea los últimos momentos del protagonista.») se relaciona aquí con el concepto Mortalidad («Conciencia de la muerte y de los límites físicos de la existencia humana.»). Ciudad de México y el pasaje «La memoria» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#D17B49",
                             "book":  "La muerte de Artemio Cruz",
                             "author":  "Carlos Fuentes",
@@ -1507,7 +1507,7 @@
                                          "#mortalidad",
                                          "#muerte",
                                          "#existencia",
-                                         "#ciudad-de-mÃ©xico",
+                                         "#ciudad-de-méxico",
                                          "#poder",
                                          "#sociedad"
                                      ],
@@ -1522,20 +1522,20 @@
                                                           "book-es-006-sample-character-07"
                                                       ],
                             "placeId":  "book-es-006-sample-place-03",
-                            "dateLabel":  "RevoluciÃ³n",
+                            "dateLabel":  "Revolución",
                             "eventOrder":  3,
-                            "event":  "Evento de estudio 3: RevoluciÃ³n / TransformaciÃ³n",
-                            "description":  "SÃ­ntesis de estudio para Â«RevoluciÃ³nÂ»: el Ã­ndice destaca TransformaciÃ³n (Idealismo, violencia y cambio polÃ­tico). La descripciÃ³n de Gonzalo Bernal (Â«Hermano de Catalina cuya relaciÃ³n con Artemio se vincula con acontecimientos de la RevoluciÃ³n y con tensiones posteriores dentro de la familia Bernal.Â») se relaciona aquÃ­ con el concepto RevoluciÃ³n (Â«TransformaciÃ³n polÃ­tica y social que funciona ademÃ¡s como contexto para examinar ideales, violencia, oportunidades y cambios de poder.Â»). Puebla y el pasaje Â«El joven revolucionarioÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "event":  "Evento de estudio 3: Revolución / Transformación",
+                            "description":  "Síntesis de estudio para «Revolución»: el índice destaca Transformación (Idealismo, violencia y cambio político). La descripción de Gonzalo Bernal («Hermano de Catalina cuya relación con Artemio se vincula con acontecimientos de la Revolución y con tensiones posteriores dentro de la familia Bernal.») se relaciona aquí con el concepto Revolución («Transformación política y social que funciona además como contexto para examinar ideales, violencia, oportunidades y cambios de poder.»). Puebla y el pasaje «El joven revolucionario» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#735D78",
                             "book":  "La muerte de Artemio Cruz",
                             "author":  "Carlos Fuentes",
                             "page":  "106",
                             "tags":  [
-                                         "#revoluciÃ³n",
+                                         "#revolución",
                                          "#gonzalo-bernal",
                                          "#familia",
                                          "#historia",
-                                         "#mÃ©xico",
+                                         "#méxico",
                                          "#puebla"
                                      ],
                             "contributor":  "leon84ych",
@@ -1551,8 +1551,8 @@
                             "placeId":  "book-es-006-sample-place-04",
                             "dateLabel":  "Poder",
                             "eventOrder":  4,
-                            "event":  "Evento de estudio 4: Poder / AmbiciÃ³n",
-                            "description":  "SÃ­ntesis de estudio para Â«PoderÂ»: el Ã­ndice destaca AmbiciÃ³n (AcumulaciÃ³n de influencia econÃ³mica y polÃ­tica). La descripciÃ³n de Padilla (Â«Colaborador de Artemio relacionado con sus actividades profesionales y con el entorno de influencia construido alrededor del protagonista.Â») se relaciona aquÃ­ con el concepto Identidad retrospectiva (Â«ComprensiÃ³n del propio yo mediante la reinterpretaciÃ³n de decisiones, pÃ©rdidas y experiencias anteriores desde el presente.Â»). Casa de Artemio Cruz y el pasaje Â«El precio del poderÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "event":  "Evento de estudio 4: Poder / Ambición",
+                            "description":  "Síntesis de estudio para «Poder»: el índice destaca Ambición (Acumulación de influencia económica y política). La descripción de Padilla («Colaborador de Artemio relacionado con sus actividades profesionales y con el entorno de influencia construido alrededor del protagonista.») se relaciona aquí con el concepto Identidad retrospectiva («Comprensión del propio yo mediante la reinterpretación de decisiones, pérdidas y experiencias anteriores desde el presente.»). Casa de Artemio Cruz y el pasaje «El precio del poder» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#C49A3A",
                             "book":  "La muerte de Artemio Cruz",
                             "author":  "Carlos Fuentes",
@@ -1564,7 +1564,7 @@
                                          "#identidad-retrospectiva",
                                          "#identidad",
                                          "#memoria",
-                                         "#muestra-analÃ­tica",
+                                         "#muestra-analítica",
                                          "#artemio-cruz",
                                          "#familia"
                                      ],
@@ -1577,9 +1577,9 @@
                           "id":  "sample-character-relation-01",
                           "sourceCharacterId":  "book-es-006-sample-character-01",
                           "targetCharacterId":  "book-es-006-sample-character-02",
-                          "relationType":  "comparaciÃ³n temÃ¡tica",
+                          "relationType":  "comparación temática",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Artemio Cruz (Figura central cuya agonÃ­a activa una reconstrucciÃ³n fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.) con Catalina Bernal (Esposa de Artemio, vinculada con la historia familiar, los conflictos emocionales y las consecuencias de las decisiones del protagonista.). El tema Â«MortalidadÂ» y el subtema Â«Conciencia del cuerpo y proximidad de la muerteÂ» orientan la comparaciÃ³n; el pasaje Â«El cuerpoÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Artemio Cruz (Figura central cuya agonía activa una reconstrucción fragmentaria de su vida, sus relaciones, sus decisiones y su ascenso al poder.) con Catalina Bernal (Esposa de Artemio, vinculada con la historia familiar, los conflictos emocionales y las consecuencias de las decisiones del protagonista.). El tema «Mortalidad» y el subtema «Conciencia del cuerpo y proximidad de la muerte» orientan la comparación; el pasaje «El cuerpo» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#5C4D7D",
                           "book":  "La muerte de Artemio Cruz",
                           "author":  "Carlos Fuentes",
@@ -1601,7 +1601,7 @@
                           "targetCharacterId":  "book-es-006-sample-character-04",
                           "relationType":  "perspectivas en contraste",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Teresa (Hija de Artemio y Catalina, integrada en el entorno familiar que rodea los Ãºltimos momentos del protagonista.) con Regina (Figura importante en los recuerdos afectivos y revolucionarios de Artemio, asociada con una etapa decisiva de su juventud.). El tema Â«PasadoÂ» y el subtema Â«ReconstrucciÃ³n fragmentaria de una vidaÂ» orientan la comparaciÃ³n; el pasaje Â«La memoriaÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Teresa (Hija de Artemio y Catalina, integrada en el entorno familiar que rodea los últimos momentos del protagonista.) con Regina (Figura importante en los recuerdos afectivos y revolucionarios de Artemio, asociada con una etapa decisiva de su juventud.). El tema «Pasado» y el subtema «Reconstrucción fragmentaria de una vida» orientan la comparación; el pasaje «La memoria» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#D17B49",
                           "book":  "La muerte de Artemio Cruz",
                           "author":  "Carlos Fuentes",
@@ -1612,7 +1612,7 @@
                                        "#herencia",
                                        "#regina",
                                        "#amor",
-                                       "#revoluciÃ³n",
+                                       "#revolución",
                                        "#memoria"
                                    ],
                           "contributor":  "leon84ych",
@@ -1624,14 +1624,14 @@
                           "targetCharacterId":  "book-es-006-sample-character-06",
                           "relationType":  "contexto narrativo compartido",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Gonzalo Bernal (Hermano de Catalina cuya relaciÃ³n con Artemio se vincula con acontecimientos de la RevoluciÃ³n y con tensiones posteriores dentro de la familia Bernal.) con Don Gamaliel Bernal (Miembro de la familia Bernal asociado con un orden social y econÃ³mico que atraviesa importantes transformaciones histÃ³ricas.). El tema Â«TransformaciÃ³nÂ» y el subtema Â«Idealismo, violencia y cambio polÃ­ticoÂ» orientan la comparaciÃ³n; el pasaje Â«El joven revolucionarioÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Gonzalo Bernal (Hermano de Catalina cuya relación con Artemio se vincula con acontecimientos de la Revolución y con tensiones posteriores dentro de la familia Bernal.) con Don Gamaliel Bernal (Miembro de la familia Bernal asociado con un orden social y económico que atraviesa importantes transformaciones históricas.). El tema «Transformación» y el subtema «Idealismo, violencia y cambio político» orientan la comparación; el pasaje «El joven revolucionario» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#735D78",
                           "book":  "La muerte de Artemio Cruz",
                           "author":  "Carlos Fuentes",
                           "page":  "117",
                           "tags":  [
                                        "#gonzalo-bernal",
-                                       "#revoluciÃ³n",
+                                       "#revolución",
                                        "#familia",
                                        "#gamaliel-bernal",
                                        "#poder"
@@ -1643,9 +1643,9 @@
                           "id":  "sample-character-relation-04",
                           "sourceCharacterId":  "book-es-006-sample-character-07",
                           "targetCharacterId":  "book-es-006-sample-character-08",
-                          "relationType":  "asociaciÃ³n interpretativa",
+                          "relationType":  "asociación interpretativa",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Padilla (Colaborador de Artemio relacionado con sus actividades profesionales y con el entorno de influencia construido alrededor del protagonista.) con Lilia (Personaje asociado con una etapa de la vida personal de Artemio y con su posiciÃ³n de riqueza y privilegio.). El tema Â«AmbiciÃ³nÂ» y el subtema Â«AcumulaciÃ³n de influencia econÃ³mica y polÃ­ticaÂ» orientan la comparaciÃ³n; el pasaje Â«El precio del poderÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Padilla (Colaborador de Artemio relacionado con sus actividades profesionales y con el entorno de influencia construido alrededor del protagonista.) con Lilia (Personaje asociado con una etapa de la vida personal de Artemio y con su posición de riqueza y privilegio.). El tema «Ambición» y el subtema «Acumulación de influencia económica y política» orientan la comparación; el pasaje «El precio del poder» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#C49A3A",
                           "book":  "La muerte de Artemio Cruz",
                           "author":  "Carlos Fuentes",
@@ -1669,7 +1669,7 @@
                              "targetConceptId":  "book-es-006-sample-concept-02",
                              "relationType":  "da contexto a",
                              "directed":  true,
-                             "description":  "La definiciÃ³n de Â«Memoria fragmentariaÂ» (Â«ReconstrucciÃ³n del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronolÃ³gico.Â») puede leerse en relaciÃ³n con Â«Perspectiva mÃºltipleÂ» (Â«Uso de diferentes personas y posiciones narrativas para representar distintas dimensiones de una misma conciencia y existencia.Â»). El tema Mortalidad y el subtema Conciencia del cuerpo y proximidad de la muerte, junto con el pasaje Â«El cuerpoÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Memoria fragmentaria» («Reconstrucción del pasado mediante recuerdos discontinuos que no siguen necesariamente un orden cronológico.») puede leerse en relación con «Perspectiva múltiple» («Uso de diferentes personas y posiciones narrativas para representar distintas dimensiones de una misma conciencia y existencia.»). El tema Mortalidad y el subtema Conciencia del cuerpo y proximidad de la muerte, junto con el pasaje «El cuerpo», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#735D78",
                              "book":  "La muerte de Artemio Cruz",
                              "author":  "Carlos Fuentes",
@@ -1678,7 +1678,7 @@
                                           "#memoria-fragmentaria",
                                           "#memoria",
                                           "#tiempo",
-                                          "#perspectiva-mÃºltiple",
+                                          "#perspectiva-múltiple",
                                           "#voz",
                                           "#conciencia",
                                           "#mortalidad"
@@ -1692,7 +1692,7 @@
                              "targetConceptId":  "book-es-006-sample-concept-04",
                              "relationType":  "ofrece una perspectiva sobre",
                              "directed":  false,
-                             "description":  "La definiciÃ³n de Â«MortalidadÂ» (Â«Conciencia de la muerte y de los lÃ­mites fÃ­sicos de la existencia humana.Â») puede leerse en relaciÃ³n con Â«PoderÂ» (Â«Capacidad de influir sobre personas, instituciones, recursos y decisiones mediante posiciÃ³n econÃ³mica, polÃ­tica o social.Â»). El tema Pasado y el subtema ReconstrucciÃ³n fragmentaria de una vida, junto con el pasaje Â«La memoriaÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Mortalidad» («Conciencia de la muerte y de los límites físicos de la existencia humana.») puede leerse en relación con «Poder» («Capacidad de influir sobre personas, instituciones, recursos y decisiones mediante posición económica, política o social.»). El tema Pasado y el subtema Reconstrucción fragmentaria de una vida, junto con el pasaje «La memoria», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#2F6690",
                              "book":  "La muerte de Artemio Cruz",
                              "author":  "Carlos Fuentes",
@@ -1702,7 +1702,7 @@
                                           "#muerte",
                                           "#existencia",
                                           "#poder",
-                                          "#polÃ­tica",
+                                          "#política",
                                           "#influencia",
                                           "#memoria"
                                       ],
@@ -1715,16 +1715,16 @@
                              "targetConceptId":  "book-es-006-sample-concept-06",
                              "relationType":  "contrasta con",
                              "directed":  false,
-                             "description":  "La definiciÃ³n de Â«RevoluciÃ³nÂ» (Â«TransformaciÃ³n polÃ­tica y social que funciona ademÃ¡s como contexto para examinar ideales, violencia, oportunidades y cambios de poder.Â») puede leerse en relaciÃ³n con Â«CorrupciÃ³n del idealÂ» (Â«Proceso mediante el cual ideales iniciales pueden ser desplazados por ambiciÃ³n, conveniencia, riqueza o bÃºsqueda de influencia.Â»). El tema TransformaciÃ³n y el subtema Idealismo, violencia y cambio polÃ­tico, junto con el pasaje Â«El joven revolucionarioÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Revolución» («Transformación política y social que funciona además como contexto para examinar ideales, violencia, oportunidades y cambios de poder.») puede leerse en relación con «Corrupción del ideal» («Proceso mediante el cual ideales iniciales pueden ser desplazados por ambición, conveniencia, riqueza o búsqueda de influencia.»). El tema Transformación y el subtema Idealismo, violencia y cambio político, junto con el pasaje «El joven revolucionario», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#A44A3F",
                              "book":  "La muerte de Artemio Cruz",
                              "author":  "Carlos Fuentes",
                              "page":  "172",
                              "tags":  [
-                                          "#revoluciÃ³n",
+                                          "#revolución",
                                           "#historia",
-                                          "#mÃ©xico",
-                                          "#corrupciÃ³n-del-ideal",
+                                          "#méxico",
+                                          "#corrupción-del-ideal",
                                           "#poder",
                                           "#responsabilidad"
                                       ],
@@ -1737,7 +1737,7 @@
                              "targetConceptId":  "book-es-006-sample-concept-08",
                              "relationType":  "complementa",
                              "directed":  true,
-                             "description":  "La definiciÃ³n de Â«Identidad retrospectivaÂ» (Â«ComprensiÃ³n del propio yo mediante la reinterpretaciÃ³n de decisiones, pÃ©rdidas y experiencias anteriores desde el presente.Â») puede leerse en relaciÃ³n con Â«ResponsabilidadÂ» (Â«Problema Ã©tico relacionado con las decisiones personales y las consecuencias que producen sobre otras personas.Â»). El tema AmbiciÃ³n y el subtema AcumulaciÃ³n de influencia econÃ³mica y polÃ­tica, junto con el pasaje Â«El precio del poderÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Identidad retrospectiva» («Comprensión del propio yo mediante la reinterpretación de decisiones, pérdidas y experiencias anteriores desde el presente.») puede leerse en relación con «Responsabilidad» («Problema ético relacionado con las decisiones personales y las consecuencias que producen sobre otras personas.»). El tema Ambición y el subtema Acumulación de influencia económica y política, junto con el pasaje «El precio del poder», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#5C4D7D",
                              "book":  "La muerte de Artemio Cruz",
                              "author":  "Carlos Fuentes",
@@ -1747,7 +1747,7 @@
                                           "#identidad",
                                           "#memoria",
                                           "#responsabilidad",
-                                          "#Ã©tica",
+                                          "#ética",
                                           "#decisiones",
                                           "#poder"
                                       ],

@@ -5,6 +5,7 @@ export interface BookLookupResult {
   authors: string;
   publisher: string;
   publishedYear?: number;
+  firstPublishedYear?: number;
   pageCount?: number;
   language: string;
   description: string;
@@ -23,6 +24,7 @@ export interface OpenLibraryLookup {
   authors: string;
   publisher: string;
   publishedYear?: number;
+  firstPublishedYear?: number;
   pageCount?: number;
   language: string;
   description: string;
@@ -37,6 +39,7 @@ export interface GoogleBooksLookup {
   authors: string;
   publisher: string;
   publishedYear?: number;
+  firstPublishedYear?: number;
   pageCount?: number;
   language: string;
   description: string;

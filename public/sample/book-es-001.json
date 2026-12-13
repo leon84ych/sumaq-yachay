@@ -2,9 +2,9 @@
     "NOTES":  [
                   {
                       "id":  "sample-note-01",
-                      "title":  "FundaciÃ³n de Macondo",
+                      "title":  "Fundación de Macondo",
                       "type":  "Idea",
-                      "text":  "Observar cÃ³mo el origen de la comunidad establece las posibilidades y los lÃ­mites de su historia.",
+                      "text":  "Observar cómo el origen de la comunidad establece las posibilidades y los límites de su historia.",
                       "color":  "#52796f",
                       "page":  "1",
                       "tags":  [
@@ -17,7 +17,7 @@
                       "id":  "sample-note-02",
                       "title":  "Herencia familiar",
                       "type":  "Critic",
-                      "text":  "Comparar los nombres y comportamientos que se repiten entre generaciones de los BuendÃ­a.",
+                      "text":  "Comparar los nombres y comportamientos que se repiten entre generaciones de los Buendía.",
                       "color":  "#a44a3f",
                       "page":  "2",
                       "tags":  [
@@ -44,7 +44,7 @@
                   {
                       "id":  "sample-index-01",
                       "parentId":  "",
-                      "name":  "Origen de la comunidad y construcciÃ³n de un mundo nuevo",
+                      "name":  "Origen de la comunidad y construcción de un mundo nuevo",
                       "page":  "1",
                       "tags":  [
                                    "#macondo"
@@ -66,7 +66,7 @@
                   {
                       "id":  "sample-index-03",
                       "parentId":  "sample-index-01",
-                      "name":  "Recuerdo, olvido y preservaciÃ³n del pasado",
+                      "name":  "Recuerdo, olvido y preservación del pasado",
                       "page":  "3",
                       "tags":  [
                                    "#memoria"
@@ -99,7 +99,7 @@
                   {
                       "id":  "sample-index-06",
                       "parentId":  "sample-index-02",
-                      "name":  "Conflicto polÃ­tico, violencia y transformaciÃ³n",
+                      "name":  "Conflicto político, violencia y transformación",
                       "page":  "6",
                       "tags":  [
                                    "#guerra"
@@ -110,10 +110,10 @@
                   {
                       "id":  "sample-index-07",
                       "parentId":  "sample-index-05",
-                      "name":  "TecnologÃ­a, comercio e influencia exterior",
+                      "name":  "Tecnología, comercio e influencia exterior",
                       "page":  "7",
                       "tags":  [
-                                   "#modernizaciÃ³n"
+                                   "#modernización"
                                ],
                       "contributor":  "leon84ych",
                       "syncStatus":  "pending"
@@ -124,7 +124,7 @@
                       "name":  "Convivencia de lo cotidiano y lo extraordinario",
                       "page":  "8",
                       "tags":  [
-                                   "#realismo-mÃ¡gico"
+                                   "#realismo-mágico"
                                ],
                       "contributor":  "leon84ych",
                       "syncStatus":  "pending"
@@ -132,7 +132,7 @@
                   {
                       "id":  "sample-index-09",
                       "parentId":  "sample-index-03",
-                      "name":  "PredeterminaciÃ³n, interpretaciÃ³n y repeticiÃ³n",
+                      "name":  "Predeterminación, interpretación y repetición",
                       "page":  "9",
                       "tags":  [
                                    "#destino"
@@ -155,14 +155,14 @@
     "CHARACTER":  [
                       {
                           "id":  "sample-character-01",
-                          "name":  "JosÃ© Arcadio BuendÃ­a",
+                          "name":  "José Arcadio Buendía",
                           "roleType":  "protagonist",
                           "nature":  "fictitious",
-                          "description":  "Fundador de Macondo y patriarca de la familia BuendÃ­a, caracterizado por su curiosidad, imaginaciÃ³n y fascinaciÃ³n por descubrimientos e ideas extraordinarias.",
+                          "description":  "Fundador de Macondo y patriarca de la familia Buendía, caracterizado por su curiosidad, imaginación y fascinación por descubrimientos e ideas extraordinarias.",
                           "role":  "",
                           "page":  "124",
                           "tags":  [
-                                       "#josÃ©-arcadio-buendÃ­a",
+                                       "#josé-arcadio-buendía",
                                        "#macondo",
                                        "#familia"
                                    ],
@@ -172,14 +172,14 @@
                       },
                       {
                           "id":  "sample-character-02",
-                          "name":  "Ãšrsula IguarÃ¡n",
+                          "name":  "Úrsula Iguarán",
                           "roleType":  "protagonist",
                           "nature":  "fictitious",
-                          "description":  "Matriarca de la familia BuendÃ­a y figura fundamental para la continuidad material y emocional de la familia a travÃ©s de varias generaciones.",
+                          "description":  "Matriarca de la familia Buendía y figura fundamental para la continuidad material y emocional de la familia a través de varias generaciones.",
                           "role":  "Madre",
                           "page":  "187",
                           "tags":  [
-                                       "#Ãºrsula",
+                                       "#úrsula",
                                        "#familia",
                                        "#memoria"
                                    ],
@@ -189,10 +189,10 @@
                       },
                       {
                           "id":  "sample-character-03",
-                          "name":  "Coronel Aureliano BuendÃ­a",
+                          "name":  "Coronel Aureliano Buendía",
                           "roleType":  "protagonist",
                           "nature":  "fictitious",
-                          "description":  "Miembro central de la familia BuendÃ­a cuya trayectoria vincula la historia familiar con la guerra, la polÃ­tica y la soledad.",
+                          "description":  "Miembro central de la familia Buendía cuya trayectoria vincula la historia familiar con la guerra, la política y la soledad.",
                           "role":  "",
                           "page":  "1",
                           "tags":  [
@@ -209,7 +209,7 @@
                           "name":  "Amaranta",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Integrante de la familia BuendÃ­a cuya vida se relaciona con conflictos afectivos, orgullo, arrepentimiento y aislamiento.",
+                          "description":  "Integrante de la familia Buendía cuya vida se relaciona con conflictos afectivos, orgullo, arrepentimiento y aislamiento.",
                           "role":  "",
                           "page":  "185",
                           "tags":  [
@@ -226,7 +226,7 @@
                           "name":  "Rebeca",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Personaje incorporado al entorno de los BuendÃ­a cuya historia contribuye a los temas de pertenencia, deseo, conflicto y aislamiento.",
+                          "description":  "Personaje incorporado al entorno de los Buendía cuya historia contribuye a los temas de pertenencia, deseo, conflicto y aislamiento.",
                           "role":  "",
                           "page":  "216",
                           "tags":  [
@@ -248,7 +248,7 @@
                           "page":  "30",
                           "tags":  [
                                        "#remedios-la-bella",
-                                       "#realismo-mÃ¡gico",
+                                       "#realismo-mágico",
                                        "#familia"
                                    ],
                           "contributor":  "leon84ych",
@@ -260,7 +260,7 @@
                           "name":  "Aureliano Segundo",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Descendiente de los BuendÃ­a cuya vida se relaciona con la prosperidad, los excesos, las relaciones familiares y los ciclos de transformaciÃ³n de Macondo.",
+                          "description":  "Descendiente de los Buendía cuya vida se relaciona con la prosperidad, los excesos, las relaciones familiares y los ciclos de transformación de Macondo.",
                           "role":  "",
                           "page":  "89",
                           "tags":  [
@@ -277,12 +277,12 @@
                           "name":  "Fernanda del Carpio",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Personaje vinculado a la familia BuendÃ­a cuya visiÃ³n de la tradiciÃ³n y el orden entra en tensiÃ³n con las costumbres y transformaciones de Macondo.",
+                          "description":  "Personaje vinculado a la familia Buendía cuya visión de la tradición y el orden entra en tensión con las costumbres y transformaciones de Macondo.",
                           "role":  "",
                           "page":  "98",
                           "tags":  [
                                        "#fernanda",
-                                       "#tradiciÃ³n",
+                                       "#tradición",
                                        "#familia"
                                    ],
                           "contributor":  "leon84ych",
@@ -291,14 +291,14 @@
                       },
                       {
                           "id":  "sample-character-09",
-                          "name":  "MelquÃ­ades",
+                          "name":  "Melquíades",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
-                          "description":  "Gitano estrechamente vinculado con JosÃ© Arcadio BuendÃ­a, el conocimiento, los manuscritos y la relaciÃ³n entre memoria, tiempo y destino.",
+                          "description":  "Gitano estrechamente vinculado con José Arcadio Buendía, el conocimiento, los manuscritos y la relación entre memoria, tiempo y destino.",
                           "role":  "Amigo",
                           "page":  "79",
                           "tags":  [
-                                       "#melquÃ­ades",
+                                       "#melquíades",
                                        "#conocimiento",
                                        "#manuscritos"
                                    ],
@@ -311,7 +311,7 @@
                           "name":  "Aureliano Babilonia",
                           "roleType":  "protagonist",
                           "nature":  "fictitious",
-                          "description":  "Descendiente de la familia BuendÃ­a cuya bÃºsqueda de conocimiento se vincula profundamente con los manuscritos de MelquÃ­ades y el destino de Macondo.",
+                          "description":  "Descendiente de la familia Buendía cuya búsqueda de conocimiento se vincula profundamente con los manuscritos de Melquíades y el destino de Macondo.",
                           "role":  "",
                           "page":  "198",
                           "tags":  [
@@ -327,28 +327,28 @@
     "CONCEPTS":  [
                      {
                          "id":  "sample-concept-01",
-                         "term":  "Realismo mÃ¡gico",
-                         "definition":  "Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lÃ³gica interna del mundo narrado.",
-                         "category":  "TÃ©cnica narrativa",
+                         "term":  "Realismo mágico",
+                         "definition":  "Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lógica interna del mundo narrado.",
+                         "category":  "Técnica narrativa",
                          "page":  "230",
                          "tags":  [
                                       "#literatura",
                                       "#narrativa",
-                                      "#realismo-mÃ¡gico"
+                                      "#realismo-mágico"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
                      },
                      {
                          "id":  "sample-concept-02",
-                         "term":  "Tiempo cÃ­clico",
-                         "definition":  "ConcepciÃ³n narrativa del tiempo en la que nombres, conductas, conflictos y circunstancias parecen reaparecer entre distintas generaciones.",
+                         "term":  "Tiempo cíclico",
+                         "definition":  "Concepción narrativa del tiempo en la que nombres, conductas, conflictos y circunstancias parecen reaparecer entre distintas generaciones.",
                          "category":  "Tema",
                          "page":  "21",
                          "tags":  [
                                       "#tiempo",
-                                      "#repeticiÃ³n",
-                                      "#tiempo-cÃ­clico"
+                                      "#repetición",
+                                      "#tiempo-cíclico"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -356,7 +356,7 @@
                      {
                          "id":  "sample-concept-03",
                          "term":  "Soledad",
-                         "definition":  "CondiciÃ³n emocional y existencial que atraviesa las relaciones, decisiones y experiencias de mÃºltiples integrantes de la familia BuendÃ­a.",
+                         "definition":  "Condición emocional y existencial que atraviesa las relaciones, decisiones y experiencias de múltiples integrantes de la familia Buendía.",
                          "category":  "Tema",
                          "page":  "211",
                          "tags":  [
@@ -370,7 +370,7 @@
                      {
                          "id":  "sample-concept-04",
                          "term":  "Memoria",
-                         "definition":  "Proceso mediante el cual personas y comunidades conservan, transforman o pierden su relaciÃ³n con acontecimientos del pasado.",
+                         "definition":  "Proceso mediante el cual personas y comunidades conservan, transforman o pierden su relación con acontecimientos del pasado.",
                          "category":  "Tema",
                          "page":  "64",
                          "tags":  [
@@ -384,7 +384,7 @@
                      {
                          "id":  "sample-concept-05",
                          "term":  "Destino",
-                         "definition":  "La tensiÃ³n entre las elecciones individuales y la sensaciÃ³n de que determinados patrones familiares e histÃ³ricos tienden a repetirse.",
+                         "definition":  "La tensión entre las elecciones individuales y la sensación de que determinados patrones familiares e históricos tienden a repetirse.",
                          "category":  "Tema",
                          "page":  "153",
                          "tags":  [
@@ -398,7 +398,7 @@
                      {
                          "id":  "sample-concept-06",
                          "term":  "Olvido colectivo",
-                         "definition":  "PÃ©rdida o transformaciÃ³n de la memoria compartida sobre acontecimientos que afectan a una comunidad.",
+                         "definition":  "Pérdida o transformación de la memoria compartida sobre acontecimientos que afectan a una comunidad.",
                          "category":  "Tema",
                          "page":  "209",
                          "tags":  [
@@ -411,28 +411,28 @@
                      },
                      {
                          "id":  "sample-concept-07",
-                         "term":  "GenealogÃ­a",
+                         "term":  "Genealogía",
                          "definition":  "Red de relaciones familiares y generacionales mediante la cual nombres, rasgos y conflictos adquieren nuevos significados.",
                          "category":  "Estructura narrativa",
                          "page":  "153",
                          "tags":  [
                                       "#familia",
                                       "#generaciones",
-                                      "#genealogÃ­a"
+                                      "#genealogía"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
                      },
                      {
                          "id":  "sample-concept-08",
-                         "term":  "ModernizaciÃ³n",
-                         "definition":  "Proceso de cambio social y material asociado con nuevas tecnologÃ­as, actividades econÃ³micas e influencias externas.",
-                         "category":  "Tema histÃ³rico",
+                         "term":  "Modernización",
+                         "definition":  "Proceso de cambio social y material asociado con nuevas tecnologías, actividades económicas e influencias externas.",
+                         "category":  "Tema histórico",
                          "page":  "52",
                          "tags":  [
                                       "#cambio",
                                       "#macondo",
-                                      "#modernizaciÃ³n"
+                                      "#modernización"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -440,12 +440,12 @@
                      {
                          "id":  "sample-concept-09",
                          "term":  "Historia y mito",
-                         "definition":  "InteracciÃ³n narrativa entre acontecimientos reconocibles de la experiencia histÃ³rica y elementos imaginarios o maravillosos.",
+                         "definition":  "Interacción narrativa entre acontecimientos reconocibles de la experiencia histórica y elementos imaginarios o maravillosos.",
                          "category":  "Concepto literario",
                          "page":  "145",
                          "tags":  [
                                       "#historia",
-                                      "#realismo-mÃ¡gico",
+                                      "#realismo-mágico",
                                       "#historia-y-mito"
                                   ],
                          "syncStatus":  "pending",
@@ -453,14 +453,14 @@
                      },
                      {
                          "id":  "sample-concept-10",
-                         "term":  "RepeticiÃ³n generacional",
-                         "definition":  "PatrÃ³n mediante el cual ciertos nombres, temperamentos, decisiones y conflictos reaparecen con variaciones dentro de una misma familia.",
+                         "term":  "Repetición generacional",
+                         "definition":  "Patrón mediante el cual ciertos nombres, temperamentos, decisiones y conflictos reaparecen con variaciones dentro de una misma familia.",
                          "category":  "Tema",
                          "page":  "143",
                          "tags":  [
                                       "#familia",
                                       "#ciclos",
-                                      "#repeticiÃ³n-generacional"
+                                      "#repetición-generacional"
                                   ],
                          "syncStatus":  "pending",
                          "contributor":  "leon84ych"
@@ -470,14 +470,14 @@
                     {
                         "id":  "sample-glosary-01",
                         "term":  "estirpe",
-                        "definition":  "Conjunto de personas pertenecientes a una misma lÃ­nea familiar o ascendencia.",
+                        "definition":  "Conjunto de personas pertenecientes a una misma línea familiar o ascendencia.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n stirps, relacionado con tronco, raÃ­z o linaje.",
+                        "etymology":  "Del latín stirps, relacionado con tronco, raíz o linaje.",
                         "synonyms":  [
                                          "linaje",
                                          "descendencia"
                                      ],
-                        "contextSentence":  "La historia de una estirpe permite observar cÃ³mo ciertos conflictos reaparecen a travÃ©s de diferentes generaciones.",
+                        "contextSentence":  "La historia de una estirpe permite observar cómo ciertos conflictos reaparecen a través de diferentes generaciones.",
                         "page":  "90",
                         "tags":  [
                                      "#familia",
@@ -490,9 +490,9 @@
                     {
                         "id":  "sample-glosary-02",
                         "term":  "soledad",
-                        "definition":  "Estado de aislamiento fÃ­sico, emocional o existencial respecto de otras personas.",
+                        "definition":  "Estado de aislamiento físico, emocional o existencial respecto de otras personas.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n solitas, relacionado con la condiciÃ³n de estar solo.",
+                        "etymology":  "Del latín solitas, relacionado con la condición de estar solo.",
                         "synonyms":  [
                                          "aislamiento",
                                          "retiro"
@@ -509,19 +509,19 @@
                     },
                     {
                         "id":  "sample-glosary-03",
-                        "term":  "genealogÃ­a",
-                        "definition":  "Estudio o representaciÃ³n de la ascendencia y descendencia de una persona o familia.",
+                        "term":  "genealogía",
+                        "definition":  "Estudio o representación de la ascendencia y descendencia de una persona o familia.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del griego genea, relacionado con generaciÃ³n, y logos, relacionado con estudio.",
+                        "etymology":  "Del griego genea, relacionado con generación, y logos, relacionado con estudio.",
                         "synonyms":  [
                                          "linaje",
-                                         "Ã¡rbol familiar"
+                                         "árbol familiar"
                                      ],
-                        "contextSentence":  "Comprender la genealogÃ­a ayuda a distinguir personajes cuyos nombres reaparecen a lo largo de la historia.",
+                        "contextSentence":  "Comprender la genealogía ayuda a distinguir personajes cuyos nombres reaparecen a lo largo de la historia.",
                         "page":  "69",
                         "tags":  [
-                                     "#genealogÃ­a",
-                                     "#buendÃ­a"
+                                     "#genealogía",
+                                     "#buendía"
                                  ],
                         "contributor":  "leon84ych",
                         "syncStatus":  "pending",
@@ -530,14 +530,14 @@
                     {
                         "id":  "sample-glosary-04",
                         "term":  "presagio",
-                        "definition":  "SeÃ±al o acontecimiento interpretado como anuncio de algo futuro.",
+                        "definition":  "Señal o acontecimiento interpretado como anuncio de algo futuro.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n praesagium, relacionado con presentimiento o predicciÃ³n.",
+                        "etymology":  "Del latín praesagium, relacionado con presentimiento o predicción.",
                         "synonyms":  [
                                          "augurio",
-                                         "seÃ±al"
+                                         "señal"
                                      ],
-                        "contextSentence":  "Un presagio puede adquirir sentido solamente despuÃ©s de que los acontecimientos posteriores permiten reinterpretarlo.",
+                        "contextSentence":  "Un presagio puede adquirir sentido solamente después de que los acontecimientos posteriores permiten reinterpretarlo.",
                         "page":  "118",
                         "tags":  [
                                      "#destino",
@@ -550,13 +550,13 @@
                     {
                         "id":  "sample-glosary-05",
                         "term":  "alquimia",
-                        "definition":  "Antigua tradiciÃ³n de prÃ¡cticas y especulaciones relacionadas con la transformaciÃ³n de la materia.",
+                        "definition":  "Antigua tradición de prácticas y especulaciones relacionadas con la transformación de la materia.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "LlegÃ³ al espaÃ±ol a travÃ©s del Ã¡rabe al-kimiya, asociado histÃ³ricamente con antiguas prÃ¡cticas sobre la materia.",
+                        "etymology":  "Llegó al español a través del árabe al-kimiya, asociado históricamente con antiguas prácticas sobre la materia.",
                         "synonyms":  [
-                                         "arte alquÃ­mico"
+                                         "arte alquímico"
                                      ],
-                        "contextSentence":  "La alquimia representa una frontera incierta entre curiosidad, experimentaciÃ³n e imaginaciÃ³n.",
+                        "contextSentence":  "La alquimia representa una frontera incierta entre curiosidad, experimentación e imaginación.",
                         "page":  "74",
                         "tags":  [
                                      "#alquimia",
@@ -568,18 +568,18 @@
                     },
                     {
                         "id":  "sample-glosary-06",
-                        "term":  "melancolÃ­a",
-                        "definition":  "Estado persistente de tristeza, nostalgia o reflexiÃ³n dolorosa.",
+                        "term":  "melancolía",
+                        "definition":  "Estado persistente de tristeza, nostalgia o reflexión dolorosa.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del griego melankholia, tÃ©rmino histÃ³rico relacionado con una teorÃ­a antigua de los humores.",
+                        "etymology":  "Del griego melankholia, término histórico relacionado con una teoría antigua de los humores.",
                         "synonyms":  [
                                          "tristeza",
                                          "nostalgia"
                                      ],
-                        "contextSentence":  "La melancolÃ­a puede convertir un recuerdo familiar en una presencia mÃ¡s intensa que el presente.",
+                        "contextSentence":  "La melancolía puede convertir un recuerdo familiar en una presencia más intensa que el presente.",
                         "page":  "220",
                         "tags":  [
-                                     "#melancolÃ­a",
+                                     "#melancolía",
                                      "#memoria"
                                  ],
                         "contributor":  "leon84ych",
@@ -588,18 +588,18 @@
                     },
                     {
                         "id":  "sample-glosary-07",
-                        "term":  "cÃ­clico",
+                        "term":  "cíclico",
                         "definition":  "Que ocurre o se organiza en ciclos que vuelven a reproducirse.",
                         "partOfSpeech":  "Adjective",
-                        "etymology":  "Del griego kyklos, relacionado con cÃ­rculo o ciclo.",
+                        "etymology":  "Del griego kyklos, relacionado con círculo o ciclo.",
                         "synonyms":  [
                                          "recurrente",
                                          "repetitivo"
                                      ],
-                        "contextSentence":  "Una estructura cÃ­clica puede hacer que una generaciÃ³n parezca reflejar a otra.",
+                        "contextSentence":  "Una estructura cíclica puede hacer que una generación parezca reflejar a otra.",
                         "page":  "213",
                         "tags":  [
-                                     "#cÃ­clico",
+                                     "#cíclico",
                                      "#tiempo"
                                  ],
                         "contributor":  "leon84ych",
@@ -609,9 +609,9 @@
                     {
                         "id":  "sample-glosary-08",
                         "term":  "prodigio",
-                        "definition":  "Suceso extraordinario que provoca admiraciÃ³n o asombro.",
+                        "definition":  "Suceso extraordinario que provoca admiración o asombro.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n prodigium, relacionado con un acontecimiento extraordinario o portentoso.",
+                        "etymology":  "Del latín prodigium, relacionado con un acontecimiento extraordinario o portentoso.",
                         "synonyms":  [
                                          "maravilla",
                                          "portento"
@@ -619,7 +619,7 @@
                         "contextSentence":  "Un prodigio puede ser recibido por los habitantes como parte natural de la experiencia cotidiana.",
                         "page":  "76",
                         "tags":  [
-                                     "#realismo-mÃ¡gico",
+                                     "#realismo-mágico",
                                      "#maravilloso"
                                  ],
                         "contributor":  "leon84ych",
@@ -636,11 +636,11 @@
                                          "fundador",
                                          "cabeza de familia"
                                      ],
-                        "contextSentence":  "El patriarca inicia una historia familiar cuyas consecuencias continÃºan mucho despuÃ©s de su propia generaciÃ³n.",
+                        "contextSentence":  "El patriarca inicia una historia familiar cuyas consecuencias continúan mucho después de su propia generación.",
                         "page":  "86",
                         "tags":  [
                                      "#familia",
-                                     "#fundaciÃ³n"
+                                     "#fundación"
                                  ],
                         "contributor":  "leon84ych",
                         "syncStatus":  "pending",
@@ -649,14 +649,14 @@
                     {
                         "id":  "sample-glosary-10",
                         "term":  "manuscrito",
-                        "definition":  "Texto escrito originalmente a mano o documento preparado antes de su publicaciÃ³n definitiva.",
+                        "definition":  "Texto escrito originalmente a mano o documento preparado antes de su publicación definitiva.",
                         "partOfSpeech":  "Noun",
-                        "etymology":  "Del latÃ­n manu scriptus, literalmente escrito a mano.",
+                        "etymology":  "Del latín manu scriptus, literalmente escrito a mano.",
                         "synonyms":  [
                                          "documento",
                                          "texto"
                                      ],
-                        "contextSentence":  "Un manuscrito puede conservar una memoria cuyo significado solamente se comprende mucho tiempo despuÃ©s.",
+                        "contextSentence":  "Un manuscrito puede conservar una memoria cuyo significado solamente se comprende mucho tiempo después.",
                         "page":  "66",
                         "tags":  [
                                      "#manuscritos",
@@ -670,15 +670,15 @@
     "PASSAGES":  [
                      {
                          "id":  "sample-passage-01",
-                         "title":  "La fundaciÃ³n",
-                         "passageText":  "Las primeras casas parecÃ­an levantadas contra el vacÃ­o. Cada familia aÃ±adÃ­a una puerta, un Ã¡rbol o un recuerdo, y poco a poco el lugar dejÃ³ de ser solamente un punto en el camino para convertirse en una historia compartida.",
-                         "book":  "Cien aÃ±os de soledad",
-                         "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                         "title":  "La fundación",
+                         "passageText":  "Las primeras casas parecían levantadas contra el vacío. Cada familia añadía una puerta, un árbol o un recuerdo, y poco a poco el lugar dejó de ser solamente un punto en el camino para convertirse en una historia compartida.",
+                         "book":  "Cien años de soledad",
+                         "author":  "Gabriel García Márquez",
                          "page":  "57",
                          "tags":  [
                                       "#muestra",
                                       "#macondo",
-                                      "#fundaciÃ³n"
+                                      "#fundación"
                                   ],
                          "contributor":  "leon84ych",
                          "syncStatus":  "pending"
@@ -686,14 +686,14 @@
                      {
                          "id":  "sample-passage-02",
                          "title":  "Los nombres",
-                         "passageText":  "Los nombres regresaban a la familia como antiguas preguntas. Aunque pertenecieran a personas distintas, cada repeticiÃ³n parecÃ­a despertar recuerdos y expectativas que habÃ­an comenzado generaciones atrÃ¡s.",
-                         "book":  "Cien aÃ±os de soledad",
-                         "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                         "passageText":  "Los nombres regresaban a la familia como antiguas preguntas. Aunque pertenecieran a personas distintas, cada repetición parecía despertar recuerdos y expectativas que habían comenzado generaciones atrás.",
+                         "book":  "Cien años de soledad",
+                         "author":  "Gabriel García Márquez",
                          "page":  "230",
                          "tags":  [
                                       "#muestra",
                                       "#familia",
-                                      "#repeticiÃ³n"
+                                      "#repetición"
                                   ],
                          "contributor":  "leon84ych",
                          "syncStatus":  "pending"
@@ -701,9 +701,9 @@
                      {
                          "id":  "sample-passage-03",
                          "title":  "La memoria del pueblo",
-                         "passageText":  "Mientras alguien pudiera contar lo ocurrido, el pasado conservaba una forma. Cuando las voces dejaron de coincidir, la memoria comenzÃ³ a mezclarse con rumores, silencios y versiones heredadas.",
-                         "book":  "Cien aÃ±os de soledad",
-                         "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                         "passageText":  "Mientras alguien pudiera contar lo ocurrido, el pasado conservaba una forma. Cuando las voces dejaron de coincidir, la memoria comenzó a mezclarse con rumores, silencios y versiones heredadas.",
+                         "book":  "Cien años de soledad",
+                         "author":  "Gabriel García Márquez",
                          "page":  "219",
                          "tags":  [
                                       "#muestra",
@@ -716,9 +716,9 @@
                      {
                          "id":  "sample-passage-04",
                          "title":  "La casa",
-                         "passageText":  "La casa crecÃ­a y envejecÃ­a junto con quienes la habitaban. Las habitaciones acumulaban conversaciones, ausencias y objetos hasta que recorrerlas parecÃ­a otra manera de recorrer la historia familiar.",
-                         "book":  "Cien aÃ±os de soledad",
-                         "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                         "passageText":  "La casa crecía y envejecía junto con quienes la habitaban. Las habitaciones acumulaban conversaciones, ausencias y objetos hasta que recorrerlas parecía otra manera de recorrer la historia familiar.",
+                         "book":  "Cien años de soledad",
+                         "author":  "Gabriel García Márquez",
                          "page":  "243",
                          "tags":  [
                                       "#muestra",
@@ -731,9 +731,9 @@
                      {
                          "id":  "sample-passage-05",
                          "title":  "La guerra",
-                         "passageText":  "La guerra prometÃ­a transformar el mundo, pero cada regreso encontraba viejas preguntas esperando en el mismo lugar. Las victorias cambiaban los mapas con mayor facilidad que la soledad de quienes volvÃ­an.",
-                         "book":  "Cien aÃ±os de soledad",
-                         "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                         "passageText":  "La guerra prometía transformar el mundo, pero cada regreso encontraba viejas preguntas esperando en el mismo lugar. Las victorias cambiaban los mapas con mayor facilidad que la soledad de quienes volvían.",
+                         "book":  "Cien años de soledad",
+                         "author":  "Gabriel García Márquez",
                          "page":  "72",
                          "tags":  [
                                       "#muestra",
@@ -746,13 +746,13 @@
                      {
                          "id":  "sample-passage-06",
                          "title":  "Lo extraordinario",
-                         "passageText":  "Aquella maÃ±ana ocurriÃ³ algo imposible y, sin embargo, las tareas domÃ©sticas continuaron. El asombro durÃ³ menos que los preparativos del almuerzo, como si lo maravilloso tambiÃ©n tuviera que aprender las costumbres de la casa.",
-                         "book":  "Cien aÃ±os de soledad",
-                         "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                         "passageText":  "Aquella mañana ocurrió algo imposible y, sin embargo, las tareas domésticas continuaron. El asombro duró menos que los preparativos del almuerzo, como si lo maravilloso también tuviera que aprender las costumbres de la casa.",
+                         "book":  "Cien años de soledad",
+                         "author":  "Gabriel García Márquez",
                          "page":  "223",
                          "tags":  [
                                       "#muestra",
-                                      "#realismo-mÃ¡gico",
+                                      "#realismo-mágico",
                                       "#cotidiano"
                                   ],
                          "contributor":  "leon84ych",
@@ -761,13 +761,13 @@
                      {
                          "id":  "sample-passage-07",
                          "title":  "El progreso",
-                         "passageText":  "Cada novedad llegaba acompaÃ±ada por la promesa de un mundo diferente. Al principio todos miraban con curiosidad; despuÃ©s, aquello que parecÃ­a imposible se incorporaba a la rutina y modificaba silenciosamente la vida del pueblo.",
-                         "book":  "Cien aÃ±os de soledad",
-                         "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                         "passageText":  "Cada novedad llegaba acompañada por la promesa de un mundo diferente. Al principio todos miraban con curiosidad; después, aquello que parecía imposible se incorporaba a la rutina y modificaba silenciosamente la vida del pueblo.",
+                         "book":  "Cien años de soledad",
+                         "author":  "Gabriel García Márquez",
                          "page":  "138",
                          "tags":  [
                                       "#muestra",
-                                      "#modernizaciÃ³n",
+                                      "#modernización",
                                       "#cambio"
                                   ],
                          "contributor":  "leon84ych",
@@ -776,9 +776,9 @@
                      {
                          "id":  "sample-passage-08",
                          "title":  "El olvido",
-                         "passageText":  "Lo mÃ¡s inquietante no era olvidar una respuesta, sino olvidar que alguna vez habÃ­a existido una pregunta. Para defenderse, las personas comenzaron a confiar en seÃ±ales, nombres y relatos capaces de sostener el mundo un poco mÃ¡s.",
-                         "book":  "Cien aÃ±os de soledad",
-                         "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                         "passageText":  "Lo más inquietante no era olvidar una respuesta, sino olvidar que alguna vez había existido una pregunta. Para defenderse, las personas comenzaron a confiar en señales, nombres y relatos capaces de sostener el mundo un poco más.",
+                         "book":  "Cien años de soledad",
+                         "author":  "Gabriel García Márquez",
                          "page":  "217",
                          "tags":  [
                                       "#muestra",
@@ -791,9 +791,9 @@
                      {
                          "id":  "sample-passage-09",
                          "title":  "Generaciones",
-                         "passageText":  "Cada generaciÃ³n creyÃ³ comenzar desde un lugar distinto, pero ciertos deseos encontraban caminos conocidos. La historia familiar avanzaba y regresaba al mismo tiempo.",
-                         "book":  "Cien aÃ±os de soledad",
-                         "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                         "passageText":  "Cada generación creyó comenzar desde un lugar distinto, pero ciertos deseos encontraban caminos conocidos. La historia familiar avanzaba y regresaba al mismo tiempo.",
+                         "book":  "Cien años de soledad",
+                         "author":  "Gabriel García Márquez",
                          "page":  "209",
                          "tags":  [
                                       "#muestra",
@@ -806,9 +806,9 @@
                      {
                          "id":  "sample-passage-10",
                          "title":  "El tiempo escrito",
-                         "passageText":  "El texto parecÃ­a contener acontecimientos que todavÃ­a estaban siendo comprendidos. Leer dejÃ³ de ser una forma de mirar hacia atrÃ¡s y se convirtiÃ³ en una manera de descubrir que pasado y presente podÃ­an encontrarse en la misma pÃ¡gina.",
-                         "book":  "Cien aÃ±os de soledad",
-                         "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                         "passageText":  "El texto parecía contener acontecimientos que todavía estaban siendo comprendidos. Leer dejó de ser una forma de mirar hacia atrás y se convirtió en una manera de descubrir que pasado y presente podían encontrarse en la misma página.",
+                         "book":  "Cien años de soledad",
+                         "author":  "Gabriel García Márquez",
                          "page":  "56",
                          "tags":  [
                                       "#muestra",
@@ -827,12 +827,12 @@
                        "nature":  "fictional",
                        "coordinates":  "",
                        "color":  "#D4A373",
-                       "description":  "Pueblo ficticio fundado por JosÃ© Arcadio BuendÃ­a y Ãšrsula IguarÃ¡n y escenario principal de la historia de la familia BuendÃ­a.",
-                       "source":  "Cien aÃ±os de soledad",
+                       "description":  "Pueblo ficticio fundado por José Arcadio Buendía y Úrsula Iguarán y escenario principal de la historia de la familia Buendía.",
+                       "source":  "Cien años de soledad",
                        "page":  "201",
                        "tags":  [
                                     "#macondo",
-                                    "#buendÃ­a",
+                                    "#buendía",
                                     "#pueblo"
                                 ],
                        "contributor":  "leon84ych",
@@ -840,17 +840,17 @@
                    },
                    {
                        "id":  "sample-place-02",
-                       "name":  "Casa de los BuendÃ­a",
+                       "name":  "Casa de los Buendía",
                        "type":  "building",
                        "nature":  "fictional",
                        "coordinates":  "",
                        "color":  "#BC8A5F",
-                       "description":  "Espacio domÃ©stico central vinculado con mÃºltiples generaciones de la familia BuendÃ­a.",
-                       "source":  "Cien aÃ±os de soledad",
+                       "description":  "Espacio doméstico central vinculado con múltiples generaciones de la familia Buendía.",
+                       "source":  "Cien años de soledad",
                        "page":  "180",
                        "tags":  [
                                     "#casa",
-                                    "#buendÃ­a",
+                                    "#buendía",
                                     "#familia"
                                 ],
                        "contributor":  "leon84ych",
@@ -863,12 +863,12 @@
                        "nature":  "fictional",
                        "coordinates":  "",
                        "color":  "#778899",
-                       "description":  "Espacio asociado con la curiosidad intelectual, los experimentos y la influencia de los conocimientos introducidos por MelquÃ­ades.",
-                       "source":  "Cien aÃ±os de soledad",
+                       "description":  "Espacio asociado con la curiosidad intelectual, los experimentos y la influencia de los conocimientos introducidos por Melquíades.",
+                       "source":  "Cien años de soledad",
                        "page":  "154",
                        "tags":  [
                                     "#alquimia",
-                                    "#melquÃ­ades",
+                                    "#melquíades",
                                     "#conocimiento"
                                 ],
                        "contributor":  "leon84ych",
@@ -876,16 +876,16 @@
                    },
                    {
                        "id":  "sample-place-04",
-                       "name":  "Cuarto de MelquÃ­ades",
+                       "name":  "Cuarto de Melquíades",
                        "type":  "building",
                        "nature":  "fictional",
                        "coordinates":  "",
                        "color":  "#756D54",
-                       "description":  "Espacio asociado con MelquÃ­ades, sus escritos y la preservaciÃ³n de conocimientos vinculados con la historia de los BuendÃ­a.",
-                       "source":  "Cien aÃ±os de soledad",
+                       "description":  "Espacio asociado con Melquíades, sus escritos y la preservación de conocimientos vinculados con la historia de los Buendía.",
+                       "source":  "Cien años de soledad",
                        "page":  "94",
                        "tags":  [
-                                    "#melquÃ­ades",
+                                    "#melquíades",
                                     "#manuscritos",
                                     "#memoria"
                                 ],
@@ -899,8 +899,8 @@
                        "nature":  "real",
                        "coordinates":  "4.5709,-74.2973",
                        "color":  "#D9B44A",
-                       "description":  "Contexto nacional real relevante para el trasfondo cultural e histÃ³rico desde el cual puede estudiarse la novela.",
-                       "source":  "Contexto de estudio para Cien aÃ±os de soledad",
+                       "description":  "Contexto nacional real relevante para el trasfondo cultural e histórico desde el cual puede estudiarse la novela.",
+                       "source":  "Contexto de estudio para Cien años de soledad",
                        "page":  "147",
                        "tags":  [
                                     "#colombia",
@@ -912,13 +912,13 @@
                    },
                    {
                        "id":  "sample-place-06",
-                       "name":  "RegiÃ³n del Caribe colombiano",
+                       "name":  "Región del Caribe colombiano",
                        "type":  "region",
                        "nature":  "real",
                        "coordinates":  "",
                        "color":  "#4F9DA6",
-                       "description":  "RegiÃ³n real Ãºtil como contexto cultural y geogrÃ¡fico para estudiar varios elementos del mundo narrativo de la novela.",
-                       "source":  "Contexto de estudio para Cien aÃ±os de soledad",
+                       "description":  "Región real útil como contexto cultural y geográfico para estudiar varios elementos del mundo narrativo de la novela.",
+                       "source":  "Contexto de estudio para Cien años de soledad",
                        "page":  "17",
                        "tags":  [
                                     "#caribe",
@@ -935,11 +935,11 @@
                        "nature":  "fictional",
                        "coordinates":  "",
                        "color":  "#9C7A5B",
-                       "description":  "DesignaciÃ³n analÃ­tica del espacio asociado con el coronel Aureliano BuendÃ­a durante sus perÃ­odos de aislamiento y trabajo.",
-                       "source":  "Contexto analÃ­tico de muestra para Cien aÃ±os de soledad",
+                       "description":  "Designación analítica del espacio asociado con el coronel Aureliano Buendía durante sus períodos de aislamiento y trabajo.",
+                       "source":  "Contexto analítico de muestra para Cien años de soledad",
                        "page":  "11",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#aureliano",
                                     "#soledad"
                                 ],
@@ -953,29 +953,29 @@
                        "nature":  "fictional",
                        "coordinates":  "",
                        "color":  "#6C757D",
-                       "description":  "Entrada analÃ­tica de muestra que representa los espacios vinculados con la llegada de nuevas conexiones, tecnologÃ­as e influencias externas a Macondo.",
-                       "source":  "Contexto analÃ­tico de muestra para Cien aÃ±os de soledad",
+                       "description":  "Entrada analítica de muestra que representa los espacios vinculados con la llegada de nuevas conexiones, tecnologías e influencias externas a Macondo.",
+                       "source":  "Contexto analítico de muestra para Cien años de soledad",
                        "page":  "222",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#ferrocarril",
-                                    "#modernizaciÃ³n"
+                                    "#modernización"
                                 ],
                        "contributor":  "leon84ych",
                        "syncStatus":  "pending"
                    },
                    {
                        "id":  "sample-place-09",
-                       "name":  "Macondo histÃ³rico",
+                       "name":  "Macondo histórico",
                        "type":  "region",
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#8A7E72",
-                       "description":  "Entrada explÃ­citamente analÃ­tica que representa las distintas etapas histÃ³ricas, polÃ­ticas y econÃ³micas atravesadas por la comunidad.",
-                       "source":  "Contexto analÃ­tico de muestra para Cien aÃ±os de soledad",
+                       "description":  "Entrada explícitamente analítica que representa las distintas etapas históricas, políticas y económicas atravesadas por la comunidad.",
+                       "source":  "Contexto analítico de muestra para Cien años de soledad",
                        "page":  "171",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#macondo",
                                     "#historia"
                                 ],
@@ -989,11 +989,11 @@
                        "nature":  "inspired",
                        "coordinates":  "",
                        "color":  "#7A6F9B",
-                       "description":  "Entrada explÃ­citamente analÃ­tica que representa a Macondo como espacio construido mediante recuerdos, olvidos, relatos familiares y repeticiÃ³n histÃ³rica.",
-                       "source":  "Contexto analÃ­tico de muestra para Cien aÃ±os de soledad",
+                       "description":  "Entrada explícitamente analítica que representa a Macondo como espacio construido mediante recuerdos, olvidos, relatos familiares y repetición histórica.",
+                       "source":  "Contexto analítico de muestra para Cien años de soledad",
                        "page":  "121",
                        "tags":  [
-                                    "#muestra-analÃ­tica",
+                                    "#muestra-analítica",
                                     "#memoria",
                                     "#macondo"
                                 ],
@@ -1005,7 +1005,7 @@
                    {
                        "id":  "sample-quote-01",
                        "quote":  "Una familia puede avanzar durante generaciones y, sin advertirlo, regresar a las mismas preguntas.",
-                       "analysis":  "ReflexiÃ³n original sobre los ciclos generacionales y la repeticiÃ³n dentro de la familia BuendÃ­a.",
+                       "analysis":  "Reflexión original sobre los ciclos generacionales y la repetición dentro de la familia Buendía.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "60",
                        "tags":  [
@@ -1019,8 +1019,8 @@
                    },
                    {
                        "id":  "sample-quote-02",
-                       "quote":  "La soledad no siempre necesita una habitaciÃ³n vacÃ­a; a veces crece en medio de una familia numerosa.",
-                       "analysis":  "ReflexiÃ³n original sobre el aislamiento emocional como tema recurrente.",
+                       "quote":  "La soledad no siempre necesita una habitación vacía; a veces crece en medio de una familia numerosa.",
+                       "analysis":  "Reflexión original sobre el aislamiento emocional como tema recurrente.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "153",
                        "tags":  [
@@ -1030,12 +1030,12 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "La soledad no siempre necesita una habitaciÃ³n vacÃ­a; a veces crece en medio de una familia numeros…"
+                       "title":  "La soledad no siempre necesita una habitación vacía; a veces crece en medio de una familia numeros…"
                    },
                    {
                        "id":  "sample-quote-03",
-                       "quote":  "Un pueblo existe dos veces: en sus calles y en la memoria de quienes todavÃ­a pueden contarlo.",
-                       "analysis":  "ReflexiÃ³n original sobre la relaciÃ³n entre comunidad, espacio y memoria colectiva.",
+                       "quote":  "Un pueblo existe dos veces: en sus calles y en la memoria de quienes todavía pueden contarlo.",
+                       "analysis":  "Reflexión original sobre la relación entre comunidad, espacio y memoria colectiva.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "142",
                        "tags":  [
@@ -1045,17 +1045,17 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Un pueblo existe dos veces: en sus calles y en la memoria de quienes todavÃ­a pueden contarlo"
+                       "title":  "Un pueblo existe dos veces: en sus calles y en la memoria de quienes todavía pueden contarlo"
                    },
                    {
                        "id":  "sample-quote-04",
                        "quote":  "Lo extraordinario deja de parecer imposible cuando forma parte de la rutina.",
-                       "analysis":  "ReflexiÃ³n original sobre la convivencia de acontecimientos extraordinarios y vida cotidiana en el realismo mÃ¡gico.",
+                       "analysis":  "Reflexión original sobre la convivencia de acontecimientos extraordinarios y vida cotidiana en el realismo mágico.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "144",
                        "tags":  [
                                     "#muestra",
-                                    "#realismo-mÃ¡gico",
+                                    "#realismo-mágico",
                                     "#cotidiano"
                                 ],
                        "syncStatus":  "pending",
@@ -1065,7 +1065,7 @@
                    {
                        "id":  "sample-quote-05",
                        "quote":  "Recordar el pasado no garantiza comprenderlo, pero olvidarlo permite que vuelva sin ser reconocido.",
-                       "analysis":  "ReflexiÃ³n original sobre memoria histÃ³rica, olvido y repeticiÃ³n.",
+                       "analysis":  "Reflexión original sobre memoria histórica, olvido y repetición.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "234",
                        "tags":  [
@@ -1079,38 +1079,38 @@
                    },
                    {
                        "id":  "sample-quote-06",
-                       "quote":  "Los nombres heredados pueden convertirse en espejos donde cada generaciÃ³n busca una identidad diferente.",
-                       "analysis":  "ReflexiÃ³n original sobre nombres, genealogÃ­a e identidad familiar.",
+                       "quote":  "Los nombres heredados pueden convertirse en espejos donde cada generación busca una identidad diferente.",
+                       "analysis":  "Reflexión original sobre nombres, genealogía e identidad familiar.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "52",
                        "tags":  [
                                     "#muestra",
-                                    "#genealogÃ­a",
+                                    "#genealogía",
                                     "#identidad"
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "Los nombres heredados pueden convertirse en espejos donde cada generaciÃ³n busca una identidad difer…"
+                       "title":  "Los nombres heredados pueden convertirse en espejos donde cada generación busca una identidad difer…"
                    },
                    {
                        "id":  "sample-quote-07",
-                       "quote":  "El progreso cambia las herramientas de una comunidad mÃ¡s rÃ¡pido de lo que cambia sus viejos deseos.",
-                       "analysis":  "ReflexiÃ³n original sobre modernizaciÃ³n y continuidad de los patrones humanos.",
+                       "quote":  "El progreso cambia las herramientas de una comunidad más rápido de lo que cambia sus viejos deseos.",
+                       "analysis":  "Reflexión original sobre modernización y continuidad de los patrones humanos.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "153",
                        "tags":  [
                                     "#muestra",
-                                    "#modernizaciÃ³n",
+                                    "#modernización",
                                     "#cambio"
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "El progreso cambia las herramientas de una comunidad mÃ¡s rÃ¡pido de lo que cambia sus viejos deseos"
+                       "title":  "El progreso cambia las herramientas de una comunidad más rápido de lo que cambia sus viejos deseos"
                    },
                    {
                        "id":  "sample-quote-08",
-                       "quote":  "La historia compartida se vuelve frÃ¡gil cuando nadie conserva una versiÃ³n capaz de resistir el olvido.",
-                       "analysis":  "ReflexiÃ³n original sobre memoria colectiva y pÃ©rdida del pasado.",
+                       "quote":  "La historia compartida se vuelve frágil cuando nadie conserva una versión capaz de resistir el olvido.",
+                       "analysis":  "Reflexión original sobre memoria colectiva y pérdida del pasado.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "167",
                        "tags":  [
@@ -1120,27 +1120,27 @@
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "La historia compartida se vuelve frÃ¡gil cuando nadie conserva una versiÃ³n capaz de resistir el olv…"
+                       "title":  "La historia compartida se vuelve frágil cuando nadie conserva una versión capaz de resistir el olv…"
                    },
                    {
                        "id":  "sample-quote-09",
-                       "quote":  "El destino parece inevitable cuando solamente reconocemos el patrÃ³n despuÃ©s de haberlo repetido.",
-                       "analysis":  "ReflexiÃ³n original sobre destino, interpretaciÃ³n retrospectiva y ciclos familiares.",
+                       "quote":  "El destino parece inevitable cuando solamente reconocemos el patrón después de haberlo repetido.",
+                       "analysis":  "Reflexión original sobre destino, interpretación retrospectiva y ciclos familiares.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "145",
                        "tags":  [
                                     "#muestra",
                                     "#destino",
-                                    "#repeticiÃ³n"
+                                    "#repetición"
                                 ],
                        "syncStatus":  "pending",
                        "contributor":  "leon84ych",
-                       "title":  "El destino parece inevitable cuando solamente reconocemos el patrÃ³n despuÃ©s de haberlo repetido"
+                       "title":  "El destino parece inevitable cuando solamente reconocemos el patrón después de haberlo repetido"
                    },
                    {
                        "id":  "sample-quote-10",
-                       "quote":  "Cuando pasado y presente se encuentran en una misma historia, el tiempo deja de comportarse como una lÃ­nea.",
-                       "analysis":  "ReflexiÃ³n original sobre la estructura temporal y generacional de la novela.",
+                       "quote":  "Cuando pasado y presente se encuentran en una misma historia, el tiempo deja de comportarse como una línea.",
+                       "analysis":  "Reflexión original sobre la estructura temporal y generacional de la novela.",
                        "author":  "Sumaq Yachay Sample",
                        "page":  "1",
                        "tags":  [
@@ -1156,8 +1156,8 @@
     "QUESTIONS":  [
                       {
                           "id":  "sample-question-01",
-                          "question":  "Verdadero o falso: el Ã­ndice relaciona el capÃ­tulo Â«MacondoÂ» con el tema Â«FundaciÃ³nÂ».",
-                          "answer":  "Verdadero. El Ã­ndice relaciona Â«MacondoÂ» con Â«FundaciÃ³nÂ». Origen de la comunidad y construcciÃ³n de un mundo nuevo",
+                          "question":  "Verdadero o falso: el índice relaciona el capítulo «Macondo» con el tema «Fundación».",
+                          "answer":  "Verdadero. El índice relaciona «Macondo» con «Fundación». Origen de la comunidad y construcción de un mundo nuevo",
                           "type":  "true-false",
                           "options":  [
                                           {
@@ -1175,7 +1175,7 @@
                           "sourceRowId":  "sample-index-01",
                           "sourceTerm":  "Macondo",
                           "bookRow":  11,
-                          "bookName":  "Cien aÃ±os de soledad",
+                          "bookName":  "Cien años de soledad",
                           "difficulty":  "easy",
                           "aiGenerated":  false,
                           "page":  "198",
@@ -1187,18 +1187,18 @@
                       },
                       {
                           "id":  "sample-question-02",
-                          "question":  "Â¿QuÃ© concepto se define asÃ­: Â«Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lÃ³gica interna del mundo narrado.Â»?",
-                          "answer":  "Realismo mÃ¡gico: Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lÃ³gica interna del mundo narrado.",
+                          "question":  "¿Qué concepto se define así: «Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lógica interna del mundo narrado.»?",
+                          "answer":  "Realismo mágico: Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lógica interna del mundo narrado.",
                           "type":  "multiple-choice",
                           "options":  [
                                           {
                                               "id":  "option-1",
-                                              "text":  "Tiempo cÃ­clico",
+                                              "text":  "Tiempo cíclico",
                                               "isCorrect":  false
                                           },
                                           {
                                               "id":  "option-2",
-                                              "text":  "Realismo mÃ¡gico",
+                                              "text":  "Realismo mágico",
                                               "isCorrect":  true
                                           },
                                           {
@@ -1214,39 +1214,39 @@
                                       ],
                           "sourceDomain":  "CONCEPTS",
                           "sourceRowId":  "sample-concept-01",
-                          "sourceTerm":  "Realismo mÃ¡gico",
+                          "sourceTerm":  "Realismo mágico",
                           "bookRow":  11,
-                          "bookName":  "Cien aÃ±os de soledad",
+                          "bookName":  "Cien años de soledad",
                           "difficulty":  "easy",
                           "aiGenerated":  false,
                           "page":  "230",
                           "tags":  [
                                        "#literatura",
                                        "#narrativa",
-                                       "#realismo-mÃ¡gico"
+                                       "#realismo-mágico"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending"
                       },
                       {
                           "id":  "sample-question-03",
-                          "question":  "Â¿QuÃ© personaje se describe asÃ­: Â«Fundador de Macondo y patriarca de la familia BuendÃ­a, caracterizado por su curiosidad, imaginaciÃ³n y fascinaciÃ³n por descubrimienÂ»?",
-                          "answer":  "JosÃ© Arcadio BuendÃ­a",
+                          "question":  "¿Qué personaje se describe así: «Fundador de Macondo y patriarca de la familia Buendía, caracterizado por su curiosidad, imaginación y fascinación por descubrimien»?",
+                          "answer":  "José Arcadio Buendía",
                           "type":  "multiple-choice",
                           "options":  [
                                           {
                                               "id":  "option-1",
-                                              "text":  "Ãšrsula IguarÃ¡n",
+                                              "text":  "Úrsula Iguarán",
                                               "isCorrect":  false
                                           },
                                           {
                                               "id":  "option-2",
-                                              "text":  "Coronel Aureliano BuendÃ­a",
+                                              "text":  "Coronel Aureliano Buendía",
                                               "isCorrect":  false
                                           },
                                           {
                                               "id":  "option-3",
-                                              "text":  "JosÃ© Arcadio BuendÃ­a",
+                                              "text":  "José Arcadio Buendía",
                                               "isCorrect":  true
                                           },
                                           {
@@ -1257,14 +1257,14 @@
                                       ],
                           "sourceDomain":  "CHARACTER",
                           "sourceRowId":  "sample-character-01",
-                          "sourceTerm":  "JosÃ© Arcadio BuendÃ­a",
+                          "sourceTerm":  "José Arcadio Buendía",
                           "bookRow":  11,
-                          "bookName":  "Cien aÃ±os de soledad",
+                          "bookName":  "Cien años de soledad",
                           "difficulty":  "easy",
                           "aiGenerated":  false,
                           "page":  "124",
                           "tags":  [
-                                       "#josÃ©-arcadio-buendÃ­a",
+                                       "#josé-arcadio-buendía",
                                        "#macondo",
                                        "#familia"
                                    ],
@@ -1273,13 +1273,13 @@
                       },
                       {
                           "id":  "sample-question-04",
-                          "question":  "Â¿QuÃ© lugar se describe asÃ­: Â«Pueblo ficticio fundado por JosÃ© Arcadio BuendÃ­a y Ãšrsula IguarÃ¡n y escenario principal de la historia de la familia BuendÃ­a.Â»?",
+                          "question":  "¿Qué lugar se describe así: «Pueblo ficticio fundado por José Arcadio Buendía y Úrsula Iguarán y escenario principal de la historia de la familia Buendía.»?",
                           "answer":  "Macondo",
                           "type":  "multiple-choice",
                           "options":  [
                                           {
                                               "id":  "option-1",
-                                              "text":  "Casa de los BuendÃ­a",
+                                              "text":  "Casa de los Buendía",
                                               "isCorrect":  false
                                           },
                                           {
@@ -1289,7 +1289,7 @@
                                           },
                                           {
                                               "id":  "option-3",
-                                              "text":  "Cuarto de MelquÃ­ades",
+                                              "text":  "Cuarto de Melquíades",
                                               "isCorrect":  false
                                           },
                                           {
@@ -1302,13 +1302,13 @@
                           "sourceRowId":  "sample-place-01",
                           "sourceTerm":  "Macondo",
                           "bookRow":  11,
-                          "bookName":  "Cien aÃ±os de soledad",
+                          "bookName":  "Cien años de soledad",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
                           "page":  "201",
                           "tags":  [
                                        "#macondo",
-                                       "#buendÃ­a",
+                                       "#buendía",
                                        "#pueblo"
                                    ],
                           "contributor":  "leon84ych",
@@ -1316,14 +1316,14 @@
                       },
                       {
                           "id":  "sample-question-05",
-                          "question":  "Â¿QuÃ© interpretaciÃ³n ofrece esta cita: Â«Una familia puede avanzar durante generaciones y, sin advertirlo, regresar a las mismas preguntas.Â»?",
-                          "answer":  "ReflexiÃ³n original sobre los ciclos generacionales y la repeticiÃ³n dentro de la familia BuendÃ­a.",
+                          "question":  "¿Qué interpretación ofrece esta cita: «Una familia puede avanzar durante generaciones y, sin advertirlo, regresar a las mismas preguntas.»?",
+                          "answer":  "Reflexión original sobre los ciclos generacionales y la repetición dentro de la familia Buendía.",
                           "type":  "open",
                           "sourceDomain":  "QUOTES",
                           "sourceRowId":  "sample-quote-01",
                           "sourceTerm":  "Una familia puede avanzar durante generaciones y, sin advertirlo, regresar a las mismas preguntas.",
                           "bookRow":  11,
-                          "bookName":  "Cien aÃ±os de soledad",
+                          "bookName":  "Cien años de soledad",
                           "page":  "60",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
@@ -1337,46 +1337,46 @@
                       },
                       {
                           "id":  "sample-question-06",
-                          "question":  "Â¿QuÃ© idea se desarrolla en el pasaje Â«La fundaciÃ³nÂ»?",
-                          "answer":  "Las primeras casas parecÃ­an levantadas contra el vacÃ­o. Cada familia aÃ±adÃ­a una puerta, un Ã¡rbol o un recuerdo, y poco a poco el lugar dejÃ³ de ser solamente un punto en el camino para convertirse en una historia compartida.",
+                          "question":  "¿Qué idea se desarrolla en el pasaje «La fundación»?",
+                          "answer":  "Las primeras casas parecían levantadas contra el vacío. Cada familia añadía una puerta, un árbol o un recuerdo, y poco a poco el lugar dejó de ser solamente un punto en el camino para convertirse en una historia compartida.",
                           "type":  "open",
                           "sourceDomain":  "PASSAGES",
                           "sourceRowId":  "sample-passage-01",
-                          "sourceTerm":  "La fundaciÃ³n",
+                          "sourceTerm":  "La fundación",
                           "bookRow":  11,
-                          "bookName":  "Cien aÃ±os de soledad",
+                          "bookName":  "Cien años de soledad",
                           "page":  "57",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
                           "tags":  [
                                        "#muestra",
                                        "#macondo",
-                                       "#fundaciÃ³n"
+                                       "#fundación"
                                    ],
                           "contributor":  "leon84ych",
                           "syncStatus":  "pending"
                       },
                       {
                           "id":  "sample-question-07",
-                          "question":  "Â¿QuÃ© describe el evento de estudio Â«Evento de estudio 1: Macondo / FundaciÃ³nÂ»?",
-                          "answer":  "SÃ­ntesis de estudio para Â«MacondoÂ»: el Ã­ndice destaca FundaciÃ³n (Origen de la comunidad y construcciÃ³n de un mundo nuevo). La descripciÃ³n de JosÃ© Arcadio BuendÃ­a (Â«Fundador de Macondo y patriarca de la familia BuendÃ­a, caracterizado por su curiosidad, imaginaciÃ³n y fascinaciÃ³n por descubrimientos e ideas extraordinarias.Â») se relaciona aquÃ­ con el concepto Realismo mÃ¡gico (Â«Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lÃ³gica interna del mundo narrado.Â»). Macondo y el pasaje Â«La fundaciÃ³nÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                          "question":  "¿Qué describe el evento de estudio «Evento de estudio 1: Macondo / Fundación»?",
+                          "answer":  "Síntesis de estudio para «Macondo»: el índice destaca Fundación (Origen de la comunidad y construcción de un mundo nuevo). La descripción de José Arcadio Buendía («Fundador de Macondo y patriarca de la familia Buendía, caracterizado por su curiosidad, imaginación y fascinación por descubrimientos e ideas extraordinarias.») se relaciona aquí con el concepto Realismo mágico («Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lógica interna del mundo narrado.»). Macondo y el pasaje «La fundación» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                           "type":  "open",
                           "sourceDomain":  "BOOK_EVENTS",
                           "sourceRowId":  "sample-book-event-01",
-                          "sourceTerm":  "Evento de estudio 1: Macondo / FundaciÃ³n",
+                          "sourceTerm":  "Evento de estudio 1: Macondo / Fundación",
                           "bookRow":  11,
-                          "bookName":  "Cien aÃ±os de soledad",
+                          "bookName":  "Cien años de soledad",
                           "difficulty":  "medium",
                           "aiGenerated":  false,
                           "page":  "219",
                           "tags":  [
                                        "#macondo",
-                                       "#josÃ©-arcadio-buendÃ­a",
+                                       "#josé-arcadio-buendía",
                                        "#familia",
-                                       "#realismo-mÃ¡gico",
+                                       "#realismo-mágico",
                                        "#literatura",
                                        "#narrativa",
-                                       "#buendÃ­a",
+                                       "#buendía",
                                        "#pueblo"
                                    ],
                           "contributor":  "leon84ych",
@@ -1384,21 +1384,21 @@
                       },
                       {
                           "id":  "sample-question-08",
-                          "question":  "Â¿QuÃ© relaciÃ³n se registra entre JosÃ© Arcadio BuendÃ­a y Ãšrsula IguarÃ¡n?",
-                          "answer":  "comparaciÃ³n temÃ¡tica. Esta asociaciÃ³n de lectura vincula JosÃ© Arcadio BuendÃ­a (Fundador de Macondo y patriarca de la familia BuendÃ­a, caracterizado por su curiosidad, imaginaciÃ³n y fascinaciÃ³n por descubrimientos e ideas extraordinarias.) con Ãšrsula IguarÃ¡n (Matriarca de la familia BuendÃ­a y figura fundamental para la continuidad material y emocional de la familia a travÃ©s de varias generaciones.). El tema Â«FundaciÃ³nÂ» y el subtema Â«Origen de la comunidad y construcciÃ³n de un mundo nuevoÂ» orientan la comparaciÃ³n; el pasaje Â«La fundaciÃ³nÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "question":  "¿Qué relación se registra entre José Arcadio Buendía y Úrsula Iguarán?",
+                          "answer":  "comparación temática. Esta asociación de lectura vincula José Arcadio Buendía (Fundador de Macondo y patriarca de la familia Buendía, caracterizado por su curiosidad, imaginación y fascinación por descubrimientos e ideas extraordinarias.) con Úrsula Iguarán (Matriarca de la familia Buendía y figura fundamental para la continuidad material y emocional de la familia a través de varias generaciones.). El tema «Fundación» y el subtema «Origen de la comunidad y construcción de un mundo nuevo» orientan la comparación; el pasaje «La fundación» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "type":  "open",
                           "sourceDomain":  "RELATIONS",
                           "sourceRowId":  "sample-character-relation-01",
                           "bookRow":  11,
-                          "bookName":  "Cien aÃ±os de soledad",
+                          "bookName":  "Cien años de soledad",
                           "difficulty":  "hard",
                           "aiGenerated":  false,
                           "page":  "8",
                           "tags":  [
-                                       "#josÃ©-arcadio-buendÃ­a",
+                                       "#josé-arcadio-buendía",
                                        "#macondo",
                                        "#familia",
-                                       "#Ãºrsula",
+                                       "#úrsula",
                                        "#memoria"
                                    ],
                           "contributor":  "leon84ych",
@@ -1406,23 +1406,23 @@
                       },
                       {
                           "id":  "sample-question-09",
-                          "question":  "Â¿CÃ³mo se relacionan Â«Realismo mÃ¡gicoÂ» y Â«Tiempo cÃ­clicoÂ» en el catÃ¡logo?",
-                          "answer":  "da contexto a. La definiciÃ³n de Â«Realismo mÃ¡gicoÂ» (Â«Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lÃ³gica interna del mundo narrado.Â») puede leerse en relaciÃ³n con Â«Tiempo cÃ­clicoÂ» (Â«ConcepciÃ³n narrativa del tiempo en la que nombres, conductas, conflictos y circunstancias parecen reaparecer entre distintas generaciones.Â»). El tema FundaciÃ³n y el subtema Origen de la comunidad y construcciÃ³n de un mundo nuevo, junto con el pasaje Â«La fundaciÃ³nÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                          "question":  "¿Cómo se relacionan «Realismo mágico» y «Tiempo cíclico» en el catálogo?",
+                          "answer":  "da contexto a. La definición de «Realismo mágico» («Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lógica interna del mundo narrado.») puede leerse en relación con «Tiempo cíclico» («Concepción narrativa del tiempo en la que nombres, conductas, conflictos y circunstancias parecen reaparecer entre distintas generaciones.»). El tema Fundación y el subtema Origen de la comunidad y construcción de un mundo nuevo, junto con el pasaje «La fundación», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                           "type":  "open",
                           "sourceDomain":  "ASSOCIATIONS",
                           "sourceRowId":  "sample-concept-relation-01",
                           "bookRow":  11,
-                          "bookName":  "Cien aÃ±os de soledad",
+                          "bookName":  "Cien años de soledad",
                           "difficulty":  "hard",
                           "aiGenerated":  false,
                           "page":  "250",
                           "tags":  [
-                                       "#realismo-mÃ¡gico",
+                                       "#realismo-mágico",
                                        "#literatura",
                                        "#narrativa",
-                                       "#tiempo-cÃ­clico",
+                                       "#tiempo-cíclico",
                                        "#tiempo",
-                                       "#repeticiÃ³n",
+                                       "#repetición",
                                        "#macondo"
                                    ],
                           "contributor":  "leon84ych",
@@ -1430,14 +1430,14 @@
                       },
                       {
                           "id":  "sample-question-10",
-                          "question":  "Define Â«estirpeÂ» segÃºn el glosario del libro.",
-                          "answer":  "Conjunto de personas pertenecientes a una misma lÃ­nea familiar o ascendencia.",
+                          "question":  "Define «estirpe» según el glosario del libro.",
+                          "answer":  "Conjunto de personas pertenecientes a una misma línea familiar o ascendencia.",
                           "type":  "flashcard",
                           "sourceDomain":  "GLOSARY",
                           "sourceRowId":  "sample-glosary-01",
                           "sourceTerm":  "estirpe",
                           "bookRow":  11,
-                          "bookName":  "Cien aÃ±os de soledad",
+                          "bookName":  "Cien años de soledad",
                           "page":  "90",
                           "difficulty":  "hard",
                           "aiGenerated":  false,
@@ -1460,20 +1460,20 @@
                             "placeId":  "book-es-001-sample-place-01",
                             "dateLabel":  "Macondo",
                             "eventOrder":  1,
-                            "event":  "Evento de estudio 1: Macondo / FundaciÃ³n",
-                            "description":  "SÃ­ntesis de estudio para Â«MacondoÂ»: el Ã­ndice destaca FundaciÃ³n (Origen de la comunidad y construcciÃ³n de un mundo nuevo). La descripciÃ³n de JosÃ© Arcadio BuendÃ­a (Â«Fundador de Macondo y patriarca de la familia BuendÃ­a, caracterizado por su curiosidad, imaginaciÃ³n y fascinaciÃ³n por descubrimientos e ideas extraordinarias.Â») se relaciona aquÃ­ con el concepto Realismo mÃ¡gico (Â«Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lÃ³gica interna del mundo narrado.Â»). Macondo y el pasaje Â«La fundaciÃ³nÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "event":  "Evento de estudio 1: Macondo / Fundación",
+                            "description":  "Síntesis de estudio para «Macondo»: el índice destaca Fundación (Origen de la comunidad y construcción de un mundo nuevo). La descripción de José Arcadio Buendía («Fundador de Macondo y patriarca de la familia Buendía, caracterizado por su curiosidad, imaginación y fascinación por descubrimientos e ideas extraordinarias.») se relaciona aquí con el concepto Realismo mágico («Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lógica interna del mundo narrado.»). Macondo y el pasaje «La fundación» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#3A7D44",
-                            "book":  "Cien aÃ±os de soledad",
-                            "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                            "book":  "Cien años de soledad",
+                            "author":  "Gabriel García Márquez",
                             "page":  "219",
                             "tags":  [
                                          "#macondo",
-                                         "#josÃ©-arcadio-buendÃ­a",
+                                         "#josé-arcadio-buendía",
                                          "#familia",
-                                         "#realismo-mÃ¡gico",
+                                         "#realismo-mágico",
                                          "#literatura",
                                          "#narrativa",
-                                         "#buendÃ­a",
+                                         "#buendía",
                                          "#pueblo"
                                      ],
                             "contributor":  "leon84ych",
@@ -1487,13 +1487,13 @@
                                                           "book-es-001-sample-character-05"
                                                       ],
                             "placeId":  "book-es-001-sample-place-02",
-                            "dateLabel":  "Los BuendÃ­a",
+                            "dateLabel":  "Los Buendía",
                             "eventOrder":  2,
-                            "event":  "Evento de estudio 2: Los BuendÃ­a / Familia",
-                            "description":  "SÃ­ntesis de estudio para Â«Los BuendÃ­aÂ»: el Ã­ndice destaca Familia (Herencia, nombres y patrones generacionales). La descripciÃ³n de Coronel Aureliano BuendÃ­a (Â«Miembro central de la familia BuendÃ­a cuya trayectoria vincula la historia familiar con la guerra, la polÃ­tica y la soledad.Â») se relaciona aquÃ­ con el concepto Soledad (Â«CondiciÃ³n emocional y existencial que atraviesa las relaciones, decisiones y experiencias de mÃºltiples integrantes de la familia BuendÃ­a.Â»). Casa de los BuendÃ­a y el pasaje Â«Los nombresÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "event":  "Evento de estudio 2: Los Buendía / Familia",
+                            "description":  "Síntesis de estudio para «Los Buendía»: el índice destaca Familia (Herencia, nombres y patrones generacionales). La descripción de Coronel Aureliano Buendía («Miembro central de la familia Buendía cuya trayectoria vincula la historia familiar con la guerra, la política y la soledad.») se relaciona aquí con el concepto Soledad («Condición emocional y existencial que atraviesa las relaciones, decisiones y experiencias de múltiples integrantes de la familia Buendía.»). Casa de los Buendía y el pasaje «Los nombres» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#5C4D7D",
-                            "book":  "Cien aÃ±os de soledad",
-                            "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                            "book":  "Cien años de soledad",
+                            "author":  "Gabriel García Márquez",
                             "page":  "246",
                             "tags":  [
                                          "#familia",
@@ -1502,7 +1502,7 @@
                                          "#soledad",
                                          "#identidad",
                                          "#casa",
-                                         "#buendÃ­a"
+                                         "#buendía"
                                      ],
                             "contributor":  "leon84ych",
                             "syncStatus":  "pending"
@@ -1518,10 +1518,10 @@
                             "dateLabel":  "Memoria",
                             "eventOrder":  3,
                             "event":  "Evento de estudio 3: Memoria / Memoria",
-                            "description":  "SÃ­ntesis de estudio para Â«MemoriaÂ»: el Ã­ndice destaca Memoria (Recuerdo, olvido y preservaciÃ³n del pasado). La descripciÃ³n de Rebeca (Â«Personaje incorporado al entorno de los BuendÃ­a cuya historia contribuye a los temas de pertenencia, deseo, conflicto y aislamiento.Â») se relaciona aquÃ­ con el concepto Destino (Â«La tensiÃ³n entre las elecciones individuales y la sensaciÃ³n de que determinados patrones familiares e histÃ³ricos tienden a repetirse.Â»). Laboratorio de alquimia y el pasaje Â«La memoria del puebloÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "description":  "Síntesis de estudio para «Memoria»: el índice destaca Memoria (Recuerdo, olvido y preservación del pasado). La descripción de Rebeca («Personaje incorporado al entorno de los Buendía cuya historia contribuye a los temas de pertenencia, deseo, conflicto y aislamiento.») se relaciona aquí con el concepto Destino («La tensión entre las elecciones individuales y la sensación de que determinados patrones familiares e históricos tienden a repetirse.»). Laboratorio de alquimia y el pasaje «La memoria del pueblo» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#D17B49",
-                            "book":  "Cien aÃ±os de soledad",
-                            "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                            "book":  "Cien años de soledad",
+                            "author":  "Gabriel García Márquez",
                             "page":  "195",
                             "tags":  [
                                          "#memoria",
@@ -1531,7 +1531,7 @@
                                          "#destino",
                                          "#tiempo",
                                          "#alquimia",
-                                         "#melquÃ­ades",
+                                         "#melquíades",
                                          "#conocimiento"
                                      ],
                             "contributor":  "leon84ych",
@@ -1548,19 +1548,19 @@
                             "dateLabel":  "Soledad",
                             "eventOrder":  4,
                             "event":  "Evento de estudio 4: Soledad / Soledad",
-                            "description":  "SÃ­ntesis de estudio para Â«SoledadÂ»: el Ã­ndice destaca Soledad (Aislamiento emocional dentro de la familia). La descripciÃ³n de Aureliano Segundo (Â«Descendiente de los BuendÃ­a cuya vida se relaciona con la prosperidad, los excesos, las relaciones familiares y los ciclos de transformaciÃ³n de Macondo.Â») se relaciona aquÃ­ con el concepto GenealogÃ­a (Â«Red de relaciones familiares y generacionales mediante la cual nombres, rasgos y conflictos adquieren nuevos significados.Â»). Cuarto de MelquÃ­ades y el pasaje Â«La casaÂ» aÃ±aden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la ediciÃ³n del libro.",
+                            "description":  "Síntesis de estudio para «Soledad»: el índice destaca Soledad (Aislamiento emocional dentro de la familia). La descripción de Aureliano Segundo («Descendiente de los Buendía cuya vida se relaciona con la prosperidad, los excesos, las relaciones familiares y los ciclos de transformación de Macondo.») se relaciona aquí con el concepto Genealogía («Red de relaciones familiares y generacionales mediante la cual nombres, rasgos y conflictos adquieren nuevos significados.»). Cuarto de Melquíades y el pasaje «La casa» añaden contexto del escenario y la lectura. Esta entrada organiza el material de muestra y debe contrastarse con la edición del libro.",
                             "color":  "#B56576",
-                            "book":  "Cien aÃ±os de soledad",
-                            "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                            "book":  "Cien años de soledad",
+                            "author":  "Gabriel García Márquez",
                             "page":  "7",
                             "tags":  [
                                          "#soledad",
                                          "#aureliano-segundo",
                                          "#familia",
                                          "#prosperidad",
-                                         "#genealogÃ­a",
+                                         "#genealogía",
                                          "#generaciones",
-                                         "#melquÃ­ades",
+                                         "#melquíades",
                                          "#manuscritos",
                                          "#memoria"
                                      ],
@@ -1573,18 +1573,18 @@
                           "id":  "sample-character-relation-01",
                           "sourceCharacterId":  "book-es-001-sample-character-01",
                           "targetCharacterId":  "book-es-001-sample-character-02",
-                          "relationType":  "comparaciÃ³n temÃ¡tica",
+                          "relationType":  "comparación temática",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula JosÃ© Arcadio BuendÃ­a (Fundador de Macondo y patriarca de la familia BuendÃ­a, caracterizado por su curiosidad, imaginaciÃ³n y fascinaciÃ³n por descubrimientos e ideas extraordinarias.) con Ãšrsula IguarÃ¡n (Matriarca de la familia BuendÃ­a y figura fundamental para la continuidad material y emocional de la familia a travÃ©s de varias generaciones.). El tema Â«FundaciÃ³nÂ» y el subtema Â«Origen de la comunidad y construcciÃ³n de un mundo nuevoÂ» orientan la comparaciÃ³n; el pasaje Â«La fundaciÃ³nÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula José Arcadio Buendía (Fundador de Macondo y patriarca de la familia Buendía, caracterizado por su curiosidad, imaginación y fascinación por descubrimientos e ideas extraordinarias.) con Úrsula Iguarán (Matriarca de la familia Buendía y figura fundamental para la continuidad material y emocional de la familia a través de varias generaciones.). El tema «Fundación» y el subtema «Origen de la comunidad y construcción de un mundo nuevo» orientan la comparación; el pasaje «La fundación» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#3A7D44",
-                          "book":  "Cien aÃ±os de soledad",
-                          "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                          "book":  "Cien años de soledad",
+                          "author":  "Gabriel García Márquez",
                           "page":  "8",
                           "tags":  [
-                                       "#josÃ©-arcadio-buendÃ­a",
+                                       "#josé-arcadio-buendía",
                                        "#macondo",
                                        "#familia",
-                                       "#Ãºrsula",
+                                       "#úrsula",
                                        "#memoria"
                                    ],
                           "contributor":  "leon84ych",
@@ -1596,10 +1596,10 @@
                           "targetCharacterId":  "book-es-001-sample-character-04",
                           "relationType":  "perspectivas en contraste",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Coronel Aureliano BuendÃ­a (Miembro central de la familia BuendÃ­a cuya trayectoria vincula la historia familiar con la guerra, la polÃ­tica y la soledad.) con Amaranta (Integrante de la familia BuendÃ­a cuya vida se relaciona con conflictos afectivos, orgullo, arrepentimiento y aislamiento.). El tema Â«FamiliaÂ» y el subtema Â«Herencia, nombres y patrones generacionalesÂ» orientan la comparaciÃ³n; el pasaje Â«Los nombresÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Coronel Aureliano Buendía (Miembro central de la familia Buendía cuya trayectoria vincula la historia familiar con la guerra, la política y la soledad.) con Amaranta (Integrante de la familia Buendía cuya vida se relaciona con conflictos afectivos, orgullo, arrepentimiento y aislamiento.). El tema «Familia» y el subtema «Herencia, nombres y patrones generacionales» orientan la comparación; el pasaje «Los nombres» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#5C4D7D",
-                          "book":  "Cien aÃ±os de soledad",
-                          "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                          "book":  "Cien años de soledad",
+                          "author":  "Gabriel García Márquez",
                           "page":  "222",
                           "tags":  [
                                        "#aureliano",
@@ -1617,17 +1617,17 @@
                           "targetCharacterId":  "book-es-001-sample-character-06",
                           "relationType":  "contexto narrativo compartido",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Rebeca (Personaje incorporado al entorno de los BuendÃ­a cuya historia contribuye a los temas de pertenencia, deseo, conflicto y aislamiento.) con Remedios la Bella (Miembro de la familia asociada con una presencia extraordinaria que refuerza la convivencia natural entre lo cotidiano y lo maravilloso.). El tema Â«MemoriaÂ» y el subtema Â«Recuerdo, olvido y preservaciÃ³n del pasadoÂ» orientan la comparaciÃ³n; el pasaje Â«La memoria del puebloÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Rebeca (Personaje incorporado al entorno de los Buendía cuya historia contribuye a los temas de pertenencia, deseo, conflicto y aislamiento.) con Remedios la Bella (Miembro de la familia asociada con una presencia extraordinaria que refuerza la convivencia natural entre lo cotidiano y lo maravilloso.). El tema «Memoria» y el subtema «Recuerdo, olvido y preservación del pasado» orientan la comparación; el pasaje «La memoria del pueblo» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#D17B49",
-                          "book":  "Cien aÃ±os de soledad",
-                          "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                          "book":  "Cien años de soledad",
+                          "author":  "Gabriel García Márquez",
                           "page":  "245",
                           "tags":  [
                                        "#rebeca",
                                        "#familia",
                                        "#pertenencia",
                                        "#remedios-la-bella",
-                                       "#realismo-mÃ¡gico",
+                                       "#realismo-mágico",
                                        "#memoria"
                                    ],
                           "contributor":  "leon84ych",
@@ -1637,19 +1637,19 @@
                           "id":  "sample-character-relation-04",
                           "sourceCharacterId":  "book-es-001-sample-character-07",
                           "targetCharacterId":  "book-es-001-sample-character-08",
-                          "relationType":  "asociaciÃ³n interpretativa",
+                          "relationType":  "asociación interpretativa",
                           "directed":  false,
-                          "description":  "Esta asociaciÃ³n de lectura vincula Aureliano Segundo (Descendiente de los BuendÃ­a cuya vida se relaciona con la prosperidad, los excesos, las relaciones familiares y los ciclos de transformaciÃ³n de Macondo.) con Fernanda del Carpio (Personaje vinculado a la familia BuendÃ­a cuya visiÃ³n de la tradiciÃ³n y el orden entra en tensiÃ³n con las costumbres y transformaciones de Macondo.). El tema Â«SoledadÂ» y el subtema Â«Aislamiento emocional dentro de la familiaÂ» orientan la comparaciÃ³n; el pasaje Â«La casaÂ» aporta contexto del propio libro. Es una conexiÃ³n interpretativa basada en estas entradas, no una afirmaciÃ³n de que ambos personajes compartan una escena.",
+                          "description":  "Esta asociación de lectura vincula Aureliano Segundo (Descendiente de los Buendía cuya vida se relaciona con la prosperidad, los excesos, las relaciones familiares y los ciclos de transformación de Macondo.) con Fernanda del Carpio (Personaje vinculado a la familia Buendía cuya visión de la tradición y el orden entra en tensión con las costumbres y transformaciones de Macondo.). El tema «Soledad» y el subtema «Aislamiento emocional dentro de la familia» orientan la comparación; el pasaje «La casa» aporta contexto del propio libro. Es una conexión interpretativa basada en estas entradas, no una afirmación de que ambos personajes compartan una escena.",
                           "color":  "#B56576",
-                          "book":  "Cien aÃ±os de soledad",
-                          "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                          "book":  "Cien años de soledad",
+                          "author":  "Gabriel García Márquez",
                           "page":  "91",
                           "tags":  [
                                        "#aureliano-segundo",
                                        "#familia",
                                        "#prosperidad",
                                        "#fernanda",
-                                       "#tradiciÃ³n",
+                                       "#tradición",
                                        "#soledad"
                                    ],
                           "contributor":  "leon84ych",
@@ -1663,18 +1663,18 @@
                              "targetConceptId":  "book-es-001-sample-concept-02",
                              "relationType":  "da contexto a",
                              "directed":  true,
-                             "description":  "La definiciÃ³n de Â«Realismo mÃ¡gicoÂ» (Â«Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lÃ³gica interna del mundo narrado.Â») puede leerse en relaciÃ³n con Â«Tiempo cÃ­clicoÂ» (Â«ConcepciÃ³n narrativa del tiempo en la que nombres, conductas, conflictos y circunstancias parecen reaparecer entre distintas generaciones.Â»). El tema FundaciÃ³n y el subtema Origen de la comunidad y construcciÃ³n de un mundo nuevo, junto con el pasaje Â«La fundaciÃ³nÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Realismo mágico» («Modo narrativo en el que acontecimientos extraordinarios conviven con la realidad cotidiana sin romper necesariamente la lógica interna del mundo narrado.») puede leerse en relación con «Tiempo cíclico» («Concepción narrativa del tiempo en la que nombres, conductas, conflictos y circunstancias parecen reaparecer entre distintas generaciones.»). El tema Fundación y el subtema Origen de la comunidad y construcción de un mundo nuevo, junto con el pasaje «La fundación», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#735D78",
-                             "book":  "Cien aÃ±os de soledad",
-                             "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                             "book":  "Cien años de soledad",
+                             "author":  "Gabriel García Márquez",
                              "page":  "250",
                              "tags":  [
-                                          "#realismo-mÃ¡gico",
+                                          "#realismo-mágico",
                                           "#literatura",
                                           "#narrativa",
-                                          "#tiempo-cÃ­clico",
+                                          "#tiempo-cíclico",
                                           "#tiempo",
-                                          "#repeticiÃ³n",
+                                          "#repetición",
                                           "#macondo"
                                       ],
                              "contributor":  "leon84ych",
@@ -1686,10 +1686,10 @@
                              "targetConceptId":  "book-es-001-sample-concept-04",
                              "relationType":  "ofrece una perspectiva sobre",
                              "directed":  false,
-                             "description":  "La definiciÃ³n de Â«SoledadÂ» (Â«CondiciÃ³n emocional y existencial que atraviesa las relaciones, decisiones y experiencias de mÃºltiples integrantes de la familia BuendÃ­a.Â») puede leerse en relaciÃ³n con Â«MemoriaÂ» (Â«Proceso mediante el cual personas y comunidades conservan, transforman o pierden su relaciÃ³n con acontecimientos del pasado.Â»). El tema Familia y el subtema Herencia, nombres y patrones generacionales, junto con el pasaje Â«Los nombresÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Soledad» («Condición emocional y existencial que atraviesa las relaciones, decisiones y experiencias de múltiples integrantes de la familia Buendía.») puede leerse en relación con «Memoria» («Proceso mediante el cual personas y comunidades conservan, transforman o pierden su relación con acontecimientos del pasado.»). El tema Familia y el subtema Herencia, nombres y patrones generacionales, junto con el pasaje «Los nombres», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#2F6690",
-                             "book":  "Cien aÃ±os de soledad",
-                             "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                             "book":  "Cien años de soledad",
+                             "author":  "Gabriel García Márquez",
                              "page":  "249",
                              "tags":  [
                                           "#soledad",
@@ -1708,10 +1708,10 @@
                              "targetConceptId":  "book-es-001-sample-concept-06",
                              "relationType":  "contrasta con",
                              "directed":  false,
-                             "description":  "La definiciÃ³n de Â«DestinoÂ» (Â«La tensiÃ³n entre las elecciones individuales y la sensaciÃ³n de que determinados patrones familiares e histÃ³ricos tienden a repetirse.Â») puede leerse en relaciÃ³n con Â«Olvido colectivoÂ» (Â«PÃ©rdida o transformaciÃ³n de la memoria compartida sobre acontecimientos que afectan a una comunidad.Â»). El tema Memoria y el subtema Recuerdo, olvido y preservaciÃ³n del pasado, junto con el pasaje Â«La memoria del puebloÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Destino» («La tensión entre las elecciones individuales y la sensación de que determinados patrones familiares e históricos tienden a repetirse.») puede leerse en relación con «Olvido colectivo» («Pérdida o transformación de la memoria compartida sobre acontecimientos que afectan a una comunidad.»). El tema Memoria y el subtema Recuerdo, olvido y preservación del pasado, junto con el pasaje «La memoria del pueblo», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#A44A3F",
-                             "book":  "Cien aÃ±os de soledad",
-                             "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                             "book":  "Cien años de soledad",
+                             "author":  "Gabriel García Márquez",
                              "page":  "49",
                              "tags":  [
                                           "#destino",
@@ -1730,16 +1730,16 @@
                              "targetConceptId":  "book-es-001-sample-concept-08",
                              "relationType":  "complementa",
                              "directed":  true,
-                             "description":  "La definiciÃ³n de Â«GenealogÃ­aÂ» (Â«Red de relaciones familiares y generacionales mediante la cual nombres, rasgos y conflictos adquieren nuevos significados.Â») puede leerse en relaciÃ³n con Â«ModernizaciÃ³nÂ» (Â«Proceso de cambio social y material asociado con nuevas tecnologÃ­as, actividades econÃ³micas e influencias externas.Â»). El tema Soledad y el subtema Aislamiento emocional dentro de la familia, junto con el pasaje Â«La casaÂ», sitÃºan esta conexiÃ³n conceptual dentro del contexto de lectura del libro.",
+                             "description":  "La definición de «Genealogía» («Red de relaciones familiares y generacionales mediante la cual nombres, rasgos y conflictos adquieren nuevos significados.») puede leerse en relación con «Modernización» («Proceso de cambio social y material asociado con nuevas tecnologías, actividades económicas e influencias externas.»). El tema Soledad y el subtema Aislamiento emocional dentro de la familia, junto con el pasaje «La casa», sitúan esta conexión conceptual dentro del contexto de lectura del libro.",
                              "color":  "#5C4D7D",
-                             "book":  "Cien aÃ±os de soledad",
-                             "author":  "Gabriel GarcÃ­a MÃ¡rquez",
+                             "book":  "Cien años de soledad",
+                             "author":  "Gabriel García Márquez",
                              "page":  "180",
                              "tags":  [
-                                          "#genealogÃ­a",
+                                          "#genealogía",
                                           "#familia",
                                           "#generaciones",
-                                          "#modernizaciÃ³n",
+                                          "#modernización",
                                           "#cambio",
                                           "#macondo",
                                           "#soledad"

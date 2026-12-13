@@ -1,20 +1,20 @@
-# Hello, visitor, I'm Leon Suarez ðŸ‘‹
+# Hello, visitor, I'm Leon Suarez 👋
 
 I'm a Systems Engineer interested in building tools that help learn, understand and analyze reality.
 
 ---
 
-### ðŸ‘¨â€ðŸ’» About me
+### 👨‍💻 About me
 
-* ðŸ”­ **Current focus:** Collaborative and interactive systems using WebSockets and WebRTC.
-* ðŸ“ **Location:** BogotÃ¡, D.C., Colombia.
-* ðŸŒ± **Learning and researching:** Cloud architecture, distributed systems, and modern backend/frontend frameworks.
-* ðŸ’¬ **Ask me about:** Software development, backend architecture, and web engineering.
-* ðŸ“« **Other interests:** Photography on [Instagram](https://www.instagram.com/leon84ych/), fatherhood on [TikTok](https://www.tiktok.com/@leon84ych), or visit my [Personal Portfolio](https://leon84ych.github.io/leon84ych/).
+* 🔭 **Current focus:** Collaborative and interactive systems using WebSockets and WebRTC.
+* 📍 **Location:** Bogotá, D.C., Colombia.
+* 🌱 **Learning and researching:** Cloud architecture, distributed systems, and modern backend/frontend frameworks.
+* 💬 **Ask me about:** Software development, backend architecture, and web engineering.
+* 📫 **Other interests:** Photography on [Instagram](https://www.instagram.com/leon84ych/), fatherhood on [TikTok](https://www.tiktok.com/@leon84ych), or visit my [Personal Portfolio](https://leon84ych.github.io/leon84ych/).
 
 ---
 
-### ðŸ› ï¸ Technologies and skills
+### 🛠️ Technologies and skills
 
 | Domain | Technologies and tools |
 | :--- | :--- |
@@ -25,7 +25,7 @@ I'm a Systems Engineer interested in building tools that help learn, understand 
 
 ---
 
-### ðŸ“Š GitHub activity and statistics
+### 📊 GitHub activity and statistics
 
 <div align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=leon84ych&show_icons=true&theme=radical&count_private=true&hide_border=true" alt="Leon's GitHub statistics" width="48%" />
@@ -40,7 +40,7 @@ I'm a Systems Engineer interested in building tools that help learn, understand 
 
 ---
 
-### ðŸ¤ Connect with me
+### 🤝 Connect with me
 
 <p align="left">
   <a href="https://www.instagram.com/leon84ych/" target="_blank">
@@ -51,4 +51,4 @@ I'm a Systems Engineer interested in building tools that help learn, understand 
   </a>
 </p>
 
-*â€œCode is like a poem; it has to follow certain structural requirements, and yet out of that structure can come art. But code is art that does something. It is the assembly of something brand new from nothing but an idea.â€ â€” Mat Honan*
+*“Code is like a poem; it has to follow certain structural requirements, and yet out of that structure can come art. But code is art that does something. It is the assembly of something brand new from nothing but an idea.” — Mat Honan*

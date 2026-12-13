@@ -240,7 +240,7 @@
                       },
                       {
                           "id":  "sample-character-06",
-                          "name":  "Ã‰tienne",
+                          "name":  "Étienne",
                           "roleType":  "supporting",
                           "nature":  "fictitious",
                           "description":  "A member of the Serpent Club whose conversations contribute to the artistic and intellectual environment of the Paris sections.",
@@ -673,7 +673,7 @@
                          "title":  "Crossing Paris",
                          "passageText":  "He crossed the city without deciding whether the walk had a destination. Every corner offered another possibility, as though direction mattered less than remaining available to coincidence.",
                          "book":  "Hopscotch",
-                         "author":  "Julio CortÃ¡zar",
+                         "author":  "Julio Cortázar",
                          "page":  "231",
                          "tags":  [
                                       "#sample",
@@ -688,7 +688,7 @@
                          "title":  "The Intellectual",
                          "passageText":  "He could explain the feeling from six philosophical angles and still remained uncertain whether he had actually felt it. Analysis had built a perfect bridge without guaranteeing arrival.",
                          "book":  "Hopscotch",
-                         "author":  "Julio CortÃ¡zar",
+                         "author":  "Julio Cortázar",
                          "page":  "74",
                          "tags":  [
                                       "#sample",
@@ -703,7 +703,7 @@
                          "title":  "Improvisation",
                          "passageText":  "The music discovered its direction while being played. One phrase contradicted another, then returned altered, and the conversation around it seemed to learn the same freedom.",
                          "book":  "Hopscotch",
-                         "author":  "Julio CortÃ¡zar",
+                         "author":  "Julio Cortázar",
                          "page":  "166",
                          "tags":  [
                                       "#sample",
@@ -718,7 +718,7 @@
                          "title":  "Two Ways of Knowing",
                          "passageText":  "He searched for the correct explanation while she watched what was happening. By the time his theory was complete, the moment had changed and she had already moved with it.",
                          "book":  "Hopscotch",
-                         "author":  "Julio CortÃ¡zar",
+                         "author":  "Julio Cortázar",
                          "page":  "148",
                          "tags":  [
                                       "#sample",
@@ -733,7 +733,7 @@
                          "title":  "Another Order",
                          "passageText":  "The pieces refused to remain in the arrangement assigned to them. Moved elsewhere, they created different echoes, suggesting that sequence might be another form of interpretation.",
                          "book":  "Hopscotch",
-                         "author":  "Julio CortÃ¡zar",
+                         "author":  "Julio Cortázar",
                          "page":  "220",
                          "tags":  [
                                       "#sample",
@@ -748,7 +748,7 @@
                          "title":  "Return",
                          "passageText":  "The familiar city did not produce the expected feeling of arrival. Returning changed the coordinates without solving the distance he carried inside himself.",
                          "book":  "Hopscotch",
-                         "author":  "Julio CortÃ¡zar",
+                         "author":  "Julio Cortázar",
                          "page":  "22",
                          "tags":  [
                                       "#sample",
@@ -763,7 +763,7 @@
                          "title":  "Resemblance",
                          "passageText":  "Memory placed one face over another until recognition became uncertain. He knew they were different people, yet emotion insisted on finding a pattern where reason demanded separation.",
                          "book":  "Hopscotch",
-                         "author":  "Julio CortÃ¡zar",
+                         "author":  "Julio Cortázar",
                          "page":  "75",
                          "tags":  [
                                       "#sample",
@@ -778,7 +778,7 @@
                          "title":  "The Club",
                          "passageText":  "Books, records, smoke, arguments, and unfinished theories crowded the room. Nobody possessed the final answer, which allowed the conversation to continue far beyond usefulness.",
                          "book":  "Hopscotch",
-                         "author":  "Julio CortÃ¡zar",
+                         "author":  "Julio Cortázar",
                          "page":  "84",
                          "tags":  [
                                       "#sample",
@@ -793,7 +793,7 @@
                          "title":  "The Reader\u0027s Move",
                          "passageText":  "A chapter ended, but the next step was not inevitable. Choosing where to continue transformed reading from following a road into selecting among intersections.",
                          "book":  "Hopscotch",
-                         "author":  "Julio CortÃ¡zar",
+                         "author":  "Julio Cortázar",
                          "page":  "119",
                          "tags":  [
                                       "#sample",
@@ -808,7 +808,7 @@
                          "title":  "The Other Side",
                          "passageText":  "He kept searching for a passage beyond familiar categories, suspecting that the tools used to conduct the search might also be the walls preventing him from arriving.",
                          "book":  "Hopscotch",
-                         "author":  "Julio CortÃ¡zar",
+                         "author":  "Julio Cortázar",
                          "page":  "203",
                          "tags":  [
                                       "#sample",
@@ -1156,8 +1156,8 @@
     "QUESTIONS":  [
                       {
                           "id":  "sample-question-01",
-                          "question":  "True or false: the index links the chapter â€œFrom the Other Sideâ€ with the theme â€œSearch.â€",
-                          "answer":  "True. The index links â€œFrom the Other Sideâ€ with â€œSearch.â€ The pursuit of meaning beyond ordinary reality",
+                          "question":  "True or false: the index links the chapter “From the Other Side” with the theme “Search.”",
+                          "answer":  "True. The index links “From the Other Side” with “Search.” The pursuit of meaning beyond ordinary reality",
                           "type":  "true-false",
                           "options":  [
                                           {
@@ -1187,7 +1187,7 @@
                       },
                       {
                           "id":  "sample-question-02",
-                          "question":  "Which concept is defined as: â€œA method of reading in which narrative sections can be approached in an order different from conventional sequential progression.â€?",
+                          "question":  "Which concept is defined as: “A method of reading in which narrative sections can be approached in an order different from conventional sequential progression.”?",
                           "answer":  "Nonlinear reading: A method of reading in which narrative sections can be approached in an order different from conventional sequential progression.",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1230,7 +1230,7 @@
                       },
                       {
                           "id":  "sample-question-03",
-                          "question":  "Which character is described as follows: â€œAn Argentine intellectual whose experiences in Paris and Buenos Aires center the novel\u0027s exploration of alienation, meaning, love,â€?",
+                          "question":  "Which character is described as follows: “An Argentine intellectual whose experiences in Paris and Buenos Aires center the novel\u0027s exploration of alienation, meaning, love,”?",
                           "answer":  "Horacio Oliveira",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1273,7 +1273,7 @@
                       },
                       {
                           "id":  "sample-question-04",
-                          "question":  "Which place is described as follows: â€œThe principal setting of the first major section, associated with Oliveira, La Maga, intellectual wandering, jazz, and the Serpentâ€?",
+                          "question":  "Which place is described as follows: “The principal setting of the first major section, associated with Oliveira, La Maga, intellectual wandering, jazz, and the Serpent”?",
                           "answer":  "Paris",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1316,7 +1316,7 @@
                       },
                       {
                           "id":  "sample-question-05",
-                          "question":  "What interpretation is given for this quote: â€œA different order of reading can produce a different map of the same uncertainty.â€?",
+                          "question":  "What interpretation is given for this quote: “A different order of reading can produce a different map of the same uncertainty.”?",
                           "answer":  "An original reflection on nonlinear structure and reader participation.",
                           "type":  "open",
                           "sourceDomain":  "QUOTES",
@@ -1337,7 +1337,7 @@
                       },
                       {
                           "id":  "sample-question-06",
-                          "question":  "What idea is explored in the passage â€œCrossing Parisâ€?",
+                          "question":  "What idea is explored in the passage “Crossing Paris”?",
                           "answer":  "He crossed the city without deciding whether the walk had a destination. Every corner offered another possibility, as though direction mattered less than remaining available to coincidence.",
                           "type":  "open",
                           "sourceDomain":  "PASSAGES",
@@ -1358,8 +1358,8 @@
                       },
                       {
                           "id":  "sample-question-07",
-                          "question":  "What does the study event â€œStudy event 1: From the Other Side / Searchâ€ describe?",
-                          "answer":  "Study synthesis for â€œFrom the Other Sideâ€: the index highlights Search (The pursuit of meaning beyond ordinary reality). The description of Horacio Oliveira (â€œAn Argentine intellectual whose experiences in Paris and Buenos Aires center the novel\u0027s exploration of alienation, meaning, love, and intellectual uncertainty.â€) is considered here alongside Nonlinear reading (â€œA method of reading in which narrative sections can be approached in an order different from conventional sequential progression.â€). Paris and the passage â€œCrossing Parisâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                          "question":  "What does the study event “Study event 1: From the Other Side / Search” describe?",
+                          "answer":  "Study synthesis for “From the Other Side”: the index highlights Search (The pursuit of meaning beyond ordinary reality). The description of Horacio Oliveira (“An Argentine intellectual whose experiences in Paris and Buenos Aires center the novel\u0027s exploration of alienation, meaning, love, and intellectual uncertainty.”) is considered here alongside Nonlinear reading (“A method of reading in which narrative sections can be approached in an order different from conventional sequential progression.”). Paris and the passage “Crossing Paris” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                           "type":  "open",
                           "sourceDomain":  "BOOK_EVENTS",
                           "sourceRowId":  "sample-book-event-01",
@@ -1385,7 +1385,7 @@
                       {
                           "id":  "sample-question-08",
                           "question":  "What relationship is recorded between Horacio Oliveira and La Maga?",
-                          "answer":  "thematic comparison. This reading association links Horacio Oliveira (An Argentine intellectual whose experiences in Paris and Buenos Aires center the novel\u0027s exploration of alienation, meaning, love, and intellectual uncertainty.) with La Maga (Oliveira\u0027s Uruguayan companion in Paris, often associated with intuition, immediacy, emotional experience, and a way of understanding life that contrasts with his intellectualism.). The theme â€œSearchâ€ and subtheme â€œThe pursuit of meaning beyond ordinary realityâ€ guide the comparison; the passage â€œCrossing Parisâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "answer":  "thematic comparison. This reading association links Horacio Oliveira (An Argentine intellectual whose experiences in Paris and Buenos Aires center the novel\u0027s exploration of alienation, meaning, love, and intellectual uncertainty.) with La Maga (Oliveira\u0027s Uruguayan companion in Paris, often associated with intuition, immediacy, emotional experience, and a way of understanding life that contrasts with his intellectualism.). The theme “Search” and subtheme “The pursuit of meaning beyond ordinary reality” guide the comparison; the passage “Crossing Paris” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "type":  "open",
                           "sourceDomain":  "RELATIONS",
                           "sourceRowId":  "sample-character-relation-01",
@@ -1407,8 +1407,8 @@
                       },
                       {
                           "id":  "sample-question-09",
-                          "question":  "How are â€œNonlinear readingâ€ and â€œReader participationâ€ connected in the catalog?",
-                          "answer":  "provides context for. The definition of â€œNonlinear readingâ€ (â€œA method of reading in which narrative sections can be approached in an order different from conventional sequential progression.â€) can be read in relation to â€œReader participationâ€ (â€œThe idea that the reader actively constructs connections and meanings rather than receiving a completely predetermined narrative sequence.â€). The theme Search and subtheme The pursuit of meaning beyond ordinary reality, together with the passage â€œCrossing Parisâ€, place this conceptual connection in the bookâ€™s reading context.",
+                          "question":  "How are “Nonlinear reading” and “Reader participation” connected in the catalog?",
+                          "answer":  "provides context for. The definition of “Nonlinear reading” (“A method of reading in which narrative sections can be approached in an order different from conventional sequential progression.”) can be read in relation to “Reader participation” (“The idea that the reader actively constructs connections and meanings rather than receiving a completely predetermined narrative sequence.”). The theme Search and subtheme The pursuit of meaning beyond ordinary reality, together with the passage “Crossing Paris”, place this conceptual connection in the book’s reading context.",
                           "type":  "open",
                           "sourceDomain":  "ASSOCIATIONS",
                           "sourceRowId":  "sample-concept-relation-01",
@@ -1431,7 +1431,7 @@
                       },
                       {
                           "id":  "sample-question-10",
-                          "question":  "Define â€œnonlinearâ€ in this bookâ€™s glossary.",
+                          "question":  "Define “nonlinear” in this book’s glossary.",
                           "answer":  "Not organized according to a single continuous or sequential progression.",
                           "type":  "flashcard",
                           "sourceDomain":  "GLOSARY",
@@ -1462,10 +1462,10 @@
                             "dateLabel":  "From the Other Side",
                             "eventOrder":  1,
                             "event":  "Study event 1: From the Other Side / Search",
-                            "description":  "Study synthesis for â€œFrom the Other Sideâ€: the index highlights Search (The pursuit of meaning beyond ordinary reality). The description of Horacio Oliveira (â€œAn Argentine intellectual whose experiences in Paris and Buenos Aires center the novel\u0027s exploration of alienation, meaning, love, and intellectual uncertainty.â€) is considered here alongside Nonlinear reading (â€œA method of reading in which narrative sections can be approached in an order different from conventional sequential progression.â€). Paris and the passage â€œCrossing Parisâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “From the Other Side”: the index highlights Search (The pursuit of meaning beyond ordinary reality). The description of Horacio Oliveira (“An Argentine intellectual whose experiences in Paris and Buenos Aires center the novel\u0027s exploration of alienation, meaning, love, and intellectual uncertainty.”) is considered here alongside Nonlinear reading (“A method of reading in which narrative sections can be approached in an order different from conventional sequential progression.”). Paris and the passage “Crossing Paris” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#5C4D7D",
                             "book":  "Hopscotch",
-                            "author":  "Julio CortÃ¡zar",
+                            "author":  "Julio Cortázar",
                             "page":  "36",
                             "tags":  [
                                          "#search",
@@ -1491,10 +1491,10 @@
                             "dateLabel":  "From the Other Side",
                             "eventOrder":  2,
                             "event":  "Study event 2: From the Other Side / Love",
-                            "description":  "Study synthesis for â€œFrom the Other Sideâ€: the index highlights Love (Intimacy, distance, and emotional uncertainty). The description of Traveler (â€œOliveira\u0027s friend in Buenos Aires, whose relationship with him becomes increasingly important after Oliveira\u0027s return from Paris.â€) is considered here alongside Existential search (â€œA search for meaning, authenticity, connection, or a reality beyond habitual forms of experience.â€). Buenos Aires and the passage â€œThe Intellectualâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “From the Other Side”: the index highlights Love (Intimacy, distance, and emotional uncertainty). The description of Traveler (“Oliveira\u0027s friend in Buenos Aires, whose relationship with him becomes increasingly important after Oliveira\u0027s return from Paris.”) is considered here alongside Existential search (“A search for meaning, authenticity, connection, or a reality beyond habitual forms of experience.”). Buenos Aires and the passage “The Intellectual” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#B56576",
                             "book":  "Hopscotch",
-                            "author":  "Julio CortÃ¡zar",
+                            "author":  "Julio Cortázar",
                             "page":  "160",
                             "tags":  [
                                          "#love",
@@ -1521,10 +1521,10 @@
                             "dateLabel":  "From the Other Side",
                             "eventOrder":  3,
                             "event":  "Study event 3: From the Other Side / Paris",
-                            "description":  "Study synthesis for â€œFrom the Other Sideâ€: the index highlights Paris (Urban wandering and intellectual experience). The description of Morelli (â€œA writer whose ideas about literature and reading illuminate the novel\u0027s concern with experimentation and active reader participation.â€) is considered here alongside Intuition and intellect (â€œA recurring tension between immediate experiential understanding and analytical or abstract reasoning.â€). France and the passage â€œImprovisationâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “From the Other Side”: the index highlights Paris (Urban wandering and intellectual experience). The description of Morelli (“A writer whose ideas about literature and reading illuminate the novel\u0027s concern with experimentation and active reader participation.”) is considered here alongside Intuition and intellect (“A recurring tension between immediate experiential understanding and analytical or abstract reasoning.”). France and the passage “Improvisation” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#2F6690",
                             "book":  "Hopscotch",
-                            "author":  "Julio CortÃ¡zar",
+                            "author":  "Julio Cortázar",
                             "page":  "40",
                             "tags":  [
                                          "#paris",
@@ -1551,10 +1551,10 @@
                             "dateLabel":  "From This Side",
                             "eventOrder":  4,
                             "event":  "Study event 4: From This Side / Return",
-                            "description":  "Study synthesis for â€œFrom This Sideâ€: the index highlights Return (Displacement and readjustment in Buenos Aires). The description of Ronald (â€œA member of the Serpent Club associated with the group\u0027s conversations, music, and bohemian social environment.â€) is considered here alongside Fragmentation (â€œThe arrangement of narrative through discontinuous episodes, references, voices, and textual materials rather than a single continuous progression.â€). Argentina and the passage â€œTwo Ways of Knowingâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “From This Side”: the index highlights Return (Displacement and readjustment in Buenos Aires). The description of Ronald (“A member of the Serpent Club associated with the group\u0027s conversations, music, and bohemian social environment.”) is considered here alongside Fragmentation (“The arrangement of narrative through discontinuous episodes, references, voices, and textual materials rather than a single continuous progression.”). Argentina and the passage “Two Ways of Knowing” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#C49A3A",
                             "book":  "Hopscotch",
-                            "author":  "Julio CortÃ¡zar",
+                            "author":  "Julio Cortázar",
                             "page":  "169",
                             "tags":  [
                                          "#return",
@@ -1578,10 +1578,10 @@
                           "targetCharacterId":  "book-008-sample-character-02",
                           "relationType":  "thematic comparison",
                           "directed":  false,
-                          "description":  "This reading association links Horacio Oliveira (An Argentine intellectual whose experiences in Paris and Buenos Aires center the novel\u0027s exploration of alienation, meaning, love, and intellectual uncertainty.) with La Maga (Oliveira\u0027s Uruguayan companion in Paris, often associated with intuition, immediacy, emotional experience, and a way of understanding life that contrasts with his intellectualism.). The theme â€œSearchâ€ and subtheme â€œThe pursuit of meaning beyond ordinary realityâ€ guide the comparison; the passage â€œCrossing Parisâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links Horacio Oliveira (An Argentine intellectual whose experiences in Paris and Buenos Aires center the novel\u0027s exploration of alienation, meaning, love, and intellectual uncertainty.) with La Maga (Oliveira\u0027s Uruguayan companion in Paris, often associated with intuition, immediacy, emotional experience, and a way of understanding life that contrasts with his intellectualism.). The theme “Search” and subtheme “The pursuit of meaning beyond ordinary reality” guide the comparison; the passage “Crossing Paris” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#5C4D7D",
                           "book":  "Hopscotch",
-                          "author":  "Julio CortÃ¡zar",
+                          "author":  "Julio Cortázar",
                           "page":  "217",
                           "tags":  [
                                        "#oliveira",
@@ -1600,10 +1600,10 @@
                           "targetCharacterId":  "book-008-sample-character-04",
                           "relationType":  "contrasting perspective",
                           "directed":  false,
-                          "description":  "This reading association links Traveler (Oliveira\u0027s friend in Buenos Aires, whose relationship with him becomes increasingly important after Oliveira\u0027s return from Paris.) with Talita (Traveler\u0027s partner, whose presence becomes entangled with Oliveira\u0027s memories, perceptions, and emotional associations.). The theme â€œLoveâ€ and subtheme â€œIntimacy, distance, and emotional uncertaintyâ€ guide the comparison; the passage â€œThe Intellectualâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links Traveler (Oliveira\u0027s friend in Buenos Aires, whose relationship with him becomes increasingly important after Oliveira\u0027s return from Paris.) with Talita (Traveler\u0027s partner, whose presence becomes entangled with Oliveira\u0027s memories, perceptions, and emotional associations.). The theme “Love” and subtheme “Intimacy, distance, and emotional uncertainty” guide the comparison; the passage “The Intellectual” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#B56576",
                           "book":  "Hopscotch",
-                          "author":  "Julio CortÃ¡zar",
+                          "author":  "Julio Cortázar",
                           "page":  "71",
                           "tags":  [
                                        "#traveler",
@@ -1622,10 +1622,10 @@
                           "targetCharacterId":  "book-008-sample-character-06",
                           "relationType":  "shared narrative context",
                           "directed":  false,
-                          "description":  "This reading association links Morelli (A writer whose ideas about literature and reading illuminate the novel\u0027s concern with experimentation and active reader participation.) with Ã‰tienne (A member of the Serpent Club whose conversations contribute to the artistic and intellectual environment of the Paris sections.). The theme â€œParisâ€ and subtheme â€œUrban wandering and intellectual experienceâ€ guide the comparison; the passage â€œImprovisationâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links Morelli (A writer whose ideas about literature and reading illuminate the novel\u0027s concern with experimentation and active reader participation.) with Étienne (A member of the Serpent Club whose conversations contribute to the artistic and intellectual environment of the Paris sections.). The theme “Paris” and subtheme “Urban wandering and intellectual experience” guide the comparison; the passage “Improvisation” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#2F6690",
                           "book":  "Hopscotch",
-                          "author":  "Julio CortÃ¡zar",
+                          "author":  "Julio Cortázar",
                           "page":  "32",
                           "tags":  [
                                        "#morelli",
@@ -1645,10 +1645,10 @@
                           "targetCharacterId":  "book-008-sample-character-08",
                           "relationType":  "interpretive pairing",
                           "directed":  false,
-                          "description":  "This reading association links Ronald (A member of the Serpent Club associated with the group\u0027s conversations, music, and bohemian social environment.) with Babs (A member of the Serpent Club whose presence forms part of the social and intellectual circle surrounding Oliveira and La Maga.). The theme â€œReturnâ€ and subtheme â€œDisplacement and readjustment in Buenos Airesâ€ guide the comparison; the passage â€œTwo Ways of Knowingâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links Ronald (A member of the Serpent Club associated with the group\u0027s conversations, music, and bohemian social environment.) with Babs (A member of the Serpent Club whose presence forms part of the social and intellectual circle surrounding Oliveira and La Maga.). The theme “Return” and subtheme “Displacement and readjustment in Buenos Aires” guide the comparison; the passage “Two Ways of Knowing” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#C49A3A",
                           "book":  "Hopscotch",
-                          "author":  "Julio CortÃ¡zar",
+                          "author":  "Julio Cortázar",
                           "page":  "144",
                           "tags":  [
                                        "#ronald",
@@ -1669,10 +1669,10 @@
                              "targetConceptId":  "book-008-sample-concept-02",
                              "relationType":  "provides context for",
                              "directed":  true,
-                             "description":  "The definition of â€œNonlinear readingâ€ (â€œA method of reading in which narrative sections can be approached in an order different from conventional sequential progression.â€) can be read in relation to â€œReader participationâ€ (â€œThe idea that the reader actively constructs connections and meanings rather than receiving a completely predetermined narrative sequence.â€). The theme Search and subtheme The pursuit of meaning beyond ordinary reality, together with the passage â€œCrossing Parisâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Nonlinear reading” (“A method of reading in which narrative sections can be approached in an order different from conventional sequential progression.”) can be read in relation to “Reader participation” (“The idea that the reader actively constructs connections and meanings rather than receiving a completely predetermined narrative sequence.”). The theme Search and subtheme The pursuit of meaning beyond ordinary reality, together with the passage “Crossing Paris”, place this conceptual connection in the book’s reading context.",
                              "color":  "#735D78",
                              "book":  "Hopscotch",
-                             "author":  "Julio CortÃ¡zar",
+                             "author":  "Julio Cortázar",
                              "page":  "30",
                              "tags":  [
                                           "#nonlinear-reading",
@@ -1692,10 +1692,10 @@
                              "targetConceptId":  "book-008-sample-concept-04",
                              "relationType":  "offers a lens on",
                              "directed":  false,
-                             "description":  "The definition of â€œExistential searchâ€ (â€œA search for meaning, authenticity, connection, or a reality beyond habitual forms of experience.â€) can be read in relation to â€œAlienationâ€ (â€œA condition of emotional, intellectual, or social distance from other people and ordinary experience.â€). The theme Love and subtheme Intimacy, distance, and emotional uncertainty, together with the passage â€œThe Intellectualâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Existential search” (“A search for meaning, authenticity, connection, or a reality beyond habitual forms of experience.”) can be read in relation to “Alienation” (“A condition of emotional, intellectual, or social distance from other people and ordinary experience.”). The theme Love and subtheme Intimacy, distance, and emotional uncertainty, together with the passage “The Intellectual”, place this conceptual connection in the book’s reading context.",
                              "color":  "#2F6690",
                              "book":  "Hopscotch",
-                             "author":  "Julio CortÃ¡zar",
+                             "author":  "Julio Cortázar",
                              "page":  "216",
                              "tags":  [
                                           "#existential-search",
@@ -1714,10 +1714,10 @@
                              "targetConceptId":  "book-008-sample-concept-06",
                              "relationType":  "contrasts with",
                              "directed":  false,
-                             "description":  "The definition of â€œIntuition and intellectâ€ (â€œA recurring tension between immediate experiential understanding and analytical or abstract reasoning.â€) can be read in relation to â€œMetafictionâ€ (â€œFiction that draws attention to literary construction, reading, authorship, or the conventions through which narratives are created.â€). The theme Paris and subtheme Urban wandering and intellectual experience, together with the passage â€œImprovisationâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Intuition and intellect” (“A recurring tension between immediate experiential understanding and analytical or abstract reasoning.”) can be read in relation to “Metafiction” (“Fiction that draws attention to literary construction, reading, authorship, or the conventions through which narratives are created.”). The theme Paris and subtheme Urban wandering and intellectual experience, together with the passage “Improvisation”, place this conceptual connection in the book’s reading context.",
                              "color":  "#A44A3F",
                              "book":  "Hopscotch",
-                             "author":  "Julio CortÃ¡zar",
+                             "author":  "Julio Cortázar",
                              "page":  "196",
                              "tags":  [
                                           "#intuition-intellect",
@@ -1737,10 +1737,10 @@
                              "targetConceptId":  "book-008-sample-concept-08",
                              "relationType":  "complements",
                              "directed":  true,
-                             "description":  "The definition of â€œFragmentationâ€ (â€œThe arrangement of narrative through discontinuous episodes, references, voices, and textual materials rather than a single continuous progression.â€) can be read in relation to â€œPlayâ€ (â€œThe use of experimentation, language, structure, humor, and reader choice to challenge conventional expectations about fiction.â€). The theme Return and subtheme Displacement and readjustment in Buenos Aires, together with the passage â€œTwo Ways of Knowingâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Fragmentation” (“The arrangement of narrative through discontinuous episodes, references, voices, and textual materials rather than a single continuous progression.”) can be read in relation to “Play” (“The use of experimentation, language, structure, humor, and reader choice to challenge conventional expectations about fiction.”). The theme Return and subtheme Displacement and readjustment in Buenos Aires, together with the passage “Two Ways of Knowing”, place this conceptual connection in the book’s reading context.",
                              "color":  "#5C4D7D",
                              "book":  "Hopscotch",
-                             "author":  "Julio CortÃ¡zar",
+                             "author":  "Julio Cortázar",
                              "page":  "109",
                              "tags":  [
                                           "#fragmentation",

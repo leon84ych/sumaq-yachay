@@ -821,7 +821,7 @@
     "PLACES":  [
                    {
                        "id":  "sample-place-01",
-                       "name":  "Existential CafÃ©",
+                       "name":  "Existential Café",
                        "type":  "building",
                        "nature":  "inspired",
                        "coordinates":  "",
@@ -1155,8 +1155,8 @@
     "QUESTIONS":  [
                       {
                           "id":  "sample-question-01",
-                          "question":  "True or false: the index links the chapter â€œIntroductionâ€ with the theme â€œBeing.â€",
-                          "answer":  "True. The index links â€œIntroductionâ€ with â€œBeing.â€ Existence and the structure of reality",
+                          "question":  "True or false: the index links the chapter “Introduction” with the theme “Being.”",
+                          "answer":  "True. The index links “Introduction” with “Being.” Existence and the structure of reality",
                           "type":  "true-false",
                           "options":  [
                                           {
@@ -1186,7 +1186,7 @@
                       },
                       {
                           "id":  "sample-question-02",
-                          "question":  "Which concept is defined as: â€œSartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.â€?",
+                          "question":  "Which concept is defined as: “Sartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.”?",
                           "answer":  "Being-in-itself: Sartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1229,7 +1229,7 @@
                       },
                       {
                           "id":  "sample-question-03",
-                          "question":  "Which character is described as follows: â€œAn explicitly analytical sample figure representing the conscious individual examined through Sartre\u0027s distinctions between being,â€?",
+                          "question":  "Which character is described as follows: “An explicitly analytical sample figure representing the conscious individual examined through Sartre\u0027s distinctions between being,”?",
                           "answer":  "The Conscious Subject",
                           "type":  "multiple-choice",
                           "options":  [
@@ -1272,8 +1272,8 @@
                       },
                       {
                           "id":  "sample-question-04",
-                          "question":  "Which place is described as follows: â€œAn explicitly analytical sample setting for examining absence, expectation, choice, and encounters with others.â€?",
-                          "answer":  "Existential CafÃ©",
+                          "question":  "Which place is described as follows: “An explicitly analytical sample setting for examining absence, expectation, choice, and encounters with others.”?",
+                          "answer":  "Existential Café",
                           "type":  "multiple-choice",
                           "options":  [
                                           {
@@ -1293,13 +1293,13 @@
                                           },
                                           {
                                               "id":  "option-4",
-                                              "text":  "Existential CafÃ©",
+                                              "text":  "Existential Café",
                                               "isCorrect":  true
                                           }
                                       ],
                           "sourceDomain":  "PLACES",
                           "sourceRowId":  "sample-place-01",
-                          "sourceTerm":  "Existential CafÃ©",
+                          "sourceTerm":  "Existential Café",
                           "bookRow":  9,
                           "bookName":  "Being and Nothingness",
                           "difficulty":  "medium",
@@ -1315,7 +1315,7 @@
                       },
                       {
                           "id":  "sample-question-05",
-                          "question":  "What interpretation is given for this quote: â€œFreedom becomes difficult precisely when circumstances cannot make the choice for us.â€?",
+                          "question":  "What interpretation is given for this quote: “Freedom becomes difficult precisely when circumstances cannot make the choice for us.”?",
                           "answer":  "An original reflection on freedom within concrete situations.",
                           "type":  "open",
                           "sourceDomain":  "QUOTES",
@@ -1336,7 +1336,7 @@
                       },
                       {
                           "id":  "sample-question-06",
-                          "question":  "What idea is explored in the passage â€œThe Empty Chairâ€?",
+                          "question":  "What idea is explored in the passage “The Empty Chair”?",
                           "answer":  "He entered expecting to find his friend and noticed the empty chair immediately. The absence was not another object in the room, yet it reorganized everything he saw.",
                           "type":  "open",
                           "sourceDomain":  "PASSAGES",
@@ -1357,8 +1357,8 @@
                       },
                       {
                           "id":  "sample-question-07",
-                          "question":  "What does the study event â€œStudy event 1: Introduction / Beingâ€ describe?",
-                          "answer":  "Study synthesis for â€œIntroductionâ€: the index highlights Being (Existence and the structure of reality). The description of The Conscious Subject (â€œAn explicitly analytical sample figure representing the conscious individual examined through Sartre\u0027s distinctions between being, nothingness, freedom, and self-awareness.â€) is considered here alongside Being-in-itself (â€œSartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.â€). Existential CafÃ© and the passage â€œThe Empty Chairâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                          "question":  "What does the study event “Study event 1: Introduction / Being” describe?",
+                          "answer":  "Study synthesis for “Introduction”: the index highlights Being (Existence and the structure of reality). The description of The Conscious Subject (“An explicitly analytical sample figure representing the conscious individual examined through Sartre\u0027s distinctions between being, nothingness, freedom, and self-awareness.”) is considered here alongside Being-in-itself (“Sartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.”). Existential Café and the passage “The Empty Chair” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                           "type":  "open",
                           "sourceDomain":  "BOOK_EVENTS",
                           "sourceRowId":  "sample-book-event-01",
@@ -1382,7 +1382,7 @@
                       {
                           "id":  "sample-question-08",
                           "question":  "What relationship is recorded between The Conscious Subject and The Other?",
-                          "answer":  "thematic comparison. This reading association links The Conscious Subject (An explicitly analytical sample figure representing the conscious individual examined through Sartre\u0027s distinctions between being, nothingness, freedom, and self-awareness.) with The Other (An explicitly analytical sample figure representing another consciousness whose presence introduces recognition, objectification, conflict, and interpersonal awareness.). The theme â€œBeingâ€ and subtheme â€œExistence and the structure of realityâ€ guide the comparison; the passage â€œThe Empty Chairâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "answer":  "thematic comparison. This reading association links The Conscious Subject (An explicitly analytical sample figure representing the conscious individual examined through Sartre\u0027s distinctions between being, nothingness, freedom, and self-awareness.) with The Other (An explicitly analytical sample figure representing another consciousness whose presence introduces recognition, objectification, conflict, and interpersonal awareness.). The theme “Being” and subtheme “Existence and the structure of reality” guide the comparison; the passage “The Empty Chair” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "type":  "open",
                           "sourceDomain":  "RELATIONS",
                           "sourceRowId":  "sample-character-relation-01",
@@ -1403,8 +1403,8 @@
                       },
                       {
                           "id":  "sample-question-09",
-                          "question":  "How are â€œBeing-in-itselfâ€ and â€œBeing-for-itselfâ€ connected in the catalog?",
-                          "answer":  "provides context for. The definition of â€œBeing-in-itselfâ€ (â€œSartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.â€) can be read in relation to â€œBeing-for-itselfâ€ (â€œSartre\u0027s category associated with consciousness as a form of being that relates to itself and can project possibilities beyond its present state.â€). The theme Being and subtheme Existence and the structure of reality, together with the passage â€œThe Empty Chairâ€, place this conceptual connection in the bookâ€™s reading context.",
+                          "question":  "How are “Being-in-itself” and “Being-for-itself” connected in the catalog?",
+                          "answer":  "provides context for. The definition of “Being-in-itself” (“Sartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.”) can be read in relation to “Being-for-itself” (“Sartre\u0027s category associated with consciousness as a form of being that relates to itself and can project possibilities beyond its present state.”). The theme Being and subtheme Existence and the structure of reality, together with the passage “The Empty Chair”, place this conceptual connection in the book’s reading context.",
                           "type":  "open",
                           "sourceDomain":  "ASSOCIATIONS",
                           "sourceRowId":  "sample-concept-relation-01",
@@ -1425,7 +1425,7 @@
                       },
                       {
                           "id":  "sample-question-10",
-                          "question":  "Define â€œontologyâ€ in this bookâ€™s glossary.",
+                          "question":  "Define “ontology” in this book’s glossary.",
                           "answer":  "The branch of philosophy concerned with being and what it means for something to exist.",
                           "type":  "flashcard",
                           "sourceDomain":  "GLOSARY",
@@ -1456,7 +1456,7 @@
                             "dateLabel":  "Introduction",
                             "eventOrder":  1,
                             "event":  "Study event 1: Introduction / Being",
-                            "description":  "Study synthesis for â€œIntroductionâ€: the index highlights Being (Existence and the structure of reality). The description of The Conscious Subject (â€œAn explicitly analytical sample figure representing the conscious individual examined through Sartre\u0027s distinctions between being, nothingness, freedom, and self-awareness.â€) is considered here alongside Being-in-itself (â€œSartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.â€). Existential CafÃ© and the passage â€œThe Empty Chairâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “Introduction”: the index highlights Being (Existence and the structure of reality). The description of The Conscious Subject (“An explicitly analytical sample figure representing the conscious individual examined through Sartre\u0027s distinctions between being, nothingness, freedom, and self-awareness.”) is considered here alongside Being-in-itself (“Sartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.”). Existential Café and the passage “The Empty Chair” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#2F6690",
                             "book":  "Being and Nothingness",
                             "author":  "Jean-Paul Sartre",
@@ -1483,7 +1483,7 @@
                             "dateLabel":  "The Problem of Nothingness",
                             "eventOrder":  2,
                             "event":  "Study event 2: The Problem of Nothingness / Nothingness",
-                            "description":  "Study synthesis for â€œThe Problem of Nothingnessâ€: the index highlights Nothingness (Negation and the activity of consciousness). The description of The Bad-Faith Actor (â€œAn explicitly analytical sample figure representing a person who treats a chosen identity or social role as though it completely determines what that person can be.â€) is considered here alongside Nothingness (â€œA central ontological concept connected with negation, absence, consciousness, and the possibility of distancing oneself from what simply is.â€). Reflective Room and the passage â€œA Fixed Identityâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “The Problem of Nothingness”: the index highlights Nothingness (Negation and the activity of consciousness). The description of The Bad-Faith Actor (“An explicitly analytical sample figure representing a person who treats a chosen identity or social role as though it completely determines what that person can be.”) is considered here alongside Nothingness (“A central ontological concept connected with negation, absence, consciousness, and the possibility of distancing oneself from what simply is.”). Reflective Room and the passage “A Fixed Identity” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#735D78",
                             "book":  "Being and Nothingness",
                             "author":  "Jean-Paul Sartre",
@@ -1512,7 +1512,7 @@
                             "dateLabel":  "Bad Faith",
                             "eventOrder":  3,
                             "event":  "Study event 3: Bad Faith / Self-Deception",
-                            "description":  "Study synthesis for â€œBad Faithâ€: the index highlights Self-Deception (Flight from freedom and responsibility). The description of The Observer (â€œAn explicitly analytical sample figure used to examine how another person\u0027s attention may alter one\u0027s experience of oneself.â€) is considered here alongside Freedom (â€œThe capacity of consciousness to project possibilities and make choices within the circumstances of a concrete situation.â€). Field of Possibilities and the passage â€œThe Unchosen Situationâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “Bad Faith”: the index highlights Self-Deception (Flight from freedom and responsibility). The description of The Observer (“An explicitly analytical sample figure used to examine how another person\u0027s attention may alter one\u0027s experience of oneself.”) is considered here alongside Freedom (“The capacity of consciousness to project possibilities and make choices within the circumstances of a concrete situation.”). Field of Possibilities and the passage “The Unchosen Situation” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#5C4D7D",
                             "book":  "Being and Nothingness",
                             "author":  "Jean-Paul Sartre",
@@ -1541,7 +1541,7 @@
                             "dateLabel":  "The For-Itself",
                             "eventOrder":  4,
                             "event":  "Study event 4: The For-Itself / Consciousness",
-                            "description":  "Study synthesis for â€œThe For-Itselfâ€: the index highlights Consciousness (Self-awareness and transcendence). The description of The Choosing Self (â€œAn explicitly analytical sample figure representing identity understood through continuing decisions rather than a completely fixed essence.â€) is considered here alongside Transcendence (â€œThe capacity of consciousness to reach beyond its immediately given condition toward possibilities, projects, and meanings.â€). World of Facticity and the passage â€œBeing Seenâ€ add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
+                            "description":  "Study synthesis for “The For-Itself”: the index highlights Consciousness (Self-awareness and transcendence). The description of The Choosing Self (“An explicitly analytical sample figure representing identity understood through continuing decisions rather than a completely fixed essence.”) is considered here alongside Transcendence (“The capacity of consciousness to reach beyond its immediately given condition toward possibilities, projects, and meanings.”). World of Facticity and the passage “Being Seen” add setting and reading context. This entry organizes the sample material and should be checked against the book edition.",
                             "color":  "#D17B49",
                             "book":  "Being and Nothingness",
                             "author":  "Jean-Paul Sartre",
@@ -1567,7 +1567,7 @@
                           "targetCharacterId":  "book-009-sample-character-02",
                           "relationType":  "thematic comparison",
                           "directed":  false,
-                          "description":  "This reading association links The Conscious Subject (An explicitly analytical sample figure representing the conscious individual examined through Sartre\u0027s distinctions between being, nothingness, freedom, and self-awareness.) with The Other (An explicitly analytical sample figure representing another consciousness whose presence introduces recognition, objectification, conflict, and interpersonal awareness.). The theme â€œBeingâ€ and subtheme â€œExistence and the structure of realityâ€ guide the comparison; the passage â€œThe Empty Chairâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links The Conscious Subject (An explicitly analytical sample figure representing the conscious individual examined through Sartre\u0027s distinctions between being, nothingness, freedom, and self-awareness.) with The Other (An explicitly analytical sample figure representing another consciousness whose presence introduces recognition, objectification, conflict, and interpersonal awareness.). The theme “Being” and subtheme “Existence and the structure of reality” guide the comparison; the passage “The Empty Chair” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#2F6690",
                           "book":  "Being and Nothingness",
                           "author":  "Jean-Paul Sartre",
@@ -1588,7 +1588,7 @@
                           "targetCharacterId":  "book-009-sample-character-04",
                           "relationType":  "contrasting perspective",
                           "directed":  false,
-                          "description":  "This reading association links The Bad-Faith Actor (An explicitly analytical sample figure representing a person who treats a chosen identity or social role as though it completely determines what that person can be.) with The Free Agent (An explicitly analytical sample figure representing human existence as capable of choosing projects within concrete circumstances.). The theme â€œNothingnessâ€ and subtheme â€œNegation and the activity of consciousnessâ€ guide the comparison; the passage â€œA Fixed Identityâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links The Bad-Faith Actor (An explicitly analytical sample figure representing a person who treats a chosen identity or social role as though it completely determines what that person can be.) with The Free Agent (An explicitly analytical sample figure representing human existence as capable of choosing projects within concrete circumstances.). The theme “Nothingness” and subtheme “Negation and the activity of consciousness” guide the comparison; the passage “A Fixed Identity” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#735D78",
                           "book":  "Being and Nothingness",
                           "author":  "Jean-Paul Sartre",
@@ -1610,7 +1610,7 @@
                           "targetCharacterId":  "book-009-sample-character-06",
                           "relationType":  "shared narrative context",
                           "directed":  false,
-                          "description":  "This reading association links The Observer (An explicitly analytical sample figure used to examine how another person\u0027s attention may alter one\u0027s experience of oneself.) with The Observed Self (An explicitly analytical sample figure representing the experience of becoming aware of oneself as perceived by another person.). The theme â€œSelf-Deceptionâ€ and subtheme â€œFlight from freedom and responsibilityâ€ guide the comparison; the passage â€œThe Unchosen Situationâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links The Observer (An explicitly analytical sample figure used to examine how another person\u0027s attention may alter one\u0027s experience of oneself.) with The Observed Self (An explicitly analytical sample figure representing the experience of becoming aware of oneself as perceived by another person.). The theme “Self-Deception” and subtheme “Flight from freedom and responsibility” guide the comparison; the passage “The Unchosen Situation” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#5C4D7D",
                           "book":  "Being and Nothingness",
                           "author":  "Jean-Paul Sartre",
@@ -1631,7 +1631,7 @@
                           "targetCharacterId":  "book-009-sample-character-08",
                           "relationType":  "interpretive pairing",
                           "directed":  false,
-                          "description":  "This reading association links The Choosing Self (An explicitly analytical sample figure representing identity understood through continuing decisions rather than a completely fixed essence.) with The Situated Individual (An explicitly analytical sample figure representing freedom exercised within circumstances that the individual did not freely create.). The theme â€œConsciousnessâ€ and subtheme â€œSelf-awareness and transcendenceâ€ guide the comparison; the passage â€œBeing Seenâ€ supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
+                          "description":  "This reading association links The Choosing Self (An explicitly analytical sample figure representing identity understood through continuing decisions rather than a completely fixed essence.) with The Situated Individual (An explicitly analytical sample figure representing freedom exercised within circumstances that the individual did not freely create.). The theme “Consciousness” and subtheme “Self-awareness and transcendence” guide the comparison; the passage “Being Seen” supplies context from the book itself. It is an interpretive connection based on these entries, not a claim that the characters share a scene.",
                           "color":  "#D17B49",
                           "book":  "Being and Nothingness",
                           "author":  "Jean-Paul Sartre",
@@ -1655,7 +1655,7 @@
                              "targetConceptId":  "book-009-sample-concept-02",
                              "relationType":  "provides context for",
                              "directed":  true,
-                             "description":  "The definition of â€œBeing-in-itselfâ€ (â€œSartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.â€) can be read in relation to â€œBeing-for-itselfâ€ (â€œSartre\u0027s category associated with consciousness as a form of being that relates to itself and can project possibilities beyond its present state.â€). The theme Being and subtheme Existence and the structure of reality, together with the passage â€œThe Empty Chairâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Being-in-itself” (“Sartre\u0027s philosophical category for being considered independently of the self-transcending structure associated with consciousness.”) can be read in relation to “Being-for-itself” (“Sartre\u0027s category associated with consciousness as a form of being that relates to itself and can project possibilities beyond its present state.”). The theme Being and subtheme Existence and the structure of reality, together with the passage “The Empty Chair”, place this conceptual connection in the book’s reading context.",
                              "color":  "#735D78",
                              "book":  "Being and Nothingness",
                              "author":  "Jean-Paul Sartre",
@@ -1676,7 +1676,7 @@
                              "targetConceptId":  "book-009-sample-concept-04",
                              "relationType":  "offers a lens on",
                              "directed":  false,
-                             "description":  "The definition of â€œNothingnessâ€ (â€œA central ontological concept connected with negation, absence, consciousness, and the possibility of distancing oneself from what simply is.â€) can be read in relation to â€œBad faithâ€ (â€œA form of self-deception in which a person attempts to evade the tension between freedom and the factual conditions of existence.â€). The theme Nothingness and subtheme Negation and the activity of consciousness, together with the passage â€œA Fixed Identityâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Nothingness” (“A central ontological concept connected with negation, absence, consciousness, and the possibility of distancing oneself from what simply is.”) can be read in relation to “Bad faith” (“A form of self-deception in which a person attempts to evade the tension between freedom and the factual conditions of existence.”). The theme Nothingness and subtheme Negation and the activity of consciousness, together with the passage “A Fixed Identity”, place this conceptual connection in the book’s reading context.",
                              "color":  "#2F6690",
                              "book":  "Being and Nothingness",
                              "author":  "Jean-Paul Sartre",
@@ -1698,7 +1698,7 @@
                              "targetConceptId":  "book-009-sample-concept-06",
                              "relationType":  "contrasts with",
                              "directed":  false,
-                             "description":  "The definition of â€œFreedomâ€ (â€œThe capacity of consciousness to project possibilities and make choices within the circumstances of a concrete situation.â€) can be read in relation to â€œFacticityâ€ (â€œThe concrete facts and conditions of one\u0027s existence that are encountered as already given.â€). The theme Self-Deception and subtheme Flight from freedom and responsibility, together with the passage â€œThe Unchosen Situationâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Freedom” (“The capacity of consciousness to project possibilities and make choices within the circumstances of a concrete situation.”) can be read in relation to “Facticity” (“The concrete facts and conditions of one\u0027s existence that are encountered as already given.”). The theme Self-Deception and subtheme Flight from freedom and responsibility, together with the passage “The Unchosen Situation”, place this conceptual connection in the book’s reading context.",
                              "color":  "#A44A3F",
                              "book":  "Being and Nothingness",
                              "author":  "Jean-Paul Sartre",
@@ -1721,7 +1721,7 @@
                              "targetConceptId":  "book-009-sample-concept-08",
                              "relationType":  "complements",
                              "directed":  true,
-                             "description":  "The definition of â€œTranscendenceâ€ (â€œThe capacity of consciousness to reach beyond its immediately given condition toward possibilities, projects, and meanings.â€) can be read in relation to â€œBeing-for-othersâ€ (â€œThe dimension of existence disclosed through relationships with other consciousnesses and awareness of oneself as perceived by others.â€). The theme Consciousness and subtheme Self-awareness and transcendence, together with the passage â€œBeing Seenâ€, place this conceptual connection in the bookâ€™s reading context.",
+                             "description":  "The definition of “Transcendence” (“The capacity of consciousness to reach beyond its immediately given condition toward possibilities, projects, and meanings.”) can be read in relation to “Being-for-others” (“The dimension of existence disclosed through relationships with other consciousnesses and awareness of oneself as perceived by others.”). The theme Consciousness and subtheme Self-awareness and transcendence, together with the passage “Being Seen”, place this conceptual connection in the book’s reading context.",
                              "color":  "#5C4D7D",
                              "book":  "Being and Nothingness",
                              "author":  "Jean-Paul Sartre",

@@ -1,4 +1,13 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  ElementRef,
+  HostListener,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ThemaCode, ThemaService } from './thema.service';
 
@@ -21,11 +30,13 @@ export class ThemaSelectorComponent {
   readonly open = signal(false);
   readonly activeIndex = signal(-1);
   readonly themaService = inject(ThemaService);
+  private readonly host = inject(ElementRef<HTMLElement>);
   readonly filtered = computed(() => {
     const selected = new Set(this.value());
     const excluded = new Set(this.excludedCodes());
-    return this.themaService.search(this.query(), this.type())
-      .filter(code => !selected.has(code.code) && !excluded.has(code.code));
+    return this.themaService
+      .search(this.query(), this.type())
+      .filter((code) => !selected.has(code.code) && !excluded.has(code.code));
   });
 
   onInput(event: Event): void {
@@ -44,11 +55,12 @@ export class ThemaSelectorComponent {
       const count = this.filtered().length;
       if (!count) return;
       this.open.set(true);
-      const next = event.key === 'ArrowDown'
-        ? this.activeIndex() + 1
-        : this.activeIndex() < 0
-          ? count - 1
-          : this.activeIndex() - 1;
+      const next =
+        event.key === 'ArrowDown'
+          ? this.activeIndex() + 1
+          : this.activeIndex() < 0
+            ? count - 1
+            : this.activeIndex() - 1;
       this.activeIndex.set((next + count) % count);
     } else if (event.key === 'Enter' && this.open() && this.activeIndex() >= 0) {
       event.preventDefault();
@@ -65,10 +77,20 @@ export class ThemaSelectorComponent {
   }
 
   remove(code: string): void {
-    this.valueChange.emit(this.value().filter(value => value !== code));
+    this.valueChange.emit(this.value().filter((value) => value !== code));
   }
 
   displayPath(code: string): string {
-    return this.themaService.path(code).map(item => item.description).join(' › ');
+    return this.themaService
+      .path(code)
+      .map((item) => item.description)
+      .join(' › ');
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (event.target instanceof Node && !this.host.nativeElement.contains(event.target)) {
+      this.open.set(false);
+    }
   }
 }

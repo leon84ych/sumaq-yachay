@@ -122,7 +122,7 @@
         </svg>
         <span>{{ bookService.errorMessage() | transloco }}</span>
       </div>
-      <button class="alert-close" (click)="bookService.errorMessage.set(null)">âœ•</button>
+      <button class="alert-close" (click)="bookService.errorMessage.set(null)">✕</button>
     </div>
   }
 
@@ -160,7 +160,7 @@
     } @else {
       <!-- Empty State -->
       <div class="empty-state">
-        <div class="empty-icon">ðŸ“š</div>
+        <div class="empty-icon">📚</div>
         <h3>{{ 'BOOK.EMPTY.TITLE' | transloco }}</h3>
         <p>{{ 'BOOK.EMPTY.DESC' | transloco }}</p>
         @if (permissionService.validatePermission(role(), 'CREATE_BOOK')) {

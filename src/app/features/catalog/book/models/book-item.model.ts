@@ -94,6 +94,7 @@ export interface BookRaw extends Record<string, unknown> {
   language: string; // Primary language of the book
   language2?: string; // Optional secondary language of the book
   year?: number | string | null; // Sheets may return a numeric year
+  firstPublishedYear?: number | string | null; // First publication year of the work
   country?: string; // Optional country of publication
   description?: string; // Optional context
   rawCategories?: string[]; // Provider categories used for Thema suggestions
@@ -123,6 +124,7 @@ export type BookRawValues = [
   string, //language
   string, //language2
   number | '', //year
+  number | '', //firstPublishedYear
   string, //country
   string, //description
   string, //source
@@ -150,6 +152,7 @@ export interface BookRecord {
   language: string; // Primary language of the book
   language2?: string; // Optional secondary language of the book
   year?: number; // Optional publication year
+  firstPublishedYear?: number; // Optional first publication year of the work
   country?: string; // ISO 3166-1 alpha-3 country code
   description?: string; // Optional context
   rawCategories?: string[]; // Provider categories used for Thema suggestions

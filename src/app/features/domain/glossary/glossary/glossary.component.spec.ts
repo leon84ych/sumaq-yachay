@@ -89,7 +89,7 @@ describe('GlossaryComponent', () => {
         { provide: GlobalMessageService, useValue: { showError } },
         {
           provide: LanguageService,
-          useValue: { languages: signal(['English', 'Japanese', 'JaponÃ©s', 'Quechua']) },
+          useValue: { languages: signal(['English', 'Japanese', 'Japonés', 'Quechua']) },
         },
         {
           provide: LocalDBService,
@@ -217,11 +217,11 @@ describe('GlossaryComponent', () => {
     expect(options.map((option) => option.textContent?.trim())).toEqual([
       'English',
       'Japanese',
-      'JaponÃ©s',
+      'Japonés',
       'Quechua',
     ]);
     options[2].click();
-    expect(component.newLanguage()).toBe('JaponÃ©s');
+    expect(component.newLanguage()).toBe('Japonés');
     languageInput.value = 'Aymara';
     languageInput.dispatchEvent(new Event('input'));
     expect(component.newLanguage()).toBe('Aymara');
