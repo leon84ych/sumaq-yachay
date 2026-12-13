@@ -64,6 +64,7 @@ export class BookDetail {
   readonly item = computed(
     () => this.bookService.items().find((i) => i.id === this.itemId()) ?? null,
   );
+  readonly itemRow = computed(() => this.item()?.row ?? null);
 
   readonly activeDomainName = signal<string | null>(null);
   readonly domainRecordCounts = signal<Record<string, number>>({});
@@ -154,7 +155,7 @@ export class BookDetail {
     });
     // Load the entry's Domain Data Sheets whenever the routed id changes.
     effect(() => {
-      const row = this.item()?.row;
+      const row = this.itemRow();
       if (row !== undefined && row !== null) {
         this.activeDomainName.set(null);
         void this.domainDataService.loadForCatalog(row);

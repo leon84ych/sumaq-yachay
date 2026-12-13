@@ -93,7 +93,7 @@ export class BookEntryCountService {
       .filter((domain) => domain.id.toUpperCase() !== QUIZ_HISTORY_DOMAIN)
       .reduce((count, domain) => count + Math.max(0, Number(domain.count) || 0), 0);
     const book = existing ?? (await this.database.books.where('row').equals(bookRow).first());
-    if (book) await this.persist(book.id, total);
+    if (book && book.count !== total) await this.persist(book.id, total);
     return total;
   }
 

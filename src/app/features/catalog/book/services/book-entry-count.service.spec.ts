@@ -147,9 +147,48 @@ describe('BookEntryCountService', () => {
         { provide: BookDriveRepository, useValue: { getBookInfo, updateItem } },
       ],
     });
+
     const service = TestBed.inject(BookEntryCountService);
 
     expect(await service.applyCreateDelta('book-1')).toBe(5);
     expect(getBookInfo).not.toHaveBeenCalled();
+  });
+
+  it('does not write the catalog when authoritative count is unchanged', async () => {
+    const book = { id: 'book-1', row: 7, count: 9 };
+    const updateItem = vi.fn();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: LocalDBService,
+          useValue: {
+            indexedDB: {
+              books: {
+                where: vi.fn(() => ({ equals: () => ({ first: async () => book }) })),
+              },
+            },
+          },
+        },
+        {
+          provide: BookDriveRepository,
+          useValue: {
+            updateItem,
+            getBookInfo: vi.fn().mockResolvedValue({
+              data: {
+                domains: [
+                  { id: 'INDEX', count: 4 },
+                  { id: 'CONCEPTS', count: 5 },
+                  { id: 'QUIZ_HISTORY', count: 20 },
+                ],
+              },
+            }),
+          },
+        },
+      ],
+    });
+
+    expect(await TestBed.inject(BookEntryCountService).recalculate(7)).toBe(9);
+    expect(updateItem).not.toHaveBeenCalled();
   });
 });
