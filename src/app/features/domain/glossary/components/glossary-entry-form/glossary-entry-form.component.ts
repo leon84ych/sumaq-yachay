@@ -8,7 +8,13 @@ import type { GlossaryComponent } from '../../glossary/glossary.component';
 
 @Component({
   selector: 'app-glossary-entry-form',
-  imports: [FormsModule, TranslocoPipe, TagPickerComponent, DomainEntryFormOverlayComponent, LanguageSelectorComponent],
+  imports: [
+    FormsModule,
+    TranslocoPipe,
+    TagPickerComponent,
+    DomainEntryFormOverlayComponent,
+    LanguageSelectorComponent,
+  ],
   templateUrl: './glossary-entry-form.component.html',
 })
 export class GlossaryEntryFormComponent {

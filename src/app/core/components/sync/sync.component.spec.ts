@@ -8,14 +8,18 @@ import { TranslocoTestingModule } from '@jsverse/transloco';
 import { LocalDBService, IndexedDB } from '../../../shared/local-db/local-db.service';
 import { SyncComponent } from './sync.component';
 import { BackgroundRetrievalService } from '../../services/sync/background-retrieval.service';
+import { ConfigService } from '../../services/config/config.service';
+import { signal } from '@angular/core';
 
 describe('SyncComponent', () => {
   const databaseName = 'sync-component-spec';
   let database: IndexedDB;
+  let sampleMode: ReturnType<typeof signal<boolean>>;
 
   beforeEach(async () => {
     await Dexie.delete(databaseName);
     database = new IndexedDB(databaseName);
+    sampleMode = signal(false);
     TestBed.resetTestingModule();
     await TestBed.configureTestingModule({
       imports: [
@@ -34,7 +38,13 @@ describe('SyncComponent', () => {
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
         }),
       ],
-      providers: [{ provide: LocalDBService, useValue: { indexedDB: database } }],
+      providers: [
+        { provide: LocalDBService, useValue: { indexedDB: database } },
+        {
+          provide: ConfigService,
+          useValue: { isLocalSampleDataEnabled: () => sampleMode() },
+        },
+      ],
     }).compileComponents();
   });
 
@@ -46,21 +56,64 @@ describe('SyncComponent', () => {
 
     expect(fixture.componentInstance.unsyncedCount()).toBe(0);
     expect(fixture.nativeElement.querySelector('.sync-indicator--pending')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe('✓');
+    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe(
+      '✓',
+    );
   });
 
   it('counts pending and failed records across tables and updates after sync', async () => {
     await database.quotes.bulkPut([
-      { id: 'pending', bookId: 'book-1', bookRow: 1, itemRow: 1, quote: 'q', analysis: '', book: '', author: '', page: '', tags: [], contributor: '', syncStatus: 'pending' },
-      { id: 'failed', bookId: 'book-1', bookRow: 1, itemRow: 2, quote: 'q', analysis: '', book: '', author: '', page: '', tags: [], contributor: '', syncStatus: 'error' },
-      { id: 'synced', bookId: 'book-1', bookRow: 1, itemRow: 3, quote: 'q', analysis: '', book: '', author: '', page: '', tags: [], contributor: '', syncStatus: 'synced' },
+      {
+        id: 'pending',
+        bookId: 'book-1',
+        bookRow: 1,
+        itemRow: 1,
+        quote: 'q',
+        analysis: '',
+        book: '',
+        author: '',
+        page: '',
+        tags: [],
+        contributor: '',
+        syncStatus: 'pending',
+      },
+      {
+        id: 'failed',
+        bookId: 'book-1',
+        bookRow: 1,
+        itemRow: 2,
+        quote: 'q',
+        analysis: '',
+        book: '',
+        author: '',
+        page: '',
+        tags: [],
+        contributor: '',
+        syncStatus: 'error',
+      },
+      {
+        id: 'synced',
+        bookId: 'book-1',
+        bookRow: 1,
+        itemRow: 3,
+        quote: 'q',
+        analysis: '',
+        book: '',
+        author: '',
+        page: '',
+        tags: [],
+        contributor: '',
+        syncStatus: 'synced',
+      },
     ]);
     const fixture = TestBed.createComponent(SyncComponent);
     fixture.detectChanges();
     await vi.waitFor(() => expect(fixture.componentInstance.unsyncedCount()).toBe(2));
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.sync-indicator--pending')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe('2');
+    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe(
+      '2',
+    );
 
     await database.quotes.update(['book-1', 'pending'], { syncStatus: 'synced' });
     await vi.waitFor(() => expect(fixture.componentInstance.unsyncedCount()).toBe(1));
@@ -73,14 +126,39 @@ describe('SyncComponent', () => {
 
     const indicator = fixture.nativeElement.querySelector('.sync-indicator');
     expect(indicator.classList).toContain('sync-indicator--retrieving');
-    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe('10');
+    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe(
+      '10',
+    );
 
     operation.progress(4);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe('6');
+    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe(
+      '6',
+    );
 
     operation.end();
     fixture.detectChanges();
     expect(indicator.classList).not.toContain('sync-indicator--retrieving');
+  });
+
+  it('does not report pending records while Local Sample Data mode is active', async () => {
+    await database.quotes.put({
+      id: 'sample',
+      bookId: 'book-1',
+      bookRow: 1,
+      itemRow: 1,
+      quote: 'q',
+      analysis: '',
+      book: '',
+      author: '',
+      page: '',
+      tags: [],
+      contributor: '',
+      syncStatus: 'pending',
+    });
+    sampleMode.set(true);
+    const fixture = TestBed.createComponent(SyncComponent);
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(fixture.componentInstance.unsyncedCount()).toBe(0));
   });
 });

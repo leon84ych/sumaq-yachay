@@ -104,7 +104,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
           itemRow: record.itemRow || stored?.itemRow || 0,
           created,
           updated: now,
-          syncStatus: 'pending',
+          syncStatus: sampleMode ? 'synced' : 'pending',
         },
         stored,
       );

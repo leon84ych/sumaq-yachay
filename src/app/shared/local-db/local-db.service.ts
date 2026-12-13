@@ -221,7 +221,10 @@ export class LocalDBService {
 
   private async seedSamples(): Promise<void> {
     const db = this.indexedDB;
-    if (await db.metadata.get('sample-data-seeded')) return;
+    if (await db.metadata.get('sample-data-seeded')) {
+      await this.markSamplesSynced();
+      return;
+    }
     const data = await Promise.all(
       LOCAL_SAMPLE_BOOKS.map((book) => getLocalSampleDomainData(book.id)),
     );
@@ -269,6 +272,21 @@ export class LocalDBService {
         lastBookRow: Math.max(0, ...books.map((book) => book.row)),
       });
     });
+  }
+
+  private async markSamplesSynced(): Promise<void> {
+    const db = this.indexedDB;
+    const tableNames = [...new Set(Object.values(LOCAL_SAMPLE_DOMAIN_TABLES))];
+    await db.transaction(
+      'rw',
+      [db.books, ...tableNames.map((name) => db.table(name))],
+      async () => {
+        await db.books.toCollection().modify({ syncStatus: 'synced' });
+        for (const tableName of tableNames) {
+          await db.table(tableName).toCollection().modify({ syncStatus: 'synced' });
+        }
+      },
+    );
   }
 
   async getBooks(): Promise<BookRecord[]> {

@@ -4,6 +4,7 @@ import { liveQuery } from 'dexie';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
 import { BackgroundRetrievalService } from '../../services/sync/background-retrieval.service';
+import { ConfigService } from '../../services/config/config.service';
 
 @Component({
   selector: 'app-sync',
@@ -14,9 +15,11 @@ import { BackgroundRetrievalService } from '../../services/sync/background-retri
 })
 export class SyncComponent {
   private readonly database = inject(LocalDBService).indexedDB;
+  private readonly config = inject(ConfigService);
 
   private readonly unsyncedCountSignal = toSignal<number>(
     liveQuery<number>(async () => {
+      if (this.config.isLocalSampleDataEnabled()) return 0;
       const counts = await Promise.all(
         this.database.tables.map((table) =>
           table

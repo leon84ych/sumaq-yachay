@@ -5,13 +5,11 @@ import { PermissionService } from '../../../../../core/services/permission/permi
 import { parseTagsFromArray } from '../../../../../shared/tag-picker/tag-picker.mapper';
 import { StudyTagDirective } from '../../../../../shared/directives/study-tag.directive';
 import { IndexRecord } from '../../model/index-model';
+import { DomainSyncControlsComponent } from '../../../shared/domain-sync-controls/domain-sync-controls.component';
 
 @Component({
   selector: 'app-index-entry-card',
-  imports: [
-    TranslocoPipe,
-    StudyTagDirective,
-  ],
+  imports: [TranslocoPipe, StudyTagDirective, DomainSyncControlsComponent],
   templateUrl: './index-entry-card.component.html',
   styleUrl: './index-entry-card.component.css',
 })

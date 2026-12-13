@@ -24,7 +24,7 @@
     {{ 'DOMAINS.NOTES.READ_NOTE' | transloco }}
   </button>
   <app-domain-sync-controls
-    [status]="canRetry() ? row().syncStatus : null"
+    [status]="row().syncStatus"
     [canRetry]="
       canRetry() &&
       permissionService.validatePermission(role(), pendingDeletion() ? 'DELETE_ROW' : 'CREATE_ROW')
@@ -41,7 +41,7 @@
       sourceText: row().text,
       page: row().page,
       tags: row().tags,
-      bookName: bookName() || row().book || ''
+      bookName: bookName() || row().book || '',
     }"
     [contributor]="row().contributor"
     [page]="row().page"

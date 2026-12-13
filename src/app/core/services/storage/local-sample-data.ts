@@ -27,7 +27,7 @@ export const LOCAL_SAMPLE_BOOKS: BookRecord[] = sampleBookItems.map((item, index
   updatedAt: item.updatedAt ?? new Date().toISOString(),
   count: item.count ?? 0,
   row: index + 1,
-  syncStatus: 'pending',
+  syncStatus: 'synced',
 }));
 
 export const LOCAL_SAMPLE_DOMAIN_TABLES: Record<string, string> = {
@@ -94,6 +94,7 @@ export function normalizeSampleDomainRow(row: Record<string, unknown>): Record<s
   const normalized = { ...row };
   delete normalized['feed'];
   normalized['tags'] = normalizeTagsFromArray(normalized['tags']);
+  normalized['syncStatus'] = 'synced';
   if (!normalized['contributor'] || normalized['contributor'] === 'Local Sample Data') {
     normalized['contributor'] = 'leon84ych';
   }

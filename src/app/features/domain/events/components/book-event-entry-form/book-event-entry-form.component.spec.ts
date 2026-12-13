@@ -10,10 +10,13 @@ describe('BookEventEntryFormComponent', () => {
     const selected = signal<string[]>(['second']);
     const form = {
       editingId: signal<string | null>(null),
-      characters: signal([{ id: 'first', name: 'First character' }, { id: 'second', name: 'Second character' }]),
+      characters: signal([
+        { id: 'first', name: 'First character' },
+        { id: 'second', name: 'Second character' },
+      ]),
       newSecondaryCharacterIds: selected,
       toggleSecondaryCharacter: vi.fn((id: string, checked: boolean) => {
-        selected.update((ids) => checked ? [...ids, id] : ids.filter((item) => item !== id));
+        selected.update((ids) => (checked ? [...ids, id] : ids.filter((item) => item !== id)));
       }),
       newMainCharacterId: signal(''),
       places: signal([]),
@@ -48,7 +51,9 @@ describe('BookEventEntryFormComponent', () => {
     fixture.componentRef.setInput('form', form);
     fixture.detectChanges();
 
-    const group = fixture.nativeElement.querySelector('[aria-labelledby="book-event-secondary-label"]') as HTMLElement;
+    const group = fixture.nativeElement.querySelector(
+      '[aria-labelledby="book-event-secondary-label"]',
+    ) as HTMLElement;
     const options = group.querySelectorAll<HTMLLabelElement>('label');
     const first = options[0].querySelector('input')!;
     const second = options[1].querySelector('input')!;

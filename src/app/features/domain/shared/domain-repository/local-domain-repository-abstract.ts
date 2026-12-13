@@ -155,14 +155,15 @@ export abstract class LocalDomainRepositoryAbstract<
   async addDomainItem(record: TRecord): Promise<TRecord> {
     const table = this.localTable;
     const now = new Date();
+    const sampleMode = this.configService.isLocalSampleDataEnabled();
     const pendingRecord: TRecord = {
       ...(await this.withBookContext(record)),
       created: now,
       updated: now,
-      syncStatus: 'pending',
+      syncStatus: sampleMode ? 'synced' : 'pending',
     };
 
-    if (this.configService.isLocalSampleDataEnabled()) {
+    if (sampleMode) {
       await table.put(pendingRecord);
       return pendingRecord;
     }
@@ -187,14 +188,15 @@ export abstract class LocalDomainRepositoryAbstract<
   async updateDomainItem(record: TRecord): Promise<TRecord> {
     const table = this.localTable;
     const existing = await table.get([record.bookId, record.id]);
+    const sampleMode = this.configService.isLocalSampleDataEnabled();
     const pendingRecord: TRecord = {
       ...(await this.withBookContext(record)),
       created: existing?.created ?? record.created ?? new Date(),
       updated: new Date(),
-      syncStatus: 'pending',
+      syncStatus: sampleMode ? 'synced' : 'pending',
     };
 
-    if (this.configService.isLocalSampleDataEnabled()) {
+    if (sampleMode) {
       await table.put(pendingRecord);
       return pendingRecord;
     }

@@ -37,6 +37,7 @@
     </div>
   }
   <app-domain-sync-controls
+    [status]="row().syncStatus"
     [canRetry]="
       canRetry() &&
       (pendingDeletion()
@@ -55,7 +56,7 @@
       sourceText: row().definition,
       page: row().page,
       tags: row().tags,
-      bookName: bookName() || row().book || ''
+      bookName: bookName() || row().book || '',
     }"
     [contributor]="row().contributor"
     [page]="row().page"
