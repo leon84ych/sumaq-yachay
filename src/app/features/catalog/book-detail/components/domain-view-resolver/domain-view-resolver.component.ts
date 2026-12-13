@@ -14,6 +14,7 @@ import { AssociationsComponent } from '../../../../domain/associations/associati
 import { QuestionsComponent } from '../../../../domain/questions/questions/questions.component';
 import { BookEventsComponent } from '../../../../domain/events/events/book-events.component';
 import { NotesComponent } from '../../../../domain/notes/notes/notes.component';
+import { DomainScrollControlsComponent } from '../../../../domain/shared/domain-scroll-controls/domain-scroll-controls.component';
 
 @Component({
   selector: 'app-domain-view-resolver',
@@ -33,6 +34,7 @@ import { NotesComponent } from '../../../../domain/notes/notes/notes.component';
     QuestionsComponent,
     BookEventsComponent,
     NotesComponent,
+    DomainScrollControlsComponent,
   ],
   templateUrl: './domain-view-resolver.component.html',
 })

@@ -58,6 +58,14 @@
   margin-left: auto;
 }
 
+.domain-custom-action {
+  margin-left: auto;
+}
+
+.domain-custom-action + .add-entry-btn {
+  margin-left: 0;
+}
+
 .delete-domain-btn {
   display: inline-flex;
   align-items: center;
@@ -127,6 +135,10 @@
   }
 
   .add-entry-btn {
+    margin-left: 0;
+  }
+
+  .domain-custom-action {
     margin-left: 0;
   }
 }

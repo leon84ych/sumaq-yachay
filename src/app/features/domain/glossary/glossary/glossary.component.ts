@@ -21,6 +21,7 @@ import {
   parseTagsFromArray,
 } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
+import { normalizeLanguageName } from '../../../../shared/language/language.service';
 import { GlossaryEntryCardComponent } from '../components/glossary-entry-card/glossary-entry-card.component';
 import { GlossaryEntryFormComponent } from '../components/glossary-entry-form/glossary-entry-form.component';
 import {
@@ -138,7 +139,7 @@ export class GlossaryComponent implements OnInit {
       this.bookName.set(book?.name ?? '');
       this.bookAuthor.set(book?.author ?? '');
       this.bookRow.set(book?.row ?? null);
-      this.bookLanguage.set(book?.language ?? '');
+      this.bookLanguage.set(normalizeLanguageName(book?.language));
       this.newLanguage.set(this.bookLanguage());
       await this.refreshAllowedTags();
       this.sync.observe();

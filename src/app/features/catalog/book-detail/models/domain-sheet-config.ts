@@ -131,7 +131,6 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'coordinates',
       'color',
       'description',
-      'source',
       'page',
       'tags',
       'contributor',

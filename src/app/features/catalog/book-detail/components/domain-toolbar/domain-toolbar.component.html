@@ -97,6 +97,17 @@
         {{ 'BOOK_DETAIL.DOMAIN_TOOLBAR.DELETE' | transloco }}
       </button>
     }
+    @if (domainAction(); as action) {
+      <button
+        type="button"
+        class="btn-secondary domain-custom-action"
+        [disabled]="action.disabled"
+        [attr.aria-pressed]="action.pressed"
+        (click)="action.run()"
+      >
+        {{ action.label | transloco }}
+      </button>
+    }
     @if (canAdd()) {
       <button type="button" class="btn-primary add-entry-btn" (click)="addEntry.emit()">
         + {{ 'DOMAINS.INDEX.ADD_ENTRY' | transloco }}

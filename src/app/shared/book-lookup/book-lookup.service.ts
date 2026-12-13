@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BookLookupResult, GoogleBooksLookup, OpenLibraryLookup } from './book-lookup.models';
 import { parseIsbn } from './isbn';
+import { normalizeLanguageName } from '../language/language.service';
 
 const OPEN_LIBRARY_URL =
   'https://openlibrary.org/api/books?bibkeys=ISBN:<isbn>&format=json&jscmd=data';
@@ -212,20 +213,7 @@ function positiveInteger(value: unknown): number | undefined {
 }
 
 function language(value: string): string {
-  const code = value.replace('/languages/', '').toLowerCase();
-  const names: Record<string, string> = {
-    en: 'English',
-    eng: 'English',
-    es: 'Spanish',
-    spa: 'Spanish',
-    fr: 'French',
-    fra: 'French',
-    de: 'German',
-    deu: 'German',
-    pt: 'Portuguese',
-    por: 'Portuguese',
-  };
-  return names[code] ?? (value.length <= 4 ? value.toUpperCase() : value);
+  return normalizeLanguageName(value);
 }
 
 function coverUrl(value: unknown): string {

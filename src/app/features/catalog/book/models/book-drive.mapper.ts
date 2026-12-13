@@ -11,6 +11,7 @@ import {
 } from './book-item.model';
 import { parseSyncStatus } from '../../../../core/infrastructure/persistence-mappers';
 import { normalizeCountryValue } from '../../../../shared/country/country.service';
+import { normalizeLanguageName } from '../../../../shared/language/language.service';
 
 @Injectable({ providedIn: 'root' })
 export class BookDriveMapper implements PersistenceMapper<BookRecord, BookRaw, BookRawValues> {
@@ -18,7 +19,8 @@ export class BookDriveMapper implements PersistenceMapper<BookRecord, BookRaw, B
     return {
       ...raw,
       isbn: normalizeBookIsbn(raw.isbn),
-      language2: raw.language2?.trim() || '',
+      language: normalizeLanguageName(raw.language),
+      language2: normalizeLanguageName(raw.language2),
       year: normalizeBookYear(raw.year),
       firstPublishedYear: normalizeBookYear(raw.firstPublishedYear),
       country: normalizeCountryValue(raw.country),

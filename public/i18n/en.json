@@ -14,6 +14,9 @@
     "SIGN_OUT": "Sign out"
   },
   "COMMON": {
+    "PAGE_SCROLL": "Page scroll controls",
+    "SCROLL_TOP": "Scroll to top",
+    "SCROLL_BOTTOM": "Scroll to bottom",
     "PREVIEW": "Preview",
     "SAVE": "Save",
     "CANCEL": "Cancel",
@@ -307,8 +310,8 @@
       "SEARCH": "Search {{domain}}...",
       "RECORDS": "records",
       "DELETE": "Delete Domain",
-      "SHOW_INFO": "Show domain info",
-      "HIDE_INFO": "Hide domain info",
+      "SHOW_INFO": "Show help",
+      "HIDE_INFO": "Hide help",
       "RELATIONS_PREREQUISITE": "Add Characters first. Relations require a source and target character.",
       "ASSOCIATIONS_PREREQUISITE": "Add Concepts first. Associations require a source and target concept.",
       "EVENTS_PREREQUISITE": "Add Characters and Places first when an event needs those references."
@@ -773,7 +776,6 @@
       "COLOR_REQUIRED": "Choose a map color.",
       "DESCRIPTION": "Description",
       "DESCRIPTION_TOO_LONG": "Description must be {{max}} characters or fewer.",
-      "SOURCE": "Source / Origin",
       "TAGS": "Tags (#hashtags)",
       "CHARACTERS_LEFT": "{{count}} characters remaining",
       "SEARCH": "Search places...",

@@ -1,0 +1,24 @@
+@if (visible()) {
+  <nav class="domain-scroll-controls" [attr.aria-label]="'COMMON.PAGE_SCROLL' | transloco">
+    <button
+      type="button"
+      [attr.aria-label]="'COMMON.SCROLL_TOP' | transloco"
+      [title]="'COMMON.SCROLL_TOP' | transloco"
+      (click)="scrollToTop()"
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="m5 12 5-5 5 5" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      [attr.aria-label]="'COMMON.SCROLL_BOTTOM' | transloco"
+      [title]="'COMMON.SCROLL_BOTTOM' | transloco"
+      (click)="scrollToBottom()"
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="m5 8 5 5 5-5" />
+      </svg>
+    </button>
+  </nav>
+}

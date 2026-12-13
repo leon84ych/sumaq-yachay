@@ -11,6 +11,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { BookRecord, getBookThema, normalizeBookIsbn } from '../../models/book-item.model';
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
 import { LanguageSelectorComponent } from '../../../../../shared/language/language-selector.component';
+import { normalizeLanguageName } from '../../../../../shared/language/language.service';
 import { CountrySelectorComponent } from '../../../../../shared/country/country-selector.component';
 import { ThemaSelectorComponent } from '../../../../../shared/thema/thema-selector.component';
 import { ThemaService } from '../../../../../shared/thema/thema.service';
@@ -483,8 +484,8 @@ export class BookFormModalComponent {
       subtitle: this.readString(data['subtitle']),
       author: this.readString(data['author']),
       publisher: this.readString(data['publisher']),
-      language: this.readString(data['language']),
-      language2: this.readString(data['language2']),
+      language: normalizeLanguageName(this.readString(data['language'])),
+      language2: normalizeLanguageName(this.readString(data['language2'])),
       year: year ?? null,
       firstPublishedYear: firstPublishedYear ?? null,
       country,

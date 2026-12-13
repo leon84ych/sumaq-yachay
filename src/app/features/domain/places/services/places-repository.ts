@@ -17,7 +17,11 @@ export class PlaceRepository extends LocalDomainRepositoryAbstract<PlaceRecord> 
     return this.driveRepository;
   }
 
-  async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<PlaceRecord[]> {
+  async getDomain(
+    bookRow: number,
+    total: number | null = null,
+    onPage?: (retrieved: number) => void,
+  ): Promise<PlaceRecord[]> {
     const snapshot = await this.snapshotForRefresh(bookRow);
     const raws: PlaceRaw[] = await this.driveRepository.getDomain(bookRow, total, onPage);
     const ownerBook = snapshot.book;
@@ -30,6 +34,4 @@ export class PlaceRepository extends LocalDomainRepositoryAbstract<PlaceRecord> 
 
     return this.mergeRemoteRecords(persistable, snapshot);
   }
-
-
 }

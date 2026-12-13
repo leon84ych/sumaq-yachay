@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   OnInit,
   computed,
   effect,
@@ -34,6 +35,7 @@ import {
   PlaceType,
 } from '../model/places-model';
 import { PlaceDataService } from '../services/places.service';
+import { DomainToolbarActionsService } from '../../../catalog/book-detail/components/domain-toolbar/domain-toolbar-actions.service';
 
 @Component({
   selector: 'app-domain-places',
@@ -48,6 +50,7 @@ import { PlaceDataService } from '../services/places.service';
   styleUrl: './places.component.css',
 })
 export class PlacesComponent implements OnInit {
+  private readonly toolbarActions = inject(DomainToolbarActionsService);
   readonly bookId = input.required<string>();
   readonly isAddingEntry = input(false);
   readonly closeEntry = output<void>();
@@ -74,7 +77,6 @@ export class PlacesComponent implements OnInit {
   readonly newCoordinates = signal('');
   readonly newColor = signal(PLACE_DEFAULT_COLOR);
   readonly newDescription = signal('');
-  readonly newSource = signal('');
   readonly newPage = signal('');
   readonly descriptionMaxLength = PLACE_DESCRIPTION_MAX_LENGTH;
   readonly descriptionCharactersRemaining = computed(
@@ -125,7 +127,6 @@ export class PlacesComponent implements OnInit {
             row.coordinates ?? '',
             row.color,
             row.description ?? '',
-            row.source ?? '',
             row.contributor,
             ...row.tags,
           ],
@@ -136,6 +137,15 @@ export class PlacesComponent implements OnInit {
   });
 
   constructor() {
+    effect(() => {
+      const visible = this.showMap();
+      this.toolbarActions.register('PLACES', {
+        label: visible ? 'DOMAINS.PLACES.VIEW_LIST' : 'DOMAINS.PLACES.VIEW_MAP',
+        pressed: visible,
+        run: () => this.showMap.update((current) => !current),
+      });
+    });
+    inject(DestroyRef).onDestroy(() => this.toolbarActions.unregister('PLACES'));
     effect(() => {
       if (this.isAddingEntry()) {
         untracked(() => void this.refreshAllowedTags());
@@ -193,7 +203,6 @@ export class PlacesComponent implements OnInit {
     this.newCoordinates.set(record.coordinates ?? '');
     this.newColor.set(record.color);
     this.newDescription.set(record.description ?? '');
-    this.newSource.set(record.source ?? '');
     this.newPage.set(record.page ?? '');
     this.newTags.set(record.tags);
     void this.refreshAllowedTags();
@@ -209,7 +218,6 @@ export class PlacesComponent implements OnInit {
     this.newCoordinates.set('');
     this.newColor.set(PLACE_DEFAULT_COLOR);
     this.newDescription.set('');
-    this.newSource.set('');
     this.newPage.set('');
     this.newTags.set([]);
     this.closeEntry.emit();
@@ -248,7 +256,6 @@ export class PlacesComponent implements OnInit {
       coordinates: this.newCoordinates().trim() || undefined,
       color: this.newColor(),
       description: this.newDescription().trim() || undefined,
-      source: this.newSource().trim() || undefined,
       page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
       contributor: original?.contributor ?? '',

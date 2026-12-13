@@ -133,16 +133,6 @@
       </small>
     </div>
     <div class="form-group">
-      <label for="place-source">{{ 'DOMAINS.PLACES.SOURCE' | transloco }}</label>
-      <input
-        id="place-source"
-        type="text"
-        [ngModel]="form().newSource()"
-        (ngModelChange)="form().newSource.set($event)"
-        maxlength="100"
-      />
-    </div>
-    <div class="form-group">
       <label for="place-page">{{ 'DOMAINS.PAGE' | transloco }}</label>
       <input
         id="place-page"

@@ -16,10 +16,10 @@ const place: PlaceRecord = {
   coordinates: '53.3498, -6.2603',
   color: '#26734d',
   description: 'A city.',
-  source: 'Atlas',
   tags: ['#setting', '#history'],
   contributor: 'reader@example.com',
-  syncStatus: 'pending',
+  syncStatus: 'synced',
+  updated: expect.any(String),
 };
 
 describe('PlaceDriveRepository', () => {
@@ -33,7 +33,19 @@ describe('PlaceDriveRepository', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    TestBed.configureTestingModule({ providers: [{ provide: DOMAIN_API, useValue: api }, { provide: LocalDBService, useValue: { indexedDB: { books: { get: async () => ({ name: place.book ?? '', author: place.author ?? '' }) } } } }] });
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: DOMAIN_API, useValue: api },
+        {
+          provide: LocalDBService,
+          useValue: {
+            indexedDB: {
+              books: { get: async () => ({ name: place.book ?? '', author: place.author ?? '' }) },
+            },
+          },
+        },
+      ],
+    });
     repository = TestBed.inject(PlaceDriveRepository);
   });
 
@@ -52,24 +64,30 @@ describe('PlaceDriveRepository', () => {
 
     const created = await repository.addDomainItem(place);
 
-    expect(api.addDomainItem).toHaveBeenCalledWith(8, 'book-1', 'PLACES', expect.objectContaining({
-      id: 'place-1',
-      book: '',
-      author: '',
-      bookId: 'book-1',
-      bookRow: 8,
-      itemRow: 21,
-      name: 'Dublin',
-      type: 'city',
-      nature: 'real',
-      coordinates: '53.3498, -6.2603',
-      color: '#26734d',
-      description: 'A city.',
-      source: 'Atlas',
-      tags: '#setting|#history',
-      contributor: 'reader@example.com',
-      syncStatus: 'pending',
-    }));
+    expect(api.addDomainItem).toHaveBeenCalledWith(
+      8,
+      'book-1',
+      'PLACES',
+      expect.objectContaining({
+        id: 'place-1',
+        book: '',
+        author: '',
+        bookId: 'book-1',
+        bookRow: 8,
+        itemRow: 21,
+        name: 'Dublin',
+        type: 'city',
+        nature: 'real',
+        coordinates: '53.3498, -6.2603',
+        color: '#26734d',
+        description: 'A city.',
+        tags: '#setting|#history',
+        contributor: 'reader@example.com',
+        syncStatus: 'synced',
+        created: expect.any(String),
+        updated: expect.any(String),
+      }),
+    );
     expect(created).toMatchObject({ id: 'drive-place-id', syncStatus: 'synced' });
   });
 
