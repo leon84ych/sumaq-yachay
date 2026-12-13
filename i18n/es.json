@@ -276,8 +276,8 @@
       "SEARCH": "Buscar en {{domain}}...",
       "RECORDS": "registros",
       "DELETE": "Eliminar dominio",
-      "SHOW_INFO": "Mostrar información del dominio",
-      "HIDE_INFO": "Ocultar información del dominio",
+      "SHOW_INFO": "Mostrar ayuda",
+      "HIDE_INFO": "Ocultar ayuda",
       "RELATIONS_PREREQUISITE": "Añade personajes primero. Las relaciones requieren un personaje de origen y uno de destino.",
       "ASSOCIATIONS_PREREQUISITE": "Añade conceptos primero. Las asociaciones requieren un concepto de origen y uno de destino.",
       "EVENTS_PREREQUISITE": "Añade personajes y lugares primero cuando un evento necesite esas referencias."
@@ -743,7 +743,6 @@
       "COLOR_REQUIRED": "Selecciona un color para el mapa.",
       "DESCRIPTION": "Descripción",
       "DESCRIPTION_TOO_LONG": "La descripción debe tener como máximo {{max}} caracteres.",
-      "SOURCE": "Fuente / Origen",
       "TAGS": "Etiquetas (#hashtags)",
       "CHARACTERS_LEFT": "{{count}} caracteres restantes",
       "SEARCH": "Buscar lugares...",
@@ -766,6 +765,9 @@
     }
   },
   "COMMON": {
+    "PAGE_SCROLL": "Controles de desplazamiento",
+    "SCROLL_TOP": "Ir al inicio",
+    "SCROLL_BOTTOM": "Ir al final",
     "PREVIEW": "Vista previa",
     "SAVE": "Guardar",
     "CANCEL": "Cancelar",
