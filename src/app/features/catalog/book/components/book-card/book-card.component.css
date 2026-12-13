@@ -7,7 +7,10 @@
   border-radius: var(--radius-md);
   padding: 1.25rem;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
   position: relative;
   cursor: pointer;
 }
@@ -171,6 +174,25 @@
   font-size: 0.9rem;
 }
 
+.reading-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.reading-dates > div {
+  display: grid;
+  gap: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.reading-dates strong {
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
 .sheet-meta {
   display: inline-flex;
   align-items: center;
@@ -214,7 +236,7 @@
   user-select: none;
 }
 
-.active-toggle input[type="checkbox"] {
+.active-toggle input[type='checkbox'] {
   accent-color: var(--secondary);
   width: 15px;
   height: 15px;

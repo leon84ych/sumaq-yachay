@@ -53,10 +53,18 @@ describe('QuestionPracticeService', () => {
           provide: LocalDBService,
           useValue: {
             indexedDB: {
-              books: { toArray: vi.fn().mockResolvedValue([
-                { id: 'book-1', row: 1, name: 'Book One', author: 'Author One' },
-                { id: 'book-2', row: 2, name: 'Book Two', author: 'Author Two' },
-              ]) },
+              books: {
+                toArray: vi.fn().mockResolvedValue([
+                  { id: 'book-1', row: 1, name: 'Book One', author: 'Author One', studying: true },
+                  {
+                    id: 'book-2',
+                    row: 2,
+                    name: 'Book Two',
+                    author: 'Author Two',
+                    studying: true,
+                  },
+                ]),
+              },
               questions: { toArray: vi.fn(async () => v2Questions) },
             },
           },
@@ -103,6 +111,20 @@ describe('QuestionPracticeService', () => {
     const result = await service.loadRandomBatch({ limit: 50 });
 
     expect(result).toHaveLength(10);
+  });
+
+  it('excludes books not being studied and reports them for a matching search', async () => {
+    const database = TestBed.inject(LocalDBService).indexedDB;
+    database.books.toArray = vi
+      .fn()
+      .mockResolvedValue([
+        { id: 'book-1', row: 1, name: 'Book One', author: 'Author One', studying: false },
+      ]);
+    v2Questions = [v2Questions[0]];
+    const service = TestBed.inject(QuestionPracticeService);
+
+    expect(await service.loadRandomBatch({ query: 'Book One' })).toEqual([]);
+    expect(await service.disabledBookNamesForQuery('Book One')).toEqual(['Book One']);
   });
 
   it('includes v2 questions in practice using bookRow for attempt attribution', async () => {

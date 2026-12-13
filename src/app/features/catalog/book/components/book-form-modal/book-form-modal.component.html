@@ -20,7 +20,7 @@
         [attr.aria-label]="'COMMON.CLOSE' | transloco"
         (click)="requestClose()"
       >
-        ✕
+        âœ•
       </button>
     </div>
 
@@ -212,7 +212,7 @@
           @for (suggestion of suggestions(); track suggestion.code) {
             <div class="thema-suggestion">
               <span
-                ><strong>{{ suggestion.code }}</strong> — {{ suggestion.label }}</span
+                ><strong>{{ suggestion.code }}</strong> â€” {{ suggestion.label }}</span
               >
               <div class="suggestion-actions">
                 <button type="button" class="btn-link" (click)="selectPrimary(suggestion.code)">
@@ -385,6 +385,25 @@
         <span class="field-hint">{{ 'BOOK.MODAL.PAGE_HELP' | transloco }}</span>
       </div>
 
+      <div class="form-group">
+        <label for="start-date">{{ 'BOOK.MODAL.START_DATE_LABEL' | transloco }}</label>
+        <input id="start-date" type="date" formControlName="startDate" class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label for="end-date">{{ 'BOOK.MODAL.END_DATE_LABEL' | transloco }}</label>
+        <input
+          id="end-date"
+          type="date"
+          formControlName="endDate"
+          [min]="form.controls.startDate.value || null"
+          class="form-control"
+        />
+        @if (form.hasError('readingDateRange')) {
+          <span class="field-error">{{ 'BOOK.MODAL.READING_DATE_RANGE_ERROR' | transloco }}</span>
+        }
+      </div>
+
       <!-- Description Field -->
       <div class="form-group">
         <label for="description">{{ 'BOOK.MODAL.DESCRIPTION_LABEL' | transloco }}</label>
@@ -397,11 +416,11 @@
         ></textarea>
       </div>
 
-      <!-- Active Checkbox -->
+      <!-- Learning status -->
       <div class="form-group-checkbox">
         <label class="checkbox-label">
-          <input type="checkbox" formControlName="active" />
-          <span>{{ 'BOOK.MODAL.ACTIVE_LABEL' | transloco }}</span>
+          <input type="checkbox" formControlName="studying" />
+          <span>{{ 'BOOK.MODAL.STUDYING_LABEL' | transloco }}</span>
         </label>
       </div>
       <!-- Modal Actions -->

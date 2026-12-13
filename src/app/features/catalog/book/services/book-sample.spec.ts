@@ -98,7 +98,7 @@ describe('sample book CRUD', () => {
       name: 'Local book',
       author: 'Author',
       language: 'Quechua',
-      active: true,
+      studying: true,
       page: 0,
       pages: 0,
       count: 0,
@@ -120,8 +120,8 @@ describe('sample book CRUD', () => {
       row: initialMaxRow + 1,
       name: 'Edited',
     });
-    await service.toggleActive(service.items().find((book) => book.id === input.id)!);
-    expect(await database.books.get(input.id)).toMatchObject({ active: false });
+    await service.toggleStudying(service.items().find((book) => book.id === input.id)!);
+    expect(await database.books.get(input.id)).toMatchObject({ studying: false });
     expect(
       await service.deleteBookRecord(service.items().find((book) => book.id === input.id)!),
     ).toBe(true);

@@ -3,7 +3,11 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { parseTagsFromArray } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { matchesStudySearch, parseStudySearch } from '../../../../shared/utils/study-search';
-import { QuestionOption, QuestionRecord, QuestionType } from '../../../domain/questions/model/questions-model';
+import {
+  QuestionOption,
+  QuestionRecord,
+  QuestionType,
+} from '../../../domain/questions/model/questions-model';
 
 export interface QuestionPracticeFilters {
   query?: string;
@@ -51,6 +55,7 @@ export class QuestionPracticeService {
 
     for (const question of questions) {
       const book = bookById.get(question.bookId);
+      if (!book?.studying) continue;
       const tags = parseTagsFromArray(question.tags);
 
       const bookName = question.bookName || book?.name || '';
@@ -91,6 +96,23 @@ export class QuestionPracticeService {
     this.shuffle(matching);
     const requestedLimit = Math.max(0, filters.limit ?? MAX_BATCH_SIZE);
     return matching.slice(0, Math.min(MAX_BATCH_SIZE, requestedLimit));
+  }
+
+  async disabledBookNamesForQuery(query: string): Promise<string[]> {
+    const trimmed = query.trim();
+    if (!trimmed) return [];
+    const search = parseStudySearch(trimmed);
+    const books = await this.localDBService.indexedDB.books.toArray();
+    return books
+      .filter(
+        (book) =>
+          !book.studying &&
+          matchesStudySearch(search, [book.name, book.author], [], {
+            book: book.name,
+            author: book.author,
+          }),
+      )
+      .map((book) => book.name);
   }
 
   optionsFor(question: QuestionPracticeItem): QuestionOption[] {

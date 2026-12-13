@@ -44,6 +44,7 @@ export class Learn {
   readonly isLoading = signal(false);
   readonly hasMore = signal(true);
   readonly errorMessage = signal<string | null>(null);
+  readonly learningDisabledBooks = signal<string[]>([]);
   private searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
   private requestVersion = 0;
 
@@ -211,6 +212,7 @@ export class Learn {
   ): Promise<void> {
     try {
       let batch = await this.learnFeedService.loadRandomBatch(this.seenEntryIds, BATCH_SIZE, query);
+      this.learningDisabledBooks.set(await this.learnFeedService.disabledBookNamesForQuery(query));
       if (allowRemote && batch.length < BATCH_SIZE && this.learnFeedService.canFetchRemote()) {
         batch = await this.learnFeedService.loadRemoteBatch(this.seenEntryIds, BATCH_SIZE, query);
       }

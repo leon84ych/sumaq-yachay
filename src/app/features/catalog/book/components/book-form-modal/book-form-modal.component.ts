@@ -78,28 +78,39 @@ export class BookFormModalComponent {
   };
 
   // 1. Updated FormControls to match the new schema properties
-  form = this.fb.group({
-    id: ['', [Validators.required, Validators.maxLength(100), this.uniqueCatalogIdValidator]],
-    isbn: ['', Validators.maxLength(32)],
-    name: ['', [Validators.required, Validators.maxLength(100)]],
-    subtitle: [''],
-    themaMainSubject: ['', Validators.required],
-    themaAdditionalSubjects: [[] as string[]],
-    themaQualifiers: [[] as string[]],
-    author: ['', Validators.required],
-    publisher: [''],
-    language: ['', Validators.required],
-    language2: [''],
-    year: [null as number | null, [Validators.min(1), Validators.max(9999)]],
-    country: ['', [Validators.pattern(/^[A-Z]{3}$/)]],
-    page: [0],
-    pages: [0],
-    description: [''],
-    workKey: [''],
-    coverUrl: [''],
-    source: [''],
-    active: [true],
-  });
+  form = this.fb.group(
+    {
+      id: ['', [Validators.required, Validators.maxLength(100), this.uniqueCatalogIdValidator]],
+      isbn: ['', Validators.maxLength(32)],
+      name: ['', [Validators.required, Validators.maxLength(100)]],
+      subtitle: [''],
+      themaMainSubject: ['', Validators.required],
+      themaAdditionalSubjects: [[] as string[]],
+      themaQualifiers: [[] as string[]],
+      author: ['', Validators.required],
+      publisher: [''],
+      language: ['', Validators.required],
+      language2: [''],
+      year: [null as number | null, [Validators.min(1), Validators.max(9999)]],
+      country: ['', [Validators.pattern(/^[A-Z]{3}$/)]],
+      page: [0],
+      pages: [0],
+      startDate: [''],
+      endDate: [''],
+      description: [''],
+      workKey: [''],
+      coverUrl: [''],
+      source: [''],
+      studying: [true],
+    },
+    {
+      validators: (control) => {
+        const start = String(control.get('startDate')?.value ?? '');
+        const end = String(control.get('endDate')?.value ?? '');
+        return start && end && end < start ? { readingDateRange: true } : null;
+      },
+    },
+  );
 
   constructor() {
     effect(() => {
@@ -129,11 +140,13 @@ export class BookFormModalComponent {
           country: item.country ?? '',
           page: item.page ?? 0,
           pages: item.pages ?? 0,
+          startDate: item.startDate ?? '',
+          endDate: item.endDate ?? '',
           description: item.description || '',
           workKey: item.workKey ?? '',
           coverUrl: item.coverUrl ?? '',
           source: item.source || '',
-          active: item.active,
+          studying: item.studying,
         });
       } else {
         this.form.get('id')?.enable();
@@ -154,11 +167,13 @@ export class BookFormModalComponent {
           country: '',
           page: 0,
           pages: 0,
+          startDate: '',
+          endDate: '',
           description: '',
           workKey: '',
           coverUrl: '',
           source: '',
-          active: true,
+          studying: true,
         });
       }
       this.initialFormState = JSON.stringify(this.form.getRawValue());
@@ -211,10 +226,12 @@ export class BookFormModalComponent {
       workKey: formValue.workKey?.trim() || '',
       coverUrl: formValue.coverUrl?.trim() || '',
       source: formValue.source || '',
-      active: !!formValue.active,
+      studying: !!formValue.studying,
       row: existing ? existing.row : 0,
       page: formValue.page ?? 0,
       pages: formValue.pages ?? 0,
+      startDate: formValue.startDate?.trim() || undefined,
+      endDate: formValue.endDate?.trim() || undefined,
       count: existing?.count ?? 0,
     };
 

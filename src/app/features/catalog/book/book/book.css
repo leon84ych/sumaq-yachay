@@ -282,7 +282,9 @@
 
 /* Animation */
 @keyframes sync-bounce {
-  50% { transform: translateY(2px); }
+  50% {
+    transform: translateY(2px);
+  }
 }
 
 .btn-sync--busy svg {

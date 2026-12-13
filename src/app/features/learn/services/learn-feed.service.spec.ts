@@ -77,7 +77,13 @@ describe('LearnFeedService', () => {
                 toArray: vi
                   .fn()
                   .mockResolvedValue([
-                    { id: 'book-001', row: 1, name: 'Book One', author: 'Author One' },
+                    {
+                      id: 'book-001',
+                      row: 1,
+                      name: 'Book One',
+                      author: 'Author One',
+                      studying: true,
+                    },
                   ]),
               },
               indexes: { toArray: vi.fn(async () => indexRows) },

@@ -95,7 +95,7 @@ describe('Google Drive adapters', () => {
       author: 'Author',
       publisher: 'Publisher',
       language: 'English',
-      active: true,
+      studying: true,
       page: 3,
       pages: 100,
       updatedAt: '2026-01-01T00:00:00.000Z',

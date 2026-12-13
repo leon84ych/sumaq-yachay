@@ -1,6 +1,6 @@
 <div
   class="card"
-  [class.inactive]="!item().active"
+  [class.inactive]="!item().studying"
   [class.highlighted]="highlighted()"
   [routerLink]="['/catalog', item().id]"
 >
@@ -38,7 +38,7 @@
           <span>{{ item().year }}</span>
         }
         @if (item().year && item().country) {
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true">Ã‚Â·</span>
         }
         @if (item().country) {
           <span>{{ countryService.label(item().country!) }}</span>
@@ -68,6 +68,11 @@
 
     <p class="card-desc">{{ item().description || ('BOOK.CARD.NO_DESCRIPTION' | transloco) }}</p>
 
+    <div class="entry-count">
+      <span>{{ 'BOOK.CARD.ENTRIES' | transloco }}</span>
+      <strong>{{ item().count ?? 0 }}</strong>
+    </div>
+
     <div class="progress">
       <div class="progress-labels">
         <span
@@ -87,10 +92,22 @@
       </div>
     </div>
 
-    <div class="entry-count">
-      <span>{{ 'BOOK.CARD.ENTRIES' | transloco }}</span>
-      <strong>{{ item().count ?? 0 }}</strong>
-    </div>
+    @if (item().startDate || item().endDate) {
+      <div class="reading-dates">
+        @if (item().startDate) {
+          <div>
+            <span>{{ 'BOOK.MODAL.START_DATE_LABEL' | transloco }}</span>
+            <strong>{{ readingDate(item().startDate!) | date: 'mediumDate' }}</strong>
+          </div>
+        }
+        @if (item().endDate) {
+          <div>
+            <span>{{ 'BOOK.MODAL.END_DATE_LABEL' | transloco }}</span>
+            <strong>{{ readingDate(item().endDate!) | date: 'mediumDate' }}</strong>
+          </div>
+        }
+      </div>
+    }
 
     <!-- Metadata Grid (Sheet ID & Source URL) -->
     <div class="meta-links-group">
@@ -137,10 +154,10 @@
     </div>
 
     @if (permissionService.validatePermission(role(), 'UPDATE_BOOK')) {
-      <label class="active-toggle" title="Toggle active in Master Index">
-        <input type="checkbox" [checked]="item().active" (change)="toggleActive.emit(item())" />
+      <label class="active-toggle" [title]="'BOOK.CARD.TOGGLE_STUDYING' | transloco">
+        <input type="checkbox" [checked]="item().studying" (change)="toggleStudying.emit(item())" />
         <span class="status-label">{{
-          (item().active ? 'BOOK.CARD.ACTIVE' : 'BOOK.CARD.INACTIVE') | transloco
+          (item().studying ? 'BOOK.CARD.STUDYING' : 'BOOK.CARD.NOT_STUDYING') | transloco
         }}</span>
       </label>
     }

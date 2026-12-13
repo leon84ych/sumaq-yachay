@@ -21,7 +21,7 @@ export const LOCAL_SAMPLE_BOOKS: BookRecord[] = sampleBookItems.map((item, index
   workKey: item.workKey?.trim() || '',
   coverUrl: item.coverUrl?.trim() || '',
   source: item.source,
-  active: item.active ?? true,
+  studying: item.studying ?? true,
   page: item.page ?? 0,
   pages: item.pages ?? 0,
   updatedAt: item.updatedAt ?? new Date().toISOString(),

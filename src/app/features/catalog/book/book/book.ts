@@ -72,8 +72,8 @@ export class BookList {
     }
   }
 
-  async handleToggleActive(item: BookRecord): Promise<void> {
-    await this.bookService.toggleActive(item);
+  async handleToggleStudying(item: BookRecord): Promise<void> {
+    await this.bookService.toggleStudying(item);
   }
 
   async handleDeleteItem(id: string): Promise<void> {

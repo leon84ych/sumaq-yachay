@@ -48,7 +48,7 @@ export interface PendingDomainWrite {
 
 const VERSION_ONE_STORES = {
   books:
-    'id, row, subject, topic, name, author, description, source, active, syncStatus, updatedAt',
+    'id, row, subject, topic, name, author, description, source, studying, syncStatus, updatedAt',
   indexes: '[bookId+id], bookId, id, row, book, author, *tags',
   tags: '[bookId+id], bookId, id, row, name, scope, subject, topic, book, author',
   quotes: '[bookId+id], bookId, id, bookRow, itemRow, author, *tags',
@@ -187,6 +187,19 @@ export class IndexedDB extends Dexie {
           .toCollection()
           .modify((attempt) => {
             if (!attempt.sessionId) attempt.sessionId = `legacy-${attempt.bookId}-${attempt.id}`;
+          });
+        this.version(15)
+          .stores({
+            books: 'id, row, name, author, description, source, studying, syncStatus, updatedAt',
+          })
+          .upgrade(async (transaction) => {
+            await transaction
+              .table<BookRecord>('books')
+              .toCollection()
+              .modify((book) => {
+                if (typeof book.studying !== 'boolean') book.studying = true;
+                delete (book as BookRecord & { active?: boolean }).active;
+              });
           });
       });
   }

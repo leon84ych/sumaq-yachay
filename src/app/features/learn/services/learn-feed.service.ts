@@ -197,13 +197,14 @@ export class LearnFeedService {
             throw new Error(`Could not record last seen for feed entry ${entry.id}.`);
           }
           if (!this.configService.isLocalSampleDataEnabled()) {
-            void this.domainSync.save(
-              entry.domain,
-              { ...entry.sourceRow, ...changes } as unknown as Domain,
-              true,
-            ).catch(error =>
-              console.warn(`Could not queue last-seen sync for ${entry.domain}/${entry.id}:`, error),
-            );
+            void this.domainSync
+              .save(entry.domain, { ...entry.sourceRow, ...changes } as unknown as Domain, true)
+              .catch((error) =>
+                console.warn(
+                  `Could not queue last-seen sync for ${entry.domain}/${entry.id}:`,
+                  error,
+                ),
+              );
           }
         } else {
           const updated = await this.localDBService.indexedDB.table(tableName).update(key, changes);
@@ -311,7 +312,7 @@ export class LearnFeedService {
     for (const [domain, rows] of domainRows) {
       for (const sourceRow of rows as unknown as Record<string, unknown>[]) {
         const bookRecord = bookById.get(String(sourceRow['bookId']));
-        if (!bookRecord) {
+        if (!bookRecord?.studying) {
           continue;
         }
 
@@ -353,6 +354,23 @@ export class LearnFeedService {
       new Date(),
       this.configService.getFeedMaxIntervalDays(),
     );
+  }
+
+  async disabledBookNamesForQuery(query: string): Promise<string[]> {
+    const trimmed = query.trim();
+    if (!trimmed) return [];
+    const search = parseStudySearch(trimmed);
+    const books = await this.localDBService.indexedDB.books.toArray();
+    return books
+      .filter(
+        (book) =>
+          !book.studying &&
+          matchesStudySearch(search, [book.name, book.author], [], {
+            book: book.name,
+            author: book.author,
+          }),
+      )
+      .map((book) => book.name);
   }
 
   private toLearnFeedEntry(

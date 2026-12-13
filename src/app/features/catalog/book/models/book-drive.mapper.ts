@@ -27,6 +27,9 @@ export class BookDriveMapper implements PersistenceMapper<BookRecord, BookRaw, B
       publisher: String(raw.publisher ?? ''),
       workKey: String(raw.workKey ?? raw['work_key'] ?? ''),
       coverUrl: String(raw.coverUrl ?? raw['cover_url'] ?? ''),
+      studying: raw.studying ?? true,
+      startDate: String(raw.startDate ?? raw['start_date'] ?? '') || undefined,
+      endDate: String(raw.endDate ?? raw['end_date'] ?? '') || undefined,
       syncStatus: parseSyncStatus(raw.syncStatus),
     };
 
@@ -54,6 +57,7 @@ export class BookDriveMapper implements PersistenceMapper<BookRecord, BookRaw, B
   toRaw(record: BookRecord): BookRaw {
     return {
       ...record,
+      studying: record.studying,
       thema: serializeThema(record.thema),
     };
   }
@@ -72,9 +76,11 @@ export class BookDriveMapper implements PersistenceMapper<BookRecord, BookRaw, B
       normalizeCountryValue(item.country),
       item.description || '',
       item.source || 'PDF',
-      item.active ?? true,
+      item.studying,
       item.page ?? 0,
       item.pages ?? 0,
+      item.startDate ?? '',
+      item.endDate ?? '',
       item.updatedAt || new Date().toISOString(),
       item.count ?? 0,
       item.syncStatus || 'pending',

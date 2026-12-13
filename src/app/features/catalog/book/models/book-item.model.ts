@@ -100,9 +100,11 @@ export interface BookRaw extends Record<string, unknown> {
   workKey?: string; // Open Library work identifier
   coverUrl?: string; // Third-party cover URL hint
   source?: string; // Optional source URL
-  active: boolean; // Active flag in Master Index
+  studying: boolean; // Whether the book participates in Learn and Quiz
   page: number; // Last page read; updated manually by the user
   pages: number; // Total number of pages in the book
+  startDate?: string; // Optional reading start date in ISO-8601 format
+  endDate?: string; // Optional reading end date in ISO-8601 format
   updatedAt: string; // ISO-8601 timestamp
   count?: number; // Cached count of related items; not authoritative
   syncStatus?: string; // Local sync tracking flag
@@ -124,9 +126,11 @@ export type BookRawValues = [
   string, //country
   string, //description
   string, //source
-  boolean, //active
+  boolean, //studying
   number, //page
   number, //pages
+  string, //startDate
+  string, //endDate
   string, //updatedAt
   number, //count
   string, //syncStatus
@@ -152,11 +156,13 @@ export interface BookRecord {
   workKey?: string; // Open Library work identifier
   coverUrl?: string; // Third-party cover URL hint
   source?: string; // Optional source URL
-  active: boolean; // Active flag in Master Index
+  studying: boolean; // Whether the book participates in Learn and Quiz
   page: number; // Last page read; updated manually by the user
   pages: number; // Total number of pages in the book
   updatedAt: string; // ISO-8601 timestamp
   count?: number; // Cached count of related items; not authoritative
   syncStatus?: SyncStatus; // Local sync tracking flag
   row: number; // Row number in Master Index (1-based, for display only)
+  startDate?: string; // Optional start date of reading in ISO-8601 format
+  endDate?: string; // Optional end date of reading in ISO-8601 format
 }

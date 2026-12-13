@@ -12,16 +12,12 @@ import { GoogleAuthService } from '../../../authentication/services/google-auth-
 
 describe('BookService', () => {
   let logoutSpy: ReturnType<typeof vi.fn>;
-  let getBooksSpy: ReturnType<
-    typeof vi.fn<(...args: unknown[]) => Observable<unknown>>
-  >;
+  let getBooksSpy: ReturnType<typeof vi.fn<(...args: unknown[]) => Observable<unknown>>>;
   let idToken: ReturnType<typeof signal<string | null>>;
   let booksToArray: ReturnType<typeof vi.fn>;
   let bulkPutSpy: ReturnType<typeof vi.fn>;
   let clearAllTablesSpy: ReturnType<typeof vi.fn>;
-  let createBookSpy: ReturnType<
-    typeof vi.fn<(...args: unknown[]) => Observable<unknown>>
-  >;
+  let createBookSpy: ReturnType<typeof vi.fn<(...args: unknown[]) => Observable<unknown>>>;
   let seedLocalSampleDataSpy: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
@@ -177,7 +173,7 @@ describe('BookService', () => {
         author: 'Local user',
         isbn: '',
         language: 'English',
-        active: true,
+        studying: true,
         page: 0,
         pages: 0,
         count: 0,

@@ -27,6 +27,7 @@ describe('QuestionQuizComponent', () => {
           provide: QuestionPracticeService,
           useValue: {
             loadRandomBatch,
+            disabledBookNamesForQuery: vi.fn().mockResolvedValue([]),
             optionsFor: (question: QuestionPracticeItem) => question.options,
           },
         },

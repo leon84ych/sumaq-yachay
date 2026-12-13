@@ -2,6 +2,15 @@
   <p class="practice-error" role="alert">{{ error | transloco }}</p>
 }
 
+@if (learningDisabledBooks().length) {
+  <p class="practice-note" role="status">
+    {{
+      'DOMAINS.QUESTIONS.PRACTICE.LEARNING_DISABLED'
+        | transloco: { books: learningDisabledBooks().join(', ') }
+    }}
+  </p>
+}
+
 @if (isLoading() && questions().length === 0) {
   <p class="practice-state" role="status">{{ 'DOMAINS.QUESTIONS.PRACTICE.LOADING' | transloco }}</p>
 } @else if (currentQuestion(); as question) {

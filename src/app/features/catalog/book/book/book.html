@@ -122,7 +122,7 @@
         </svg>
         <span>{{ bookService.errorMessage() | transloco }}</span>
       </div>
-      <button class="alert-close" (click)="bookService.errorMessage.set(null)">✕</button>
+      <button class="alert-close" (click)="bookService.errorMessage.set(null)">âœ•</button>
     </div>
   }
 
@@ -132,12 +132,12 @@
     <app-book-filter
       [selectedSubject]="bookService.selectedSubject()"
       [searchQuery]="bookService.searchQuery()"
-      [showActiveOnly]="bookService.showActiveOnly()"
+      [showStudyingOnly]="bookService.showStudyingOnly()"
       [totalCount]="bookService.stats().total"
       [subjectCounts]="bookService.stats().subjects"
       (subjectChange)="bookService.setSubject($event)"
       (searchChange)="bookService.setSearchQuery($event)"
-      (activeOnlyChange)="bookService.setShowActiveOnly($event)"
+      (studyingOnlyChange)="bookService.setShowStudyingOnly($event)"
     />
 
     <!-- Book Items Grid -->
@@ -151,7 +151,7 @@
           <app-book-card
             [item]="item"
             [highlighted]="item.id === bookService.recentlyAddedId()"
-            (toggleActive)="handleToggleActive($event)"
+            (toggleStudying)="handleToggleStudying($event)"
             (edit)="openEditModal($event)"
             (delete)="handleDeleteItem($event)"
           />
@@ -160,7 +160,7 @@
     } @else {
       <!-- Empty State -->
       <div class="empty-state">
-        <div class="empty-icon">📚</div>
+        <div class="empty-icon">ðŸ“š</div>
         <h3>{{ 'BOOK.EMPTY.TITLE' | transloco }}</h3>
         <p>{{ 'BOOK.EMPTY.DESC' | transloco }}</p>
         @if (permissionService.validatePermission(role(), 'CREATE_BOOK')) {

@@ -20,6 +20,7 @@
     "EMPTY_DESCRIPTION": "Todavía no hay entradas locales de los dominios disponibles.",
     "NO_SEARCH_RESULTS_TITLE": "No se encontraron entradas coincidentes",
     "NO_SEARCH_RESULTS": "Prueba con otro libro, dominio o etiqueta.",
+    "LEARNING_DISABLED": "{{books}} no está habilitado para estudiar. Activa Estudiando en el libro para incluirlo en Aprender y Quiz.",
     "LOAD_MORE": "Cargar 20 más",
     "LOADING_MORE": "Cargando entradas...",
     "END_OF_FEED": "Has llegado al final de este recorrido.",
@@ -113,7 +114,7 @@
       "TECHNICAL": "Técnico",
       "PHILOSOPHY": "Filosofía",
       "NARRATIVE": "Narrativa",
-      "ACTIVE": "Fuentes Activas",
+      "ACTIVE": "Libros en estudio",
       "PENDING": "Pendiente / Error"
     },
     "FILTER": {
@@ -122,13 +123,14 @@
       "TECHNICAL": "Técnico",
       "PHILOSOPHY": "Filosofía",
       "NARRATIVE": "Narrativa",
-      "ACTIVE_ONLY": "Solo Activos"
+      "STUDYING_ONLY": "Solo en estudio"
     },
     "CARD": {
       "NO_DESCRIPTION": "Sin descripción proporcionada.",
       "ENTRIES": "Entradas",
-      "ACTIVE": "Activo",
-      "INACTIVE": "Inactivo",
+      "STUDYING": "Estudiando",
+      "NOT_STUDYING": "No estudiando",
+      "TOGGLE_STUDYING": "Mostrar este libro en Aprender y Quiz",
       "EDIT": "Editar",
       "DELETE": "Eliminar",
       "DELETE_CONFIRM": "¿Estás seguro de que deseas eliminar esta fuente de datos?",
@@ -202,9 +204,12 @@
       "PAGE_LABEL": "Última página leída",
       "PAGE_PLACEHOLDER": "Ingresa la última página que leíste...",
       "PAGE_HELP": "Actualiza este valor manualmente cuando cambie tu progreso de lectura.",
+      "START_DATE_LABEL": "Fecha de inicio de lectura",
+      "END_DATE_LABEL": "Fecha de fin de lectura",
+      "READING_DATE_RANGE_ERROR": "La fecha de fin debe ser igual o posterior a la fecha de inicio.",
       "DESCRIPTION_LABEL": "Descripción (Opcional)",
       "DESCRIPTION_PLACEHOLDER": "Breve resumen de los temas o conceptos cubiertos...",
-      "ACTIVE_LABEL": "Marcar como Activo en el Índice Maestro",
+      "STUDYING_LABEL": "Incluir este libro en Aprender y Quiz",
       "CANCEL": "Cancelar",
       "SUBMIT_CREATE": "Registrar Fuente",
       "SUBMIT_EDIT": "Guardar Cambios"
@@ -530,6 +535,7 @@
         },
         "EMPTY_TITLE": "Ninguna pregunta coincide con estos filtros",
         "EMPTY_DESCRIPTION": "Elige otro libro o etiqueta, o cambia la búsqueda.",
+        "LEARNING_DISABLED": "{{books}} no está habilitado para estudiar. Activa Estudiando en el libro para incluirlo en Aprender y Quiz.",
         "SELECT_ANSWER": "Elige una respuesta",
         "NO_OPTIONS": "Esta pregunta no tiene opciones de respuesta configuradas.",
         "TRUE": "Verdadero",

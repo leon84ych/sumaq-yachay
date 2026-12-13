@@ -51,6 +51,7 @@
     "EMPTY_DESCRIPTION": "There are no local domain entries to show yet.",
     "NO_SEARCH_RESULTS_TITLE": "No matching entries found",
     "NO_SEARCH_RESULTS": "Try another book, domain, or tag.",
+    "LEARNING_DISABLED": "{{books}} is not enabled for learning. Enable Studying on the book to include it in Learn and Quiz.",
     "LOAD_MORE": "Load 20 more",
     "LOADING_MORE": "Loading entries...",
     "END_OF_FEED": "You have reached the end of this feed.",
@@ -144,7 +145,7 @@
       "TECHNICAL": "Technical",
       "PHILOSOPHY": "Philosophy",
       "NARRATIVE": "Narrative",
-      "ACTIVE": "Active Sources",
+      "ACTIVE": "Books Being Studied",
       "PENDING": "Pending / Error"
     },
     "FILTER": {
@@ -153,13 +154,14 @@
       "TECHNICAL": "Technical",
       "PHILOSOPHY": "Philosophy",
       "NARRATIVE": "Narrative",
-      "ACTIVE_ONLY": "Active Only"
+      "STUDYING_ONLY": "Studying only"
     },
     "CARD": {
       "NO_DESCRIPTION": "No description provided.",
       "ENTRIES": "Entries",
-      "ACTIVE": "Active",
-      "INACTIVE": "Inactive",
+      "STUDYING": "Studying",
+      "NOT_STUDYING": "Not studying",
+      "TOGGLE_STUDYING": "Show this book in Learn and Quiz",
       "EDIT": "Edit",
       "DELETE": "Delete",
       "DELETE_CONFIRM": "Are you sure you want to remove this data source?",
@@ -233,9 +235,12 @@
       "PAGE_LABEL": "Last Page Read",
       "PAGE_PLACEHOLDER": "Enter the last page you read...",
       "PAGE_HELP": "Update this value manually whenever your reading progress changes.",
+      "START_DATE_LABEL": "Reading start date",
+      "END_DATE_LABEL": "Reading end date",
+      "READING_DATE_RANGE_ERROR": "The end date must be on or after the start date.",
       "DESCRIPTION_LABEL": "Description (Optional)",
       "DESCRIPTION_PLACEHOLDER": "Brief summary of the topics or concepts covered...",
-      "ACTIVE_LABEL": "Mark as Active in Master Index",
+      "STUDYING_LABEL": "Include this book in Learn and Quiz",
       "CANCEL": "Cancel",
       "SUBMIT_CREATE": "Register Source",
       "SUBMIT_EDIT": "Save Changes"
@@ -561,6 +566,7 @@
         },
         "EMPTY_TITLE": "No questions match these filters",
         "EMPTY_DESCRIPTION": "Choose another book or tag, or change your search.",
+        "LEARNING_DISABLED": "{{books}} is not enabled for learning. Enable Studying on the book to include it in Learn and Quiz.",
         "SELECT_ANSWER": "Choose an answer",
         "NO_OPTIONS": "No answer choices are configured for this question.",
         "TRUE": "True",

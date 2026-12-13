@@ -1,11 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { BookRaw, THEMA_VERSION } from '../../../features/catalog/book/models/book-item.model';
 import { parseSyncStatus } from '../persistence-mappers';
-import {
-  BookInfoRaw,
-  PaginatedPersistenceResponse,
-  SheetNamesRaw,
-} from '../persistence-models';
+import { BookInfoRaw, PaginatedPersistenceResponse, SheetNamesRaw } from '../persistence-models';
 import { GoogleApiClientService } from './google-api-client.service';
 import { GoogleDriveBootstrapService } from './google-drive-bootstrap.service';
 import {
@@ -228,10 +224,12 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
       row,
       description: String(record['description'] ?? ''),
       source: String(record['source'] ?? ''),
-      active: this.boolean(record['active']),
+      studying: this.boolean(record['studying']),
       updatedAt: String(record['updatedAt'] ?? ''),
       page: Number(record['page'] ?? 0),
       pages: Number(record['pages'] ?? 0),
+      startDate: String(record['startDate'] ?? record['start_date'] ?? ''),
+      endDate: String(record['endDate'] ?? record['end_date'] ?? ''),
       count: Number(record['count'] ?? 0),
       syncStatus: String(record['syncStatus'] ?? 'synced'),
       rawCategories: this.parseRawCategories(record['raw_categories']),

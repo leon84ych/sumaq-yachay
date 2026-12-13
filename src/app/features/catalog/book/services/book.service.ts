@@ -16,7 +16,7 @@ import { DOCUMENT } from '@angular/common';
 import { BOOK_ENTRY_COUNT_UPDATED_EVENT } from './book-entry-count.events';
 
 const CONTENT_SEARCH_TERMS: Record<string, string[]> = {
-  indexes: ['index', 'ÃƒÂ­ndice'],
+  indexes: ['index', 'ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­ndice'],
   concepts: ['concepts', 'conceptos'],
   quotes: ['quotes', 'citas'],
   passages: ['passages', 'pasajes'],
@@ -49,7 +49,7 @@ export class BookService {
   readonly items = signal<BookRecord[]>([]);
   readonly selectedSubject = signal<string>('ALL');
   readonly searchQuery = inject(StudySearchService).query;
-  readonly showActiveOnly = signal<boolean>(false);
+  readonly showStudyingOnly = signal<boolean>(false);
   readonly isLoading = signal<boolean>(false);
   readonly catalogSyncMode = signal<'download' | 'merge' | null>(null);
   readonly errorMessage = signal<string | null>(null);
@@ -62,13 +62,13 @@ export class BookService {
     const list = this.items();
     const subject = this.selectedSubject();
     const query = this.searchQuery().toLowerCase().trim();
-    const activeOnly = this.showActiveOnly();
+    const studyingOnly = this.showStudyingOnly();
     const related = this.relatedMatches();
 
     return list.filter((item) => {
       const thema = getBookThema(item);
       const matchesSubject = subject === 'ALL' || thema.mainSubject === subject;
-      const matchesActive = !activeOnly || item.active;
+      const matchesActive = !studyingOnly || item.studying;
       const matchesQuery =
         !query ||
         (related.query === query && related.rows.has(item.row)) ||
@@ -102,7 +102,7 @@ export class BookService {
 
     for (const item of all) {
       total++;
-      if (item.active) active++;
+      if (item.studying) active++;
       if (item.syncStatus === 'pending' || item.syncStatus === 'error') pendingSync++;
       const subjectKey = getBookThema(item).mainSubject || 'Unclassified';
       subjects[subjectKey] = (subjects[subjectKey] || 0) + 1;
@@ -472,12 +472,12 @@ export class BookService {
   }
 
   /**
-   * Toggle the active status of a book item
+   * Toggle the studying status of a book item
    */
-  async toggleActive(item: BookRecord): Promise<void> {
+  async toggleStudying(item: BookRecord): Promise<void> {
     const updated: BookRecord = {
       ...item,
-      active: !item.active,
+      studying: !item.studying,
     };
     await this.saveItem(updated, true);
   }
@@ -536,8 +536,8 @@ export class BookService {
     this.searchQuery.set(query);
   }
 
-  setShowActiveOnly(show: boolean): void {
-    this.showActiveOnly.set(show);
+  setShowStudyingOnly(show: boolean): void {
+    this.showStudyingOnly.set(show);
   }
 
   /**

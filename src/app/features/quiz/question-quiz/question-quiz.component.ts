@@ -44,6 +44,7 @@ export class QuestionQuizComponent {
   readonly isLoading = signal(false);
   readonly isSaving = signal(false);
   readonly errorMessage = signal<string | null>(null);
+  readonly learningDisabledBooks = signal<string[]>([]);
   readonly answerCorrect = signal<boolean | null>(null);
   private searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
   private requestVersion = 0;
@@ -93,6 +94,9 @@ export class QuestionQuizComponent {
       const questions = await this.practiceService.loadRandomBatch(filters);
       if (requestVersion !== this.requestVersion) return;
       this.questions.set(questions);
+      this.learningDisabledBooks.set(
+        await this.practiceService.disabledBookNamesForQuery(filters.query ?? ''),
+      );
       this.sessionIds = await this.attemptService.startBatch(questions);
       this.currentIndex.set(0);
       this.resetAnswerState();

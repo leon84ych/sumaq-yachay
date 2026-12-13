@@ -19,23 +19,54 @@ describe('BookList sync button', () => {
     const mergeFromRemote = vi.fn().mockResolvedValue(undefined);
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
     TestBed.configureTestingModule({
-      imports: [BookList, TranslocoTestingModule.forRoot({
-        langs: { en: { BOOK: { HEADER: { DOWNLOAD_SERVER: 'Download from server', CATALOG_SYNC: 'Sync from server', CATALOG_SYNC_WARNING: 'Merge warning', SYNC_WARNING: 'Warning', REGISTER_SOURCE: 'Add Source' } } } },
-        translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
-      })],
+      imports: [
+        BookList,
+        TranslocoTestingModule.forRoot({
+          langs: {
+            en: {
+              BOOK: {
+                HEADER: {
+                  DOWNLOAD_SERVER: 'Download from server',
+                  CATALOG_SYNC: 'Sync from server',
+                  CATALOG_SYNC_WARNING: 'Merge warning',
+                  SYNC_WARNING: 'Warning',
+                  REGISTER_SOURCE: 'Add Source',
+                },
+              },
+            },
+          },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
       providers: [
-        { provide: BookService, useValue: {
-          isLoading: loading, items: signal([]), filteredItems: signal([]),
-          selectedSubject: signal('ALL'), searchQuery: signal(''), showActiveOnly: signal(false),
-          stats: signal({ total: 0, subjects: {} }), errorMessage: signal(null), syncFromRemote,
-          catalogSyncMode, mergeFromRemote,
-        } },
+        {
+          provide: BookService,
+          useValue: {
+            isLoading: loading,
+            items: signal([]),
+            filteredItems: signal([]),
+            selectedSubject: signal('ALL'),
+            searchQuery: signal(''),
+            showStudyingOnly: signal(false),
+            stats: signal({ total: 0, subjects: {} }),
+            errorMessage: signal(null),
+            syncFromRemote,
+            catalogSyncMode,
+            mergeFromRemote,
+          },
+        },
         { provide: GoogleAuthService, useValue: { idToken: token } },
         { provide: ConfigService, useValue: { isLocalSampleDataEnabled: () => false } },
-        { provide: PermissionService, useValue: { role: signal('guest'), validatePermission: () => canCreate() } },
-        { provide: LocalDBService, useValue: {
-          indexedDB: { books: { toArray: async () => [{ id: 'existing' }] } },
-        } },
+        {
+          provide: PermissionService,
+          useValue: { role: signal('guest'), validatePermission: () => canCreate() },
+        },
+        {
+          provide: LocalDBService,
+          useValue: {
+            indexedDB: { books: { toArray: async () => [{ id: 'existing' }] } },
+          },
+        },
       ],
     });
 
@@ -86,7 +117,9 @@ describe('BookList sync button', () => {
     const addSource: HTMLButtonElement = fixture.nativeElement.querySelector('.btn-add-source');
     expect(addSource.getAttribute('aria-label')).toBe('Add Source');
     expect(addSource.querySelector('svg')).not.toBeNull();
-    const open = vi.spyOn(fixture.componentInstance, 'openCreateModal').mockImplementation(() => {});
+    const open = vi
+      .spyOn(fixture.componentInstance, 'openCreateModal')
+      .mockImplementation(() => {});
     addSource.click();
     expect(open).toHaveBeenCalledOnce();
     loading.set(true);
@@ -101,39 +134,56 @@ describe('BookList sync button', () => {
     const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      imports: [BookList, TranslocoTestingModule.forRoot({
-        langs: {
-          en: {
-            BOOK: {
-              EMPTY: {
-                TITLE: 'No books',
-                DESC: 'No books',
-                LOAD_SAMPLE_DESCRIPTION: 'Load samples',
-                LOAD_SAMPLE_ACTION: 'Load Sample Data',
-                LOAD_SAMPLE_CONFIRMATION: 'Confirm samples',
+      imports: [
+        BookList,
+        TranslocoTestingModule.forRoot({
+          langs: {
+            en: {
+              BOOK: {
+                EMPTY: {
+                  TITLE: 'No books',
+                  DESC: 'No books',
+                  LOAD_SAMPLE_DESCRIPTION: 'Load samples',
+                  LOAD_SAMPLE_ACTION: 'Load Sample Data',
+                  LOAD_SAMPLE_CONFIRMATION: 'Confirm samples',
+                },
               },
             },
           },
-        },
-        translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
-      })],
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
       providers: [
-        { provide: BookService, useValue: {
-          isLoading: signal(false), items: signal([]), filteredItems: signal([]),
-          selectedSubject: signal('ALL'), searchQuery: signal(''), showActiveOnly: signal(false),
-          stats: signal({ total: 0, subjects: {} }), errorMessage: signal(null),
-          catalogSyncMode: signal(null),
-        } },
+        {
+          provide: BookService,
+          useValue: {
+            isLoading: signal(false),
+            items: signal([]),
+            filteredItems: signal([]),
+            selectedSubject: signal('ALL'),
+            searchQuery: signal(''),
+            showStudyingOnly: signal(false),
+            stats: signal({ total: 0, subjects: {} }),
+            errorMessage: signal(null),
+            catalogSyncMode: signal(null),
+          },
+        },
         { provide: GoogleAuthService, useValue: { idToken: signal(null) } },
-        { provide: ConfigService, useValue: {
-          isLocalSampleDataEnabled: () => false,
-          setLocalSampleDataEnabled,
-        } },
-        { provide: PermissionService, useValue: {
-          role: signal('guest'),
-          validatePermission: () => false,
-          setRole,
-        } },
+        {
+          provide: ConfigService,
+          useValue: {
+            isLocalSampleDataEnabled: () => false,
+            setLocalSampleDataEnabled,
+          },
+        },
+        {
+          provide: PermissionService,
+          useValue: {
+            role: signal('guest'),
+            validatePermission: () => false,
+            setRole,
+          },
+        },
         { provide: LocalDBService, useValue: { indexedDB: { books: { toArray: vi.fn() } } } },
       ],
     });

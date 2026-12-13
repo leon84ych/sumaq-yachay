@@ -21,7 +21,7 @@ const book: BookRecord = {
   thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] },
   author: 'Author',
   language: 'English',
-  active: true,
+  studying: true,
   page: 1,
   pages: 100,
   count: 10,
@@ -121,11 +121,40 @@ describe('Book ISBN handling', () => {
     fixture.componentInstance.save.subscribe(save);
 
     const countryInput: HTMLInputElement = fixture.nativeElement.querySelector('#country');
-    expect(countryInput.value).toBe('ESP â€” Spain');
+    expect(countryInput.value).toBe('ESP — Spain');
     fixture.componentInstance.onSubmit();
     expect(save).toHaveBeenCalledWith(
       expect.objectContaining({
         item: expect.objectContaining({ year: 1922, country: 'ESP' }),
+      }),
+    );
+  });
+
+  it('loads and saves reading dates and rejects an invalid range', () => {
+    const fixture = TestBed.createComponent(BookFormModalComponent);
+    fixture.componentRef.setInput('editItem', {
+      ...book,
+      startDate: '2026-01-05',
+      endDate: '2026-02-20',
+    });
+    fixture.detectChanges();
+    const save = vi.fn();
+    fixture.componentInstance.save.subscribe(save);
+
+    expect(fixture.componentInstance.form.controls.startDate.value).toBe('2026-01-05');
+    fixture.componentInstance.form.controls.endDate.setValue('2025-12-31');
+    expect(fixture.componentInstance.form.hasError('readingDateRange')).toBe(true);
+    fixture.componentInstance.onSubmit();
+    expect(save).not.toHaveBeenCalled();
+
+    fixture.componentInstance.form.controls.endDate.setValue('2026-02-20');
+    fixture.componentInstance.onSubmit();
+    expect(save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        item: expect.objectContaining({
+          startDate: '2026-01-05',
+          endDate: '2026-02-20',
+        }),
       }),
     );
   });
@@ -137,7 +166,7 @@ describe('Book ISBN handling', () => {
     fixture.detectChanges();
 
     const countryInput: HTMLInputElement = fixture.nativeElement.querySelector('#country');
-    expect(countryInput.value).toBe('ESP â€” EspaÃ±a');
+    expect(countryInput.value).toBe('ESP — España');
 
     countryInput.value = 'xzz';
     countryInput.dispatchEvent(new Event('input'));
