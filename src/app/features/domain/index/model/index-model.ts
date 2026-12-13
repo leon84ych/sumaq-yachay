@@ -1,5 +1,5 @@
 import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
-import { Domain } from "../../shared/model/domain-shared-model";
+import { Domain } from '../../shared/model/domain-shared-model';
 
 export const INDEX_MAX_NESTING_LEVEL = 5;
 
@@ -11,11 +11,11 @@ export interface IndexTreeItem {
 /**
  * Raw representation of an index entry as returned by the Drive backend
  */
-export interface IndexRaw extends DomainPageRaw {
+export type IndexRaw = Omit<DomainPageRaw, 'tags'> & {
+  tags?: string;
   parentId?: string | null;
   name: string;
-}
-
+};
 
 /**
  * Specific record model for domain index
@@ -25,16 +25,15 @@ export interface IndexRecord extends Domain {
   name: string;
 }
 
-
 export type IndexRawValues = [
-  string,   //id
-  string,   //parentId
-  string,   //name
-  string,   //page
-  string,   //tags
-  string,   //syncStatus
-  string,   //book
-  string,   //author
+  string, //id
+  string, //parentId
+  string, //name
+  string, //page
+  string, //tags
+  string, //syncStatus
+  string, //book
+  string, //author
 ];
 
 export function indexDescendantIds(records: readonly IndexRecord[], rootId: string): string[] {
@@ -56,7 +55,7 @@ export function indexDescendantIds(records: readonly IndexRecord[], rootId: stri
 }
 
 export function sortIndexHierarchy(records: readonly IndexRecord[]): IndexTreeItem[] {
-  const byId = new Map(records.map(record => [record.id, record]));
+  const byId = new Map(records.map((record) => [record.id, record]));
   const children = new Map<string, IndexRecord[]>();
   for (const record of records) {
     const parentExists = !!record.parentId && byId.has(record.parentId);
@@ -64,9 +63,7 @@ export function sortIndexHierarchy(records: readonly IndexRecord[]): IndexTreeIt
     children.set(parentId, [...(children.get(parentId) ?? []), record]);
   }
   for (const siblings of children.values()) {
-    siblings.sort((left, right) =>
-      left.itemRow - right.itemRow || left.id.localeCompare(right.id),
-    );
+    siblings.sort((left, right) => left.itemRow - right.itemRow || left.id.localeCompare(right.id));
   }
 
   const sorted: IndexTreeItem[] = [];
@@ -82,7 +79,7 @@ export function sortIndexHierarchy(records: readonly IndexRecord[]): IndexTreeIt
   };
   for (const root of children.get('') ?? []) visit(root, 1);
   for (const record of records
-    .filter(row => !visited.has(row.id))
+    .filter((row) => !visited.has(row.id))
     .sort((left, right) => left.itemRow - right.itemRow || left.id.localeCompare(right.id))) {
     visit(record, 1);
   }
@@ -90,7 +87,7 @@ export function sortIndexHierarchy(records: readonly IndexRecord[]): IndexTreeIt
 }
 
 export function indexNodeDepth(records: readonly IndexRecord[], id: string): number {
-  const byId = new Map(records.map(record => [record.id, record]));
+  const byId = new Map(records.map((record) => [record.id, record]));
   let current = byId.get(id);
   let depth = 1;
   const visited = new Set<string>([id]);
@@ -126,9 +123,8 @@ function maxIndexSubtreeHeight(records: readonly IndexRecord[], rootId: string):
   const visit = (id: string, ancestors: Set<string>): number => {
     if (ancestors.has(id)) return INDEX_MAX_NESTING_LEVEL + 1;
     const nextAncestors = new Set(ancestors).add(id);
-    return 1 + Math.max(
-      0,
-      ...(children.get(id) ?? []).map(child => visit(child.id, nextAncestors)),
+    return (
+      1 + Math.max(0, ...(children.get(id) ?? []).map((child) => visit(child.id, nextAncestors)))
     );
   };
   return visit(rootId, new Set());

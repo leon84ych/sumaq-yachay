@@ -350,6 +350,9 @@ describe('Google Drive adapters', () => {
         if (path.includes('/values/') && path.includes("'CONCEPTS'") && path.includes('A%3AZ')) {
           return { values: values.get('CONCEPTS') ?? [] };
         }
+        if (path.includes('/values/') && path.includes("'CONCEPTS'") && path.includes('A%3AA')) {
+          return { values: (values.get('CONCEPTS') ?? []).map((row) => [row[0]]) };
+        }
         if (path === ':batchUpdate') {
           const request = JSON.parse(String(init?.body)).requests[0];
           if (request.addSheet) titles.push(request.addSheet.properties.title);
@@ -406,6 +409,6 @@ describe('Google Drive adapters', () => {
       term: 'Updated term',
       tags: '#tag',
     });
-    expect(updates.some((range) => range.includes("'CONCEPTS'!A2:C2"))).toBe(true);
+    expect(updates.some((range) => range.startsWith("'CONCEPTS'!A2:"))).toBe(true);
   });
 });

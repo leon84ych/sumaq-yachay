@@ -1,5 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, DestroyRef, inject, input, OnInit, output, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  OnInit,
+  output,
+  signal,
+} from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
@@ -55,27 +64,37 @@ export class IndexComponent implements OnInit {
   readonly permissionService = inject(PermissionService);
   readonly role = this.permissionService.role;
 
-  readonly isFormOpen = computed(() =>
-    this.isAddingEntry() || this.addingChild() || this.editingId() !== null,
+  readonly isFormOpen = computed(
+    () => this.isAddingEntry() || this.addingChild() || this.editingId() !== null,
   );
 
   readonly filteredTree = computed(() => {
     const query = this.searchTerm().trim();
     const rows = this.rows();
     const matches = new Set(
-      rows.filter(row =>
-        matchesStudySearch(
-          query,
-          [this.bookName(), this.bookAuthor(), 'index', 'índice', row.name, row.page ?? '', ...row.tags],
-          row.tags,
-          { book: this.bookName(), author: this.bookAuthor(), contributor: row.contributor },
-        ),
-      ).map(row => row.id),
+      rows
+        .filter((row) =>
+          matchesStudySearch(
+            query,
+            [
+              this.bookName(),
+              this.bookAuthor(),
+              'index',
+              'índice',
+              row.name,
+              row.page ?? '',
+              ...row.tags,
+            ],
+            row.tags,
+            { book: this.bookName(), author: this.bookAuthor(), contributor: row.contributor },
+          ),
+        )
+        .map((row) => row.id),
     );
     if (!query) return sortIndexHierarchy(rows);
 
     const ancestors = new Set(matches);
-    const byId = new Map(rows.map(row => [row.id, row]));
+    const byId = new Map(rows.map((row) => [row.id, row]));
     for (const id of [...matches]) {
       let parentId = byId.get(id)?.parentId ?? '';
       const visited = new Set<string>();
@@ -85,7 +104,7 @@ export class IndexComponent implements OnInit {
         parentId = byId.get(parentId)?.parentId ?? '';
       }
     }
-    return sortIndexHierarchy(rows.filter(row => ancestors.has(row.id)));
+    return sortIndexHierarchy(rows.filter((row) => ancestors.has(row.id)));
   });
 
   readonly parentOptions = computed(() =>
@@ -97,14 +116,14 @@ export class IndexComponent implements OnInit {
     }),
   );
 
-  readonly isFormInvalid = computed(() =>
-    !this.newName().trim() ||
-    this.newTags().length === 0 ||
-    (!!this.newParentId() &&
-      !this.editingId() &&
-      indexNodeDepth(this.rows(), this.newParentId()) >= this.maxNestingLevel) ||
-    (!!this.editingId() &&
-      !canReparentIndexNode(this.rows(), this.editingId()!, this.newParentId())),
+  readonly isFormInvalid = computed(
+    () =>
+      !this.newName().trim() ||
+      (!!this.newParentId() &&
+        !this.editingId() &&
+        indexNodeDepth(this.rows(), this.newParentId()) >= this.maxNestingLevel) ||
+      (!!this.editingId() &&
+        !canReparentIndexNode(this.rows(), this.editingId()!, this.newParentId())),
   );
 
   async ngOnInit(): Promise<void> {
@@ -112,23 +131,30 @@ export class IndexComponent implements OnInit {
     this.bookName.set(book?.name ?? '');
     this.bookAuthor.set(book?.author ?? '');
     const bookId = this.bookId();
-    const recordsSubscription = this.indexDataService.watchRecords(bookId, records => {
+    const recordsSubscription = this.indexDataService.watchRecords(bookId, (records) => {
       if (this.bookId() === bookId) this.rows.set(records);
     });
-    const writesSubscription = this.writeSync.watchIndexWrites(bookId, writes => {
-      this.retryableIds.set(new Set(writes.filter(write => write.state !== 'sending').map(write => write.id)));
-      this.pendingDeletionIds.set(new Set(
-        writes.filter(write => write.operation === 'delete' || write.deleteAfterCreate)
-          .map(write => write.id),
-      ));
+    const writesSubscription = this.writeSync.watchIndexWrites(bookId, (writes) => {
+      this.retryableIds.set(
+        new Set(writes.filter((write) => write.state !== 'sending').map((write) => write.id)),
+      );
+      this.pendingDeletionIds.set(
+        new Set(
+          writes
+            .filter((write) => write.operation === 'delete' || write.deleteAfterCreate)
+            .map((write) => write.id),
+        ),
+      );
     });
     this.destroyRef.onDestroy(() => {
       recordsSubscription.unsubscribe();
       writesSubscription.unsubscribe();
     });
-    this.rows.set(await this.indexDataService.getRecords(bookId, records => {
-      if (this.bookId() === bookId) this.rows.set(records);
-    }));
+    this.rows.set(
+      await this.indexDataService.getRecords(bookId, (records) => {
+        if (this.bookId() === bookId) this.rows.set(records);
+      }),
+    );
   }
 
   startAddingChild(row: IndexRecord): void {
@@ -152,20 +178,21 @@ export class IndexComponent implements OnInit {
     const descendants = indexDescendantIds(this.rows(), id);
     const ids = [id, ...descendants];
     const count = ids.length;
-    if (!window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_DELETE_NODE', { count }))) return;
+    if (!window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_DELETE_NODE', { count })))
+      return;
 
     try {
       for (const nodeId of [...ids].reverse()) {
-        const row = this.rows().find(item => item.id === nodeId);
+        const row = this.rows().find((item) => item.id === nodeId);
         if (!row) continue;
         const result = await this.writeSync.deleteIndex(row);
         if (result === 'pending') {
-          this.pendingDeletionIds.update(current => new Set([...current, nodeId]));
-          this.rows.update(current => current.map(item =>
-            item.id === nodeId ? { ...item, syncStatus: 'pending' } : item,
-          ));
+          this.pendingDeletionIds.update((current) => new Set([...current, nodeId]));
+          this.rows.update((current) =>
+            current.map((item) => (item.id === nodeId ? { ...item, syncStatus: 'pending' } : item)),
+          );
         } else {
-          this.rows.update(current => current.filter(item => item.id !== nodeId));
+          this.rows.update((current) => current.filter((item) => item.id !== nodeId));
         }
       }
     } catch (error) {
@@ -185,10 +212,9 @@ export class IndexComponent implements OnInit {
       if (!book?.row) throw new Error('Book record is missing row.');
       const editingId = this.editingId();
       const resolvedId = editingId ? this.writeSync.resolveIndexId(this.bookId(), editingId) : null;
-      const original = resolvedId
-        ? this.rows().find(row => row.id === resolvedId)
-        : undefined;
-      if (editingId && !original) throw new Error('The Index entry being edited is no longer available.');
+      const original = resolvedId ? this.rows().find((row) => row.id === resolvedId) : undefined;
+      if (editingId && !original)
+        throw new Error('The Index entry being edited is no longer available.');
 
       const record: IndexRecord = {
         id: resolvedId ?? createDomainId(this.bookId(), 'INDEX'),
@@ -203,9 +229,9 @@ export class IndexComponent implements OnInit {
         syncStatus: 'pending',
       };
       const saved = await this.indexDataService.saveLocally(record, !!editingId);
-      this.rows.update(rows => {
+      this.rows.update((rows) => {
         const matchingIds = new Set([resolvedId, saved.id].filter(Boolean));
-        const existingIndex = rows.findIndex(row => matchingIds.has(row.id));
+        const existingIndex = rows.findIndex((row) => matchingIds.has(row.id));
         if (existingIndex === -1) return [...rows, saved];
         return rows.flatMap((row, index) => {
           if (!matchingIds.has(row.id)) return [row];
@@ -248,22 +274,35 @@ export class IndexComponent implements OnInit {
       }
       let confirmedAccount = false;
       if (!write.ownerEmail) {
-        if (!window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_SYNC_ACCOUNT', { account }))) return;
+        if (
+          !window.confirm(
+            this.transloco.translate('DOMAINS.INDEX.CONFIRM_SYNC_ACCOUNT', { account }),
+          )
+        )
+          return;
         confirmedAccount = true;
       }
       let confirmedUncertain = false;
-      if (write.state === 'uncertain' && write.operation === 'create' &&
-          !window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_UNCERTAIN_RETRY'))) return;
+      if (
+        write.state === 'uncertain' &&
+        write.operation === 'create' &&
+        !window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_UNCERTAIN_RETRY'))
+      )
+        return;
       if (write.state === 'uncertain' && write.operation === 'delete') {
         if (window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_DELETE_ALREADY_DONE'))) {
           if (await this.writeSync.confirmIndexDeletion(record, confirmedAccount)) {
-            this.rows.update(rows => rows.filter(row => row.id !== record.id));
+            this.rows.update((rows) => rows.filter((row) => row.id !== record.id));
           }
           return;
         }
-        if (!window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_UNCERTAIN_DELETE_RETRY'))) return;
+        if (
+          !window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_UNCERTAIN_DELETE_RETRY'))
+        )
+          return;
       }
-      confirmedUncertain = write.state === 'uncertain' &&
+      confirmedUncertain =
+        write.state === 'uncertain' &&
         (write.operation === 'create' || write.operation === 'delete');
       await this.writeSync.retryIndex(record, confirmedAccount, confirmedUncertain);
     } catch (error) {

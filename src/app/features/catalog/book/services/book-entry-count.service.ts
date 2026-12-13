@@ -29,14 +29,9 @@ export class BookEntryCountService {
         detail.operation === 'create'
           ? this.applyCreateDelta(detail.bookId)
           : this.applyDeleteDelta(detail.bookId);
-      void operation
-        .then(async () => {
-          const book = await this.database.books.get(detail.bookId);
-          if (book) await this.recalculate(book.row);
-        })
-        .catch((error) =>
-          console.warn(`Could not update entry count for "${detail.bookId}":`, error),
-        );
+      void operation.catch((error) =>
+        console.warn(`Could not update entry count for "${detail.bookId}":`, error),
+      );
     });
   }
 

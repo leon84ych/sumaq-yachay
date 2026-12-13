@@ -15,7 +15,7 @@ import { PersistenceMapper } from '../persistence-mapper';
 @Injectable({ providedIn: 'root' })
 export abstract class DriveDomainRepository<
   TRecord extends Domain,
-  TRaw extends DomainRaw,
+  TRaw extends Omit<DomainRaw, 'tags'> & { tags?: string },
   TRowValues,
 > implements DomainRepositoryInterface<TRaw, TRecord> {
   abstract api: DomainApiPort<TRaw>;

@@ -59,11 +59,24 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     rowData: Record<string, unknown>,
   ): Promise<ApiResponse<TRaw>> {
     const layout = await this.bootstrap.ensureLayout();
-    const storage = await this.bootstrap.ensureBookStorage(id);
-    const rows = await this.readCatalogRows(layout.catalogSpreadsheetId);
-    const headers = await this.ensureCatalogHeaders(layout.catalogSpreadsheetId);
+    const { rows, headers } = await this.readCatalogTable(layout.catalogSpreadsheetId);
     const existing = rows.find((row) => String(row.values['id']) === id);
-    const values = this.catalogValues(rowData, storage.folderId, storage.spreadsheetId, headers);
+    const storage = existing
+      ? {
+          folderId: String(existing.values['book_folder_id'] ?? ''),
+          spreadsheetId: String(existing.values['book_sheet_id'] ?? ''),
+        }
+      : await this.bootstrap.ensureBookStorage(id);
+    const ensuredHeaders =
+      existing && this.hasRequiredCatalogHeaders(headers)
+        ? headers
+        : await this.ensureCatalogHeaders(layout.catalogSpreadsheetId, headers);
+    const values = this.catalogValues(
+      rowData,
+      storage.folderId,
+      storage.spreadsheetId,
+      ensuredHeaders,
+    );
     const targetRow = existing?.row ?? rows.length + 2;
     const range = `${quoteSheetTitle(CATALOG_SHEET_NAME)}!A${targetRow}:${this.columnLetter(values.length)}${targetRow}`;
 
@@ -76,9 +89,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
         body: JSON.stringify({ range, values: [values] }),
       },
     );
-    await this.migrateMetaIfNeeded(storage.spreadsheetId, id, storage.folderId);
-
-    const raw = this.valuesToBook(values, targetRow, headers);
+    const raw = this.valuesToBook(values, targetRow, ensuredHeaders);
     return this.success(raw as TRaw);
   }
 
@@ -154,19 +165,28 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
   }
 
   private async readCatalogRows(spreadsheetId: string): Promise<CatalogRow[]> {
+    return (await this.readCatalogTable(spreadsheetId)).rows;
+  }
+
+  private async readCatalogTable(
+    spreadsheetId: string,
+  ): Promise<{ headers: string[]; rows: CatalogRow[] }> {
     const range = `${quoteSheetTitle(CATALOG_SHEET_NAME)}!A:ZZ`;
     const response = await this.api.sheets<GoogleValueRange>(
       spreadsheetId,
       `/values/${encodeURIComponent(range)}`,
     );
     const values = response.values ?? [];
-    if (values.length <= 1) return [];
+    if (values.length <= 1) return { headers: values[0]?.map(String) ?? [], rows: [] };
     const headers = values[0].map(String);
-    return values.slice(1).flatMap((row, index) => {
-      if (!String(row[0] ?? '').trim()) return [];
-      const record = this.recordFromValues(headers, row);
-      return [{ row: index + 2, values: this.valuesToBookRecord(record, index + 2) }];
-    });
+    return {
+      headers,
+      rows: values.slice(1).flatMap((row, index) => {
+        if (!String(row[0] ?? '').trim()) return [];
+        const record = this.recordFromValues(headers, row);
+        return [{ row: index + 2, values: this.valuesToBookRecord(record, index + 2) }];
+      }),
+    };
   }
 
   private catalogValues(
@@ -254,13 +274,20 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     }
   }
 
-  private async ensureCatalogHeaders(spreadsheetId: string): Promise<string[]> {
+  private async ensureCatalogHeaders(
+    spreadsheetId: string,
+    knownHeaders?: string[],
+  ): Promise<string[]> {
     const range = `${quoteSheetTitle(CATALOG_SHEET_NAME)}!1:1`;
-    const response = await this.api.sheets<GoogleValueRange>(
-      spreadsheetId,
-      `/values/${encodeURIComponent(range)}`,
-    );
-    const existing = (response.values?.[0] ?? []).map(String);
+    const existing =
+      knownHeaders ??
+      (
+        await this.api.sheets<GoogleValueRange>(
+          spreadsheetId,
+          `/values/${encodeURIComponent(range)}`,
+        )
+      ).values?.[0]?.map(String) ??
+      [];
     const headers = [...new Set([...existing, ...CATALOG_HEADERS])];
     if (headers.length !== existing.length) {
       await this.api.sheets(
@@ -274,6 +301,10 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
       );
     }
     return headers;
+  }
+
+  private hasRequiredCatalogHeaders(headers: readonly string[]): boolean {
+    return CATALOG_HEADERS.every((header) => headers.includes(header));
   }
 
   private parseThema(value: unknown): {

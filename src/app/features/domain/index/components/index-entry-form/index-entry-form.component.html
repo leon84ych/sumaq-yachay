@@ -40,10 +40,16 @@
         }
       </select>
       <span class="form-hint">
-        {{ 'DOMAINS.INDEX.PARENT_HINT' | transloco:{ level: form().maxNestingLevel } }}
+        {{ 'DOMAINS.INDEX.PARENT_HINT' | transloco: { level: form().maxNestingLevel } }}
       </span>
-      @if (form().submitted() && form().editingId() && form().newParentId()
-        && !form().parentOptions().some(option => option.record.id === form().newParentId())) {
+      @if (
+        form().submitted() &&
+        form().editingId() &&
+        form().newParentId() &&
+        !form()
+          .parentOptions()
+          .some((option) => option.record.id === form().newParentId())
+      ) {
         <span class="field-error">{{ 'DOMAINS.INDEX.PARENT_INVALID' | transloco }}</span>
       }
     </div>
@@ -62,9 +68,7 @@
     <div class="form-group">
       <label for="index-tags">
         {{ 'DOMAINS.INDEX.TAGS' | transloco }}
-        <span class="required" aria-hidden="true">*</span>
       </label>
-      <span class="form-hint">{{ 'DOMAINS.INDEX.TAGS_FIRST_HINT' | transloco }}</span>
       <app-tag-picker
         [ariaLabel]="'DOMAINS.INDEX.TAGS' | transloco"
         inputId="index-tags"
@@ -72,9 +76,6 @@
         [value]="form().newTags()"
         (valueChange)="form().newTags.set($event)"
       />
-      @if (form().submitted() && form().newTags().length === 0) {
-        <span class="field-error">{{ 'DOMAINS.INDEX.TAGS_REQUIRED' | transloco }}</span>
-      }
     </div>
 
     <div class="form-actions">

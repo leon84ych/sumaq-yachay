@@ -118,4 +118,38 @@ describe('BookEntryCountService', () => {
     expect(count).toBe(0);
     expect(updateItem).toHaveBeenLastCalledWith(expect.objectContaining({ count: 0 }));
   });
+
+  it('does not recount every domain after applying a reliable create delta', async () => {
+    const book = {
+      id: 'book-1',
+      row: 7,
+      count: 4,
+      studying: true,
+      syncStatus: 'synced' as const,
+    };
+    const getBookInfo = vi.fn();
+    const updateItem = vi.fn().mockImplementation(async (item) => ({ data: item }));
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: LocalDBService,
+          useValue: {
+            indexedDB: {
+              books: {
+                get: vi.fn(async () => book),
+                put: vi.fn(),
+                where: vi.fn(),
+              },
+            },
+          },
+        },
+        { provide: BookDriveRepository, useValue: { getBookInfo, updateItem } },
+      ],
+    });
+    const service = TestBed.inject(BookEntryCountService);
+
+    expect(await service.applyCreateDelta('book-1')).toBe(5);
+    expect(getBookInfo).not.toHaveBeenCalled();
+  });
 });

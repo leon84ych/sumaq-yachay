@@ -1,9 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { GoogleAuthService } from '../../../features/authentication/services/google-auth-service';
-import {
-  CreateDomainResponseRaw,
-  PaginatedPersistenceResponse,
-} from '../persistence-models';
+import { CreateDomainResponseRaw, PaginatedPersistenceResponse } from '../persistence-models';
 import { GoogleApiClientService } from './google-api-client.service';
 import { GoogleDriveBootstrapService } from './google-drive-bootstrap.service';
 import { CATALOG_SHEET_NAME, headersForDomain, quoteSheetTitle } from './google-drive-schema';
@@ -18,6 +15,8 @@ interface ResolvedBook {
   spreadsheetId: string;
 }
 
+const READ_CACHE_TTL_MS = 5_000;
+
 @Injectable({ providedIn: 'root' })
 export class GoogleDriveDomainApiService<
   TRaw = Record<string, unknown>,
@@ -25,6 +24,19 @@ export class GoogleDriveDomainApiService<
   private readonly api = inject(GoogleApiClientService);
   private readonly bootstrap = inject(GoogleDriveBootstrapService);
   private readonly auth = inject(GoogleAuthService);
+  private readonly resolvedBooks = new Map<number, Promise<ResolvedBook>>();
+  private readonly ensuredDomains = new Map<string, string[]>();
+  private readonly spreadsheetPromises = new Map<string, Promise<GoogleSpreadsheet>>();
+  private readonly tableCache = new Map<
+    string,
+    {
+      expiresAt: number;
+      value: Promise<{
+        headers: string[];
+        rows: Array<{ row: number; record: Record<string, unknown> }>;
+      }>;
+    }
+  >();
 
   async getDomainPaginated(
     bookRow: number,
@@ -37,8 +49,9 @@ export class GoogleDriveDomainApiService<
     if (!sheet) {
       return this.success(this.paginated(book, domain, page, pageSize ?? PAGE_SIZE, [], 0));
     }
-    const table = await this.readTable(book.spreadsheetId, domain);
-    const records = table.map((row) => ({
+    const table = await this.readCachedTable(book.spreadsheetId, domain);
+    this.ensuredDomains.set(`${book.spreadsheetId}:${domain}`, table.headers);
+    const records = table.rows.map((row) => ({
       ...row.record,
       itemRow: row.row,
       bookId: book.id,
@@ -73,7 +86,7 @@ export class GoogleDriveDomainApiService<
     const sheet = await this.getSheet(book.spreadsheetId, domain);
     if (!sheet) throw new Error(`Sheet "${domain}" was not found.`);
     if (domain === '_meta') throw new Error('The _meta sheet is protected.');
-    const table = await this.readTable(book.spreadsheetId, domain);
+    const table = await this.readIdsForAppend(book.spreadsheetId, domain);
     await this.api.sheets(book.spreadsheetId, ':batchUpdate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -98,7 +111,7 @@ export class GoogleDriveDomainApiService<
     const table = await this.readTable(book.spreadsheetId, domain);
     const id = String(rowData['id'] ?? '').trim();
     if (!id) throw new Error('A domain row id is required.');
-    const existing = table.find((row) => String(row.record['id'] ?? '') === id);
+    const existing = table.find((row) => row.record['id'] === id);
     if (existing) {
       await this.updateDomainItem(bookRow, book.id, domain, rowData, signal);
       return id;
@@ -114,6 +127,7 @@ export class GoogleDriveDomainApiService<
         body: JSON.stringify({ values: [headers.map((header) => row[header] ?? '')] }),
       },
     );
+    this.invalidateTables(book.spreadsheetId, domain);
     return id;
   }
 
@@ -126,9 +140,18 @@ export class GoogleDriveDomainApiService<
   ): Promise<void> {
     const book = await this.resolveBook(bookRow);
     await this.ensureDomain(book.spreadsheetId, domain, headersForDomain(domain));
-    const { headers, rows } = await this.readTableWithHeaders(book.spreadsheetId, domain);
+    const headers = this.ensuredDomains.get(`${book.spreadsheetId}:${domain}`);
+    if (!headers) throw new Error(`Headers for "${domain}" were not resolved.`);
     const id = String(rowData['id'] ?? '').trim();
-    const current = rows.find((row) => String(row.record['id'] ?? '') === id);
+    const itemRow = Number(rowData['itemRow'] ?? 0);
+    const current = itemRow
+      ? {
+          row: itemRow,
+          record: await this.readExistingRow(book.spreadsheetId, domain, itemRow, headers),
+        }
+      : (await this.readTableWithHeaders(book.spreadsheetId, domain)).rows.find(
+          (row) => String(row.record['id'] ?? '') === id,
+        );
     if (!current) throw new Error(`Record "${id}" was not found in ${domain}.`);
     const row = {
       ...current.record,
@@ -145,6 +168,7 @@ export class GoogleDriveDomainApiService<
         body: JSON.stringify({ values: [headers.map((header) => row[header] ?? '')] }),
       },
     );
+    this.invalidateTables(book.spreadsheetId, domain);
   }
 
   async deleteDomainItem(
@@ -152,14 +176,15 @@ export class GoogleDriveDomainApiService<
     _bookId: string,
     domain: string,
     itemId: string,
-    _itemRow: number,
+    itemRow: number,
     signal?: AbortSignal,
   ): Promise<void> {
     const book = await this.resolveBook(bookRow);
     const sheet = await this.getSheet(book.spreadsheetId, domain);
     if (!sheet) throw new Error(`Sheet "${domain}" was not found.`);
-    const table = await this.readTable(book.spreadsheetId, domain);
-    const current = table.find((row) => String(row.record['id'] ?? '') === itemId);
+    const current = itemRow
+      ? { row: itemRow, record: { id: itemId } }
+      : (await this.readIds(book.spreadsheetId, domain)).find((row) => row.record['id'] === itemId);
     if (!current) throw new Error(`Record "${itemId}" was not found in ${domain}.`);
     await this.api.sheets(book.spreadsheetId, ':batchUpdate', {
       method: 'POST',
@@ -180,13 +205,14 @@ export class GoogleDriveDomainApiService<
         ],
       }),
     });
+    this.invalidateTables(book.spreadsheetId, domain);
   }
 
   async getSheetNames(
     bookRow: number,
   ): Promise<ApiResponse<{ sheets: Array<{ index: number; name: string }> }>> {
     const book = await this.resolveBook(bookRow);
-    const spreadsheet = await this.api.sheets<GoogleSpreadsheet>(book.spreadsheetId, '');
+    const spreadsheet = await this.getSpreadsheet(book.spreadsheetId);
     return this.success({
       sheets: (spreadsheet.sheets ?? [])
         .filter((sheet) => sheet.properties.title !== '_meta')
@@ -202,11 +228,15 @@ export class GoogleDriveDomainApiService<
     domain: string,
     headers: string[],
   ): Promise<string[]> {
+    const cacheKey = `${spreadsheetId}:${domain}`;
+    const cached = this.ensuredDomains.get(cacheKey);
+    if (cached) return cached;
     const existing = await this.getSheet(spreadsheetId, domain);
     if (existing) {
       const current = await this.readHeaders(spreadsheetId, domain);
       const merged = [...new Set([...current, ...headers])];
       if (merged.length !== current.length) await this.writeHeaders(spreadsheetId, domain, merged);
+      this.ensuredDomains.set(cacheKey, merged);
       return merged;
     }
 
@@ -216,10 +246,23 @@ export class GoogleDriveDomainApiService<
       body: JSON.stringify({ requests: [{ addSheet: { properties: { title: domain } } }] }),
     });
     await this.writeHeaders(spreadsheetId, domain, headers);
+    this.ensuredDomains.set(cacheKey, headers);
+    this.invalidateSpreadsheet(spreadsheetId);
     return headers;
   }
 
   private async resolveBook(bookRow: number): Promise<ResolvedBook> {
+    const cached = this.resolvedBooks.get(bookRow);
+    if (cached) return cached;
+    const resolution = this.resolveBookFromCatalog(bookRow).catch((error) => {
+      this.resolvedBooks.delete(bookRow);
+      throw error;
+    });
+    this.resolvedBooks.set(bookRow, resolution);
+    return resolution;
+  }
+
+  private async resolveBookFromCatalog(bookRow: number): Promise<ResolvedBook> {
     const layout = await this.bootstrap.ensureLayout();
     const range = `${quoteSheetTitle(CATALOG_SHEET_NAME)}!A:Z`;
     const catalog = await this.api.sheets<GoogleValueRange>(
@@ -237,7 +280,7 @@ export class GoogleDriveDomainApiService<
   }
 
   private async getSheet(spreadsheetId: string, title: string) {
-    const spreadsheet = await this.api.sheets<GoogleSpreadsheet>(spreadsheetId, '');
+    const spreadsheet = await this.getSpreadsheet(spreadsheetId);
     return spreadsheet.sheets?.find((sheet) => sheet.properties.title === title)?.properties;
   }
 
@@ -268,7 +311,43 @@ export class GoogleDriveDomainApiService<
   }
 
   private async readTable(spreadsheetId: string, domain: string) {
-    return (await this.readTableWithHeaders(spreadsheetId, domain)).rows;
+    return (await this.readCachedTable(spreadsheetId, domain)).rows;
+  }
+
+  private async readIds(spreadsheetId: string, domain: string) {
+    const range = `${quoteSheetTitle(domain)}!A:A`;
+    const response = await this.api.sheets<GoogleValueRange>(
+      spreadsheetId,
+      `/values/${encodeURIComponent(range)}`,
+    );
+    return (response.values ?? [])
+      .slice(1)
+      .flatMap((row, index) =>
+        row[0] ? [{ row: index + 2, record: { id: String(row[0]) } }] : [],
+      );
+  }
+
+  private async readIdsForAppend(spreadsheetId: string, domain: string) {
+    const cached = this.tableCache.get(`${spreadsheetId}:${domain}`);
+    if (cached && cached.expiresAt > Date.now()) {
+      const table = await cached.value;
+      return table.rows.map((row) => ({ row: row.row, record: { id: row.record['id'] } }));
+    }
+    return this.readIds(spreadsheetId, domain);
+  }
+
+  private async readExistingRow(
+    spreadsheetId: string,
+    domain: string,
+    row: number,
+    headers: string[],
+  ): Promise<Record<string, unknown>> {
+    const range = `${quoteSheetTitle(domain)}!A${row}:${this.columnLetter(headers.length)}${row}`;
+    const response = await this.api.sheets<GoogleValueRange>(
+      spreadsheetId,
+      `/values/${encodeURIComponent(range)}`,
+    );
+    return this.recordFromValues(headers, response.values?.[0] ?? []);
   }
 
   private async readTableWithHeaders(spreadsheetId: string, domain: string) {
@@ -285,6 +364,31 @@ export class GoogleDriveDomainApiService<
       return record['id'] ? [{ row: index + 2, record }] : [];
     });
     return { headers, rows };
+  }
+
+  private async readCachedTable(spreadsheetId: string, domain: string) {
+    const key = `${spreadsheetId}:${domain}`;
+    const cached = this.tableCache.get(key);
+    if (cached && cached.expiresAt > Date.now()) return cached.value;
+    const value = this.readTableWithHeaders(spreadsheetId, domain);
+    this.tableCache.set(key, { expiresAt: Date.now() + READ_CACHE_TTL_MS, value });
+    return value;
+  }
+
+  private getSpreadsheet(spreadsheetId: string): Promise<GoogleSpreadsheet> {
+    const existing = this.spreadsheetPromises.get(spreadsheetId);
+    if (existing) return existing;
+    const request = this.api.sheets<GoogleSpreadsheet>(spreadsheetId, '');
+    this.spreadsheetPromises.set(spreadsheetId, request);
+    return request;
+  }
+
+  private invalidateTables(spreadsheetId: string, domain: string): void {
+    this.tableCache.delete(`${spreadsheetId}:${domain}`);
+  }
+
+  private invalidateSpreadsheet(spreadsheetId: string): void {
+    this.spreadsheetPromises.delete(spreadsheetId);
   }
 
   private normalizeRow(

@@ -25,7 +25,7 @@ export class IndexDriveMapper implements PersistenceMapper<IndexRecord, IndexRaw
       parentId: typeof raw.parentId === 'string' ? raw.parentId.trim() : '',
       name: String(raw.name ?? '').trim(),
       page: raw.page == null ? '' : String(raw.page),
-      tags: mapTagsToArray(raw.tags),
+      tags: mapTagsToArray(raw.tags ?? ''),
       syncStatus: parseSyncStatus(raw.syncStatus),
       ...domainTimestampsFromRaw(raw),
     };
