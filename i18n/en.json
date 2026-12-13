@@ -84,7 +84,9 @@
     "SYNC": {
       "PENDING": "{{count}} changes need synchronization",
       "UP_TO_DATE": "All changes are synchronized",
-      "RETRIEVING": "Downloading {{count}} items from the server in the background"
+      "RETRIEVING": "Downloading {{count}} items from the server in the background",
+      "RECHECK": "Recheck pending synchronization items. Current count: {{count}}",
+      "RECHECKING": "Rechecking pending synchronization items"
     },
     "SETTINGS": {
       "TITLE": "Settings",
