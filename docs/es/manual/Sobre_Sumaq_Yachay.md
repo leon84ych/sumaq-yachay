@@ -46,7 +46,7 @@ este dispositivo. El contenido remoto debe cargarse localmente antes de aparecer
 búsquedas. La palabra clave se conserva mientras la aplicación está abierta y se restablece
 al recargar la página.
 
-Google Sheets y un servicio de Google Apps Script proporcionan almacenamiento remoto. La aplicación también guarda datos locales en tu navegador. Las acciones disponibles dependen de tus permisos y del modo de datos seleccionado.
+Google Sheets y un servicio de Google Drive API proporcionan almacenamiento remoto. La aplicación también guarda datos locales en tu navegador. Las acciones disponibles dependen de tus permisos y del modo de datos seleccionado.
 
 ## Primeros pasos
 

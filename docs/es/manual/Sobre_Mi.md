@@ -19,7 +19,7 @@ Soy un Ingeniero de Sistemas interesado en construir herramientas que permitan a
 | Dominio | Tecnologías y Herramientas |
 | :--- | :--- |
 | **Lenguajes** | Java, JavaScript / TypeScript, Python |
-| **Backend y Nube** | Spring Boot, Node.js, REST APIs, Microservicios, GAS, Azure / Infraestructura en la Nube | 
+| **Backend y Nube** | Spring Boot, Node.js, REST APIs, Microservicios, Drive, Azure / Infraestructura en la Nube |
 | **Frontend** | Angular, HTML5, CSS3, Desarrollo Web |
 | **Bases de Datos y Herramientas** | SQL, PostgreSQL, Git, GitHub Actions, Docker |
 

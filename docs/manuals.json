@@ -1,7 +1,6 @@
 {
   "en": [
     { "file": "About_Sumaq_Yachay.md", "menu": "About Sumaq Yachay" },
-    { "file": "Clone_Master_Catalog.md", "menu": "Clone Master Catalog" },
     { "file": "Configuration.md", "menu": "Configuration" },
     { "file": "Add_Catalog_Entry.md", "menu": "Add Catalog Entry" },
     { "file": "Search_Across_Catalog_Learn_and_Questions.md", "menu": "Search Across Catalog Learn and Questions" },
@@ -13,7 +12,6 @@
   "es": [
     { "file": "Sobre_Sumaq_Yachay.md", "menu": "Sobre Sumaq Yachay" },
     { "file": "Configuracion.md", "menu": "Configuración" },
-    { "file": "Clonar_Catalogo_Maestro.md", "menu": "Clonar Catálogo Maestro" },
     { "file": "Anadir_Entrada_de_Catalogo.md", "menu": "Añadir Entrada de Catálogo" },
     { "file": "Anadir_Dominio_al_Catalogo.md", "menu": "Añadir Dominio al Catálogo" },
     { "file": "Busqueda_en_Catalogo_Aprender_y_Preguntas.md", "menu": "Búsqueda en Catálogo Aprender y Preguntas" },
