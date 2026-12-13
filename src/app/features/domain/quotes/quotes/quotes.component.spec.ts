@@ -137,7 +137,7 @@ describe('QuotesComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('#quote-book')).toBeNull();
     expect(fixture.nativeElement.querySelector('#quote-author')).toBeNull();
-    const saved = quote('gas-1', { itemRow: 0, tags: ['#memory'] });
+    const saved = quote('drive-1', { itemRow: 0, tags: ['#memory'] });
     dataService.addDomainItem.mockResolvedValue(saved);
 
     component.newQuote.set('  New quote\nSecond line  ');
@@ -246,12 +246,12 @@ describe('QuotesComponent', () => {
 
   it('keeps the form state and shows an error when saving fails', async () => {
     await create([]);
-    dataService.addDomainItem.mockRejectedValue(new Error('GAS failed'));
+    dataService.addDomainItem.mockRejectedValue(new Error('Drive failed'));
 
     component.newQuote.set('A quote');
     await component.saveQuote();
 
-    expect(showError).toHaveBeenCalledWith('GAS failed');
+    expect(showError).toHaveBeenCalledWith('Drive failed');
     expect(component.rows()).toEqual([]);
     expect(component.newQuote()).toBe('A quote');
   });
@@ -264,7 +264,7 @@ describe('QuotesComponent', () => {
       vi.fn(() => true),
     );
 
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('q1');
     expect(component.rows()).toHaveLength(2);
 

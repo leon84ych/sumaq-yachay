@@ -27,7 +27,7 @@ export class IndexDataService {
     private injector = inject(Injector);
 
     /**
-     * Returns locally stored index records for a book, or fetches them from GAS if none are stored.
+     * Returns locally stored index records for a book, or fetches them from Drive if none are stored.
      * @param bookId The ID of the book whose index records to retrieve.
      * @returns The book's index records.
      */

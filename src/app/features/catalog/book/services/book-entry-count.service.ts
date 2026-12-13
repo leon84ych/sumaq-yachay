@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
-import { BookGASRepository } from './book-gas-repository';
+import { BookDriveRepository } from './book-drive-repository';
 import { BookRecord } from '../models/book-item.model';
 import {
   BOOK_ENTRY_COUNT_CHANGED_EVENT,
@@ -17,7 +17,7 @@ interface CountChangeDetail {
 @Injectable({ providedIn: 'root' })
 export class BookEntryCountService {
   private readonly database = inject(LocalDBService).indexedDB;
-  private readonly books = inject(BookGASRepository);
+  private readonly books = inject(BookDriveRepository);
   private readonly document = inject(DOCUMENT);
   private readonly operations = new Map<string, Promise<number>>();
 

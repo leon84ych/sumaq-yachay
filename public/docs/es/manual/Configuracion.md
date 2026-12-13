@@ -1,63 +1,63 @@
-# Configuración
+# ConfiguraciÃ³n
 
-Abre **Configuración** en la navegación superior para ajustar tu espacio de trabajo.
+Abre **ConfiguraciÃ³n** en la navegaciÃ³n superior para ajustar tu espacio de trabajo.
 
 ## Apariencia e idioma
 
-- **Tema:** elige Claro u Oscuro. La aplicación y el manual se actualizan juntos.
-- **Tamaño del texto:** reduce o aumenta el tamaño de lectura.
-- **Idioma:** selecciona inglés o español. El manual cambia a la traducción del mismo tema cuando está disponible.
+- **Tema:** elige Claro u Oscuro. La aplicaciÃ³n y el manual se actualizan juntos.
+- **TamaÃ±o del texto:** reduce o aumenta el tamaÃ±o de lectura.
+- **Idioma:** selecciona inglÃ©s o espaÃ±ol. El manual cambia a la traducciÃ³n del mismo tema cuando estÃ¡ disponible.
 
 Estas preferencias se guardan en este navegador.
 
-## Configuración del servicio
+## ConfiguraciÃ³n del servicio
 
-El servicio de persistencia se selecciona en la configuración del despliegue, no desde
-Configuración.
+El servicio de persistencia se selecciona en la configuraciÃ³n del despliegue, no desde
+ConfiguraciÃ³n.
 
 El administrador configura `src/environments/environment.ts` con una de estas opciones:
 
 ### Google Drive (predeterminado)
 
-Deja `gasWebAppUrl` vacío:
+Deja `googleClientId` vacÃ­o:
 
 ```typescript
-gasWebAppUrl: ''
+googleClientId: ''
 ```
 
-La aplicación usa directamente las API de Google Drive y Sheets con tu cuenta de Google. Crea las
+La aplicaciÃ³n usa directamente las API de Google Drive y Sheets con tu cuenta de Google. Crea las
 carpetas y hojas necesarias en tu Drive cuando se requieren. El despliegue debe proporcionar un
-`googleClientId` válido y autorizar su origen en Google Cloud.
+`googleClientId` vÃ¡lido y autorizar su origen en Google Cloud.
 
-### Google Apps Script
+### Google Drive API
 
-Configura `gasWebAppUrl` con la URL de la aplicación web desplegada:
+Configura `googleClientId` con la URL de la aplicaciÃ³n web desplegada:
 
 ```typescript
-gasWebAppUrl: 'https://script.google.com/macros/s/DEPLOYMENT_ID/exec'
+googleClientId: 'https://script.google.com/macros/s/DEPLOYMENT_ID/exec'
 ```
 
-Cuando la URL está presente, la aplicación usa los adaptadores de GAS y la autenticación mediante
+Cuando la URL estÃ¡ presente, la aplicaciÃ³n usa los adaptadores de Drive y la autenticaciÃ³n mediante
 token de ID de Google. La URL debe terminar en `/exec`; los usuarios no pueden cambiarla desde
-Configuración.
+ConfiguraciÃ³n.
 
-Las solicitudes a Google Apps Script tienen un tiempo de espera de **un minuto (60 segundos)**.
-Espera a que termine la solicitud, especialmente al **Clonar catálogo maestro**; no repitas el envío
+Las solicitudes a Google Drive API tienen un tiempo de espera de **un minuto (60 segundos)**.
+Espera a que termine la solicitud, especialmente al **Clonar catÃ¡logo maestro**; no repitas el envÃ­o
 mientras siga pendiente.
 
 ## Probar datos de ejemplo locales
 
-Cuando el Catálogo no tenga libros disponibles, selecciona **Cargar datos de muestra** en su estado
-vacío y confirma el aviso. Los datos y las modificaciones se guardan en este dispositivo; mientras
-este modo está activo no se envían solicitudes al servidor de la aplicación.
+Cuando el CatÃ¡logo no tenga libros disponibles, selecciona **Cargar datos de muestra** en su estado
+vacÃ­o y confirma el aviso. Los datos y las modificaciones se guardan en este dispositivo; mientras
+este modo estÃ¡ activo no se envÃ­an solicitudes al servidor de la aplicaciÃ³n.
 
 Los ejemplos se agregan una sola vez; los que edites o elimines no se restauran al cambiar de modo.
-Después de borrar todos los datos locales, vuelve al Catálogo vacío y carga una copia nueva.
+DespuÃ©s de borrar todos los datos locales, vuelve al CatÃ¡logo vacÃ­o y carga una copia nueva.
 
 ## Borrar datos locales
 
-La opción para **eliminar todos los datos locales** borra la base de datos del navegador tras la confirmación. No modifica los datos del servidor. Conserva cualquier trabajo que solo exista localmente y actualiza la página antes de volver a sincronizar.
+La opciÃ³n para **eliminar todos los datos locales** borra la base de datos del navegador tras la confirmaciÃ³n. No modifica los datos del servidor. Conserva cualquier trabajo que solo exista localmente y actualiza la pÃ¡gina antes de volver a sincronizar.
 
-## Problemas de conexión
+## Problemas de conexiÃ³n
 
-Comprueba tu conexión, la URL desplegada, el inicio de sesión y los permisos. Si esperas datos remotos, verifica que el modo de datos de ejemplo locales esté desactivado.
+Comprueba tu conexiÃ³n, la URL desplegada, el inicio de sesiÃ³n y los permisos. Si esperas datos remotos, verifica que el modo de datos de ejemplo locales estÃ© desactivado.

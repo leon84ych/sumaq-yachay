@@ -51,8 +51,7 @@ src/app/
 ## Environment Configuration
 
 - `src/environments/environment.ts` controls the persistence adapter at startup.
-- Leave `gasWebAppUrl` empty to use Google Drive/Sheets APIs directly.
-- Set `gasWebAppUrl` to a deployed Apps Script `/exec` URL to use GAS.
+- Google Drive/Sheets is the only remote persistence provider.
 - Provider configuration is not user-editable in Settings.
 
 ## Prettier

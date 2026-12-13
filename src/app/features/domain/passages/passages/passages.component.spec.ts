@@ -115,7 +115,7 @@ describe('PassagesComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('#passage-book')).toBeNull();
     expect(fixture.nativeElement.querySelector('#passage-author')).toBeNull();
-    const saved = passage('gas-1', { itemRow: 0, tags: ['#memory'] });
+    const saved = passage('drive-1', { itemRow: 0, tags: ['#memory'] });
     dataService.saveLocally.mockResolvedValue(saved);
 
     component.newTitle.set('  New title ');
@@ -216,7 +216,7 @@ describe('PassagesComponent', () => {
       vi.fn(() => true),
     );
 
-    writeSync.delete.mockRejectedValueOnce(new Error('GAS failed'));
+    writeSync.delete.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('p1');
     expect(component.rows()).toHaveLength(2);
 

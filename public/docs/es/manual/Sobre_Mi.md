@@ -1,35 +1,35 @@
-# Hola, visitante, soy Leon Suarez 👋
+# Hola, visitante, soy Leon Suarez ðŸ‘‹
 
 Soy un Ingeniero de Sistemas interesado en construir herramientas que permitan aprender, entender y analizar la realidad.
 
 ---
 
-### 👨‍💻 Sobre mí
+### ðŸ‘¨â€ðŸ’» Sobre mÃ­
 
-* 🔭 **Enfoque actual:** Sistemas colaborativos e interactivos mediante el uso de Websockets y WebRTC.
-* 📍 **Ubicación:** Bogotá, D.C., Colombia.
-* 🌱 **Aprendiendo e investigando:** Arquitectura en la nube, sistemas distribuidos y frameworks modernos para Backend/Frontend.
-* 💬 **Pregúntame sobre:** Desarrollo de Software, Arquitectura Backend e Ingeniería Web.
-* 📫 **Otros intereses:** Fotografía en [Instagram](https://www.instagram.com/leon84ych/), Paternidad en [TikTok](https://www.tiktok.com/@leon84ych) o visita mi [Portafolio Personal](https://leon84ych.github.io/leon84ych/).
+* ðŸ”­ **Enfoque actual:** Sistemas colaborativos e interactivos mediante el uso de Websockets y WebRTC.
+* ðŸ“ **UbicaciÃ³n:** BogotÃ¡, D.C., Colombia.
+* ðŸŒ± **Aprendiendo e investigando:** Arquitectura en la nube, sistemas distribuidos y frameworks modernos para Backend/Frontend.
+* ðŸ’¬ **PregÃºntame sobre:** Desarrollo de Software, Arquitectura Backend e IngenierÃ­a Web.
+* ðŸ“« **Otros intereses:** FotografÃ­a en [Instagram](https://www.instagram.com/leon84ych/), Paternidad en [TikTok](https://www.tiktok.com/@leon84ych) o visita mi [Portafolio Personal](https://leon84ych.github.io/leon84ych/).
 
 ---
 
-### 🛠️ Tecnologías y Habilidades
+### ðŸ› ï¸ TecnologÃ­as y Habilidades
 
-| Dominio | Tecnologías y Herramientas |
+| Dominio | TecnologÃ­as y Herramientas |
 | :--- | :--- |
 | **Lenguajes** | Java, JavaScript / TypeScript, Python |
-| **Backend y Nube** | Spring Boot, Node.js, REST APIs, Microservicios, GAS, Azure / Infraestructura en la Nube | 
+| **Backend y Nube** | Spring Boot, Node.js, REST APIs, Microservicios, Drive, Azure / Infraestructura en la Nube |
 | **Frontend** | Angular, HTML5, CSS3, Desarrollo Web |
 | **Bases de Datos y Herramientas** | SQL, PostgreSQL, Git, GitHub Actions, Docker |
 
 ---
 
-### 📊 Actividad y Estadísticas de GitHub
+### ðŸ“Š Actividad y EstadÃ­sticas de GitHub
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=leon84ych&show_icons=true&theme=radical&count_private=true&hide_border=true" alt="Estadísticas de GitHub de Leon" width="48%" />
-  <img src="https://github-readme-stats.vercel.app/api/top-languages/?username=leon84ych&layout=compact&theme=radical&hide_border=true" alt="Lenguajes más usados" width="48%" />
+  <img src="https://github-readme-stats.vercel.app/api?username=leon84ych&show_icons=true&theme=radical&count_private=true&hide_border=true" alt="EstadÃ­sticas de GitHub de Leon" width="48%" />
+  <img src="https://github-readme-stats.vercel.app/api/top-languages/?username=leon84ych&layout=compact&theme=radical&hide_border=true" alt="Lenguajes mÃ¡s usados" width="48%" />
 </div>
 
 <br />
@@ -40,7 +40,7 @@ Soy un Ingeniero de Sistemas interesado en construir herramientas que permitan a
 
 ---
 
-### 🤝 Conéctate conmigo
+### ðŸ¤ ConÃ©ctate conmigo
 
 <p align="left">
   <a href="https://www.instagram.com/leon84ych/" target="_blank">
@@ -51,4 +51,4 @@ Soy un Ingeniero de Sistemas interesado en construir herramientas que permitan a
   </a>
 </p>
 
-*“Code is like a poem; it has to follow certain structural requirements, and yet out of that structure can come art. But code is art that does something. It is the assembly of something brand new from nothing but an idea.” — Mat Honan*
+*â€œCode is like a poem; it has to follow certain structural requirements, and yet out of that structure can come art. But code is art that does something. It is the assembly of something brand new from nothing but an idea.â€ â€” Mat Honan*

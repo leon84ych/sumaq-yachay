@@ -1,14 +1,14 @@
-# Interactive Quiz Components Specification — sumaq-yachay
+# Interactive Quiz Components Specification â€” sumaq-yachay
 
 This specification details the technical architecture, spreadsheet schemas, IndexedDB database models, assessment logic, and implementation order for the self-assessment and quiz components in `sumaq-yachay`.
 
 These components automatically transform raw study data stored in Google Sheets into interactive review activities to reinforce retention through active recall and spaced repetition.
 
-> **Sheet-Name-Driven Rendering:** As in [LEARNING_COMPONENTS_SPEC.md](./LEARNING_COMPONENTS_SPEC.md), source sheets are identified by their **tab name**, not an explicit `type` column. The `sheetId` field below is a local sync key equal to the tab name — the real Domain Data Spreadsheet ID never leaves Apps Script (see [BACKEND_ARCHITECTURE.md](./BACKEND_ARCHITECTURE.md#-sheetid-security-model)).
+> **Sheet-Name-Driven Rendering:** As in [LEARNING_COMPONENTS_SPEC.md](./LEARNING_COMPONENTS_SPEC.md), source sheets are identified by their **tab name**, not an explicit `type` column. The `sheetId` field below is a local sync key equal to the tab name â€” the real Domain Data Spreadsheet ID never leaves Google Drive (see [BACKEND_ARCHITECTURE.md](./BACKEND_ARCHITECTURE.md#-sheetid-security-model)).
 
 ---
 
-## 🎯 Quiz Component Catalog & Technical Specs
+## ðŸŽ¯ Quiz Component Catalog & Technical Specs
 
 ### 1. Flashcard Active Recall (`FlashcardQuizView`)
 * **Core Concept:** Classic two-sided card flip with self-reported confidence grading (Spaced Repetition / SuperMemo Leitner system).
@@ -84,7 +84,7 @@ These components automatically transform raw study data stored in Google Sheets 
 * **Core Concept:** Sentence or code block completion where key terms, commands, or concepts are masked out.
 * **Source Domain:** `DefinitionsView` or `ProcessSequenceView`
 * **Google Sheet Schema:**
-  * `contextText` (String, Required — e.g., "In DDD, a `{{bounded_context}}` defines explicit boundaries.")
+  * `contextText` (String, Required â€” e.g., "In DDD, a `{{bounded_context}}` defines explicit boundaries.")
   * `targetAnswer` (String, Required)
   * `hint` (String, Optional)
   * `sourceBook` (String, Required)
@@ -120,7 +120,7 @@ These components automatically transform raw study data stored in Google Sheets 
 
 ---
 
-## 🛠️ Combined Quiz Database Class
+## ðŸ› ï¸ Combined Quiz Database Class
 
 ```typescript
 import Dexie, { Table } from 'dexie';
@@ -145,10 +145,10 @@ export const quizDb = new SumaqYachayQuizDB();
 
 ---
 
-## 🚀 Suggested Quiz Implementation Order
+## ðŸš€ Suggested Quiz Implementation Order
 
 ```
-[ Phase 1: High ROI ] ──────> [ Phase 2: Interactive ] ──────> [ Phase 3: Advanced Drag/Drop ]
+[ Phase 1: High ROI ] â”€â”€â”€â”€â”€â”€> [ Phase 2: Interactive ] â”€â”€â”€â”€â”€â”€> [ Phase 3: Advanced Drag/Drop ]
   - Flashcard Active Recall     - Multiple Choice Quiz           - Sequence Order Reconstruction
   - Fill-in-the-Blank Cloze     - Relationship Matcher
 ```

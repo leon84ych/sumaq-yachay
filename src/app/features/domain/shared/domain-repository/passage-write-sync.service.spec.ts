@@ -15,7 +15,7 @@ import { GoogleAuthService } from '../../../authentication/services/google-auth-
 import { BookQueryService } from '../../index/services/book-query.service';
 import { PassageRecord } from '../../passages/model/passages-model';
 import { PassagesComponent } from '../../passages/passages/passages.component';
-import { PassageGASRepository } from '../../passages/services/passages-gas-repository';
+import { PassageDriveRepository } from '../../passages/services/passages-drive-repository';
 import { PassageWriteSyncService } from './domain-write-sync.service';
 
 describe('PassageWriteSyncService', () => {
@@ -45,12 +45,12 @@ describe('PassageWriteSyncService', () => {
         { provide: ConfigService, useValue: {
           localSampleDataEnabled: signal(false),
           isLocalSampleDataEnabled: () => false,
-          getGasTimeoutMs: () => 60_000,
+          getPersistenceTimeoutMs: () => 60_000,
         } },
         { provide: GoogleAuthService, useValue: {
           idToken: token, currentUser: signal({ email: 'owner@example.com' }),
         } },
-        { provide: PassageGASRepository, useValue: gateway },
+        { provide: PassageDriveRepository, useValue: gateway },
         { provide: GlobalMessageService, useValue: { showError } },
         { provide: TranslocoService, useValue: { translate: (key: string) => key } },
       ],

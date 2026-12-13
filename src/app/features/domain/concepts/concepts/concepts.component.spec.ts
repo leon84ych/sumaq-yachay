@@ -134,7 +134,7 @@ describe('ConceptsComponent', () => {
 
   it('creates a concept with bookRow, itemRow 0, category and normalized tags', async () => {
     await create([]);
-    const saved = concept('gas-1', { itemRow: 0 });
+    const saved = concept('drive-1', { itemRow: 0 });
     dataService.addDomainItem.mockResolvedValue(saved);
 
     component.newTerm.set('  New term  ');
@@ -358,13 +358,13 @@ describe('ConceptsComponent', () => {
 
   it('keeps the form state and shows an error when saving fails', async () => {
     await create([]);
-    dataService.addDomainItem.mockRejectedValue(new Error('GAS failed'));
+    dataService.addDomainItem.mockRejectedValue(new Error('Drive failed'));
 
     component.newTerm.set('A term');
     component.newDefinition.set('A definition');
     await component.saveConcept();
 
-    expect(showError).toHaveBeenCalledWith('GAS failed');
+    expect(showError).toHaveBeenCalledWith('Drive failed');
     expect(component.rows()).toEqual([]);
     expect(component.newTerm()).toBe('A term');
   });
@@ -395,7 +395,7 @@ describe('ConceptsComponent', () => {
       vi.fn(() => true),
     );
 
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('c1');
     expect(component.rows()).toHaveLength(2);
 

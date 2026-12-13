@@ -1,60 +1,23 @@
 import { Injectable, signal } from '@angular/core';
-import { environment } from '../../../../environments/environment';
 
 const LOCAL_SAMPLE_DATA_KEY = 'sumaq_yachay_local_sample_data_enabled';
 const FEED_MAX_INTERVAL_DAYS_KEY = 'sumaq_yachay_feed_max_interval_days';
-const DEFAULT_GAS_TIMEOUT_MS = 60_000;
 export const DEFAULT_FEED_MAX_INTERVAL_DAYS = 256;
-export type PersistenceProvider = 'gas' | 'google-drive';
+export const PERSISTENCE_TIMEOUT_MS = 60_000;
 
 @Injectable({
   providedIn: 'root',
 })
 export class ConfigService {
-  private urlSignal = signal<string>(this.loadConfiguredUrl());
-  private timeoutSignal = signal(DEFAULT_GAS_TIMEOUT_MS);
   private localSampleDataSignal = signal<boolean>(this.loadStoredLocalSampleDataEnabled());
   private feedMaxIntervalDaysSignal = signal<number>(this.loadStoredFeedMaxIntervalDays());
 
-  readonly webAppUrl = this.urlSignal.asReadonly();
-  readonly gasRequestTimeoutMs = this.timeoutSignal.asReadonly();
+  readonly persistenceTimeoutMs = signal(PERSISTENCE_TIMEOUT_MS).asReadonly();
   readonly localSampleDataEnabled = this.localSampleDataSignal.asReadonly();
   readonly feedMaxIntervalDays = this.feedMaxIntervalDaysSignal.asReadonly();
 
-  isGoogleDriveProvider(): boolean {
-    return this.getPersistenceProvider() === 'google-drive';
-  }
-
-  getPersistenceProvider(): PersistenceProvider {
-    return this.getWebAppUrl() ? 'gas' : 'google-drive';
-  }
-
-  getWebAppUrl(): string {
-    return this.urlSignal();
-  }
-
-  getGasTimeoutMs(): number {
-    return this.timeoutSignal();
-  }
-
-  normalizeWebAppUrl(url: string): string | null {
-    const trimmed = url.trim();
-    if (!trimmed) {
-      return '';
-    }
-
-    try {
-      const parsed = new URL(trimmed);
-      const isHttps = parsed.protocol === 'https:';
-      const isGoogleAppsScript = parsed.hostname === 'script.google.com';
-      const isExec = parsed.pathname.replace(/\/+$/, '').endsWith('/exec');
-      if (!isHttps || !isGoogleAppsScript || !isExec) {
-        return null;
-      }
-      return parsed.toString().replace(/\/+$/, '');
-    } catch {
-      return null;
-    }
+  getPersistenceTimeoutMs(): number {
+    return PERSISTENCE_TIMEOUT_MS;
   }
 
   isLocalSampleDataEnabled(): boolean {
@@ -77,19 +40,6 @@ export class ConfigService {
 
     this.feedMaxIntervalDaysSignal.set(days);
     localStorage.setItem(FEED_MAX_INTERVAL_DAYS_KEY, String(days));
-  }
-
-  private loadConfiguredUrl(): string {
-    const configured = environment.gasWebAppUrl.trim();
-    if (!configured) return '';
-
-    const normalized = this.normalizeWebAppUrl(configured);
-    if (!normalized) {
-      throw new Error(
-        'environment.gasWebAppUrl must be an https://script.google.com/.../exec URL.',
-      );
-    }
-    return normalized;
   }
 
   private loadStoredLocalSampleDataEnabled(): boolean {

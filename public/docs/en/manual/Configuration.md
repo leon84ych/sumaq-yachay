@@ -18,28 +18,28 @@ The administrator configures `src/environments/environment.ts` with one of these
 
 ### Google Drive (default)
 
-Leave `gasWebAppUrl` empty:
+Leave `googleClientId` empty:
 
 ```typescript
-gasWebAppUrl: ''
+googleClientId: ''
 ```
 
 The application uses the Google Drive and Sheets APIs directly with your Google account. It creates
 the required application folders and spreadsheets in your Drive when needed. The deployment must
 provide a valid `googleClientId` and authorize its origin in Google Cloud.
 
-### Google Apps Script
+### Google Drive API
 
-Set `gasWebAppUrl` to the deployed Web App URL:
+Set `googleClientId` to the deployed Web App URL:
 
 ```typescript
-gasWebAppUrl: 'https://script.google.com/macros/s/DEPLOYMENT_ID/exec'
+googleClientId: 'https://script.google.com/macros/s/DEPLOYMENT_ID/exec'
 ```
 
-When the URL is present, the application uses the GAS adapters and Google ID-token authentication.
+When the URL is present, the application uses the Drive adapters and Google ID-token authentication.
 The URL must end in `/exec`; users cannot change it from Settings.
 
-GAS requests have a **one-minute (60-second)** timeout. Allow the request to finish, especially when
+Drive requests have a **one-minute (60-second)** timeout. Allow the request to finish, especially when
 using **Clone Master Catalog**; do not repeatedly submit while it is pending.
 
 ## Try local sample data

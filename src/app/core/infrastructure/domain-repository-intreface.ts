@@ -1,4 +1,4 @@
-import { GASPaginatedResponseRaw } from "./gas/gas-model.model";
+import { PaginatedPersistenceResponse } from "./persistence-models";
 
 
 /**
@@ -17,7 +17,7 @@ export interface DomainRepositoryInterface<TRow, TAddRecord = TRow> {
      * @param page The page number to retrieve
      * @param pageSize The number of items per page
      */
-    getDomainPaginated(row: number, page: number, pageSize: number | null): Promise<GASPaginatedResponseRaw<TRow>>;
+    getDomainPaginated(row: number, page: number, pageSize: number | null): Promise<PaginatedPersistenceResponse<TRow>>;
 
 
     /**

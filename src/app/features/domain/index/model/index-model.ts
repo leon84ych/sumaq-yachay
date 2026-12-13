@@ -9,7 +9,7 @@ export interface IndexTreeItem {
 }
 
 /**
- * Raw representation of an index entry as returned by the GAS backend
+ * Raw representation of an index entry as returned by the Drive backend
  */
 export interface IndexRaw extends DomainPageRaw {
   parentId?: string | null;

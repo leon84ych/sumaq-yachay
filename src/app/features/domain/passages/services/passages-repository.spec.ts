@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
-import { PassageGASMapper } from '../model/passages-gas.mapper';
+import { PassageDriveMapper } from '../model/passages-drive.mapper';
 import { PassageRaw, PassageRecord } from '../model/passages-model';
-import { PassageGASRepository } from './passages-gas-repository';
+import { PassageDriveRepository } from './passages-drive-repository';
 import { PassageRepository } from './passages-repository';
 import { PassageQueryService } from './passages-query.service';
 
@@ -59,7 +59,7 @@ const record: PassageRecord = {
 
 describe('PassageRepository', () => {
   const passages = new FakePassagesTable();
-  const gasRepository = {
+  const driveRepository = {
     getDomain: vi.fn(),
     addDomainItem: vi.fn(),
     updateDomainItem: vi.fn(),
@@ -77,7 +77,7 @@ describe('PassageRepository', () => {
     vi.resetAllMocks();
     TestBed.configureTestingModule({
       providers: [
-        { provide: PassageGASRepository, useValue: gasRepository },
+        { provide: PassageDriveRepository, useValue: driveRepository },
         {
           provide: LocalDBService,
           useValue: {
@@ -96,13 +96,13 @@ describe('PassageRepository', () => {
   });
 
   it('persists fetched rows, filling bookRow from the fetch argument and bookId from the book', async () => {
-    const mapper = new PassageGASMapper();
+    const mapper = new PassageDriveMapper();
     const raw: PassageRaw = {
       ...mapper.toRaw({ ...record, id: 'p-1', itemRow: 15, tags: ['#one'] }),
       bookId: '',
       bookRow: undefined as unknown as number,
     };
-    gasRepository.getDomain.mockResolvedValue([raw]);
+    driveRepository.getDomain.mockResolvedValue([raw]);
 
     const result = await repository.getDomain(7);
 
@@ -115,29 +115,29 @@ describe('PassageRepository', () => {
   it('does not overwrite pending edits with a remote refresh', async () => {
     const local = { ...record, id: 'p-1', title: 'Local edit', syncStatus: 'pending' as const };
     await passages.put(local);
-    gasRepository.getDomain.mockResolvedValue([
-      new PassageGASMapper().toRaw({ ...local, title: 'Old server title', syncStatus: 'synced' }),
+    driveRepository.getDomain.mockResolvedValue([
+      new PassageDriveMapper().toRaw({ ...local, title: 'Old server title', syncStatus: 'synced' }),
     ]);
 
     expect(await repository.getDomain(7)).toEqual([local]);
     expect(passages.rows.get(storageKey('book-1', 'p-1'))).toEqual(local);
   });
 
-  it('writes pending first, then replaces the temporary id with the GAS id on create', async () => {
-    gasRepository.addDomainItem.mockImplementation(async () => {
+  it('writes pending first, then replaces the temporary id with the Drive id on create', async () => {
+    driveRepository.addDomainItem.mockImplementation(async () => {
       expect(passages.rows.get(storageKey('book-1', 'temp-1'))?.syncStatus).toBe('pending');
-      return { ...record, id: 'gas-id', syncStatus: 'synced' };
+      return { ...record, id: 'drive-id', syncStatus: 'synced' };
     });
 
     const saved = await repository.addDomainItem(record);
 
-    expect(saved.id).toBe('gas-id');
+    expect(saved.id).toBe('drive-id');
     expect(passages.rows.has(storageKey('book-1', 'temp-1'))).toBe(false);
-    expect(passages.rows.get(storageKey('book-1', 'gas-id'))?.syncStatus).toBe('synced');
+    expect(passages.rows.get(storageKey('book-1', 'drive-id'))?.syncStatus).toBe('synced');
   });
 
   it('keeps an error record when create fails', async () => {
-    gasRepository.addDomainItem.mockRejectedValue(new Error('boom'));
+    driveRepository.addDomainItem.mockRejectedValue(new Error('boom'));
 
     await expect(repository.addDomainItem(record)).rejects.toThrow('boom');
 
@@ -146,27 +146,27 @@ describe('PassageRepository', () => {
 
   it('stores the synced result on update and marks error on failure', async () => {
     const existing = { ...record, id: 'p-1', itemRow: 15 };
-    gasRepository.updateDomainItem.mockResolvedValueOnce({ ...existing, syncStatus: 'synced' });
+    driveRepository.updateDomainItem.mockResolvedValueOnce({ ...existing, syncStatus: 'synced' });
 
     await repository.updateDomainItem(existing);
     expect(passages.rows.get(storageKey('book-1', 'p-1'))?.syncStatus).toBe('synced');
 
-    gasRepository.updateDomainItem.mockRejectedValueOnce(new Error('boom'));
+    driveRepository.updateDomainItem.mockRejectedValueOnce(new Error('boom'));
     await expect(repository.updateDomainItem(existing)).rejects.toThrow('boom');
     expect(passages.rows.get(storageKey('book-1', 'p-1'))?.syncStatus).toBe('error');
   });
 
-  it('deletes locally only after GAS succeeds', async () => {
+  it('deletes locally only after Drive succeeds', async () => {
     const existing = { ...record, id: 'p-1', itemRow: 15, syncStatus: 'synced' as const };
     await passages.put(existing);
 
-    gasRepository.deleteDomainItem.mockRejectedValueOnce(new Error('boom'));
+    driveRepository.deleteDomainItem.mockRejectedValueOnce(new Error('boom'));
     await expect(repository.deleteDomainItem(existing)).rejects.toThrow('boom');
     expect(passages.rows.has(storageKey('book-1', 'p-1'))).toBe(true);
 
-    gasRepository.deleteDomainItem.mockResolvedValueOnce(undefined);
+    driveRepository.deleteDomainItem.mockResolvedValueOnce(undefined);
     await repository.deleteDomainItem(existing);
-    expect(gasRepository.deleteDomainItem).toHaveBeenLastCalledWith(existing);
+    expect(driveRepository.deleteDomainItem).toHaveBeenLastCalledWith(existing);
     expect(passages.rows.has(storageKey('book-1', 'p-1'))).toBe(false);
   });
 });

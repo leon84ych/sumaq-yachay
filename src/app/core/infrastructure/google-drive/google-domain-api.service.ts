@@ -2,14 +2,13 @@ import { inject, Injectable } from '@angular/core';
 import { GoogleAuthService } from '../../../features/authentication/services/google-auth-service';
 import {
   CreateDomainResponseRaw,
-  GASPaginatedResponseRaw,
-  GASResponseRaw,
-} from '../gas/gas-model.model';
+  PaginatedPersistenceResponse,
+} from '../persistence-models';
 import { GoogleApiClientService } from './google-api-client.service';
 import { GoogleDriveBootstrapService } from './google-drive-bootstrap.service';
 import { CATALOG_SHEET_NAME, headersForDomain, quoteSheetTitle } from './google-drive-schema';
 import { GoogleSpreadsheet, GoogleValueRange } from './google-drive-models';
-import { DomainApiPort } from '../persistence-api.port';
+import { ApiResponse, DomainApiPort } from '../persistence-api.port';
 
 export const PAGE_SIZE = 50;
 
@@ -32,7 +31,7 @@ export class GoogleDriveDomainApiService<
     domain: string,
     page: number,
     pageSize: number | null,
-  ): Promise<GASResponseRaw<GASPaginatedResponseRaw<TRaw>>> {
+  ): Promise<ApiResponse<PaginatedPersistenceResponse<TRaw>>> {
     const book = await this.resolveBook(bookRow);
     const sheet = await this.getSheet(book.spreadsheetId, domain);
     if (!sheet) {
@@ -56,7 +55,7 @@ export class GoogleDriveDomainApiService<
     bookRow: number,
     domain: string,
     headers: string[],
-  ): Promise<GASResponseRaw<CreateDomainResponseRaw>> {
+  ): Promise<ApiResponse<CreateDomainResponseRaw>> {
     const book = await this.resolveBook(bookRow);
     await this.ensureDomain(book.spreadsheetId, domain, headers);
     return this.success({
@@ -69,7 +68,7 @@ export class GoogleDriveDomainApiService<
   async deleteDomain(
     bookRow: number,
     domain: string,
-  ): Promise<GASResponseRaw<Record<string, unknown>>> {
+  ): Promise<ApiResponse<Record<string, unknown>>> {
     const book = await this.resolveBook(bookRow);
     const sheet = await this.getSheet(book.spreadsheetId, domain);
     if (!sheet) throw new Error(`Sheet "${domain}" was not found.`);
@@ -185,7 +184,7 @@ export class GoogleDriveDomainApiService<
 
   async getSheetNames(
     bookRow: number,
-  ): Promise<GASResponseRaw<{ sheets: Array<{ index: number; name: string }> }>> {
+  ): Promise<ApiResponse<{ sheets: Array<{ index: number; name: string }> }>> {
     const book = await this.resolveBook(bookRow);
     const spreadsheet = await this.api.sheets<GoogleSpreadsheet>(book.spreadsheetId, '');
     return this.success({
@@ -306,7 +305,7 @@ export class GoogleDriveDomainApiService<
     pageSize: number,
     rows: T[],
     totalRows: number,
-  ): GASPaginatedResponseRaw<T> {
+  ): PaginatedPersistenceResponse<T> {
     return {
       row: book.row,
       sheetName: domain,
@@ -333,7 +332,7 @@ export class GoogleDriveDomainApiService<
     return result;
   }
 
-  private success<T>(data: T): GASResponseRaw<T> {
+  private success<T>(data: T): ApiResponse<T> {
     return {
       status: 'success',
       message: '',

@@ -46,17 +46,23 @@ describe('DomainToolbarComponent', () => {
     const remove = vi.fn();
     fixture.componentInstance.addEntry.subscribe(add);
     fixture.componentInstance.deleteDomain.subscribe(remove);
+    expect(fixture.nativeElement.querySelector('.domain-info-btn').textContent).toContain(
+      'Hide domain info',
+    );
     fixture.nativeElement.querySelector('.delete-domain-btn').click();
     expect(remove).toHaveBeenCalledOnce();
     fixture.nativeElement.querySelector('.add-entry-btn').click();
     expect(add).toHaveBeenCalledOnce();
-
     fixture.nativeElement.querySelector('.domain-info-btn').click();
     expect(fixture.componentInstance.helpOpen()).toBe(false);
+
     fixture.componentRef.setInput('recordCount', 2);
     fixture.detectChanges();
     expect(fixture.componentInstance.helpOpen()).toBe(false);
+    expect(fixture.nativeElement.textContent).not.toContain('Stores character relationships.');
     fixture.nativeElement.querySelector('.domain-info-btn').click();
+    fixture.detectChanges();
     expect(fixture.componentInstance.helpOpen()).toBe(true);
+    expect(fixture.nativeElement.textContent).toContain('Stores character relationships.');
   });
 });

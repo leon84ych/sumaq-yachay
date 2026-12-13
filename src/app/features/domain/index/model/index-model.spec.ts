@@ -5,7 +5,7 @@ import {
   IndexRecord,
   sortIndexHierarchy,
 } from './index-model';
-import { IndexGASMapper } from './index-gas.mapper';
+import { IndexDriveMapper } from './index-drive.mapper';
 
 const node = (
   id: string,
@@ -66,8 +66,8 @@ describe('index tree model', () => {
     expect(indexDescendantIds(rows, 'root')).toEqual(['grandchild', 'child']);
   });
 
-  it('maps the new parent/name/page schema to GAS without legacy fields', () => {
-    const mapper = new IndexGASMapper();
+  it('maps the new parent/name/page schema to Drive without legacy fields', () => {
+    const mapper = new IndexDriveMapper();
     const record = {
       ...node('child', 'root', 3),
       name: 'Main idea',

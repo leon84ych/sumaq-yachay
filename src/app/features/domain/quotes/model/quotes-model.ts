@@ -6,7 +6,7 @@ export const QUOTE_ANALYSIS_MAX_LENGTH = 600;
 export const QUOTE_TITLE_MAX_LENGTH = 120;
 
 /**
- * Raw representation of a quote as returned by the GAS backend
+ * Raw representation of a quote as returned by the Drive backend
  */
 export interface QuoteRaw extends DomainPageRaw {
   title?: string;

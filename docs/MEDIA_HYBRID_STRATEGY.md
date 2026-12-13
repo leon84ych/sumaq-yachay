@@ -1,4 +1,4 @@
-# Media & Diagramming Specification: Hybrid Strategy — sumaq-yachay
+# Media & Diagramming Specification: Hybrid Strategy â€” sumaq-yachay
 
 This specification documents the technical architecture, Angular component implementation, dependency setup, and database schemas for integrating visual diagrams and static images into `sumaq-yachay`.
 
@@ -8,7 +8,7 @@ To balance rendering performance, storage efficiency, and offline reliability, `
 
 ---
 
-## 🏗️ Architecture & Technical Approach
+## ðŸ—ï¸ Architecture & Technical Approach
 
 ```
                                   +-----------------------+
@@ -36,7 +36,7 @@ To balance rendering performance, storage efficiency, and offline reliability, `
 
 ---
 
-## 🛠️ Required Libraries & External Resources
+## ðŸ› ï¸ Required Libraries & External Resources
 
 * **Mermaid.js (`mermaid`):** Core JS library for parsing text markup into responsive SVG diagrams.
   ```bash
@@ -47,7 +47,7 @@ To balance rendering performance, storage efficiency, and offline reliability, `
 
 ---
 
-## 📊 Database & Spreadsheet Schema Extensions
+## ðŸ“Š Database & Spreadsheet Schema Extensions
 
 ### Extended `DefinitionsView` & `TimelineView` Schema (Static Images)
 Adds an optional `imageUrl` column to support book figures, charts, and diagrams.
@@ -84,7 +84,7 @@ export interface ExtendedRelationEntity {
 
 ---
 
-## 🧩 Angular Component Implementations
+## ðŸ§© Angular Component Implementations
 
 ### 1. Dynamic Mermaid Diagram Component (`MermaidViewerComponent`)
 
@@ -224,12 +224,12 @@ export class ImageContainerComponent {
 
 ---
 
-## 📝 Example Google Sheet Column Data
+## ðŸ“ Example Google Sheet Column Data
 
 ### 1. `diagramCode` (For `RelationsView` or `ProcessSequenceView`)
 ```text
 graph TD
-    A[Client App] -->|HTTP GET| B(Apps Script)
+    A[Client App] -->|HTTP GET| B(Google Drive)
     B -->|Read Rows| C[(Google Sheet)]
     B -->|JSON Payload| A
     A -->|Persist| D[(IndexedDB)]
@@ -242,7 +242,7 @@ https://drive.google.com/file/d/1A2b3C4d5E6f7G8h9I0j/view?usp=sharing
 
 ---
 
-## 🚀 Implementation Checklist
+## ðŸš€ Implementation Checklist
 
 - [ ] Install `mermaid` dependency in the Angular project (`npm install mermaid`).
 - [ ] Create `MermaidViewerComponent` and test rendering a basic flowchart markup block.

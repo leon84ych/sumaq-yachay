@@ -103,7 +103,7 @@ describe('IndexDataService.getRecords', () => {
     expect(showError).not.toHaveBeenCalled();
   });
 
-  it('returns an empty local result without requesting GAS when signed out and uncached', async () => {
+  it('returns an empty local result without requesting Drive when signed out and uncached', async () => {
     token = null;
     getLocal.mockResolvedValue([]);
 

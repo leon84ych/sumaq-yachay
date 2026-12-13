@@ -42,7 +42,7 @@ Catalog can find related books through learning content stored locally on this d
 content must be loaded locally before it can match those searches. The keyword lasts while the
 application is open and resets when you reload the page.
 
-Google Sheets and a Google Apps Script backend provide remote storage. The application also keeps local data in your browser. Available actions depend on your permissions and the selected data mode.
+Google Sheets and a Google Drive API backend provide remote storage. The application also keeps local data in your browser. Available actions depend on your permissions and the selected data mode.
 
 ## Getting started
 

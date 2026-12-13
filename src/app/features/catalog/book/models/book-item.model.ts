@@ -80,7 +80,7 @@ function normalizeCodeArray(value: unknown): string[] {
 }
 
 /**
- * Specific model for book with GAS Google Sheets integration
+ * Specific model for book with Drive Google Sheets integration
  */
 
 export interface BookRaw extends Record<string, unknown> {
@@ -110,7 +110,7 @@ export interface BookRaw extends Record<string, unknown> {
 }
 
 /**
- * Tuple representing the values of a book row to be sent to GAS
+ * Tuple representing the values of a book row to be sent to Drive
  */
 export type BookRawValues = [
   string, //id

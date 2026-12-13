@@ -7,8 +7,8 @@ import { liveQuery, Table } from 'dexie';
 import { LocalDBService, PendingDomainWrite } from '../../../../shared/local-db/local-db.service';
 import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
 import { IndexRecord } from '../../index/model/index-model';
-import { IndexGASRepository } from '../../index/services/index-gas-repository';
-import { PassageGASRepository } from '../../passages/services/passages-gas-repository';
+import { IndexDriveRepository } from '../../index/services/index-drive-repository';
+import { PassageDriveRepository } from '../../passages/services/passages-drive-repository';
 import { PassageRecord } from '../../passages/model/passages-model';
 import { Domain } from '../model/domain-shared-model';
 import { DomainName } from '../../../catalog/book-detail/models/domain-sheet-config';
@@ -426,7 +426,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
       await metadata.put({
         key: this.leaseKey,
         leaseOwner: this.owner,
-        leaseExpiresAt: Date.now() + this.config.getGasTimeoutMs() + RETRY_DELAY,
+        leaseExpiresAt: Date.now() + this.config.getPersistenceTimeoutMs() + RETRY_DELAY,
       });
       return true;
     });
@@ -604,7 +604,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
     let requestStarted = false;
     let verificationRequired = false;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), this.config.getGasTimeoutMs());
+    const timeout = setTimeout(() => controller.abort(), this.config.getPersistenceTimeoutMs());
     try {
       if (write.needsItemRow) {
         const rows = await this.withAbort(
@@ -846,7 +846,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
 export class DomainWriteSyncService extends DomainWriteSyncWorker<IndexRecord> {
   protected readonly domain = 'INDEX' as const;
   protected readonly table = inject(LocalDBService).indexedDB.indexes;
-  protected readonly gateway = inject(IndexGASRepository);
+  protected readonly gateway = inject(IndexDriveRepository);
 
   saveIndex(record: IndexRecord, isEdit: boolean) {
     return this.save(record, isEdit);
@@ -875,5 +875,5 @@ export class DomainWriteSyncService extends DomainWriteSyncWorker<IndexRecord> {
 export class PassageWriteSyncService extends DomainWriteSyncWorker<PassageRecord> {
   protected readonly domain = 'PASSAGES' as const;
   protected readonly table = inject(LocalDBService).indexedDB.passages;
-  protected readonly gateway = inject(PassageGASRepository);
+  protected readonly gateway = inject(PassageDriveRepository);
 }

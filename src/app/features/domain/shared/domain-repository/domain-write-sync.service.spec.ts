@@ -11,7 +11,7 @@ import { GlobalMessageService } from '../../../../core/services/global-message.s
 import { IndexedDB, LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
 import { IndexRecord } from '../../index/model/index-model';
-import { IndexGASRepository } from '../../index/services/index-gas-repository';
+import { IndexDriveRepository } from '../../index/services/index-drive-repository';
 import { DomainWriteSyncService } from './domain-write-sync.service';
 
 describe('DomainWriteSyncService', () => {
@@ -31,9 +31,9 @@ describe('DomainWriteSyncService', () => {
   function configure(): void {
     TestBed.configureTestingModule({ providers: [
       { provide: LocalDBService, useValue: { indexedDB: database } },
-      { provide: ConfigService, useValue: { localSampleDataEnabled: sampleMode, isLocalSampleDataEnabled: () => sampleMode(), getGasTimeoutMs: () => timeoutMs } },
+      { provide: ConfigService, useValue: { localSampleDataEnabled: sampleMode, isLocalSampleDataEnabled: () => sampleMode(), getPersistenceTimeoutMs: () => timeoutMs } },
       { provide: GoogleAuthService, useValue: { idToken: token, currentUser: user } },
-      { provide: IndexGASRepository, useValue: gateway },
+      { provide: IndexDriveRepository, useValue: gateway },
       { provide: GlobalMessageService, useValue: { showError } },
       { provide: TranslocoService, useValue: { translate: (key: string) => key } },
     ] });

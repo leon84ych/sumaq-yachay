@@ -155,7 +155,7 @@ describe('AssociationsComponent', () => {
 
   it('creates a normalized association with concept IDs and book row metadata', async () => {
     await create([]);
-    const saved = association('gas-1', { itemRow: 0, contributor: '' });
+    const saved = association('drive-1', { itemRow: 0, contributor: '' });
     dataService.addDomainItem.mockResolvedValue(saved);
     component.newSourceConceptId.set('concept-1');
     component.newTargetConceptId.set('concept-2');
@@ -212,7 +212,7 @@ describe('AssociationsComponent', () => {
       'confirm',
       vi.fn(() => true),
     );
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('a1');
     expect(component.rows()).toHaveLength(2);
 

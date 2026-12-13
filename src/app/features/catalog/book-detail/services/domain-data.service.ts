@@ -3,7 +3,7 @@ import { DomainInfo, DomainSheet } from '../models/domain-sheet.model';
 import { sortDomainTabs } from '../models/domain-sheet-config';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
-import { BookGASRepository } from '../../book/services/book-gas-repository';
+import { BookDriveRepository } from '../../book/services/book-drive-repository';
 import { BookRecord } from '../../book/models/book-item.model';
 import { IndexRepository } from '../../../domain/index/services/index-repository';
 import { TagPickerService } from '../../../../shared/tag-picker/tag-picker.service';
@@ -60,7 +60,7 @@ export class DomainDataService {
       .map((sheet) => sheet.name),
   );
 
-  private bookGASRepository = inject(BookGASRepository);
+  private bookDriveRepository = inject(BookDriveRepository);
   private globalMessageService = inject(GlobalMessageService);
   private tagPickerService = inject(TagPickerService);
   private injector = inject(Injector);
@@ -163,7 +163,7 @@ export class DomainDataService {
   }
 
   private async fetchRemoteDomains(row: number) {
-    const response = await this.bookGASRepository.getBookInfo(row);
+    const response = await this.bookDriveRepository.getBookInfo(row);
     if (response.status !== 'success' || !Array.isArray(response.data?.domains)) {
       throw new Error(response.message || 'Failed to load domain sheets.');
     }

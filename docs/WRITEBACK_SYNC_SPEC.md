@@ -1,10 +1,10 @@
-# Write-Back & Bi-Directional Sync Architecture Specification — sumaq-yachay
+# Write-Back & Bi-Directional Sync Architecture Specification â€” sumaq-yachay
 
 This specification describes the end-to-end technical architecture, performance thresholds, storage boundaries, and Angular form management strategies for enabling **two-way data synchronization** (reading from and writing back to Google Sheets) within `sumaq-yachay`.
 
 ---
 
-## 🏗️ Architecture & Data Flow
+## ðŸ—ï¸ Architecture & Data Flow
 
 ```
                              +------------------------+
@@ -26,7 +26,7 @@ This specification describes the end-to-end technical architecture, performance 
                                          | (HTTP POST Batch)
                                          v
                              +------------------------+
-                             | Google Apps Script     |
+                             | Google Drive API     |
                              | Web App (`doPost`)     |
                              +-----------+------------+
                                          | (LockService)
@@ -39,9 +39,9 @@ This specification describes the end-to-end technical architecture, performance 
 
 ---
 
-## 🔐 Google Apps Script Backend (`doPost`)
+## ðŸ” Google Drive API Backend (`doPost`)
 
-To handle write-back safely without concurrency collisions, the deployed Apps Script Web App implements `LockService` to serialize incoming update requests.
+To handle write-back safely without concurrency collisions, the deployed Google Drive Web App implements `LockService` to serialize incoming update requests.
 
 ```javascript
 function doPost(e) {
@@ -92,7 +92,7 @@ function doPost(e) {
 
 ---
 
-## 📝 Angular Form Management & Validation Strategy
+## ðŸ“ Angular Form Management & Validation Strategy
 
 Writing structured learning components (like process sequences, timelines, or relation nodes) back to spreadsheets requires strict client-side validation before queuing sync payloads.
 
@@ -178,7 +178,7 @@ export class DefinitionFormComponent {
       // 1. Save to local IndexedDB (Instant UI feedback)
       await db.definitions.add(payload as DefinitionEntity);
 
-      // 2. Trigger Sync Queue Worker (Sends to Apps Script doPost)
+      // 2. Trigger Sync Queue Worker (Sends to Google Drive doPost)
       this.saved.emit();
       this.definitionForm.reset();
     }
@@ -188,20 +188,20 @@ export class DefinitionFormComponent {
 
 ---
 
-## ⚡ Performance Boundaries & Quotas Matrix
+## âš¡ Performance Boundaries & Quotas Matrix
 
 | Metric / Boundary | Limit / Constraint | Technical Impact & Mitigation |
 | :--- | :--- | :--- |
 | **Spreadsheet Cell Limit** | **10,000,000 cells** per Google Sheet file | Split large study workspaces across multiple tabs or separate Google Spreadsheets. |
-| **GAS Execution Time** | **6 minutes per call** (Consumer) / 15 mins (Workspace) | Batch write ops in arrays (`setValues()`) rather than single-cell operations (`setValue()`). |
-| **Payload Size Limit** | **5 MB - 10 MB** max POST body per Apps Script call | Compress payloads, omit raw images, and send max 100 row modifications per HTTP batch POST. |
-| **Concurrency / Locking** | **Single-thread serialization** via `LockService` | Apps Script blocks simultaneous writes. Use a retry exponential backoff queue in Angular. |
+| **Drive Execution Time** | **6 minutes per call** (Consumer) / 15 mins (Workspace) | Batch write ops in arrays (`setValues()`) rather than single-cell operations (`setValue()`). |
+| **Payload Size Limit** | **5 MB - 10 MB** max POST body per Google Drive call | Compress payloads, omit raw images, and send max 100 row modifications per HTTP batch POST. |
+| **Concurrency / Locking** | **Single-thread serialization** via `LockService` | Google Drive blocks simultaneous writes. Use a retry exponential backoff queue in Angular. |
 | **Spreadsheet Write Quota** | **100 read/write requests per 100 seconds** per user | Queue form actions locally in IndexedDB and flush write payloads in single multi-row batches. |
 | **IndexedDB Quota** | **~50% of available disk space** (Chrome/Firefox) | Browser-side storage handles tens of thousands of rows locally without issue. |
 
 ---
 
-## 🔄 Offline Synchronization Queue Logic
+## ðŸ”„ Offline Synchronization Queue Logic
 
 ```typescript
 export interface SyncQueueItem {

@@ -106,8 +106,7 @@
       "SYNC_WARNING": "Todos los datos locales serán sobreescritos",
       "SYNC_LOCAL": "Sincronizar Local",
       "SYNCING": "Sincronizando...",
-      "REGISTER_SOURCE": "Registrar Fuente",
-      "ADD_BOOK": "Clonar colección principal de libros"
+      "REGISTER_SOURCE": "Registrar Fuente"
     },
     "METRICS": {
       "TOTAL": "Total Registrados",
@@ -143,15 +142,6 @@
     "MODAL": {
       "TITLE_CREATE": "Registrar Nueva Fuente",
       "TITLE_EDIT": "Editar Fuente del Libro",
-      "SOURCE_MODE": "Método de registro",
-      "MODE_MANUAL": "Nueva fuente",
-      "MODE_URL": "URL",
-      "URL_LABEL": "URL de Google Sheet",
-      "URL_PLACEHOLDER": "Pega la URL de Google Sheets que quieres clonar",
-      "URL_ERROR": "Introduce una URL válida de Google Sheets.",
-      "CLONE_DESCRIPTION": "Esta hoja de Google existente se clonará y se añadirá como fuente a tu libro. El original solo se utiliza como fuente. La clonación puede tardar hasta un minuto.",
-      "CLONE_SHEET": "Clonar hoja",
-      "CLONING": "Clonando hoja...",
       "ID_LABEL": "ID del Libro",
       "ID_PLACEHOLDER": "ej., cat-2024-001",
       "ID_ERROR": "El ID es requerido (máx 100 caracteres).",
@@ -219,20 +209,10 @@
       "SUBMIT_CREATE": "Registrar Fuente",
       "SUBMIT_EDIT": "Guardar Cambios"
     },
-    "ADD_BOOK": {
-      "TITLE": "Clonar colección principal de libros",
-      "URL_LABEL": "URL de Google Sheet público maestro",
-      "URL_PLACEHOLDER": "Pega la URL completa de Google Sheets",
-      "URL_ERROR": "Ingresa una URL válida de Google Sheets.",
-      "CLONE_DESCRIPTION": "Este colección principal de libros se va a clonar en tu propio Drive. El original solo se utiliza como fuente. La solicitud puede tardar hasta un minuto.",
-      "CANCEL": "Cancelar",
-      "SUBMIT": "Clonar colección principal de libros",
-      "SUBMITTING": "Clonando colección principal de libros..."
-    },
     "EMPTY": {
-      "TITLE": "No se encontraron fuentes en el libro",
-      "DESC": "Ninguna fuente de datos coincide con la categoría o filtros seleccionados.",
-      "ACTION": "Registrar Nueva Fuente",
+      "TITLE": "No se encontraron libros",
+      "DESC": "Ningún libro coincide con la categoría o filtros seleccionados.",
+      "ACTION": "Registrar Nuevo Libro",
       "LOAD_SAMPLE_ACTION": "Cargar datos de muestra",
       "LOAD_SAMPLE_DESCRIPTION": "Carga datos de muestra editables que se guardan solo en este dispositivo. No se envían solicitudes al servidor de la aplicación.",
       "LOAD_SAMPLE_CONFIRMATION": "¿Activar los datos de muestra locales? Los datos de muestra y todos los cambios se guardarán solo en este dispositivo. No se enviarán solicitudes al servidor."
@@ -240,14 +220,9 @@
     "ERRORS": {
       "malformedBook": "Se recibió una respuesta de libro malformada.",
       "catalogSyncChanged": "Algunas entradas del catálogo cambiaron durante la sincronización y se conservaron localmente. Sincroniza de nuevo para actualizarlas.",
-      "copyBookFailed": "No se pudo clonar el colección principal de libros. Verifica la URL e inténtalo de nuevo.",
-      "copyBookUnavailable": "Solo se puede clonar un colección principal de libros cuando el libro remoto está vacío.",
-      "cloneItemFailed": "No se pudo clonar la hoja. Revisa la URL y los permisos de la fuente antes de volver a intentarlo.",
       "deleteItemFailed": "No se pudo eliminar el elemento del libro. Inténtalo de nuevo.",
       "saveItemFailed": "No se pudo guardar el elemento del libro. Inténtalo de nuevo.",
       "duplicateBookId": "Ya existe un libro con este ID.",
-      "cloneItemUnavailable": "Clonar una hoja desde una URL no está disponible en el modo de datos de ejemplo locales.",
-      "cloneItemRefreshFailed": "La hoja se clonó, pero no se pudo actualizar el libro. Cierra este diálogo y utiliza Sincronizar Remoto antes de intentar otra clonación.",
       "authRequired": "Inicia sesión con Google antes de realizar esta operación.",
       "syncFailed": "No se pudo conectar con el endpoint de la Web App. Verifica que la URL termine en /exec, que el despliegue tenga acceso 'Cualquiera', que estés conectado a internet, y que ninguna VPN/proxy esté bloqueando script.google.com."
     }
@@ -281,18 +256,18 @@
       "EVENTS_PREREQUISITE": "Añade personajes y lugares primero cuando un evento necesite esas referencias."
     },
     "DOMAIN_DESCRIPTIONS": {
-      "INDEX": "Organiza el libro por capítulos, temas, subtemas y etiquetas.",
-      "CHARACTER": "Guarda las personas o personajes del libro, sus roles, naturaleza y detalles relacionados.",
-      "RELATIONS": "Guarda relaciones entre dos personajes del libro.",
-      "CONCEPTS": "Guarda ideas, términos, definiciones, categorías y referencias de apoyo importantes.",
-      "ASSOCIATIONS": "Guarda relaciones entre dos conceptos del libro.",
-      "PLACES": "Guarda lugares relevantes, con descripciones y coordenadas opcionales.",
-      "BOOK_EVENTS": "Guarda eventos fechados u ordenados y sus vínculos con personajes y lugares.",
-      "QUOTES": "Guarda citas, análisis, autoría y referencias de página.",
-      "PASSAGES": "Guarda fragmentos extensos con su página de origen y comentarios.",
-      "GLOSARY": "Guarda términos, traducciones, definiciones y uso lingüístico.",
-      "NOTES": "Guarda notas personales, observaciones, comentarios de estudio y referencias de página.",
-      "QUESTIONS": "Guarda preguntas de estudio, respuestas, dificultad y vínculos con el material de origen."
+      "INDEX": "Crea un esquema navegable de capítulos, secciones y temas. Usa etiquetas para encontrar material relacionado en todo el libro.",
+      "CHARACTER": "Crea una referencia para cada persona o personaje e incluye su función, personalidad, descripción y ubicación en la página.",
+      "RELATIONS": "Conecta dos personajes y explica cómo se relacionan, si la relación es direccional y dónde aparece en el libro.",
+      "CONCEPTS": "Registra ideas y términos clave con definiciones, categorías, detalles de apoyo y páginas de referencia para estudiarlos después.",
+      "ASSOCIATIONS": "Relaciona conceptos y describe el tipo de vínculo para construir un mapa conceptual del contenido del libro.",
+      "PLACES": "Documenta lugares reales o ficticios relevantes con descripciones, coordenadas geográficas cuando estén disponibles y referencias de página.",
+      "BOOK_EVENTS": "Organiza eventos importantes por fecha o secuencia y vincúlalos con los personajes y lugares participantes.",
+      "QUOTES": "Guarda citas memorables con su autoría, interpretación, etiquetas y la página donde aparece cada cita.",
+      "PASSAGES": "Conserva fragmentos extensos con su página de origen y tus comentarios para recuperar después el contexto completo.",
+      "GLOSARY": "Crea un glosario con traducciones, definiciones, gramática, sinónimos, antónimos y frases de contexto.",
+      "NOTES": "Registra observaciones personales, reflexiones de estudio y notas Markdown estructuradas con referencias de página y etiquetas.",
+      "QUESTIONS": "Crea preguntas reutilizables vinculadas a su fuente. Las respuestas, la dificultad y el tipo se pueden usar después en las prácticas de Quiz."
     },
     "DELETE_DOMAIN": {
       "LABEL": "Eliminar el dominio {{domain}}",
@@ -305,7 +280,6 @@
       "DESC": "Esta entrada del libro no existe localmente. Intenta sincronizar o vuelve al Libro."
     },
     "ERRORS": {
-      "WEB_APP_URL_NOT_CONFIGURED": "No está configurada la URL de la aplicación web de Google Apps Script.",
       "AUTHENTICATION_REQUIRED_CREATE": "Se requiere autenticación para crear una hoja.",
       "AUTHENTICATION_REQUIRED_UPDATE": "Se requiere autenticación para actualizar las filas de la hoja.",
       "AUTHENTICATION_REQUIRED_DELETE": "Se requiere autenticación para eliminar una fila del dominio.",

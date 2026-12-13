@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { BookService } from '../services/book.service';
@@ -6,7 +6,6 @@ import { ConfigService } from '../../../../core/services/config/config.service';
 import { BookCardComponent } from '../components/book-card/book-card.component';
 import { BookFilterComponent } from '../components/book-filter/book-filter.component';
 import { BookFormModalComponent } from '../components/book-form-modal/book-form-modal.component';
-import { AddBookModalComponent } from '../components/add-book-modal/add-book-modal.component';
 import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { BookRecord } from '../models/book-item.model';
@@ -21,7 +20,6 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
     BookCardComponent,
     BookFilterComponent,
     BookFormModalComponent,
-    AddBookModalComponent,
   ],
   templateUrl: './book.html',
   styleUrl: './book.css',
@@ -36,16 +34,8 @@ export class BookList {
   private localDBService = inject(LocalDBService);
   private transloco = inject(TranslocoService);
 
-  readonly canAddBook = computed(
-    () =>
-      !this.configService.isLocalSampleDataEnabled() &&
-      !this.bookService.isLoading() &&
-      this.bookService.items().length === 0,
-  );
-
   // Modal State
   readonly isModalOpen = signal<boolean>(false);
-  readonly isAddBookModalOpen = signal(false);
   readonly selectedItemForEdit = signal<BookRecord | null>(null);
 
   openCreateModal(): void {
@@ -65,9 +55,10 @@ export class BookList {
     this.selectedItemForEdit.set(null);
   }
 
-  async handleSaveItem(
-    event: { item: Omit<BookRecord, 'updatedAt' | 'syncStatus'>; isEdit: boolean },
-  ): Promise<void> {
+  async handleSaveItem(event: {
+    item: Omit<BookRecord, 'updatedAt' | 'syncStatus'>;
+    isEdit: boolean;
+  }): Promise<void> {
     this.bookService.errorMessage.set(null);
     try {
       await this.bookService.saveItem(event.item, event.isEdit);
@@ -78,22 +69,6 @@ export class BookList {
           ? error.message
           : 'BOOK.ERRORS.saveItemFailed',
       );
-    }
-  }
-
-  openAddBookModal(): void {
-    if (!this.canAddBook()) return;
-    this.bookService.errorMessage.set(null);
-    this.isAddBookModalOpen.set(true);
-  }
-
-  async handleCloneSource(sheetUrl: string): Promise<void> {
-    if (await this.bookService.cloneBookRecordFromSheet(sheetUrl)) this.closeModal();
-  }
-
-  async handleAddBook(event: { sheetUrl: string }): Promise<void> {
-    if (await this.bookService.addBookFromSheet(event.sheetUrl)) {
-      this.isAddBookModalOpen.set(false);
     }
   }
 

@@ -7,7 +7,7 @@ import { ConfigService } from '../../../../core/services/config/config.service';
 import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { TagPickerService } from '../../../../shared/tag-picker/tag-picker.service';
-import { BookGASRepository } from '../../book/services/book-gas-repository';
+import { BookDriveRepository } from '../../book/services/book-drive-repository';
 import { IndexRepository } from '../../../domain/index/services/index-repository';
 import { DomainDataService } from './domain-data.service';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
@@ -36,7 +36,7 @@ describe('DomainDataService', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: ConfigService, useValue: { isLocalSampleDataEnabled: () => sampleMode } },
-        { provide: BookGASRepository, useValue: { getBookInfo } },
+        { provide: BookDriveRepository, useValue: { getBookInfo } },
         { provide: IndexRepository, useValue: { getDomain: getIndex } },
         { provide: TagPickerService, useValue: { loadBookTagsByRow: loadTags } },
         { provide: TranslocoService, useValue: { translate: (key: string) => key } },
@@ -50,7 +50,7 @@ describe('DomainDataService', () => {
     });
   });
 
-  it('discovers sample domains from LocalDB without contacting GAS', async () => {
+  it('discovers sample domains from LocalDB without contacting Drive', async () => {
     const service = TestBed.inject(DomainDataService);
     await service.loadForCatalog(1);
     expect(service.bookInfo()?.id).toBe('book-1');

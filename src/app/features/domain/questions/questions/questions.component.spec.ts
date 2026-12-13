@@ -165,7 +165,7 @@ describe('QuestionsComponent', () => {
 
   it('creates a normalized question with typed options and book metadata', async () => {
     await create([]);
-    const saved = question('gas-1', { itemRow: 0, contributor: '' });
+    const saved = question('drive-1', { itemRow: 0, contributor: '' });
     dataService.addDomainItem.mockResolvedValue(saved);
     component.newQuestion.set(' Which concept? ');
     component.newAnswer.set(' Entropy ');
@@ -225,7 +225,7 @@ describe('QuestionsComponent', () => {
       'confirm',
       vi.fn(() => true),
     );
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('q1');
     expect(component.rows()).toHaveLength(2);
 

@@ -1,1 +1,0 @@
-export const TOKEN_KEY = 'g_id_token';

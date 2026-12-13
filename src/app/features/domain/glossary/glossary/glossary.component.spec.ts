@@ -89,7 +89,7 @@ describe('GlossaryComponent', () => {
         { provide: GlobalMessageService, useValue: { showError } },
         {
           provide: LanguageService,
-          useValue: { languages: signal(['English', 'Japanese', 'Japonés', 'Quechua']) },
+          useValue: { languages: signal(['English', 'Japanese', 'JaponÃ©s', 'Quechua']) },
         },
         {
           provide: LocalDBService,
@@ -121,7 +121,7 @@ describe('GlossaryComponent', () => {
 
   it('creates a normalized glossary entry and resets the form after success', async () => {
     await create([]);
-    const saved = entry('gas-1', { itemRow: 0, tags: ['#memory'] });
+    const saved = entry('drive-1', { itemRow: 0, tags: ['#memory'] });
     dataService.addDomainItem.mockResolvedValue(saved);
 
     component.newTerm.set('  Logos  ');
@@ -217,11 +217,11 @@ describe('GlossaryComponent', () => {
     expect(options.map((option) => option.textContent?.trim())).toEqual([
       'English',
       'Japanese',
-      'Japonés',
+      'JaponÃ©s',
       'Quechua',
     ]);
     options[2].click();
-    expect(component.newLanguage()).toBe('Japonés');
+    expect(component.newLanguage()).toBe('JaponÃ©s');
     languageInput.value = 'Aymara';
     languageInput.dispatchEvent(new Event('input'));
     expect(component.newLanguage()).toBe('Aymara');
@@ -268,13 +268,13 @@ describe('GlossaryComponent', () => {
 
   it('retains form values and rows when a save fails', async () => {
     await create([]);
-    dataService.addDomainItem.mockRejectedValue(new Error('GAS failed'));
+    dataService.addDomainItem.mockRejectedValue(new Error('Drive failed'));
     component.newTerm.set('Logos');
     component.newDefinition.set('A principle of reason.');
 
     await component.saveEntry();
 
-    expect(showError).toHaveBeenCalledWith('GAS failed');
+    expect(showError).toHaveBeenCalledWith('Drive failed');
     expect(component.rows()).toEqual([]);
     expect(component.newTerm()).toBe('Logos');
   });
@@ -286,7 +286,7 @@ describe('GlossaryComponent', () => {
       'confirm',
       vi.fn(() => true),
     );
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('g1');
     expect(component.rows()).toHaveLength(2);
 

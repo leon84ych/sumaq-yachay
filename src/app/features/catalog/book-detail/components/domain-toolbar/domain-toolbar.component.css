@@ -82,7 +82,6 @@
 .domain-info-btn {
   display: inline-flex;
   align-items: center;
-  align-self: auto;
   gap: 0.35rem;
   border: 0;
   border-radius: var(--radius-sm, 4px);

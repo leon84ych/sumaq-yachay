@@ -13,7 +13,7 @@ export class QuoteDataService {
   private readonly bookQueryService = inject(BookQueryService);
   private readonly quoteQueryService = inject(QuoteQueryService);
 
-  /** Returns locally stored quotes for a book, or fetches them from GAS when none are stored. */
+  /** Returns locally stored quotes for a book, or fetches them from Drive when none are stored. */
   async getRecords(bookId: string): Promise<QuoteRecord[]> {
     const quotes = await this.quoteQueryService.getQuotesByBookId(bookId);
     if (quotes.length > 0) {

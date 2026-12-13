@@ -3,7 +3,7 @@
 
 
 /**
- * Deserialize tags from GAS Sheets  
+ * Deserialize tags from Drive Sheets.
  * @param value The string containing tags separated by '|'
  * @returns #one, #two,#tree
  */

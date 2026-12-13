@@ -35,18 +35,9 @@ export interface CreateDomainApiResponse {
 
 export interface BookApiPort<TRaw = Record<string, unknown>> {
   getHealth(): Promise<string>;
-  getBooks(
-    page: number,
-    pageSize: number,
-  ): Promise<ApiResponse<PaginatedApiResponse<TRaw>>>;
+  getBooks(page: number, pageSize: number): Promise<ApiResponse<PaginatedApiResponse<TRaw>>>;
   getBookItem(row: number, id: string): Promise<ApiResponse<TRaw>>;
-  saveBook(
-    id: string,
-    row: number,
-    rowData: Record<string, unknown>,
-  ): Promise<ApiResponse<TRaw>>;
-  cloneBook(sheetUrl: string): Promise<ApiResponse<unknown>>;
-  cloneBookItem(sheetUrl: string): Promise<ApiResponse<TRaw>>;
+  saveBook(id: string, row: number, rowData: Record<string, unknown>): Promise<ApiResponse<TRaw>>;
   deleteBookItem(row: number, id: string): Promise<ApiResponse<string>>;
   getBookInfo(row: number): Promise<ApiResponse<BookInfoApiResponse>>;
   getSheetNames(row: number): Promise<ApiResponse<SheetNamesApiResponse>>;
@@ -65,10 +56,7 @@ export interface DomainApiPort<TRaw = Record<string, unknown>> {
     domain: string,
     headers: string[],
   ): Promise<ApiResponse<CreateDomainApiResponse>>;
-  deleteDomain(
-    row: number,
-    domain: string,
-  ): Promise<ApiResponse<Record<string, unknown>>>;
+  deleteDomain(row: number, domain: string): Promise<ApiResponse<Record<string, unknown>>>;
   addDomainItem(
     row: number,
     bookId: string,

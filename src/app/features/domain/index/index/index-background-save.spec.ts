@@ -16,7 +16,7 @@ import { GoogleAuthService } from '../../../authentication/services/google-auth-
 import { DomainWriteSyncService } from '../../shared/domain-repository/domain-write-sync.service';
 import { IndexRecord } from '../model/index-model';
 import { IndexDataService } from '../services/index.service';
-import { IndexGASRepository } from '../services/index-gas-repository';
+import { IndexDriveRepository } from '../services/index-drive-repository';
 import { IndexRepository } from '../services/index-repository';
 import { IndexQueryService } from '../services/index-query.service';
 import { BookQueryService } from '../services/book-query.service';
@@ -182,9 +182,9 @@ describe('Index background saves', () => {
     TestBed.overrideProvider(IndexDataService, { useFactory: () => new IndexDataService(), deps: [] });
     TestBed.overrideProvider(DomainWriteSyncService, { useFactory: () => new DomainWriteSyncService(), deps: [] });
     TestBed.overrideProvider(LocalDBService, { useValue: { indexedDB: database } });
-    TestBed.overrideProvider(ConfigService, { useValue: { localSampleDataEnabled: signal(false), isLocalSampleDataEnabled: () => false, getGasTimeoutMs: () => 60_000 } });
+    TestBed.overrideProvider(ConfigService, { useValue: { localSampleDataEnabled: signal(false), isLocalSampleDataEnabled: () => false, getPersistenceTimeoutMs: () => 60_000 } });
     TestBed.overrideProvider(GoogleAuthService, { useValue: { idToken: signal('token'), currentUser: signal({ email: 'reader@example.com' }) } });
-    TestBed.overrideProvider(IndexGASRepository, { useValue: { addDomainItem: create } });
+    TestBed.overrideProvider(IndexDriveRepository, { useValue: { addDomainItem: create } });
     TestBed.overrideProvider(IndexQueryService, { useValue: { getIndicesByBookRow: (bookId: string) => database.indexes.where('bookId').equals(bookId).toArray() } });
     TestBed.overrideProvider(IndexRepository, { useValue: { getDomain: vi.fn().mockResolvedValue([]) } });
     TestBed.overrideProvider(GlobalMessageService, { useValue: { showError, showInfo: vi.fn(), showSuccess: vi.fn() } });

@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
-import { AssociationGASMapper } from '../model/associations-gas.mapper';
+import { AssociationDriveMapper } from '../model/associations-drive.mapper';
 import { AssociationRaw, AssociationRecord } from '../model/associations-model';
-import { AssociationGASRepository } from './associations-gas-repository';
+import { AssociationDriveRepository } from './associations-drive-repository';
 import { AssociationRepository } from './associations-repository';
 import { AssociationQueryService } from './associations-query.service';
 
@@ -63,7 +63,7 @@ const record: AssociationRecord = {
 
 describe('AssociationRepository', () => {
   const associations = new FakeAssociationsTable();
-  const gasRepository = {
+  const driveRepository = {
     getDomain: vi.fn(),
     addDomainItem: vi.fn(),
     updateDomainItem: vi.fn(),
@@ -81,7 +81,7 @@ describe('AssociationRepository', () => {
     vi.resetAllMocks();
     TestBed.configureTestingModule({
       providers: [
-        { provide: AssociationGASRepository, useValue: gasRepository },
+        { provide: AssociationDriveRepository, useValue: driveRepository },
         {
           provide: LocalDBService,
           useValue: {
@@ -100,13 +100,13 @@ describe('AssociationRepository', () => {
   });
 
   it('maps and persists fetched rows with the fetch bookRow and owning bookId', async () => {
-    const mapper = new AssociationGASMapper();
+    const mapper = new AssociationDriveMapper();
     const raw: AssociationRaw = {
       ...mapper.toRaw({ ...record, id: 'association-1', itemRow: 24 }),
       bookId: '',
       bookRow: 0,
     };
-    gasRepository.getDomain.mockResolvedValue([raw]);
+    driveRepository.getDomain.mockResolvedValue([raw]);
 
     const result = await repository.getDomain(8);
 
@@ -116,20 +116,20 @@ describe('AssociationRepository', () => {
   });
 
   it('replaces the temporary ID after a successful create', async () => {
-    gasRepository.addDomainItem.mockImplementation(async () => {
+    driveRepository.addDomainItem.mockImplementation(async () => {
       expect(associations.rows.get(storageKey('book-1', 'temp-1'))?.syncStatus).toBe('pending');
-      return { ...record, id: 'gas-id', syncStatus: 'synced' };
+      return { ...record, id: 'drive-id', syncStatus: 'synced' };
     });
 
     const saved = await repository.addDomainItem(record);
 
-    expect(saved.id).toBe('gas-id');
+    expect(saved.id).toBe('drive-id');
     expect(associations.rows.has(storageKey('book-1', 'temp-1'))).toBe(false);
-    expect(associations.rows.get(storageKey('book-1', 'gas-id'))?.syncStatus).toBe('synced');
+    expect(associations.rows.get(storageKey('book-1', 'drive-id'))?.syncStatus).toBe('synced');
   });
 
   it('retains an error record when a create fails', async () => {
-    gasRepository.addDomainItem.mockRejectedValue(new Error('boom'));
+    driveRepository.addDomainItem.mockRejectedValue(new Error('boom'));
 
     await expect(repository.addDomainItem(record)).rejects.toThrow('boom');
 
@@ -145,11 +145,11 @@ describe('AssociationRepository', () => {
     };
     await associations.put(existing);
 
-    gasRepository.deleteDomainItem.mockRejectedValueOnce(new Error('boom'));
+    driveRepository.deleteDomainItem.mockRejectedValueOnce(new Error('boom'));
     await expect(repository.deleteDomainItem(existing)).rejects.toThrow('boom');
     expect(associations.rows.has(storageKey('book-1', 'association-1'))).toBe(true);
 
-    gasRepository.deleteDomainItem.mockResolvedValueOnce(undefined);
+    driveRepository.deleteDomainItem.mockResolvedValueOnce(undefined);
     await repository.deleteDomainItem(existing);
     expect(associations.rows.has(storageKey('book-1', 'association-1'))).toBe(false);
   });

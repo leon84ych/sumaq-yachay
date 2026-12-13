@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   AbstractControl,
@@ -10,7 +10,6 @@ import {
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { BookRecord, getBookThema, normalizeBookIsbn } from '../../models/book-item.model';
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
-import { ConfigService } from '../../../../../core/services/config/config.service';
 import { LanguageSelectorComponent } from '../../../../../shared/language/language-selector.component';
 import { CountrySelectorComponent } from '../../../../../shared/country/country-selector.component';
 import { ThemaSelectorComponent } from '../../../../../shared/thema/thema-selector.component';
@@ -41,7 +40,6 @@ import {
 export class BookFormModalComponent {
   private fb = inject(FormBuilder);
   readonly permissionService = inject(PermissionService);
-  readonly configService = inject(ConfigService);
   readonly role = this.permissionService.role;
   readonly themaService = inject(ThemaService);
   private readonly lookupCache = inject(BookLookupCacheService);
@@ -54,15 +52,12 @@ export class BookFormModalComponent {
   readonly existingIds = input<string[]>([]);
   readonly isLoading = input(false);
   readonly error = input<string | null>(null);
-  readonly registrationMode = signal<'manual' | 'url'>('manual');
-  readonly isUrlMode = computed(() => !this.editItem() && this.registrationMode() === 'url');
-  readonly clone = output<string>();
   readonly lookupState = signal<'idle' | 'loading' | 'success' | 'empty'>('idle');
   readonly lookupResult = signal<BookLookupResult | null>(null);
   readonly suggestions = signal<ThemaSuggestion[]>([]);
   private lastAutoLookupIsbn = '';
   private rawCategories: string[] = [];
-  private initialFormStates = { manual: '', url: '' };
+  private initialFormState = '';
 
   readonly save = output<{
     item: Omit<BookRecord, 'updatedAt' | 'syncStatus'>;
@@ -106,18 +101,6 @@ export class BookFormModalComponent {
     active: [true],
   });
 
-  readonly urlForm = this.fb.nonNullable.group({
-    sheetUrl: [
-      '',
-      [
-        Validators.required,
-        Validators.pattern(
-          /^https:\/\/docs\.google\.com\/spreadsheets\/(?:u\/\d+\/)?d\/[A-Za-z0-9_-]+(?:\/.*)?$/,
-        ),
-      ],
-    ],
-  });
-
   constructor() {
     effect(() => {
       const item = this.editItem();
@@ -126,8 +109,6 @@ export class BookFormModalComponent {
       this.suggestions.set([]);
       this.lastAutoLookupIsbn = '';
       this.rawCategories = item?.rawCategories ?? [];
-      this.registrationMode.set('manual');
-      this.urlForm.reset({ sheetUrl: '' });
       if (item) {
         const thema = getBookThema(item);
         this.form.get('id')?.disable();
@@ -180,21 +161,12 @@ export class BookFormModalComponent {
           active: true,
         });
       }
-      this.initialFormStates = {
-        manual: JSON.stringify(this.form.getRawValue()),
-        url: JSON.stringify(this.urlForm.getRawValue()),
-      };
+      this.initialFormState = JSON.stringify(this.form.getRawValue());
     });
   }
 
   onSubmit(): void {
     if (this.isLoading()) return;
-    if (this.isUrlMode()) {
-      this.urlForm.markAllAsTouched();
-      if (this.urlForm.invalid) return;
-      this.clone.emit(this.urlForm.controls.sheetUrl.value.trim());
-      return;
-    }
     if (this.form.invalid) return;
 
     const formValue = this.form.getRawValue();
@@ -311,10 +283,6 @@ export class BookFormModalComponent {
     this.form.controls.themaAdditionalSubjects.markAsDirty();
   }
 
-  setRegistrationMode(mode: 'manual' | 'url'): void {
-    if (!this.isLoading() && !this.editItem()) this.registrationMode.set(mode);
-  }
-
   onBackdropClick(event: MouseEvent): void {
     if (this.isLoading()) return;
     if ((event.target as HTMLElement).classList.contains('modal-overlay')) {
@@ -325,8 +293,7 @@ export class BookFormModalComponent {
   requestClose(): void {
     if (this.isLoading()) return;
     if (
-      (this.initialFormStates.manual !== JSON.stringify(this.form.getRawValue()) ||
-        this.initialFormStates.url !== JSON.stringify(this.urlForm.getRawValue())) &&
+      this.initialFormState !== JSON.stringify(this.form.getRawValue()) &&
       !window.confirm(this.transloco.translate('DOMAINS.FORM.UNSAVED_CHANGES'))
     )
       return;

@@ -2,7 +2,6 @@ import { Component, AfterViewInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { GoogleAuthService } from '../../services/google-auth-service';
-import { ConfigService } from '../../../../core/services/config/config.service';
 
 declare const google: any;
 
@@ -16,11 +15,12 @@ declare const google: any;
         <div class="user-badge">
           <img [src]="user.picture" [alt]="user.name" class="avatar" />
           <span class="user-name">{{ user.name }}</span>
-          <button type="button" (click)="logout()" class="btn-logout">{{ 'AUTH.SIGN_OUT' | transloco }}</button>
+          <button type="button" (click)="logout()" class="btn-logout">
+            {{ 'AUTH.SIGN_OUT' | transloco }}
+          </button>
         </div>
       } @else {
         <div class="google-login-wrap" aria-live="polite">
-
           <button type="button" (click)="signIn()" class="btn-sign-in">
             {{ 'AUTH.SIGN_IN' | transloco }}
           </button>
@@ -120,7 +120,6 @@ declare const google: any;
 })
 export class LoginComponent implements AfterViewInit {
   readonly authService = inject(GoogleAuthService);
-  private readonly configService = inject(ConfigService);
 
   ngAfterViewInit(): void {
     if (!this.authService.isSignedIn()) {
@@ -134,9 +133,7 @@ export class LoginComponent implements AfterViewInit {
     if (this.authService.isSignedIn()) return;
 
     const accounts = typeof google !== 'undefined' ? google.accounts : null;
-    const ready = this.configService.isGoogleDriveProvider()
-      ? Boolean(accounts?.oauth2)
-      : Boolean(accounts?.id);
+    const ready = Boolean(accounts?.oauth2);
     if (ready) {
       this.authService.initializeGoogleIdentity();
     } else {

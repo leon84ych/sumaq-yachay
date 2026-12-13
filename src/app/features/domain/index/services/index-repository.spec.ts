@@ -5,7 +5,7 @@ import Dexie from 'dexie';
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { IndexedDB, LocalDBService } from '../../../../shared/local-db/local-db.service';
-import { IndexGASRepository } from './index-gas-repository';
+import { IndexDriveRepository } from './index-drive-repository';
 import { IndexRepository } from './index-repository';
 
 describe('IndexRepository remote refresh', () => {
@@ -20,7 +20,7 @@ describe('IndexRepository remote refresh', () => {
         IndexRepository,
         { provide: LocalDBService, useValue: { indexedDB: database } },
         {
-          provide: IndexGASRepository,
+          provide: IndexDriveRepository,
           useValue: {
             getDomain: vi.fn().mockResolvedValue([
               { id: 'remote-1', bookId: 'book-1', itemRow: 2, parentId: '', name: 'Updated', page: '1', tags: '#remote', contributor: 'server', syncStatus: 'synced' },
@@ -58,7 +58,7 @@ describe('IndexRepository remote refresh', () => {
     await database.books.add({ id: 'book-1', row: 7, name: 'Book', author: 'Author', isbn: '', language: 'English', thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] }, active: true, page: 0, pages: 0, count: 0, updatedAt: '' });
     const pending = { id: 'local-pending', bookId: 'book-1', bookRow: 7, itemRow: 3, parentId: '', name: 'My edit', tags: [], contributor: '', syncStatus: 'pending' as const };
     await database.indexes.put(pending);
-    TestBed.inject(IndexGASRepository).getDomain = vi.fn().mockResolvedValue([]);
+    TestBed.inject(IndexDriveRepository).getDomain = vi.fn().mockResolvedValue([]);
 
     expect(await TestBed.inject(IndexRepository).getDomain(7)).toEqual([pending]);
     expect(await database.indexes.get(['book-1', 'local-pending'])).toEqual(pending);
@@ -70,7 +70,7 @@ describe('IndexRepository remote refresh', () => {
     await database.indexes.put(existing);
     let resolveRemote!: (rows: unknown[]) => void;
     const getDomain = vi.fn().mockReturnValue(new Promise(resolve => { resolveRemote = resolve; }));
-    TestBed.inject(IndexGASRepository).getDomain = getDomain;
+    TestBed.inject(IndexDriveRepository).getDomain = getDomain;
     const refresh = TestBed.inject(IndexRepository).getDomain(7);
     await vi.waitFor(() => expect(getDomain).toHaveBeenCalledOnce());
     await database.indexes.put({ ...existing, name: 'Edited locally' });
@@ -87,7 +87,7 @@ describe('IndexRepository remote refresh', () => {
     await database.indexes.put(existing);
     let resolveRemote!: (rows: unknown[]) => void;
     const getDomain = vi.fn().mockReturnValue(new Promise(resolve => { resolveRemote = resolve; }));
-    TestBed.inject(IndexGASRepository).getDomain = getDomain;
+    TestBed.inject(IndexDriveRepository).getDomain = getDomain;
     const refresh = TestBed.inject(IndexRepository).getDomain(7);
     await vi.waitFor(() => expect(getDomain).toHaveBeenCalledOnce());
     await database.indexes.delete(['book-1', 'deleted']);

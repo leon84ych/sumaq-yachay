@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { BookEntryCountService } from './book-entry-count.service';
-import { BookGASRepository } from './book-gas-repository';
+import { BookDriveRepository } from './book-drive-repository';
 
 describe('BookEntryCountService', () => {
   it('recalculates from all remote domains and persists the cached count', async () => {
@@ -49,7 +49,7 @@ describe('BookEntryCountService', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: LocalDBService, useValue: { indexedDB: { books: booksTable } } },
-        { provide: BookGASRepository, useValue: { getBookInfo, updateItem } },
+        { provide: BookDriveRepository, useValue: { getBookInfo, updateItem } },
       ],
     });
     const service = TestBed.inject(BookEntryCountService);
@@ -99,7 +99,7 @@ describe('BookEntryCountService', () => {
       providers: [
         { provide: LocalDBService, useValue: { indexedDB: { books: booksTable } } },
         {
-          provide: BookGASRepository,
+          provide: BookDriveRepository,
           useValue: {
             updateItem,
             getBookInfo: vi.fn(),

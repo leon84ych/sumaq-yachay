@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { IndexedDB, LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { NoteRaw, NoteRecord } from '../model/notes-model';
-import { NoteGASRepository } from './notes-gas-repository';
+import { NoteDriveRepository } from './notes-drive-repository';
 import { NoteRepository } from './notes-repository';
 import { NoteQueryService } from './notes-query.service';
 
@@ -26,7 +26,7 @@ describe('NoteRepository refresh', () => {
     TestBed.configureTestingModule({ providers: [
       { provide: LocalDBService, useValue: { indexedDB: database } },
       { provide: ConfigService, useValue: { isLocalSampleDataEnabled: () => false } },
-      { provide: NoteGASRepository, useValue: gateway },
+      { provide: NoteDriveRepository, useValue: gateway },
     ] });
   });
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { BookGASMapper } from './book-gas.mapper';
+import { BookDriveMapper } from './book-drive.mapper';
 import { normalizeThema, serializeThema } from './book-item.model';
 
 describe('book Thema mapping', () => {
-  it('serializes only the compact canonical Thema payload for GAS', () => {
+  it('serializes only the compact canonical Thema payload for Drive', () => {
     const classification = {
       version: '1.7' as const,
       mainSubject: 'FBA',
@@ -16,8 +16,8 @@ describe('book Thema mapping', () => {
     expect(normalizeThema(serializeThema(classification))).toEqual(classification);
   });
 
-  it('maps a GAS string to the client object and back to a string', () => {
-    const mapper = new BookGASMapper();
+  it('maps a Drive string to the client object and back to a string', () => {
+    const mapper = new BookDriveMapper();
     const raw = {
       id: 'book',
       isbn: '',
@@ -43,7 +43,7 @@ describe('book Thema mapping', () => {
   });
 
   it('treats missing legacy classification as Thema-required instead of crashing', () => {
-    const mapper = new BookGASMapper();
+    const mapper = new BookDriveMapper();
     const record = mapper.toRecord({
       id: 'legacy',
       isbn: '',

@@ -1,7 +1,7 @@
 import { inject, Injectable } from "@angular/core";
 import { IndexRaw, IndexRecord } from "../model/index-model";
-import { IndexGASMapper } from "../model/index-gas.mapper";
-import { IndexGASRepository } from "./index-gas-repository";
+import { IndexDriveMapper } from "../model/index-drive.mapper";
+import { IndexDriveRepository } from "./index-drive-repository";
 import { LocalDomainRepositoryAbstract } from "../../shared/domain-repository/local-domain-repository-abstract";
 
 
@@ -12,15 +12,15 @@ import { LocalDomainRepositoryAbstract } from "../../shared/domain-repository/lo
 })
 export class IndexRepository extends LocalDomainRepositoryAbstract<IndexRecord> {
 
-  private mapper = inject(IndexGASMapper);
-  private gasRepository = inject(IndexGASRepository);
+  private mapper = inject(IndexDriveMapper);
+  private driveRepository = inject(IndexDriveRepository);
 
   protected get localTable() {
     return this.localDBService.indexedDB.indexes;
   }
 
   protected get writeGateway() {
-    return this.gasRepository;
+    return this.driveRepository;
   }
 
   async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<IndexRecord[]> {
@@ -30,7 +30,7 @@ export class IndexRepository extends LocalDomainRepositoryAbstract<IndexRecord> 
       ? await database.indexes.where('bookId').equals(book.id).toArray()
       : [];
     const initialById = new Map(initialRecords.map((record) => [record.id, JSON.stringify(record)]));
-    const domain: IndexRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
+    const domain: IndexRaw[] = await this.driveRepository.getDomain(bookRow, total, onPage);
     const domainRecords = domain.map((item) => ({
       ...this.mapper.toRecord({ ...item, bookId: item.bookId || book?.id || '' }),
       bookRow,

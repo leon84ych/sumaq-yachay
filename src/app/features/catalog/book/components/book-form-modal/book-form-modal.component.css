@@ -81,49 +81,12 @@
   overflow-y: auto;
 }
 
-.source-mode {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  padding: 0;
-  margin: 0;
-  border: 0;
-}
-
-.source-mode legend {
-  margin-bottom: 0.5rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-.source-mode label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--background);
-  cursor: pointer;
-}
-
-.source-mode label.selected {
-  border-color: var(--primary);
-  background: var(--primary-light);
-}
-
-.source-mode input {
-  accent-color: var(--primary);
-}
-
-.source-mode label:focus-within,
 .btn:focus-visible,
 .btn-close:focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 3px;
 }
 
-.clone-notice,
 .request-error {
   margin: 0;
   padding: 0.8rem;

@@ -1,0 +1,98 @@
+@if (isLoading() && history().length === 0) {
+  <p class="practice-state" role="status">
+    {{ 'DOMAINS.QUESTIONS.PRACTICE.LOADING' | transloco }}
+  </p>
+} @else {
+  @if (errorMessage(); as error) {
+    <p class="practice-error" role="alert">{{ error | transloco }}</p>
+  }
+  <section class="history-grid">
+    @for (book of filteredHistory(); track book.bookId) {
+      <article class="history-card" [class.expanded]="expandedBookId() === book.bookId">
+        <button type="button" class="history-card-summary" (click)="toggleBook(book.bookId)">
+          <div>
+            <h2>{{ book.bookName }}</h2>
+            <p>{{ book.bookAuthor }}</p>
+          </div>
+          @if (book.latest; as latest) {
+            <div class="history-score">
+              <strong>{{ latest.score === null ? '—' : latest.score + '%' }}</strong>
+              <span>
+                {{ latest.correct }}/{{ latest.graded }} · {{ latest.ungraded }}
+                {{ 'DOMAINS.QUESTIONS.PRACTICE.HISTORY_UNGRADED' | transloco }}
+                @if (latest.unattempted) {
+                  · {{ latest.unattempted }}
+                  {{ 'DOMAINS.QUESTIONS.PRACTICE.HISTORY_UNATTEMPTED' | transloco }}
+                }
+              </span>
+            </div>
+          }
+        </button>
+        <div class="history-card-meta">
+          @if (book.average !== null) {
+            <span
+              >{{ 'DOMAINS.QUESTIONS.PRACTICE.FIVE_SESSION_AVERAGE' | transloco }}
+              {{ book.average }}%</span
+            >
+          }
+          <span
+            >{{ book.sessions.length }}
+            {{ 'DOMAINS.QUESTIONS.PRACTICE.SESSIONS' | transloco }}</span
+          >
+        </div>
+        @if (expandedBookId() === book.bookId) {
+          <div class="history-sessions">
+            @for (session of book.sessions; track session.session.id) {
+              <section class="history-session">
+                <header>
+                  <strong>{{ session.session.startedAt | date: 'medium' }}</strong>
+                  <span>
+                    {{
+                      'DOMAINS.QUESTIONS.PRACTICE.STATUS.' + session.session.status.toUpperCase()
+                        | transloco
+                    }}
+                  </span>
+                </header>
+                @for (item of session.items; track item.questionId) {
+                  <div class="history-item">
+                    <span class="history-domain">{{ item.sourceDomain }}</span>
+                    <div>
+                      <strong>{{ item.sourceTerm || item.preview }}</strong>
+                      <p>{{ item.preview }}</p>
+                    </div>
+                    <span
+                      class="history-result"
+                      [class.correct]="item.attempt?.isCorrect === true"
+                      [class.incorrect]="item.attempt?.isCorrect === false"
+                    >
+                      {{
+                        (!item.attempt
+                          ? 'DOMAINS.QUESTIONS.PRACTICE.HISTORY_UNATTEMPTED'
+                          : item.attempt.isCorrect === null
+                            ? 'DOMAINS.QUESTIONS.PRACTICE.HISTORY_UNGRADED'
+                            : item.attempt.isCorrect
+                              ? 'DOMAINS.QUESTIONS.PRACTICE.CORRECT'
+                              : 'DOMAINS.QUESTIONS.PRACTICE.INCORRECT'
+                        ) | transloco
+                      }}
+                    </span>
+                  </div>
+                }
+                @if (session.items.length === 0) {
+                  <p class="history-empty">
+                    {{ 'DOMAINS.QUESTIONS.PRACTICE.NO_ATTEMPTS' | transloco }}
+                  </p>
+                }
+              </section>
+            }
+          </div>
+        }
+      </article>
+    } @empty {
+      <section class="practice-empty">
+        <h2>{{ 'DOMAINS.QUESTIONS.PRACTICE.HISTORY_EMPTY_TITLE' | transloco }}</h2>
+        <p>{{ 'DOMAINS.QUESTIONS.PRACTICE.HISTORY_EMPTY' | transloco }}</p>
+      </section>
+    }
+  </section>
+}

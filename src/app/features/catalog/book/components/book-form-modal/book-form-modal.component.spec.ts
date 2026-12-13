@@ -8,7 +8,7 @@ import { ConfigService } from '../../../../../core/services/config/config.servic
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
 import { LanguageService } from '../../../../../shared/language/language.service';
 import { ThemaService } from '../../../../../shared/thema/thema.service';
-import { BookGASMapper } from '../../models/book-gas.mapper';
+import { BookDriveMapper } from '../../models/book-drive.mapper';
 import { BookRecord, serializeThema } from '../../models/book-item.model';
 import { BookFormModalComponent } from './book-form-modal.component';
 import { BookLookupCacheService } from '../../../../../shared/book-lookup/book-lookup-cache.service';
@@ -65,7 +65,7 @@ describe('Book ISBN handling', () => {
   });
 
   it('normalizes numeric and missing server ISBNs without changing string ISBNs', () => {
-    const mapper = new BookGASMapper();
+    const mapper = new BookDriveMapper();
     expect(
       mapper.toRecord({ ...book, thema: serializeThema(book.thema), isbn: 9781234567890 }).isbn,
     ).toBe('9781234567890');
@@ -80,7 +80,7 @@ describe('Book ISBN handling', () => {
   });
 
   it('normalizes publication year and localized country names', () => {
-    const mapper = new BookGASMapper();
+    const mapper = new BookDriveMapper();
     const record = mapper.toRecord({
       ...book,
       thema: serializeThema(book.thema),
@@ -121,7 +121,7 @@ describe('Book ISBN handling', () => {
     fixture.componentInstance.save.subscribe(save);
 
     const countryInput: HTMLInputElement = fixture.nativeElement.querySelector('#country');
-    expect(countryInput.value).toBe('ESP — Spain');
+    expect(countryInput.value).toBe('ESP â€” Spain');
     fixture.componentInstance.onSubmit();
     expect(save).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -137,7 +137,7 @@ describe('Book ISBN handling', () => {
     fixture.detectChanges();
 
     const countryInput: HTMLInputElement = fixture.nativeElement.querySelector('#country');
-    expect(countryInput.value).toBe('ESP — España');
+    expect(countryInput.value).toBe('ESP â€” EspaÃ±a');
 
     countryInput.value = 'xzz';
     countryInput.dispatchEvent(new Event('input'));

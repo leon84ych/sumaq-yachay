@@ -1,6 +1,6 @@
-# Catalog Detail Feature — Implementation Plan & Roadmap
+# Catalog Detail Feature â€” Implementation Plan & Roadmap
 
-> **Status: Planned (Not Started).** This document defines the component naming, folder structure, data model, and phased roadmap for the screen that displays a **single Catalog entry** — its long-form description plus its per-sheet Domain Data views (`Words`, `Concepts`, `Relations`, etc.).
+> **Status: Planned (Not Started).** This document defines the component naming, folder structure, data model, and phased roadmap for the screen that displays a **single Catalog entry** â€” its long-form description plus its per-sheet Domain Data views (`Words`, `Concepts`, `Relations`, etc.).
 
 ---
 
@@ -8,8 +8,8 @@
 
 The [Catalog](./CatalogFeatureImplemenationPlan.md) feature lists/manages registry entries (`subject`, `topic`, `name`, `author`, `description`, `source`, `active`). Selecting one entry should open a **detail workspace** for that specific study topic, composed of:
 
-1. An **Overview** section — the entry's long-form description (richer than the short `description` field shown on the card).
-2. One tab/section **per Domain Data Sheet tab** that belongs to that entry (e.g. `Words`, `Concepts`, `Relations`), each rendered with the view component appropriate for that sheet's **name** — consistent with the sheet-name-driven dispatch already defined in [ARCHITECTURE.md](./ARCHITECTURE.md#4-presentation-layer-angular-frontend) and [BACKEND_ARCHITECTURE.md](./BACKEND_ARCHITECTURE.md#1a-domain-data-sheets-google-sheet-tabs).
+1. An **Overview** section â€” the entry's long-form description (richer than the short `description` field shown on the card).
+2. One tab/section **per Domain Data Sheet tab** that belongs to that entry (e.g. `Words`, `Concepts`, `Relations`), each rendered with the view component appropriate for that sheet's **name** â€” consistent with the sheet-name-driven dispatch already defined in [ARCHITECTURE.md](./ARCHITECTURE.md#4-presentation-layer-angular-frontend) and [BACKEND_ARCHITECTURE.md](./BACKEND_ARCHITECTURE.md#1a-domain-data-sheets-google-sheet-tabs).
 
 ---
 
@@ -18,9 +18,9 @@ The [Catalog](./CatalogFeatureImplemenationPlan.md) feature lists/manages regist
 | Concern | Chosen Name | Rationale |
 | :--- | :--- | :--- |
 | **Feature folder** | `features/catalog-detail/` | Sibling to `features/catalog/`, keeps the "list" and "detail" concerns separate and independently lazy-loadable. |
-| **Smart container component** | `CatalogDetailComponent` (selector `app-catalog-detail`) | Matches the existing `Catalog`/`CatalogCard`/`CatalogFilter` naming convention — prefixed with `Catalog`, suffixed with its role. |
+| **Smart container component** | `CatalogDetailComponent` (selector `app-catalog-detail`) | Matches the existing `Catalog`/`CatalogCard`/`CatalogFilter` naming convention â€” prefixed with `Catalog`, suffixed with its role. |
 | **Route** | `/catalog/:id` | Nested under the existing `catalog` path; keeps the URL hierarchy intuitive (`/catalog` = list, `/catalog/:id` = detail). |
-| **Per-sheet view components** | `<Name>ViewComponent` (e.g. `DefinitionsViewComponent`, `RelationsGraphViewComponent`) | Reuses the exact component names already defined in [LEARNING_COMPONENTS_SPEC.md](./LEARNING_COMPONENTS_SPEC.md) — no new naming scheme is introduced for the views themselves. |
+| **Per-sheet view components** | `<Name>ViewComponent` (e.g. `DefinitionsViewComponent`, `RelationsGraphViewComponent`) | Reuses the exact component names already defined in [LEARNING_COMPONENTS_SPEC.md](./LEARNING_COMPONENTS_SPEC.md) â€” no new naming scheme is introduced for the views themselves. |
 | **Dispatcher** | `SheetViewResolverComponent` / `sheet-view.registry.ts` | Resolves a Domain Data Sheet's **tab name** to the matching `*ViewComponent`, mirroring the "Dynamic Component Dispatcher" already described in `ARCHITECTURE.md`. |
 
 ### Why a separate feature instead of a `catalog/pages/detail` sub-folder?
@@ -32,47 +32,47 @@ The detail screen depends on a new domain (`DomainSheet`/`DomainRow` models, a n
 
 ```text
 src/app/features/
-├── catalog/                              # EXISTING — list & manage Catalog entries
-│   └── ...
-│
-├── catalog-detail/                       # NEW — detail workspace for one Catalog entry
-│   ├── catalog-detail/                   # Smart container (routed page)
-│   │   ├── catalog-detail.ts
-│   │   ├── catalog-detail.html
-│   │   └── catalog-detail.css
-│   ├── components/
-│   │   ├── catalog-overview/             # Long-description "Overview" panel
-│   │   │   ├── catalog-overview.component.ts
-│   │   │   ├── catalog-overview.component.html
-│   │   │   └── catalog-overview.component.css
-│   │   ├── catalog-sheet-tabs/           # Tab strip built dynamically from sheet names
-│   │   │   ├── catalog-sheet-tabs.component.ts
-│   │   │   ├── catalog-sheet-tabs.component.html
-│   │   │   └── catalog-sheet-tabs.component.css
-│   │   └── sheet-view-resolver/          # Dynamic outlet: picks the *ViewComponent for the active tab
-│   │       └── sheet-view-resolver.component.ts
-│   ├── models/
-│   │   ├── domain-sheet.model.ts         # DomainSheet, DomainRow contracts
-│   │   └── sheet-view.registry.ts        # Map<NormalizedSheetName, ComponentType>
-│   └── services/
-│       ├── domain-data-api.service.ts    # HTTP GET for one entry's Domain Data Sheets
-│       └── domain-data.service.ts        # Signals state + Dexie cache per entry
-│
-└── learning-views/                       # NEW — shared, reusable per-sheet view components
-    ├── definitions-view/
-    ├── process-sequence-view/
-    ├── timeline-view/
-    ├── relations-graph-view/
-    ├── mind-map-view/
-    ├── quote-gallery-view/
-    └── comparison-matrix-view/
+â”œâ”€â”€ catalog/                              # EXISTING â€” list & manage Catalog entries
+â”‚   â””â”€â”€ ...
+â”‚
+â”œâ”€â”€ catalog-detail/                       # NEW â€” detail workspace for one Catalog entry
+â”‚   â”œâ”€â”€ catalog-detail/                   # Smart container (routed page)
+â”‚   â”‚   â”œâ”€â”€ catalog-detail.ts
+â”‚   â”‚   â”œâ”€â”€ catalog-detail.html
+â”‚   â”‚   â””â”€â”€ catalog-detail.css
+â”‚   â”œâ”€â”€ components/
+â”‚   â”‚   â”œâ”€â”€ catalog-overview/             # Long-description "Overview" panel
+â”‚   â”‚   â”‚   â”œâ”€â”€ catalog-overview.component.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ catalog-overview.component.html
+â”‚   â”‚   â”‚   â””â”€â”€ catalog-overview.component.css
+â”‚   â”‚   â”œâ”€â”€ catalog-sheet-tabs/           # Tab strip built dynamically from sheet names
+â”‚   â”‚   â”‚   â”œâ”€â”€ catalog-sheet-tabs.component.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ catalog-sheet-tabs.component.html
+â”‚   â”‚   â”‚   â””â”€â”€ catalog-sheet-tabs.component.css
+â”‚   â”‚   â””â”€â”€ sheet-view-resolver/          # Dynamic outlet: picks the *ViewComponent for the active tab
+â”‚   â”‚       â””â”€â”€ sheet-view-resolver.component.ts
+â”‚   â”œâ”€â”€ models/
+â”‚   â”‚   â”œâ”€â”€ domain-sheet.model.ts         # DomainSheet, DomainRow contracts
+â”‚   â”‚   â””â”€â”€ sheet-view.registry.ts        # Map<NormalizedSheetName, ComponentType>
+â”‚   â””â”€â”€ services/
+â”‚       â”œâ”€â”€ domain-data-api.service.ts    # HTTP GET for one entry's Domain Data Sheets
+â”‚       â””â”€â”€ domain-data.service.ts        # Signals state + Dexie cache per entry
+â”‚
+â””â”€â”€ learning-views/                       # NEW â€” shared, reusable per-sheet view components
+    â”œâ”€â”€ definitions-view/
+    â”œâ”€â”€ process-sequence-view/
+    â”œâ”€â”€ timeline-view/
+    â”œâ”€â”€ relations-graph-view/
+    â”œâ”€â”€ mind-map-view/
+    â”œâ”€â”€ quote-gallery-view/
+    â””â”€â”€ comparison-matrix-view/
 ```
 
 `learning-views/*` are extracted as a **shared** feature (not nested inside `catalog-detail`) because the same 7 components are also reused directly by the [Interactive Quiz Components](./QUIZ_COMPONENTS_SPEC.md) (`FlashcardQuizView` reads from `DefinitionsView` data, `ConceptMatchQuizView` reads from `RelationsGraphView`/`DefinitionsView` data, etc.).
 
 ---
 
-## 4. Sheet-Name → Component Mapping
+## 4. Sheet-Name â†’ Component Mapping
 
 There is still no `Type` column. The Angular dispatcher normalizes the Domain Data Sheet's **tab name** (trim, lowercase, singular/plural tolerant) and looks it up in `sheet-view.registry.ts`:
 
@@ -88,7 +88,7 @@ There is still no `Type` column. The Angular dispatcher normalizes the Domain Da
 | `mindmap`, `mindmaps` | `MindMapViewComponent` | `MindMapEntity[]` |
 | *(unrecognized name)* | `UnsupportedSheetViewComponent` (fallback message) | raw rows table |
 
-Unknown tab names never crash the UI — they fall back to a generic read-only table view, so a user can add new tabs in Google Sheets without breaking the app.
+Unknown tab names never crash the UI â€” they fall back to a generic read-only table view, so a user can add new tabs in Google Sheets without breaking the app.
 
 ---
 
@@ -97,7 +97,7 @@ Unknown tab names never crash the UI — they fall back to a generic read-only t
 ```typescript
 // models/domain-sheet.model.ts
 export interface DomainSheet {
-  name: string;              // Raw tab name as returned by Apps Script (e.g. "Concepts")
+  name: string;              // Raw tab name as returned by Google Drive (e.g. "Concepts")
   rows: Record<string, unknown>[]; // Row objects keyed by column header
 }
 
@@ -109,7 +109,7 @@ export interface GetDomainSheetsResponse {
 }
 ```
 
-* **No `sheetId` anywhere in this model** — consistent with the [SheetID Security Model](./BACKEND_ARCHITECTURE.md#-sheetid-security-model). The client only ever knows the Catalog entry's own `id` (from `CatalogItem`); Apps Script resolves the Domain Data Spreadsheet ID internally and returns rows grouped by **tab name**.
+* **No `sheetId` anywhere in this model** â€” consistent with the [SheetID Security Model](./BACKEND_ARCHITECTURE.md#-sheetid-security-model). The client only ever knows the Catalog entry's own `id` (from `CatalogItem`); Google Drive resolves the Domain Data Spreadsheet ID internally and returns rows grouped by **tab name**.
 * Local cache: a single Dexie table `domainSheets` keyed by `[catalogId+name]`, storing the same shape as `DomainSheet`, refreshed on `syncFromRemote()`-style pulls scoped to one `catalogId`.
 
 ```typescript
@@ -133,7 +133,7 @@ getDomainSheets(catalogId: string): Observable<GetDomainSheetsResponse> {
 }
 ```
 
-* Apps Script's `doGet(e)` branches on `action=GET_SHEETS_NAMES`, looks up the row for `catalogId` in the Master Index (never trusting a client-supplied Sheet ID), opens the linked Domain Data Spreadsheet via its internally-resolved `SheetID`, and returns every tab's rows grouped by tab name.
+* Google Drive's `doGet(e)` branches on `action=GET_SHEETS_NAMES`, looks up the row for `catalogId` in the Master Index (never trusting a client-supplied Sheet ID), opens the linked Domain Data Spreadsheet via its internally-resolved `SheetID`, and returns every tab's rows grouped by tab name.
 * If the Catalog entry has no linked Domain Data Spreadsheet yet, respond with `sheets: []` and `status: 'success'` so the UI shows an empty state rather than an error.
 
 ---
@@ -141,7 +141,7 @@ getDomainSheets(catalogId: string): Observable<GetDomainSheetsResponse> {
 ## 7. Component Responsibilities
 
 ### 7.1 `CatalogDetailComponent` (Smart Container, routed at `/catalog/:id`)
-* Reads `:id` from the route, loads the matching `CatalogItem` from local Catalog state (no extra fetch needed — already synced).
+* Reads `:id` from the route, loads the matching `CatalogItem` from local Catalog state (no extra fetch needed â€” already synced).
 * Triggers `DomainDataService.loadForCatalog(id)` (cache-first, then background refresh).
 * Renders `CatalogOverviewComponent` + `CatalogSheetTabsComponent` + `SheetViewResolverComponent`.
 
@@ -161,29 +161,29 @@ getDomainSheets(catalogId: string): Observable<GetDomainSheetsResponse> {
 
 ## 8. Roadmap
 
-### Phase A — Routing & Static Overview — ⬜ Not Started
+### Phase A â€” Routing & Static Overview â€” â¬œ Not Started
 * **Tasks:**
-  1. Add `catalog/:id` route (`loadComponent` → `CatalogDetailComponent`).
+  1. Add `catalog/:id` route (`loadComponent` â†’ `CatalogDetailComponent`).
   2. Make `CatalogCardComponent` navigate to `/catalog/:id` on click (non-toggle/edit/delete areas).
   3. Build `CatalogOverviewComponent` showing full entry metadata + description.
 * **Milestone A:** Clicking a Catalog card opens a detail page showing the entry's full description.
 
-### Phase B — Domain Data Fetch & Caching — ⬜ Not Started
+### Phase B â€” Domain Data Fetch & Caching â€” â¬œ Not Started
 * **Tasks:**
   1. Define `DomainSheet`/`GetDomainSheetsResponse` models.
   2. Add `domainSheets` Dexie table (schema version bump).
   3. Implement `DomainDataApiService.getDomainSheets()` and `DomainDataService` (signals + cache-first load + background refresh).
-  4. Extend the Apps Script `doGet(e)` handler with `action=GET_SHEETS_NAMES` (internal-only `SheetID` resolution per [SheetID Security Model](./BACKEND_ARCHITECTURE.md#-sheetid-security-model)).
+  4. Extend the Google Drive `doGet(e)` handler with `action=GET_SHEETS_NAMES` (internal-only `SheetID` resolution per [SheetID Security Model](./BACKEND_ARCHITECTURE.md#-sheetid-security-model)).
 * **Milestone B:** Given a Catalog entry with a linked Domain Data Spreadsheet, the app fetches and caches its tabs' rows offline.
 
-### Phase C — Sheet Tabs & Dynamic View Dispatch — ⬜ Not Started
+### Phase C â€” Sheet Tabs & Dynamic View Dispatch â€” â¬œ Not Started
 * **Tasks:**
   1. Build `CatalogSheetTabsComponent` (dynamic tab strip from fetched sheet names).
   2. Build `sheet-view.registry.ts` + `SheetViewResolverComponent`.
   3. Build `UnsupportedSheetViewComponent` fallback (raw table renderer).
 * **Milestone C:** Selecting a tab renders *some* view for every returned sheet, even unmapped ones.
 
-### Phase D — Individual View Components — ⬜ Not Started
+### Phase D â€” Individual View Components â€” â¬œ Not Started
 *(Tracks 1:1 with [LEARNING_COMPONENTS_SPEC.md](./LEARNING_COMPONENTS_SPEC.md); reuse if already built by other roadmap phases.)*
 * **Tasks:**
   1. `DefinitionsViewComponent` (`Words` / `Definitions` / `Concepts`).
@@ -191,10 +191,10 @@ getDomainSheets(catalogId: string): Observable<GetDomainSheetsResponse> {
   3. `TimelineViewComponent` (`Timelines`).
   4. `QuoteGalleryViewComponent` (`Excerpts` / `Quotes`).
   5. `ComparisonMatrixViewComponent` (`Scenarios` / `Comparisons`).
-  6. `ProcessSequenceViewComponent`, `MindMapViewComponent` (lower priority — less common tab names).
+  6. `ProcessSequenceViewComponent`, `MindMapViewComponent` (lower priority â€” less common tab names).
 * **Milestone D:** All documented sheet-name mappings render a purpose-built view instead of the raw-table fallback.
 
-### Phase E — Polish — ⬜ Not Started
+### Phase E â€” Polish â€” â¬œ Not Started
 * **Tasks:**
   1. Loading/empty/error states per tab.
   2. Deep-linkable active tab (`/catalog/:id?tab=Relations`).
@@ -211,7 +211,7 @@ getDomainSheets(catalogId: string): Observable<GetDomainSheetsResponse> {
 | 2 | Build `CatalogOverviewComponent` | A |
 | 3 | Define `DomainSheet` models + Dexie schema bump | B |
 | 4 | Implement `DomainDataApiService` + `DomainDataService` | B |
-| 5 | Extend Apps Script `doGet` with `GET_SHEETS_NAMES` | B |
+| 5 | Extend Google Drive `doGet` with `GET_SHEETS_NAMES` | B |
 | 6 | Build `CatalogSheetTabsComponent` | C |
 | 7 | Build `sheet-view.registry.ts` + `SheetViewResolverComponent` + fallback view | C |
 | 8 | Build the 7 `learning-views/*` components | D |

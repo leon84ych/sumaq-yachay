@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { Table } from 'dexie';
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { DomainRepositoryInterface } from '../../../../core/infrastructure/domain-repository-intreface';
-import { GASPaginatedResponseRaw } from '../../../../core/infrastructure/gas/gas-model.model';
+import { PaginatedPersistenceResponse } from '../../../../core/infrastructure/persistence-models';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { Domain } from '../model/domain-shared-model';
 
@@ -148,7 +148,7 @@ export abstract class LocalDomainRepositoryAbstract<
     _row: number,
     _page: number,
     _pageSize: number | null,
-  ): Promise<GASPaginatedResponseRaw<TRecord>> {
+  ): Promise<PaginatedPersistenceResponse<TRecord>> {
     throw new Error('Method not implemented.');
   }
 

@@ -137,8 +137,7 @@
       "SYNC_WARNING": "All local data will be overwritten",
       "SYNC_LOCAL": "Sync Local",
       "SYNCING": "Syncing...",
-      "REGISTER_SOURCE": "Add Source",
-      "ADD_BOOK": "Clone Master Book List"
+      "REGISTER_SOURCE": "Add Source"
     },
     "METRICS": {
       "TOTAL": "Total Registered",
@@ -174,15 +173,6 @@
     "MODAL": {
       "TITLE_CREATE": "Register New Data Source",
       "TITLE_EDIT": "Edit Book Source",
-      "SOURCE_MODE": "Registration method",
-      "MODE_MANUAL": "New data source",
-      "MODE_URL": "URL",
-      "URL_LABEL": "Google Sheet URL",
-      "URL_PLACEHOLDER": "Paste the Google Sheets URL to clone",
-      "URL_ERROR": "Enter a valid Google Sheets URL.",
-      "CLONE_DESCRIPTION": "This existing Google Sheet will be cloned and added as a source in your book. The original is used only as the source. Cloning can take up to one minute.",
-      "CLONE_SHEET": "Clone Sheet",
-      "CLONING": "Cloning Sheet...",
       "ID_LABEL": "Book ID",
       "ID_PLACEHOLDER": "e.g., cat-2024-001",
       "ID_ERROR": "ID is required (max 100 characters).",
@@ -250,20 +240,10 @@
       "SUBMIT_CREATE": "Register Source",
       "SUBMIT_EDIT": "Save Changes"
     },
-    "ADD_BOOK": {
-      "TITLE": "Clone Master Book List",
-      "URL_LABEL": "Public Google Sheet URL",
-      "URL_PLACEHOLDER": "Paste the full Google Sheets URL",
-      "URL_ERROR": "Enter a valid Google Sheets URL.",
-      "CLONE_DESCRIPTION": "This master book list is about to be cloned into your own Drive. The original is only used as the source. The request can take up to one minute.",
-      "CANCEL": "Cancel",
-      "SUBMIT": "Clone Master Book List",
-      "SUBMITTING": "Cloning Master Book List..."
-    },
     "EMPTY": {
-      "TITLE": "No Book Sources Found",
-      "DESC": "No data sources match the selected category or search filters.",
-      "ACTION": "Register New Source",
+      "TITLE": "No Books Found",
+      "DESC": "No books match the selected category or search filters.",
+      "ACTION": "Register New Book",
       "LOAD_SAMPLE_ACTION": "Load Sample Data",
       "LOAD_SAMPLE_DESCRIPTION": "Load editable sample data stored only on this device. No requests are sent to the app server.",
       "LOAD_SAMPLE_CONFIRMATION": "Enable Local Sample Data? Sample data and any changes will be stored only on this device. No requests will be sent to the server."
@@ -271,14 +251,9 @@
     "ERRORS": {
       "malformedBook": "Malformed book response received.",
       "catalogSyncChanged": "Some catalog entries changed during synchronization and were kept locally. Sync again to update them.",
-      "copyBookFailed": "The master book list could not be cloned. Check the URL and try again.",
-      "copyBookUnavailable": "A master book list can only be cloned when the remote book is empty.",
-      "cloneItemFailed": "The sheet could not be cloned. Check the URL and source permissions, then try again.",
       "deleteItemFailed": "The book item could not be deleted. Try again.",
       "saveItemFailed": "The book item could not be saved. Try again.",
       "duplicateBookId": "A book with this ID already exists.",
-      "cloneItemUnavailable": "Cloning a sheet from a URL is not available in Local Sample Data mode.",
-      "cloneItemRefreshFailed": "The sheet was cloned, but the book could not be refreshed. Close this dialog and use Sync Remote before attempting another clone.",
       "authRequired": "Sign in with Google before performing this operation.",
       "syncFailed": "Failed to reach the Web App endpoint. Verify the URL ends with /exec, the deployment is redeployed with 'Anyone' access, you're online, and no VPN/proxy is blocking script.google.com."
     }
@@ -312,18 +287,18 @@
       "EVENTS_PREREQUISITE": "Add Characters and Places first when an event needs those references."
     },
     "DOMAIN_DESCRIPTIONS": {
-      "INDEX": "Organizes the book by chapters, themes, subthemes, and tags.",
-      "CHARACTER": "Stores the book's people or characters, their roles, nature, and related details.",
-      "RELATIONS": "Stores relationships between two characters in the book.",
-      "CONCEPTS": "Stores important ideas, terms, definitions, categories, and supporting references.",
-      "ASSOCIATIONS": "Stores relationships between two concepts in the book.",
-      "PLACES": "Stores meaningful locations, with descriptions and optional coordinates.",
-      "BOOK_EVENTS": "Stores dated or ordered events and their links to characters and places.",
-      "QUOTES": "Stores quotations, analysis, authorship, and page references.",
-      "PASSAGES": "Stores longer excerpts or passages with their source page and commentary.",
-      "GLOSARY": "Stores vocabulary terms, translations, definitions, and language usage.",
-      "NOTES": "Stores personal notes, observations, study comments, and page references.",
-      "QUESTIONS": "Stores study questions, answers, difficulty, and links to source material."
+      "INDEX": "Build a navigable outline of chapters, sections, and themes. Use tags to find related material across the book.",
+      "CHARACTER": "Create a reference for each person or fictional character, including their role, personality, description, and page location.",
+      "RELATIONS": "Connect two characters and explain how they are related, whether the relationship is directional, and where it appears in the book.",
+      "CONCEPTS": "Capture key ideas and terms with definitions, categories, supporting details, and page references for later study.",
+      "ASSOCIATIONS": "Connect related concepts and describe the nature of their relationship so you can build a conceptual map of the book.",
+      "PLACES": "Document meaningful real or fictional locations with descriptions, geographic coordinates when available, and page references.",
+      "BOOK_EVENTS": "Organize important events in sequence or by date, and connect them to the characters and places involved.",
+      "QUOTES": "Save memorable quotations with attribution, interpretation, tags, and the page where each quote appears.",
+      "PASSAGES": "Keep longer excerpts with their source page and your commentary, preserving the context needed to revisit important sections.",
+      "GLOSARY": "Build a language glossary with translations, definitions, grammar, synonyms, antonyms, and example context sentences.",
+      "NOTES": "Record personal observations, study reflections, and structured Markdown notes with page references and tags.",
+      "QUESTIONS": "Create reusable study questions linked to their source. Answers, difficulty, and question type can be used later in Quiz practice."
     },
     "DELETE_DOMAIN": {
       "LABEL": "Delete {{domain}} domain",
@@ -336,7 +311,6 @@
       "DESC": "This book entry doesn't exist locally. Try syncing or go back to the Book."
     },
     "ERRORS": {
-      "WEB_APP_URL_NOT_CONFIGURED": "Google Apps Script Web App URL is not configured.",
       "AUTHENTICATION_REQUIRED_CREATE": "Authentication required to create a sheet.",
       "AUTHENTICATION_REQUIRED_UPDATE": "Authentication required to update sheet rows.",
       "AUTHENTICATION_REQUIRED_DELETE": "Authentication required to delete a domain row.",

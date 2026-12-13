@@ -1,12 +1,11 @@
 import { inject, Injectable } from '@angular/core';
 import { BookRaw, THEMA_VERSION } from '../../../features/catalog/book/models/book-item.model';
-import { parseSyncStatus } from '../gas/gas-utils-mappers.mapper';
+import { parseSyncStatus } from '../persistence-mappers';
 import {
   BookInfoRaw,
-  GASPaginatedResponseRaw,
-  GASResponseRaw,
+  PaginatedPersistenceResponse,
   SheetNamesRaw,
-} from '../gas/gas-model.model';
+} from '../persistence-models';
 import { GoogleApiClientService } from './google-api-client.service';
 import { GoogleDriveBootstrapService } from './google-drive-bootstrap.service';
 import {
@@ -17,7 +16,7 @@ import {
   quoteSheetTitle,
 } from './google-drive-schema';
 import { GoogleBatchGetResponse, GoogleSpreadsheet, GoogleValueRange } from './google-drive-models';
-import { BookApiPort } from '../persistence-api.port';
+import { ApiResponse, BookApiPort } from '../persistence-api.port';
 
 interface CatalogRow {
   row: number;
@@ -37,7 +36,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
   async getBooks(
     page: number,
     pageSize: number,
-  ): Promise<GASResponseRaw<GASPaginatedResponseRaw<TRaw>>> {
+  ): Promise<ApiResponse<PaginatedPersistenceResponse<TRaw>>> {
     const layout = await this.bootstrap.ensureLayout();
     const rows = await this.readCatalogRows(layout.catalogSpreadsheetId);
     const start = Math.max(0, (page - 1) * pageSize);
@@ -51,7 +50,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     });
   }
 
-  async getBookItem(_row: number, id: string): Promise<GASResponseRaw<TRaw>> {
+  async getBookItem(_row: number, id: string): Promise<ApiResponse<TRaw>> {
     const layout = await this.bootstrap.ensureLayout();
     const row = await this.findCatalogRow(layout.catalogSpreadsheetId, id);
     if (!row) throw new Error(`Book "${id}" was not found in the catalog.`);
@@ -62,7 +61,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     id: string,
     _cachedRow: number,
     rowData: Record<string, unknown>,
-  ): Promise<GASResponseRaw<TRaw>> {
+  ): Promise<ApiResponse<TRaw>> {
     const layout = await this.bootstrap.ensureLayout();
     const storage = await this.bootstrap.ensureBookStorage(id);
     const rows = await this.readCatalogRows(layout.catalogSpreadsheetId);
@@ -87,7 +86,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     return this.success(raw as TRaw);
   }
 
-  async deleteBookItem(_row: number, id: string): Promise<GASResponseRaw<string>> {
+  async deleteBookItem(_row: number, id: string): Promise<ApiResponse<string>> {
     const layout = await this.bootstrap.ensureLayout();
     const catalogRow = await this.findCatalogRow(layout.catalogSpreadsheetId, id);
     if (!catalogRow) throw new Error(`Book "${id}" was not found in the catalog.`);
@@ -102,15 +101,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     return this.success(id);
   }
 
-  async cloneBook(): Promise<GASResponseRaw<unknown>> {
-    throw new Error('Cloning a shared GAS catalog is not supported by the direct Drive adapter.');
-  }
-
-  async cloneBookItem(): Promise<GASResponseRaw<TRaw>> {
-    throw new Error('Cloning a standalone GAS book is not supported by the direct Drive adapter.');
-  }
-
-  async getBookInfo(row: number): Promise<GASResponseRaw<BookInfoRaw>> {
+  async getBookInfo(row: number): Promise<ApiResponse<BookInfoRaw>> {
     const layout = await this.bootstrap.ensureLayout();
     const catalogRow = (await this.readCatalogRows(layout.catalogSpreadsheetId)).find(
       (item) => item.row === row,
@@ -156,7 +147,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     return this.success(info);
   }
 
-  async getSheetNames(row: number): Promise<GASResponseRaw<SheetNamesRaw>> {
+  async getSheetNames(row: number): Promise<ApiResponse<SheetNamesRaw>> {
     const response = await this.getBookInfo(row);
     return this.success({
       sheets: response.data.sheets.map((sheet, index) => ({
@@ -439,7 +430,7 @@ export class GoogleDriveBookApiService<TRaw = BookRaw> implements BookApiPort<TR
     return result;
   }
 
-  private success<T>(data: T): GASResponseRaw<T> {
+  private success<T>(data: T): ApiResponse<T> {
     return {
       status: 'success',
       message: '',

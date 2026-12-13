@@ -1,4 +1,4 @@
-import { PAGE_SIZE } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { PAGE_SIZE } from '../../../../core/infrastructure/google-drive/google-domain-api.service';
 import { BookRecord, getBookThema } from '../models/book-item.model';
 import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
 import { ConfigService } from '../../../../core/services/config/config.service';
@@ -6,7 +6,7 @@ import { GlobalLoadingService } from '../../../../core/services/loading/global-l
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { StudySearchService } from '../../../../core/services/search/study-search.service';
 import { matchesStudySearch, parseStudySearch } from '../../../../shared/utils/study-search';
-import { BookGASRepository } from './book-gas-repository';
+import { BookDriveRepository } from './book-drive-repository';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { LanguageService } from '../../../../shared/language/language.service';
 import { Status } from '../../../domain/shared/model/domain-shared-model';
@@ -16,7 +16,7 @@ import { DOCUMENT } from '@angular/common';
 import { BOOK_ENTRY_COUNT_UPDATED_EVENT } from './book-entry-count.events';
 
 const CONTENT_SEARCH_TERMS: Record<string, string[]> = {
-  indexes: ['index', 'índice'],
+  indexes: ['index', 'ÃƒÂ­ndice'],
   concepts: ['concepts', 'conceptos'],
   quotes: ['quotes', 'citas'],
   passages: ['passages', 'pasajes'],
@@ -40,7 +40,7 @@ export class BookService {
   private globalLoadingService = inject(GlobalLoadingService);
   private permissionService = inject(PermissionService);
 
-  private bookGASRepository = inject(BookGASRepository);
+  private bookDriveRepository = inject(BookDriveRepository);
   private localDBService = inject(LocalDBService);
   private languageService = inject(LanguageService);
   private readonly entryCounts = inject(BookEntryCountService);
@@ -249,7 +249,7 @@ export class BookService {
   }
 
   /**
-   * HTTP GET: Syncs the book from Google Apps Script Web App
+   * Synchronizes the book catalog from Google Drive.
    */
   async syncFromRemote(): Promise<void> {
     if (this.configService.isLocalSampleDataEnabled() || this.catalogSyncMode()) {
@@ -275,7 +275,7 @@ export class BookService {
       let totalPages = 1;
 
       while (page <= totalPages) {
-        const response = await this.bookGASRepository.getBooks(page, PAGE_SIZE);
+        const response = await this.bookDriveRepository.getBooks(page, PAGE_SIZE);
         const message = typeof response.message === 'string' ? response.message : '';
         if (
           response.status === Status.ERROR &&
@@ -336,7 +336,7 @@ export class BookService {
       const remoteBooks: BookRecord[] = [];
       let totalPages = 1;
       for (let page = 1; page <= totalPages; page++) {
-        const response = await this.bookGASRepository.getBooks(page, PAGE_SIZE);
+        const response = await this.bookDriveRepository.getBooks(page, PAGE_SIZE);
         const message = typeof response.message === 'string' ? response.message : '';
         if (
           response.status === Status.ERROR &&
@@ -447,7 +447,7 @@ export class BookService {
       // Save or update the item locally
       await this.localDBService.indexedDB.books.put(item);
       // Push the item to server
-      const createResponse = await this.bookGASRepository.createItem(item);
+      const createResponse = await this.bookDriveRepository.createItem(item);
       // Merge server response with local item to create a synced item
       const syncedItem: BookRecord = {
         ...item,
@@ -467,118 +467,6 @@ export class BookService {
           : [...items, syncedItem],
       );
     } finally {
-      this.globalLoadingService.end(operation);
-    }
-  }
-
-  async cloneBookRecordFromSheet(sheetUrl: string): Promise<boolean> {
-    if (this.configService.isLocalSampleDataEnabled()) {
-      this.errorMessage.set('BOOK.ERRORS.cloneItemUnavailable');
-      return false;
-    }
-    if (!this.authService.idToken()) {
-      this.errorMessage.set('BOOK.ERRORS.authRequired');
-      return false;
-    }
-    if (this.isLoading()) return false;
-
-    const operation = this.globalLoadingService.begin();
-    this.isLoading.set(true);
-    this.errorMessage.set(null);
-
-    try {
-      // Clone the item on the server
-      const cloneResponse = await this.bookGASRepository.cloneBookItem(sheetUrl);
-      if (cloneResponse.status !== Status.SUCCESS || !cloneResponse.data) {
-        throw new Error(cloneResponse.message || 'BOOK.ERRORS.cloneItemFailed');
-      }
-      const clonedItem: BookRecord = { ...cloneResponse.data };
-      // Save the cloned record locally
-      await this.localDBService.indexedDB.books.put(clonedItem);
-
-      // Show the new item first; a new array is needed so the signal notifies
-      this.items.update((items) => [clonedItem, ...items.filter((i) => i.id !== clonedItem.id)]);
-      // Clear filters that could hide the new item
-      this.selectedSubject.set('ALL');
-      this.searchQuery.set('');
-      this.showActiveOnly.set(false);
-      this.recentlyAddedId.set(clonedItem.id);
-      return true;
-    } catch (error: unknown) {
-      this.errorMessage.set(
-        error instanceof Error && error.message ? error.message : 'BOOK.ERRORS.cloneItemFailed',
-      );
-      return false;
-    } finally {
-      this.isLoading.set(false);
-      this.globalLoadingService.end(operation);
-    }
-  }
-
-  async addBookFromSheet(sheetUrl: string): Promise<boolean> {
-    if (this.configService.isLocalSampleDataEnabled() || this.items().length > 0) {
-      this.errorMessage.set('BOOK.ERRORS.copyBookUnavailable');
-      return false;
-    }
-    if (!this.authService.idToken()) {
-      this.errorMessage.set('BOOK.ERRORS.authRequired');
-      return false;
-    }
-
-    const operation = this.globalLoadingService.begin();
-    this.isLoading.set(true);
-    this.errorMessage.set(null);
-
-    try {
-      // Clone the whole book on the server
-      const response = await this.bookGASRepository.cloneBook(sheetUrl);
-      if (response.status !== Status.SUCCESS) {
-        throw new Error(response.message || 'BOOK.ERRORS.copyBookFailed');
-      }
-      // Reload the cloned rows into IndexedDB and the items signal
-      await this.syncFromRemote();
-      return !this.errorMessage();
-    } catch (error: unknown) {
-      console.error('Google Sheet book request failed:', error);
-      this.errorMessage.set(
-        error instanceof Error && error.message ? error.message : 'BOOK.ERRORS.copyBookFailed',
-      );
-      return false;
-    } finally {
-      this.isLoading.set(false);
-      this.globalLoadingService.end(operation);
-    }
-  }
-
-  /**
-   *
-   * @param sheetUrl Pending validation TODO
-   * @returns
-   */
-  async cloneBookItemFromSheet(sheetUrl: string): Promise<boolean> {
-    if (this.configService.isLocalSampleDataEnabled()) {
-      this.errorMessage.set('BOOK.ERRORS.cloneItemUnavailable');
-      return false;
-    }
-    const operation = this.globalLoadingService.begin();
-    this.isLoading.set(true);
-    this.errorMessage.set(null);
-
-    try {
-      const response = await this.bookGASRepository.cloneBookItem(sheetUrl);
-      if (response.status !== Status.SUCCESS) {
-        throw new Error(response.message || 'BOOK.ERRORS.cloneItemFailed');
-      }
-      await this.syncFromRemote();
-      return !this.errorMessage();
-    } catch (error: unknown) {
-      console.error('Google Sheet book item request failed:', error);
-      this.errorMessage.set(
-        error instanceof Error && error.message ? error.message : 'BOOK.ERRORS.cloneItemFailed',
-      );
-      return false;
-    } finally {
-      this.isLoading.set(false);
       this.globalLoadingService.end(operation);
     }
   }
@@ -613,7 +501,7 @@ export class BookService {
     this.errorMessage.set(null);
 
     try {
-      const response = await this.bookGASRepository.deleteItem(item);
+      const response = await this.bookDriveRepository.deleteItem(item);
       if (response.status !== Status.SUCCESS) {
         throw new Error(response.message || 'BOOK.ERRORS.deleteItemFailed');
       }

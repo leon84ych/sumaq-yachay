@@ -11,7 +11,7 @@ import { StudySearchService } from '../../../../core/services/search/study-searc
 import { IndexedDB, LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
 import { BookRecord } from '../models/book-item.model';
-import { BookGASRepository } from './book-gas-repository';
+import { BookDriveRepository } from './book-drive-repository';
 import { BookService } from './book.service';
 
 const book = (id: string, name: string): BookRecord => ({
@@ -44,7 +44,7 @@ describe('BookService catalog-only sync', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: LocalDBService, useValue: local },
-        { provide: BookGASRepository, useValue: { getBooks } },
+        { provide: BookDriveRepository, useValue: { getBooks } },
         { provide: ConfigService, useValue: { localSampleDataEnabled: signal(false), isLocalSampleDataEnabled: () => false } },
         { provide: GoogleAuthService, useValue: { idToken: () => 'token', logout: vi.fn() } },
         { provide: PermissionService, useValue: { setRole: vi.fn() } },

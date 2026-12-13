@@ -4,7 +4,7 @@ import { Feed } from '../../shared/model/domain-shared-model';
 export const CONCEPT_DEFINITION_MAX_LENGTH = 600;
 
 /**
- * Raw representation of a concept as returned by the GAS backend
+ * Raw representation of a concept as returned by the Drive backend
  */
 export interface ConceptRaw extends DomainPageRaw {
   term: string;

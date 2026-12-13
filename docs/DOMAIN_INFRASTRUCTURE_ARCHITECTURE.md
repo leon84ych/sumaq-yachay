@@ -5,8 +5,8 @@
 Every domain entry form except INDEX supports an optional `page` text field,
 including page ranges such as `12-14`. The value is stored in the local record
 and synchronized with the domain sheet. New sheets include a `page` header;
-for existing sheets, GAS adds the missing column when a page-bearing entry is
-saved. Deploy the updated Apps Script before relying on this for older sheets.
+for existing sheets, Drive adds the missing column when a page-bearing entry is
+saved. Deploy the updated Google Drive before relying on this for older sheets.
 All domain raw models extend `DomainRaw` for shared identifiers, row numbers,
 book context, tags, contributor, and sync status. All except INDEX also extend
 `DomainPageRaw`, whose optional `page` accepts a string or a number from Sheets;
@@ -22,9 +22,9 @@ This architecture adopts a **Hexagonal Architecture (Ports and Adapters)** combi
 
 ## 2. Key Interface Contract: `DomainBackendAdapter`
 
-To ensure that switching from Google Apps Script (GAS) to MongoDB, Spring Boot, or a local File System requires zero changes to the domain logic or UI components, any backend implementation **must** implement the following TypeScript interface contract.
+To ensure that switching from Google Drive API (Drive) to MongoDB, Spring Boot, or a local File System requires zero changes to the domain logic or UI components, any backend implementation **must** implement the following TypeScript interface contract.
 
-> **Crucial Rule:** This contract exclusively sends and receives `Record` models. The conversion to/from infrastructure-specific formats (like GAS `Row` DTOs with pipe-delimited strings) occurs *strictly* inside the backend adapter implementation.
+> **Crucial Rule:** This contract exclusively sends and receives `Record` models. The conversion to/from infrastructure-specific formats (like Drive `Row` DTOs with pipe-delimited strings) occurs *strictly* inside the backend adapter implementation.
 
 ```typescript
 export interface DomainBackendAdapter {
@@ -63,21 +63,21 @@ This diagram illustrates how data flows from the UI down to the local database, 
 
 ```text
  [ Angular UI Component ]
-          │
-          ▼ (Calls)
-   [ DomainService ]  ──(Queries cache first)──> [ Local Dexie DB ]
-          │
-          ▼ (If online / refresh required)
+          â”‚
+          â–¼ (Calls)
+   [ DomainService ]  â”€â”€(Queries cache first)â”€â”€> [ Local Dexie DB ]
+          â”‚
+          â–¼ (If online / refresh required)
  [ DomainBackendAdapter ] (Interface Contract)
-          │
-          ├─────────────────────────┐ (Pluggable Implementation)
-          ▼                         ▼
+          â”‚
+          â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â” (Pluggable Implementation)
+          â–¼                         â–¼
    [ GasBackendAdapter ]    [ MongoBackendAdapter / SpringBootAdapter ]
    - Translates to Row      - Sends native Record / JSON
    - Handles Google Auth    - Talks to external REST/gRPC API
-          │
-          ▼
- [ Google Apps Script (GAS) ]
+          â”‚
+          â–¼
+ [ Google Drive API (Drive) ]
 ```
 
 ### B. Outgoing Mutation Flow (Write / POST / Update)
@@ -85,21 +85,21 @@ This diagram demonstrates the **Zero-Latency / Optimistic Save** pattern where r
 
 ```text
  [ User Input (Form / UI) ]
-          │
-          ▼
+          â”‚
+          â–¼
  [ Domain Mapper (index-mapper.service.ts) ]
-   - Converts UI payload ──> Internal [Domain]Record (tags as arrays: ["#a", "#b"])
-          │
-          ▼
+   - Converts UI payload â”€â”€> Internal [Domain]Record (tags as arrays: ["#a", "#b"])
+          â”‚
+          â–¼
  [ Local Dexie DB ] (Saves immediately with syncStatus: 'pending')
-          │
-          ▼
+          â”‚
+          â–¼
  [ DomainBackendAdapter ]
-   - Maps Record ──> Infrastructure DTO / Row format (tags: "#a|#b")
+   - Maps Record â”€â”€> Infrastructure DTO / Row format (tags: "#a|#b")
    - Injects Google Auth Token (idToken)
-          │
-          ▼
- [ GAS Web App Router (routePost) ]
+          â”‚
+          â–¼
+ [ Drive Web App Router (routePost) ]
    - Updates target spreadsheet cells
 ```
 
@@ -109,22 +109,22 @@ This diagram demonstrates the **Zero-Latency / Optimistic Save** pattern where r
 
 ```text
 src/app/
-├── core/
-│   └── infrastructure/
-│       └── gas/                        <-- Pluggable Backend Infra Package
-│           ├── gas-backend.adapter.ts  <-- Implements DomainBackendAdapter (handles Rows)
-│           └── gas-api.service.ts      <-- Low-level HTTP requests to GAS endpoints
-└── features/
-    └── catalog-detail/
-        └── domains/
-            └── domain-index/
-                ├── models/
-                │   ├── index-record.ts   <-- Internal Record model (tags: string[])
-                │   └── index-row.ts      <-- @deprecated Infra DTO model (tags: string)
-                ├── services/
-                │   ├── index-mapper.service.ts  <-- Bidirectional transformation (Record <-> Row)
-                │   └── domain-index.service.ts  <-- Consumes Records & interacts with Dexie
-                └── components/           <-- UI components
+â”œâ”€â”€ core/
+â”‚   â””â”€â”€ infrastructure/
+â”‚       â””â”€â”€ gas/                        <-- Pluggable Backend Infra Package
+â”‚           â”œâ”€â”€ gas-backend.adapter.ts  <-- Implements DomainBackendAdapter (handles Rows)
+â”‚           â””â”€â”€ gas-api.service.ts      <-- Low-level HTTP requests to Drive endpoints
+â””â”€â”€ features/
+    â””â”€â”€ catalog-detail/
+        â””â”€â”€ domains/
+            â””â”€â”€ domain-index/
+                â”œâ”€â”€ models/
+                â”‚   â”œâ”€â”€ index-record.ts   <-- Internal Record model (tags: string[])
+                â”‚   â””â”€â”€ index-row.ts      <-- @deprecated Infra DTO model (tags: string)
+                â”œâ”€â”€ services/
+                â”‚   â”œâ”€â”€ index-mapper.service.ts  <-- Bidirectional transformation (Record <-> Row)
+                â”‚   â””â”€â”€ domain-index.service.ts  <-- Consumes Records & interacts with Dexie
+                â””â”€â”€ components/           <-- UI components
 ```
 
 ---
@@ -155,6 +155,6 @@ TASKS TO EXECUTE FOR THIS DOMAIN:
    - Persist data locally to Dexie IndexedDB flat tables.
    - Use the mapper service when communicating outbound/inbound with the DomainBackendAdapter.
 
-4. INFRASTRUCTURE ADAPTER (src/app/core/infrastructure/gas/):
-   - Ensure the GAS backend adapter implements DomainBackendAdapter and properly isolates Row-based string parsing.
+4. INFRASTRUCTURE ADAPTER (src/app/core/infrastructure/google-drive/):
+   - Ensure the Drive backend adapter implements DomainBackendAdapter and properly isolates Row-based string parsing.
 ```
