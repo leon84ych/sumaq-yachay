@@ -1,6 +1,6 @@
 import { AllDomainWriteSyncService } from '../../shared/domain-repository/all-domain-write-sync.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
@@ -65,8 +65,8 @@ describe('GlossaryComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: {} },
-          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+          langs: { en: {}, es: {} },
+          translocoConfig: { availableLangs: ['en', 'es'], defaultLang: 'en' },
         }),
       ],
       providers: [
@@ -217,6 +217,28 @@ describe('GlossaryComponent', () => {
     await create([]);
 
     expect(component.newLanguage()).toBe('Spanish');
+  });
+
+  it('displays the book language in the active application language', async () => {
+    dataService.getBookRecord.mockResolvedValue({
+      id: 'book-1',
+      row: 8,
+      name: 'Book One',
+      author: 'Author One',
+      language: 'Spanish',
+    });
+    TestBed.inject(TranslocoService).setActiveLang('es');
+    fixture = TestBed.createComponent(GlossaryComponent);
+    fixture.componentRef.setInput('bookId', 'book-1');
+    fixture.componentRef.setInput('isAddingEntry', true);
+    component = fixture.componentInstance;
+    await component.ngOnInit();
+    fixture.detectChanges();
+
+    const languageInput: HTMLInputElement =
+      fixture.nativeElement.querySelector('#glossary-language');
+    expect(component.newLanguage()).toBe('Spanish');
+    expect(languageInput.value).toBe('Español');
   });
 
   it('displays the entry language on the glossary card', async () => {

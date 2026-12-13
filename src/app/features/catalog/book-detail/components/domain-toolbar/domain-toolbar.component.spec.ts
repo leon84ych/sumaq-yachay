@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { describe, expect, it, vi } from 'vitest';
 import { DomainToolbarComponent } from './domain-toolbar.component';
+import { DomainToolbarActionsService } from './domain-toolbar-actions.service';
 
 describe('DomainToolbarComponent', () => {
   it('shows count, actions, and prerequisite guidance for an empty relations domain', () => {
@@ -64,5 +65,31 @@ describe('DomainToolbarComponent', () => {
     fixture.detectChanges();
     expect(fixture.componentInstance.helpOpen()).toBe(true);
     expect(fixture.nativeElement.textContent).toContain('Stores character relationships.');
+  });
+
+  it('uses the same button style for a domain action and add entry', () => {
+    TestBed.configureTestingModule({
+      imports: [
+        DomainToolbarComponent,
+        TranslocoTestingModule.forRoot({
+          langs: { en: { DOMAINS: { INDEX: { ADD_ENTRY: 'Entry' } } } },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
+    });
+    TestBed.inject(DomainToolbarActionsService).register('PLACES', {
+      label: 'DOMAINS.PLACES.VIEW_MAP',
+      run: vi.fn(),
+    });
+    const fixture = TestBed.createComponent(DomainToolbarComponent);
+    fixture.componentRef.setInput('domainName', 'PLACES');
+    fixture.componentRef.setInput('canAdd', true);
+    fixture.detectChanges();
+
+    const customAction: HTMLButtonElement =
+      fixture.nativeElement.querySelector('.domain-custom-action');
+    const addEntry: HTMLButtonElement = fixture.nativeElement.querySelector('.add-entry-btn');
+    expect(customAction.classList.contains('btn-primary')).toBe(true);
+    expect(addEntry.classList.contains('btn-primary')).toBe(true);
   });
 });

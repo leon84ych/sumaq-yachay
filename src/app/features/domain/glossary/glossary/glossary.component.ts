@@ -239,7 +239,7 @@ export class GlossaryComponent implements OnInit {
       bookRow,
       itemRow: original?.itemRow ?? 0,
       term: this.newTerm().trim(),
-      language: this.newLanguage().trim(),
+      language: normalizeLanguageName(this.newLanguage()),
       definition: this.newDefinition().trim().slice(0, this.definitionMaxLength),
       partOfSpeech: this.newPartOfSpeech() || undefined,
       etymology: this.newEtymology().trim() || undefined,

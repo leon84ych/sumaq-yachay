@@ -50,7 +50,9 @@
     "SYNC": {
       "PENDING": "{{count}} cambios requieren sincronización",
       "UP_TO_DATE": "Todos los cambios están sincronizados",
-      "RETRIEVING": "Descargando {{count}} elementos del servidor en segundo plano"
+      "RETRIEVING": "Descargando {{count}} elementos del servidor en segundo plano",
+      "RECHECK": "Volver a comprobar los elementos pendientes de sincronización. Total actual: {{count}}",
+      "RECHECKING": "Volviendo a comprobar los elementos pendientes de sincronización"
     },
     "SETTINGS": {
       "TITLE": "Configuración",

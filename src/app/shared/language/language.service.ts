@@ -74,6 +74,16 @@ export function normalizeLanguageName(value: unknown): string {
   return canonical ?? text;
 }
 
+export function localizeLanguageName(value: unknown, locale: string): string {
+  const normalized = normalizeLanguageName(value);
+  if (!normalized) return '';
+  const names = DEFAULT_LANGUAGE_NAMES.find(
+    ([english, spanish]) => english === normalized || spanish === normalized,
+  );
+  if (!names) return normalized;
+  return locale.toLowerCase().startsWith('es') ? names[1] : names[0];
+}
+
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private readonly database = inject(LocalDBService).indexedDB;

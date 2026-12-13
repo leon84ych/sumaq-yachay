@@ -1,13 +1,25 @@
-<span
+<button
+  type="button"
   class="sync-indicator"
   [class.sync-indicator--pending]="!isRetrieving() && unsyncedCount() > 0"
   [class.sync-indicator--retrieving]="isRetrieving()"
-  [attr.aria-label]="statusKey() | transloco: { count: statusCount() }"
-  [title]="statusKey() | transloco: { count: statusCount() }"
-  role="status"
-  aria-live="polite"
+  [class.sync-indicator--checking]="isRechecking()"
+  [attr.aria-busy]="isRechecking()"
+  [attr.aria-label]="
+    (isRechecking() ? 'NAV.SYNC.RECHECKING' : 'NAV.SYNC.RECHECK')
+      | transloco: { count: statusCount() }
+  "
+  [title]="
+    (isRechecking() ? 'NAV.SYNC.RECHECKING' : 'NAV.SYNC.RECHECK')
+      | transloco: { count: statusCount() }
+  "
+  [disabled]="isRetrieving() || isRechecking()"
+  (click)="recheck()"
 >
   <span class="sync-indicator__ball" aria-hidden="true">{{
     isRetrieving() || unsyncedCount() > 0 ? badgeText() : '✓'
   }}</span>
-</span>
+  <span class="visually-hidden" role="status" aria-live="polite">
+    {{ statusKey() | transloco: { count: statusCount() } }}
+  </span>
+</button>

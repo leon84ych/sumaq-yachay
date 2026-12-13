@@ -1,5 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { liveQuery } from 'dexie';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
@@ -16,25 +15,16 @@ import { ConfigService } from '../../services/config/config.service';
 export class SyncComponent {
   private readonly database = inject(LocalDBService).indexedDB;
   private readonly config = inject(ConfigService);
+  readonly isRechecking = signal(false);
+  readonly unsyncedCount = signal(0);
 
-  private readonly unsyncedCountSignal = toSignal<number>(
-    liveQuery<number>(async () => {
-      if (this.config.isLocalSampleDataEnabled()) return 0;
-      const counts = await Promise.all(
-        this.database.tables.map((table) =>
-          table
-            .toCollection()
-            .filter((record) => {
-              const status = (record as { syncStatus?: string }).syncStatus;
-              return status === 'pending' || status === 'error';
-            })
-            .count(),
-        ),
-      );
-      return counts.reduce((total, count) => total + count, 0);
-    }),
-  );
-  readonly unsyncedCount = computed(() => this.unsyncedCountSignal() ?? 0);
+  constructor() {
+    const subscription = liveQuery(() => this.countUnsynced()).subscribe({
+      next: (count) => this.unsyncedCount.set(count),
+      error: (error) => console.error('Failed to recount synchronization status:', error),
+    });
+    inject(DestroyRef).onDestroy(() => subscription.unsubscribe());
+  }
 
   private readonly backgroundRetrieval = inject(BackgroundRetrievalService);
   readonly isRetrieving = this.backgroundRetrieval.isRetrieving;
@@ -56,4 +46,32 @@ export class SyncComponent {
   readonly statusCount = computed(() =>
     this.isRetrieving() ? this.retrievingCount() : this.unsyncedCount(),
   );
+
+  async recheck(): Promise<void> {
+    if (this.isRechecking()) return;
+    this.isRechecking.set(true);
+    try {
+      this.unsyncedCount.set(await this.countUnsynced());
+    } catch (error) {
+      console.error('Failed to recount synchronization status:', error);
+    } finally {
+      this.isRechecking.set(false);
+    }
+  }
+
+  private async countUnsynced(): Promise<number> {
+    if (this.config.isLocalSampleDataEnabled()) return 0;
+    const counts = await Promise.all(
+      this.database.tables.map((table) =>
+        table
+          .toCollection()
+          .filter((record) => {
+            const status = (record as { syncStatus?: string }).syncStatus;
+            return status === 'pending' || status === 'error';
+          })
+          .count(),
+      ),
+    );
+    return counts.reduce((total, count) => total + count, 0);
+  }
 }

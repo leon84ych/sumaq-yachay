@@ -50,11 +50,10 @@ describe('book language suggestions', () => {
     expect(options.map((option) => option.textContent?.trim())).toEqual([
       'English',
       'Japanese',
-      'Japonés',
       'Quechua',
     ]);
-    options[2].click();
-    expect(component.form.controls.language.value).toBe('Japonés');
+    options[1].click();
+    expect(component.form.controls.language.value).toBe('Japanese');
     fixture.nativeElement.querySelector('#language2').dispatchEvent(new Event('focus'));
     fixture.detectChanges();
     const secondOptions = [
@@ -89,5 +88,53 @@ describe('book language suggestions', () => {
         }),
       }),
     );
+  });
+
+  it('preloads and lists book languages in Spanish', () => {
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { es: {} },
+          translocoConfig: { availableLangs: ['es'], defaultLang: 'es' },
+        }),
+      ],
+      providers: [
+        { provide: ConfigService, useValue: { localSampleDataEnabled: signal(true) } },
+        {
+          provide: LanguageService,
+          useValue: { languages: signal(['English', 'Inglés', 'Spanish', 'Español']) },
+        },
+        {
+          provide: ThemaService,
+          useValue: {
+            state: signal('ready'),
+            search: () => [],
+            isValidSubject: () => true,
+            isValidQualifier: () => true,
+            description: (code: string) => code,
+            path: () => [],
+            reloadLanguage: vi.fn(),
+          },
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(BookFormModalComponent);
+    fixture.componentRef.setInput('editItem', {
+      language: 'Spanish',
+      language2: 'English',
+    });
+    fixture.detectChanges();
+
+    const language = fixture.nativeElement.querySelector('#language') as HTMLInputElement;
+    const secondary = fixture.nativeElement.querySelector('#language2') as HTMLInputElement;
+    expect(language.value).toBe('Español');
+    expect(secondary.value).toBe('Inglés');
+
+    language.dispatchEvent(new Event('focus'));
+    fixture.detectChanges();
+    const options = [
+      ...fixture.nativeElement.querySelectorAll('#language-options [role="option"]'),
+    ];
+    expect(options.map((option) => option.textContent?.trim())).toEqual(['Inglés', 'Español']);
   });
 });

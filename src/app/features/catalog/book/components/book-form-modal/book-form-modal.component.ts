@@ -227,8 +227,8 @@ export class BookFormModalComponent {
       },
       author: formValue.author!,
       publisher: formValue.publisher?.trim() || '',
-      language: formValue.language!.trim(),
-      language2: formValue.language2?.trim() || '',
+      language: normalizeLanguageName(formValue.language),
+      language2: normalizeLanguageName(formValue.language2),
       year: formValue.year == null ? undefined : Number(formValue.year),
       firstPublishedYear:
         formValue.firstPublishedYear == null ? undefined : Number(formValue.firstPublishedYear),

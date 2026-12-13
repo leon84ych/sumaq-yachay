@@ -100,7 +100,7 @@
     @if (domainAction(); as action) {
       <button
         type="button"
-        class="btn-secondary domain-custom-action"
+        class="btn-primary domain-custom-action"
         [disabled]="action.disabled"
         [attr.aria-pressed]="action.pressed"
         (click)="action.run()"

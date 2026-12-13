@@ -31,6 +31,8 @@ describe('SyncComponent', () => {
                 SYNC: {
                   PENDING: '{{count}} pending changes',
                   UP_TO_DATE: 'All changes synced',
+                  RECHECK: 'Recheck pending items. Current count: {{count}}',
+                  RECHECKING: 'Rechecking pending items',
                 },
               },
             },
@@ -139,6 +141,38 @@ describe('SyncComponent', () => {
     operation.end();
     fixture.detectChanges();
     expect(indicator.classList).not.toContain('sync-indicator--retrieving');
+  });
+
+  it('rechecks the local count without processing pending writes', async () => {
+    const fixture = TestBed.createComponent(SyncComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await database.quotes.put({
+      id: 'pending',
+      bookId: 'book-1',
+      bookRow: 1,
+      itemRow: 1,
+      quote: 'q',
+      analysis: '',
+      book: '',
+      author: '',
+      page: '',
+      tags: [],
+      contributor: '',
+      syncStatus: 'error',
+    });
+
+    await fixture.componentInstance.recheck();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.unsyncedCount()).toBe(1);
+    expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe(
+      '1',
+    );
+    expect(await database.pendingDomainWrites.count()).toBe(0);
+    expect(await database.quotes.get(['book-1', 'pending'])).toMatchObject({
+      syncStatus: 'error',
+    });
   });
 
   it('does not report pending records while Local Sample Data mode is active', async () => {
