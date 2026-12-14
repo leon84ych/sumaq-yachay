@@ -45,6 +45,7 @@ const GOOGLE_SCOPES = [
   'https://www.googleapis.com/auth/drive.file',
   'https://www.googleapis.com/auth/spreadsheets',
 ].join(' ');
+const GOOGLE_SESSION_KEY = 'sumaq_yachay_google_session';
 
 @Injectable({ providedIn: 'root' })
 export class GoogleAuthService {
@@ -52,6 +53,8 @@ export class GoogleAuthService {
   private readonly permissionService = inject(PermissionService);
   private tokenClient: GoogleTokenClient | null = null;
   private accessTokenExpiresAt = 0;
+  private requestMode: 'interactive' | 'restore' | null = null;
+  private restorationAttempted = false;
 
   // Keep idToken as the public compatibility name; it now contains an in-memory OAuth access token.
   readonly idToken = signal<string | null>(null);
@@ -68,6 +71,11 @@ export class GoogleAuthService {
       scope: GOOGLE_SCOPES,
       callback: (response) => void this.handleTokenResponse(response),
       error_callback: (error) => {
+        if (this.requestMode === 'restore') {
+          localStorage.removeItem(GOOGLE_SESSION_KEY);
+          this.reconnectRequired.set(true);
+        }
+        this.requestMode = null;
         console.error('Google OAuth request failed:', error);
         this.authError.set('Google authorization failed.');
       },
@@ -81,9 +89,28 @@ export class GoogleAuthService {
       return;
     }
     this.authError.set(null);
+    this.requestMode = 'interactive';
     this.tokenClient.requestAccessToken({
       prompt: this.reconnectRequired() ? '' : 'consent',
     });
+  }
+
+  restoreSession(): void {
+    if (
+      this.restorationAttempted ||
+      this.isSignedIn() ||
+      localStorage.getItem(GOOGLE_SESSION_KEY) !== 'true'
+    ) {
+      return;
+    }
+    this.restorationAttempted = true;
+    this.initializeGoogleIdentity();
+    if (!this.tokenClient) {
+      this.restorationAttempted = false;
+      return;
+    }
+    this.requestMode = 'restore';
+    this.tokenClient.requestAccessToken({ prompt: '' });
   }
 
   isSignedIn(): boolean {
@@ -98,8 +125,9 @@ export class GoogleAuthService {
   }
 
   handleUnauthorized(): void {
-    this.clearToken();
+    this.clearToken(false);
     this.reconnectRequired.set(true);
+    this.requestMode = 'interactive';
     this.tokenClient?.requestAccessToken({ prompt: '' });
   }
 
@@ -116,20 +144,23 @@ export class GoogleAuthService {
     this.router.navigateByUrl('/catalog');
   }
 
-  private clearToken(): void {
+  private clearToken(removeSessionMarker = true): void {
     this.idToken.set(null);
     this.currentUser.set(null);
     this.accessTokenExpiresAt = 0;
     this.permissionService.setRole('guest');
+    if (removeSessionMarker) localStorage.removeItem(GOOGLE_SESSION_KEY);
   }
 
   private async handleTokenResponse(response: GoogleTokenResponse): Promise<void> {
     if (!response.access_token) {
       this.authError.set(response.error || 'Google authorization did not return an access token.');
+      this.requestMode = null;
       return;
     }
     this.idToken.set(response.access_token);
     this.accessTokenExpiresAt = Date.now() + (response.expires_in ?? 3600) * 1000;
+    localStorage.setItem(GOOGLE_SESSION_KEY, 'true');
     this.reconnectRequired.set(false);
     this.authError.set(null);
     this.permissionService.setRole('admin');
@@ -151,6 +182,9 @@ export class GoogleAuthService {
       console.warn('Failed to load Google Drive profile:', error);
       this.currentUser.set({ name: 'Google Drive', email: '', picture: '' });
     }
-    await this.router.navigateByUrl('/catalog');
+    if (this.requestMode === 'interactive') {
+      await this.router.navigateByUrl('/catalog');
+    }
+    this.requestMode = null;
   }
 }

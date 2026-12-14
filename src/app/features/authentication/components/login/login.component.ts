@@ -122,10 +122,6 @@ export class LoginComponent implements AfterViewInit {
   readonly authService = inject(GoogleAuthService);
 
   ngAfterViewInit(): void {
-    if (!this.authService.isSignedIn()) {
-      this.authService.clearSession();
-    }
-
     this.initializeGoogleIdentity();
   }
 
@@ -136,6 +132,7 @@ export class LoginComponent implements AfterViewInit {
     const ready = Boolean(accounts?.oauth2);
     if (ready) {
       this.authService.initializeGoogleIdentity();
+      this.authService.restoreSession();
     } else {
       setTimeout(() => this.initializeGoogleIdentity(), 100);
     }
