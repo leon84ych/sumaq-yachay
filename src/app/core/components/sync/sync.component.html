@@ -14,7 +14,9 @@
       | transloco: { count: statusCount() }
   "
   [disabled]="isRetrieving() || isRechecking()"
-  (click)="recheck()"
+  [attr.aria-expanded]="listOpen()"
+  aria-controls="sync-items"
+  (click)="toggleList()"
 >
   <span class="sync-indicator__ball" aria-hidden="true">{{
     isRetrieving() || unsyncedCount() > 0 ? badgeText() : '✓'
@@ -23,3 +25,48 @@
     {{ statusKey() | transloco: { count: statusCount() } }}
   </span>
 </button>
+
+@if (listOpen()) {
+  <section
+    id="sync-items"
+    class="sync-items"
+    [attr.aria-label]="'NAV.SYNC.ITEMS_TITLE' | transloco"
+  >
+    <div class="sync-items__header">
+      <strong>{{ 'NAV.SYNC.ITEMS_TITLE' | transloco }}</strong>
+      <button type="button" (click)="recheck()" [disabled]="isRechecking()">
+        {{ 'NAV.SYNC.RECHECK_BUTTON' | transloco }}
+      </button>
+    </div>
+    @if (unsyncedItems().length) {
+      <ul>
+        @for (item of unsyncedItems(); track item.bookId + ':' + item.id) {
+          <li>
+            <a
+              [routerLink]="itemLink(item)"
+              [queryParams]="itemQueryParams(item)"
+              (click)="closeList()"
+            >
+              <span class="sync-items__title">{{ item.title }}</span>
+              <small>
+                @if (item.domain) {
+                  {{ 'DOMAINS.DOMAINS.' + item.domain | transloco }} ·
+                }
+                {{ 'NAV.SYNC.STATUS.' + item.status.toUpperCase() | transloco }}
+              </small>
+            </a>
+          </li>
+        }
+      </ul>
+      @if (unsyncedCount() > unsyncedItems().length) {
+        <p>
+          {{
+            'NAV.SYNC.MORE_ITEMS' | transloco: { count: unsyncedCount() - unsyncedItems().length }
+          }}
+        </p>
+      }
+    } @else {
+      <p>{{ 'NAV.SYNC.NO_ITEMS' | transloco }}</p>
+    }
+  </section>
+}

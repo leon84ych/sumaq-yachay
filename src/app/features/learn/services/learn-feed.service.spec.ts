@@ -74,17 +74,15 @@ describe('LearnFeedService', () => {
           useValue: {
             indexedDB: {
               books: {
-                toArray: vi
-                  .fn()
-                  .mockResolvedValue([
-                    {
-                      id: 'book-001',
-                      row: 1,
-                      name: 'Book One',
-                      author: 'Author One',
-                      studying: true,
-                    },
-                  ]),
+                toArray: vi.fn().mockResolvedValue([
+                  {
+                    id: 'book-001',
+                    row: 1,
+                    name: 'Book One',
+                    author: 'Author One',
+                    studying: true,
+                  },
+                ]),
               },
               indexes: { toArray: vi.fn(async () => indexRows) },
               table: (name: string) => ({
@@ -189,11 +187,7 @@ describe('LearnFeedService', () => {
     const lastSeen = entry.sourceRow['lastSeen'];
     expect(lastSeen).toBeInstanceOf(Date);
     expect(entry.sourceRow['interval']).toBe(1);
-    expect(saveDomain).toHaveBeenCalledWith(
-      'QUOTES',
-      expect.objectContaining({ id: 'quote-1', lastSeen, interval: 1 }),
-      true,
-    );
+    expect(saveDomain).not.toHaveBeenCalled();
   });
 
   it('doubles an overdue interval when the item was not reviewed since it was last shown', async () => {
@@ -216,11 +210,7 @@ describe('LearnFeedService', () => {
     await TestBed.inject(LearnFeedService).markAsShown([entry]);
 
     expect(entry.sourceRow['interval']).toBe(8);
-    expect(saveDomain).toHaveBeenCalledWith(
-      'QUOTES',
-      expect.objectContaining({ id: 'quote-1', interval: 8, lastSeen: expect.any(Date) }),
-      true,
-    );
+    expect(saveDomain).not.toHaveBeenCalled();
   });
 
   it('does not auto-double an overdue interval after the item was reviewed', async () => {
@@ -245,11 +235,7 @@ describe('LearnFeedService', () => {
     await TestBed.inject(LearnFeedService).markAsShown([entry]);
 
     expect(entry.sourceRow['interval']).toBe(4);
-    expect(saveDomain).toHaveBeenCalledWith(
-      'QUOTES',
-      expect.objectContaining({ id: 'quote-1', interval: 4, lastSeen: expect.any(Date) }),
-      true,
-    );
+    expect(saveDomain).not.toHaveBeenCalled();
   });
 
   it('filters entries by book, domain, and tags before slicing the batch', async () => {
@@ -327,23 +313,16 @@ describe('LearnFeedService', () => {
     expect(await service.loadRandomBatch(new Set(), 100)).toHaveLength(21);
   });
 
-  it('loads eligible remote domains without fetching indexes or questions', async () => {
-    quoteRows = [];
-    remoteEnabled = true;
-    const batch = await TestBed.inject(LearnFeedService).loadRemoteBatch(new Set(), 1);
-    expect(fetchConcept).toHaveBeenCalledWith(1);
-    expect(fetchIndex).not.toHaveBeenCalled();
-    expect(fetchQuestion).not.toHaveBeenCalled();
-    expect(batch[0]).toMatchObject({ domain: 'CONCEPTS', title: 'Remote entry' });
-  });
-
-  it('does not refresh a domain with pending local changes', async () => {
+  it('never refreshes remote domains while loading the feed', async () => {
     quoteRows = [];
     conceptRows = [
-      { id: 'pending', bookId: 'book-001', term: 'Local edit', syncStatus: 'pending' },
+      { id: 'local-concept', bookId: 'book-001', term: 'Local concept', definition: 'Cached' },
     ];
     remoteEnabled = true;
-    await TestBed.inject(LearnFeedService).loadRemoteBatch(new Set(), 1, 'not found');
+    const batch = await TestBed.inject(LearnFeedService).loadRandomBatch(new Set(), 1);
     expect(fetchConcept).not.toHaveBeenCalled();
+    expect(fetchIndex).not.toHaveBeenCalled();
+    expect(fetchQuestion).not.toHaveBeenCalled();
+    expect(batch[0]).toMatchObject({ domain: 'CONCEPTS', title: 'Local concept' });
   });
 });

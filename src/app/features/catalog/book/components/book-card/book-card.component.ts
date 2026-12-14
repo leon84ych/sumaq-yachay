@@ -1,13 +1,14 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 import { BookSyncBadgeComponent } from '../book-sync-badge/book-sync-badge.component';
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
 import { BookRecord, getBookThema } from '../../models/book-item.model';
 import { ThemaService } from '../../../../../shared/thema/thema.service';
 import { CountryService } from '../../../../../shared/country/country.service';
+import { localizeLanguageName } from '../../../../../shared/language/language.service';
 
 @Component({
   selector: 'app-book-card',
@@ -21,6 +22,7 @@ export class BookCardComponent {
   readonly role = this.permissionService.role;
   readonly themaService = inject(ThemaService);
   readonly countryService = inject(CountryService);
+  private readonly transloco = inject(TranslocoService);
   readonly thema = computed(() => getBookThema(this.item()));
   readonly item = input.required<BookRecord>();
   readonly highlighted = input(false);
@@ -34,5 +36,9 @@ export class BookCardComponent {
 
   readingDate(value: string): Date {
     return new Date(`${value}T00:00:00`);
+  }
+
+  languageLabel(value: string): string {
+    return localizeLanguageName(value, this.transloco.getActiveLang());
   }
 }

@@ -1,5 +1,4 @@
-import { Injectable, Injector, inject } from '@angular/core';
-import { GoogleAuthService } from '../../authentication/services/google-auth-service';
+import { Injectable, inject } from '@angular/core';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
 import {
   ConfigService,
@@ -14,19 +13,6 @@ import {
 } from '../../domain/shared/model/feed-interval';
 import { matchesStudySearch, parseStudySearch } from '../../../shared/utils/study-search';
 import { parseTagsFromArray } from '../../../shared/tag-picker/tag-picker.mapper';
-import { ConceptRepository } from '../../domain/concepts/services/concepts-repository';
-import { QuoteRepository } from '../../domain/quotes/services/quotes-repository';
-import { PassageRepository } from '../../domain/passages/services/passages-repository';
-import { CharacterRepository } from '../../domain/characters/services/characters-repository';
-import { PlaceRepository } from '../../domain/places/services/places-repository';
-import { BookEventRepository } from '../../domain/events/services/book-events-repository';
-import { RelationRepository } from '../../domain/relations/services/relations-repository';
-import { AssociationRepository } from '../../domain/associations/services/associations-repository';
-import { GlossaryRepository } from '../../domain/glossary/services/glossary-repository';
-import { NoteRepository } from '../../domain/notes/services/notes-repository';
-import { AllDomainWriteSyncService } from '../../domain/shared/domain-repository/all-domain-write-sync.service';
-import { Domain } from '../../domain/shared/model/domain-shared-model';
-import { isFeedDomain } from '../../catalog/book-detail/models/domain-sheet-config';
 
 export type LearnFeedDomain = Exclude<DomainName, 'INDEX' | 'QUESTIONS'>;
 
@@ -44,30 +30,6 @@ export interface LearnFeedEntry {
 }
 
 const BATCH_SIZE = 20;
-const DOMAIN_REPOSITORIES = [
-  ConceptRepository,
-  QuoteRepository,
-  PassageRepository,
-  CharacterRepository,
-  PlaceRepository,
-  BookEventRepository,
-  RelationRepository,
-  AssociationRepository,
-  GlossaryRepository,
-  NoteRepository,
-] as const;
-const DOMAIN_TABLES = [
-  'concepts',
-  'quotes',
-  'passages',
-  'characters',
-  'places',
-  'bookEvents',
-  'relations',
-  'associations',
-  'glossary',
-  'notes',
-] as const;
 const DOMAIN_TABLE_BY_DOMAIN: Record<LearnFeedDomain, string> = {
   CONCEPTS: 'concepts',
   QUOTES: 'quotes',
@@ -131,19 +93,6 @@ function selectDistinctDomainBatch(
 export class LearnFeedService {
   private readonly localDBService = inject(LocalDBService);
   private readonly configService = inject(ConfigService);
-  private readonly injector = inject(Injector);
-  private readonly authService = inject(GoogleAuthService);
-  private readonly domainSync = inject(AllDomainWriteSyncService);
-  private remoteExhausted = false;
-  private readonly remoteFetched = new Set<string>();
-
-  canFetchRemote(): boolean {
-    return (
-      !this.configService.isLocalSampleDataEnabled() &&
-      !!this.authService.idToken() &&
-      !this.remoteExhausted
-    );
-  }
 
   async markAsShown(entries: readonly LearnFeedEntry[]): Promise<void> {
     const updates = entries.map((entry) => {
@@ -191,75 +140,15 @@ export class LearnFeedService {
 
     await Promise.all(
       updatesWithSchedule.map(async ({ entry, key, tableName, changes }) => {
-        if (isFeedDomain(entry.domain)) {
-          const updated = await this.localDBService.indexedDB.table(tableName).update(key, changes);
-          if (!updated) {
-            throw new Error(`Could not record last seen for feed entry ${entry.id}.`);
-          }
-          if (!this.configService.isLocalSampleDataEnabled()) {
-            void this.domainSync
-              .save(entry.domain, { ...entry.sourceRow, ...changes } as unknown as Domain, true)
-              .catch((error) =>
-                console.warn(
-                  `Could not queue last-seen sync for ${entry.domain}/${entry.id}:`,
-                  error,
-                ),
-              );
-          }
-        } else {
-          const updated = await this.localDBService.indexedDB.table(tableName).update(key, changes);
-          if (!updated) {
-            throw new Error(`Could not record last seen for feed entry ${entry.id}.`);
-          }
+        const updated = await this.localDBService.indexedDB.table(tableName).update(key, changes);
+        if (!updated) {
+          throw new Error(`Could not record last seen for feed entry ${entry.id}.`);
         }
       }),
     );
     for (const { entry, changes } of updatesWithSchedule) {
       Object.assign(entry.sourceRow, changes);
     }
-  }
-
-  async loadRemoteBatch(
-    excludedIds: ReadonlySet<string>,
-    batchSize = BATCH_SIZE,
-    query = '',
-  ): Promise<LearnFeedEntry[]> {
-    let batch = await this.loadRandomBatch(excludedIds, batchSize, query);
-    if (!this.canFetchRemote()) {
-      return batch;
-    }
-
-    const books = await this.localDBService.indexedDB.books.toArray();
-    for (const book of books) {
-      for (const [domainIndex, repositoryType] of DOMAIN_REPOSITORIES.entries()) {
-        if (batch.length >= batchSize) break;
-        const key = JSON.stringify([book.id, domainIndex]);
-        if (this.remoteFetched.has(key)) continue;
-        this.remoteFetched.add(key);
-        try {
-          const table = this.localDBService.indexedDB.table(DOMAIN_TABLES[domainIndex]);
-          const hasUnsynced = await table
-            .where('bookId')
-            .equals(book.id)
-            .filter(
-              (record: { syncStatus?: string }) =>
-                record.syncStatus === 'pending' || record.syncStatus === 'error',
-            )
-            .count();
-          if (hasUnsynced) continue;
-          const repository = this.injector.get(repositoryType as typeof ConceptRepository);
-          await repository.getDomain(book.row);
-          batch = await this.loadRandomBatch(excludedIds, batchSize, query);
-        } catch {
-          continue;
-        }
-      }
-    }
-
-    if (batch.length < batchSize) {
-      this.remoteExhausted = true;
-    }
-    return batch;
   }
 
   async loadRandomBatch(

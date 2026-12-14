@@ -86,7 +86,15 @@
       "UP_TO_DATE": "All changes are synchronized",
       "RETRIEVING": "Downloading {{count}} items from the server in the background",
       "RECHECK": "Recheck pending synchronization items. Current count: {{count}}",
-      "RECHECKING": "Rechecking pending synchronization items"
+      "RECHECKING": "Rechecking pending synchronization items",
+      "RECHECK_BUTTON": "Recheck",
+      "ITEMS_TITLE": "Items not synchronized",
+      "NO_ITEMS": "No pending or failed items.",
+      "MORE_ITEMS": "{{count}} additional items are not shown.",
+      "STATUS": {
+        "PENDING": "Pending",
+        "ERROR": "Error"
+      }
     },
     "SETTINGS": {
       "TITLE": "Settings",

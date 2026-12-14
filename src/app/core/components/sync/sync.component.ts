@@ -1,14 +1,38 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { liveQuery } from 'dexie';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
 import { BackgroundRetrievalService } from '../../services/sync/background-retrieval.service';
 import { ConfigService } from '../../services/config/config.service';
 
+interface UnsyncedItem {
+  id: string;
+  bookId?: string;
+  domain?: string;
+  title: string;
+  status: 'pending' | 'error';
+}
+
+const DOMAIN_BY_TABLE: Record<string, string> = {
+  indexes: 'INDEX',
+  quotes: 'QUOTES',
+  concepts: 'CONCEPTS',
+  passages: 'PASSAGES',
+  characters: 'CHARACTER',
+  glossary: 'GLOSARY',
+  places: 'PLACES',
+  relations: 'RELATIONS',
+  associations: 'ASSOCIATIONS',
+  bookEvents: 'BOOK_EVENTS',
+  questions: 'QUESTIONS',
+  notes: 'NOTES',
+};
+
 @Component({
   selector: 'app-sync',
   standalone: true,
-  imports: [TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe],
   templateUrl: './sync.component.html',
   styleUrl: './sync.component.css',
 })
@@ -17,10 +41,15 @@ export class SyncComponent {
   private readonly config = inject(ConfigService);
   readonly isRechecking = signal(false);
   readonly unsyncedCount = signal(0);
+  readonly unsyncedItems = signal<UnsyncedItem[]>([]);
+  readonly listOpen = signal(false);
 
   constructor() {
-    const subscription = liveQuery(() => this.countUnsynced()).subscribe({
-      next: (count) => this.unsyncedCount.set(count),
+    const subscription = liveQuery(() => this.scanUnsynced()).subscribe({
+      next: ({ count, items }) => {
+        this.unsyncedCount.set(count);
+        this.unsyncedItems.set(items);
+      },
       error: (error) => console.error('Failed to recount synchronization status:', error),
     });
     inject(DestroyRef).onDestroy(() => subscription.unsubscribe());
@@ -51,7 +80,9 @@ export class SyncComponent {
     if (this.isRechecking()) return;
     this.isRechecking.set(true);
     try {
-      this.unsyncedCount.set(await this.countUnsynced());
+      const result = await this.scanUnsynced();
+      this.unsyncedCount.set(result.count);
+      this.unsyncedItems.set(result.items);
     } catch (error) {
       console.error('Failed to recount synchronization status:', error);
     } finally {
@@ -59,19 +90,73 @@ export class SyncComponent {
     }
   }
 
-  private async countUnsynced(): Promise<number> {
-    if (this.config.isLocalSampleDataEnabled()) return 0;
-    const counts = await Promise.all(
-      this.database.tables.map((table) =>
-        table
-          .toCollection()
-          .filter((record) => {
-            const status = (record as { syncStatus?: string }).syncStatus;
-            return status === 'pending' || status === 'error';
-          })
-          .count(),
-      ),
+  async toggleList(): Promise<void> {
+    this.listOpen.update((open) => !open);
+    if (this.listOpen()) await this.recheck();
+  }
+
+  closeList(): void {
+    this.listOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeList();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest('app-sync')) {
+      this.closeList();
+    }
+  }
+
+  itemLink(item: UnsyncedItem): string[] {
+    return ['/catalog', item.bookId ?? item.id];
+  }
+
+  itemQueryParams(item: UnsyncedItem): Record<string, string> | null {
+    return item.domain ? { domain: item.domain, entry: item.id } : null;
+  }
+
+  private async scanUnsynced(): Promise<{ count: number; items: UnsyncedItem[] }> {
+    if (this.config.isLocalSampleDataEnabled()) return { count: 0, items: [] };
+    const results = await Promise.all(
+      this.database.tables.map(async (table) => {
+        const unsynced = table.toCollection().filter((record) => {
+          const status = (record as { syncStatus?: string }).syncStatus;
+          return status === 'pending' || status === 'error';
+        });
+        const [count, records] = await Promise.all([unsynced.count(), unsynced.limit(5).toArray()]);
+        return { table: table.name, count, records };
+      }),
     );
-    return counts.reduce((total, count) => total + count, 0);
+    const count = results.reduce((total, result) => total + result.count, 0);
+    const items = results
+      .flatMap(({ table, records }) =>
+        records.map((record) => {
+          const row = record as Record<string, unknown>;
+          return {
+            id: String(row['id'] ?? ''),
+            bookId: typeof row['bookId'] === 'string' ? row['bookId'] : undefined,
+            domain: DOMAIN_BY_TABLE[table],
+            title: this.itemTitle(table, row),
+            status: row['syncStatus'] as 'pending' | 'error',
+          };
+        }),
+      )
+      .filter((item) => !!item.id)
+      .slice(0, 5);
+    return { count, items };
+  }
+
+  private itemTitle(table: string, record: Record<string, unknown>): string {
+    if (table === 'books') return String(record['name'] ?? record['id'] ?? '');
+    for (const field of ['title', 'name', 'term', 'quote', 'question', 'event', 'id']) {
+      const value = record[field];
+      if (typeof value === 'string' && value.trim()) return value.trim();
+    }
+    return '';
   }
 }

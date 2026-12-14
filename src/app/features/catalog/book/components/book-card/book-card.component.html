@@ -72,9 +72,9 @@
             (item().language2 ? 'BOOK.MODAL.LANGUAGES_LABEL' : 'BOOK.MODAL.LANGUAGE_LABEL')
               | transloco
           }}:
-          <strong>{{ item().language }}</strong>
+          <strong>{{ languageLabel(item().language) }}</strong>
           @if (item().language2) {
-            <strong>/{{ item().language2 }}</strong>
+            <strong>/{{ languageLabel(item().language2!) }}</strong>
           }
         </small>
       }

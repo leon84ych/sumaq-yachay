@@ -33,6 +33,11 @@ describe('SyncComponent', () => {
                   UP_TO_DATE: 'All changes synced',
                   RECHECK: 'Recheck pending items. Current count: {{count}}',
                   RECHECKING: 'Rechecking pending items',
+                  RECHECK_BUTTON: 'Recheck',
+                  ITEMS_TITLE: 'Items not synchronized',
+                  NO_ITEMS: 'No pending or failed items.',
+                  MORE_ITEMS: '{{count}} additional items are not shown.',
+                  STATUS: { PENDING: 'Pending', ERROR: 'Error' },
                 },
               },
             },
@@ -173,6 +178,37 @@ describe('SyncComponent', () => {
     expect(await database.quotes.get(['book-1', 'pending'])).toMatchObject({
       syncStatus: 'error',
     });
+  });
+
+  it('shows at most five unsynced items and links to their domain entries', async () => {
+    await database.quotes.bulkPut(
+      Array.from({ length: 6 }, (_, index) => ({
+        id: `pending-${index}`,
+        bookId: 'book-1',
+        bookRow: 1,
+        itemRow: index + 1,
+        quote: `Pending quote ${index + 1}`,
+        analysis: '',
+        book: '',
+        author: '',
+        page: '',
+        tags: [],
+        contributor: '',
+        syncStatus: 'pending' as const,
+      })),
+    );
+    const fixture = TestBed.createComponent(SyncComponent);
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(fixture.componentInstance.unsyncedCount()).toBe(6));
+    await fixture.componentInstance.toggleList();
+    fixture.detectChanges();
+
+    const links = fixture.nativeElement.querySelectorAll('.sync-items li a');
+    expect(links).toHaveLength(5);
+    expect(links[0].getAttribute('href')).toContain('/catalog/book-1');
+    expect(fixture.nativeElement.querySelector('.sync-items').textContent).toContain(
+      '1 additional items are not shown.',
+    );
   });
 
   it('does not report pending records while Local Sample Data mode is active', async () => {
