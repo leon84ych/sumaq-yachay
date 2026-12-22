@@ -31,7 +31,6 @@ yarn-error.log
 
 # Angular
 .angular/*
-.github/*
 .vscode
 
 # Miscellaneous
