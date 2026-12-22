@@ -49,7 +49,12 @@ describe('Learn', () => {
       providers: [
         {
           provide: LearnFeedService,
-          useValue: { loadRandomBatch, markAsShown, canFetchRemote },
+          useValue: {
+            loadRandomBatch,
+            markAsShown,
+            canFetchRemote,
+            disabledBookNamesForQuery: vi.fn().mockResolvedValue([]),
+          },
         },
         { provide: StudySearchService, useValue: { query: signal('') } },
         { provide: ConfigService, useValue: { localSampleDataEnabled: sampleMode } },
@@ -69,7 +74,7 @@ describe('Learn', () => {
   it('reloads the feed when sample mode is enabled without navigating away', async () => {
     vi.useFakeTimers();
     const sampleEntry = { id: 'sample-1' };
-    loadRandomBatch.mockImplementation(async () => sampleMode() ? [sampleEntry] : []);
+    loadRandomBatch.mockImplementation(async () => (sampleMode() ? [sampleEntry] : []));
     const fixture = TestBed.createComponent(Learn);
     fixture.detectChanges();
     await vi.advanceTimersByTimeAsync(250);

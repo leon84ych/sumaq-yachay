@@ -6,7 +6,7 @@ Adding a domain creates a sheet for that source; it does not register a new book
 ## Before you begin
 
 - Register or load a catalog source, then open it from **Catalog**.
-- Configure the Google Apps Script backend and sign in with permission to create sheets. The **Domain** action requires administrator permissions.
+- Configure the Google Drive API backend and sign in with permission to create sheets. The **Domain** action requires administrator permissions.
 - Turn off **Local Sample Data** for this workflow. Creating built-in domain sheets through the selector is not supported in sample mode; use the domains already included in the sample books instead.
 
 ## Create a domain

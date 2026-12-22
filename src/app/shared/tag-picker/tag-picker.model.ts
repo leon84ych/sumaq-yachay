@@ -7,8 +7,7 @@ export interface TagRecord {
   row?: number;
   book?: string;
   author?: string;
-  subject?: string;
-  topic?: string;
+  themaMainSubject?: string;
   name: string;
   domain?: string;
   usageCount?: number;

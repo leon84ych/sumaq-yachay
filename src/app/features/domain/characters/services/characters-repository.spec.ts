@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
-import { CharacterGASMapper } from '../model/characters-gas.mapper';
+import { CharacterDriveMapper } from '../model/characters-drive.mapper';
 import { CharacterRaw, CharacterRecord } from '../model/characters-model';
-import { CharacterGASRepository } from './characters-gas-repository';
-import { CharacterQueryService } from './characters-query.service';
+import { CharacterDriveRepository } from './characters-drive-repository';
 import { CharacterRepository } from './characters-repository';
+import { CharacterQueryService } from './characters-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 
@@ -56,7 +56,7 @@ const record: CharacterRecord = {
 
 describe('CharacterRepository', () => {
   const characters = new FakeCharactersTable();
-  const gasRepository = {
+  const driveRepository = {
     getDomain: vi.fn(),
     addDomainItem: vi.fn(),
     updateDomainItem: vi.fn(),
@@ -74,7 +74,7 @@ describe('CharacterRepository', () => {
     vi.resetAllMocks();
     TestBed.configureTestingModule({
       providers: [
-        { provide: CharacterGASRepository, useValue: gasRepository },
+        { provide: CharacterDriveRepository, useValue: driveRepository },
         {
           provide: LocalDBService,
           useValue: {
@@ -93,13 +93,13 @@ describe('CharacterRepository', () => {
   });
 
   it('persists fetched rows with the fetch bookRow and owning bookId', async () => {
-    const mapper = new CharacterGASMapper();
+    const mapper = new CharacterDriveMapper();
     const raw: CharacterRaw = {
       ...mapper.toRaw({ ...record, id: 'c-1', itemRow: 17 }),
       bookId: '',
       bookRow: 0,
     };
-    gasRepository.getDomain.mockResolvedValue([raw]);
+    driveRepository.getDomain.mockResolvedValue([raw]);
 
     const result = await repository.getDomain(8);
 
@@ -109,20 +109,20 @@ describe('CharacterRepository', () => {
   });
 
   it('replaces the temporary ID after a successful create', async () => {
-    gasRepository.addDomainItem.mockImplementation(async () => {
+    driveRepository.addDomainItem.mockImplementation(async () => {
       expect(characters.rows.get(storageKey('book-1', 'temp-1'))?.syncStatus).toBe('pending');
-      return { ...record, id: 'gas-id', syncStatus: 'synced' };
+      return { ...record, id: 'drive-id', syncStatus: 'synced' };
     });
 
     const saved = await repository.addDomainItem(record);
 
-    expect(saved.id).toBe('gas-id');
+    expect(saved.id).toBe('drive-id');
     expect(characters.rows.has(storageKey('book-1', 'temp-1'))).toBe(false);
-    expect(characters.rows.get(storageKey('book-1', 'gas-id'))?.syncStatus).toBe('synced');
+    expect(characters.rows.get(storageKey('book-1', 'drive-id'))?.syncStatus).toBe('synced');
   });
 
   it('retains an error record when a create fails', async () => {
-    gasRepository.addDomainItem.mockRejectedValue(new Error('boom'));
+    driveRepository.addDomainItem.mockRejectedValue(new Error('boom'));
 
     await expect(repository.addDomainItem(record)).rejects.toThrow('boom');
 
@@ -133,11 +133,11 @@ describe('CharacterRepository', () => {
     const existing = { ...record, id: 'c-1', itemRow: 17, syncStatus: 'synced' as const };
     await characters.put(existing);
 
-    gasRepository.deleteDomainItem.mockRejectedValueOnce(new Error('boom'));
+    driveRepository.deleteDomainItem.mockRejectedValueOnce(new Error('boom'));
     await expect(repository.deleteDomainItem(existing)).rejects.toThrow('boom');
     expect(characters.rows.has(storageKey('book-1', 'c-1'))).toBe(true);
 
-    gasRepository.deleteDomainItem.mockResolvedValueOnce(undefined);
+    driveRepository.deleteDomainItem.mockResolvedValueOnce(undefined);
     await repository.deleteDomainItem(existing);
     expect(characters.rows.has(storageKey('book-1', 'c-1'))).toBe(false);
   });

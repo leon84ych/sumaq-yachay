@@ -7,10 +7,18 @@ import { DomainEntryHeaderComponent } from '../../../shared/domain-entry-header/
 import { DomainSyncControlsComponent } from '../../../shared/domain-sync-controls/domain-sync-controls.component';
 import { ReaderComponent } from '../../../shared/reader/reader.component';
 import { NOTE_TYPES, NoteRecord } from '../../model/notes-model';
+import { MarkdownRenderService } from '../../../../../shared/markdown/markdown-render.service';
 
 @Component({
   selector: 'app-notes-entry-card',
-  imports: [TranslocoPipe, StudyTagDirective, DomainEntryHeaderComponent, DomainEntryFooterComponent, DomainSyncControlsComponent, ReaderComponent],
+  imports: [
+    TranslocoPipe,
+    StudyTagDirective,
+    DomainEntryHeaderComponent,
+    DomainEntryFooterComponent,
+    DomainSyncControlsComponent,
+    ReaderComponent,
+  ],
   templateUrl: './notes-entry-card.component.html',
   styleUrl: './notes-entry-card.component.css',
 })
@@ -31,6 +39,8 @@ export class NotesEntryCardComponent {
   readonly editRequested = output<NoteRecord>();
   readonly permissionService = inject(PermissionService);
   readonly role = this.permissionService.role;
+  private readonly markdown = inject(MarkdownRenderService);
+  readonly textPreview = computed(() => this.markdown.plainText(this.row().text));
 
   isDefaultType(type: string): boolean {
     return NOTE_TYPES.some((defaultType) => defaultType === type);

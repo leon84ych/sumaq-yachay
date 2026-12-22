@@ -20,6 +20,7 @@
 .association-entry-card__content p {
   margin: 0;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .association-entry-card__tags {

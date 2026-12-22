@@ -33,6 +33,9 @@
   >
     <div class="card-face-front">
       <span class="quote-watermark" aria-hidden="true">“</span>
+      @if (row().title) {
+        <h3 class="quote-title">{{ row().title }}</h3>
+      }
       <blockquote>&ldquo;{{ row().quote }}&rdquo;</blockquote>
       @if (row().tags.length > 0) {
         <div class="quote-tags" [attr.aria-label]="'DOMAINS.QUOTE.TAGS' | transloco">
@@ -57,6 +60,7 @@
   </div>
 
   <app-domain-sync-controls
+    [status]="row().syncStatus"
     [canRetry]="
       canRetry() &&
       (pendingDeletion()
@@ -67,6 +71,16 @@
     (retryRequested)="retryRequested.emit(row())"
   />
   <app-domain-entry-footer
+    [questionDraft]="{
+      bookId: row().bookId,
+      sourceDomain: 'QUOTES',
+      sourceRowId: row().id,
+      sourceTerm: row().title || row().quote,
+      sourceText: row().quote + (row().analysis ? '\\n\\n' + row().analysis : ''),
+      page: row().page,
+      tags: row().tags,
+      bookName: contextualBookName(),
+    }"
     [contributor]="row().contributor"
     [page]="row().page"
     [reviewData]="showFeedReview() ? { domain: 'QUOTES', record: row() } : null"

@@ -24,11 +24,6 @@
     </div>
 
     <div class="detail-actions">
-      @if (activeDomainName() && permissionService.validatePermission(role(), 'CREATE_ROW')) {
-      <button type="button" class="btn-primary" (click)="toggleAddingEntry()">
-        + {{ 'DOMAINS.INDEX.ADD_ENTRY' | transloco }}
-      </button>
-      }
       @if (permissionService.validatePermission(role(), 'CREATE_DOMAIN')) {
       @if (isAddingDomain()) {
       <div class="detail-domain-selector">
@@ -56,8 +51,18 @@
     <app-book-sheet-tabs [domainNames]="domainDataService.domainsNames()" [activeDomainName]="activeDomainName()"
       (selectTab)="selectTab($event)" />
   </div>
+  @if (activeDomainName(); as domainName) {
+  <app-domain-toolbar
+    [domainName]="domainName"
+    [recordCount]="domainRecordCounts()[domainName] ?? 0"
+    [canAdd]="permissionService.validatePermission(role(), 'CREATE_ROW') && !isAddingEntry()"
+    [canDelete]="permissionService.validatePermission(role(), 'DELETE_DOMAIN') && !isDeletingDomain()"
+    (addEntry)="toggleAddingEntry()"
+    (deleteDomain)="deleteDomain(domainName)"
+  />
+  }
   <app-domain-view-resolver [domain]="activeDomain()" [bookId]="item()?.id ?? ''" [isAddingEntry]="isAddingEntry()"
-    (closeEntry)="isAddingEntry.set(false)" />
+    (closeEntry)="closeEntry()" />
   }
   @else if (domainDataService.isLoading()) {
   <p class="state-message" role="status" aria-live="polite">

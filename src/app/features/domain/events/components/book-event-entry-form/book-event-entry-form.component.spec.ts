@@ -10,10 +10,13 @@ describe('BookEventEntryFormComponent', () => {
     const selected = signal<string[]>(['second']);
     const form = {
       editingId: signal<string | null>(null),
-      characters: signal([{ id: 'first', name: 'First character' }, { id: 'second', name: 'Second character' }]),
+      characters: signal([
+        { id: 'first', name: 'First character' },
+        { id: 'second', name: 'Second character' },
+      ]),
       newSecondaryCharacterIds: selected,
       toggleSecondaryCharacter: vi.fn((id: string, checked: boolean) => {
-        selected.update((ids) => checked ? [...ids, id] : ids.filter((item) => item !== id));
+        selected.update((ids) => (checked ? [...ids, id] : ids.filter((item) => item !== id)));
       }),
       newMainCharacterId: signal(''),
       places: signal([]),
@@ -28,6 +31,7 @@ describe('BookEventEntryFormComponent', () => {
       newPage: signal(''),
       newTags: signal<string[]>([]),
       bookRow: signal(1),
+      bookId: signal('book-1'),
       invalidTagsDetected: signal<string[]>([]),
       submitted: signal(false),
       isSaving: signal(false),
@@ -42,13 +46,33 @@ describe('BookEventEntryFormComponent', () => {
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
         }),
       ],
-      providers: [{ provide: LocalDBService, useValue: { indexedDB: { tags: {} } } }],
+      providers: [
+        {
+          provide: LocalDBService,
+          useValue: {
+            indexedDB: {
+              tags: {
+                where: () => ({
+                  equals: () => ({
+                    toArray: () =>
+                      Promise.resolve([
+                        { id: 'tag-1', bookId: 'book-1', name: '#memory', usageCount: 2 },
+                      ]),
+                  }),
+                }),
+              },
+            },
+          },
+        },
+      ],
     });
     const fixture = TestBed.createComponent(BookEventEntryFormComponent);
     fixture.componentRef.setInput('form', form);
     fixture.detectChanges();
 
-    const group = fixture.nativeElement.querySelector('[aria-labelledby="book-event-secondary-label"]') as HTMLElement;
+    const group = fixture.nativeElement.querySelector(
+      '[aria-labelledby="book-event-secondary-label"]',
+    ) as HTMLElement;
     const options = group.querySelectorAll<HTMLLabelElement>('label');
     const first = options[0].querySelector('input')!;
     const second = options[1].querySelector('input')!;
@@ -69,6 +93,12 @@ describe('BookEventEntryFormComponent', () => {
     expect(second.checked).toBe(false);
     expect(options[1].classList.contains('is-selected')).toBe(false);
     expect(form.toggleSecondaryCharacter).toHaveBeenCalledWith('second', false);
+    const tagInput = fixture.nativeElement.querySelector('#book-event-tags') as HTMLInputElement;
+    tagInput.dispatchEvent(new Event('focus'));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="listbox"]').textContent).toContain(
+      '#memory',
+    );
     fixture.destroy();
   });
 });

@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { AssociationGASMapper } from '../../associations/model/associations-gas.mapper';
-import { CharacterGASMapper } from '../../characters/model/characters-gas.mapper';
-import { ConceptGASMapper } from '../../concepts/model/concepts-gas.mapper';
-import { BookEventGASMapper } from '../../events/model/book-events-gas.mapper';
-import { GlossaryGASMapper } from '../../glossary/model/glossary-gas.mapper';
-import { IndexGASMapper } from '../../index/model/index-gas.mapper';
-import { PassageGASMapper } from '../../passages/model/passages-gas.mapper';
-import { PlaceGASMapper } from '../../places/model/places-gas.mapper';
-import { QuestionGASMapper } from '../../questions/model/questions-gas.mapper';
-import { QuoteGASMapper } from '../../quotes/model/quotes-gas.mapper';
-import { RelationGASMapper } from '../../relations/model/relations-gas.mapper';
+import { AssociationDriveMapper } from '../../associations/model/associations-drive.mapper';
+import { CharacterDriveMapper } from '../../characters/model/characters-drive.mapper';
+import { ConceptDriveMapper } from '../../concepts/model/concepts-drive.mapper';
+import { BookEventDriveMapper } from '../../events/model/book-events-drive.mapper';
+import { GlossaryDriveMapper } from '../../glossary/model/glossary-drive.mapper';
+import { IndexDriveMapper } from '../../index/model/index-drive.mapper';
+import { PassageDriveMapper } from '../../passages/model/passages-drive.mapper';
+import { PlaceDriveMapper } from '../../places/model/places-drive.mapper';
+import { QuestionDriveMapper } from '../../questions/model/questions-drive.mapper';
+import { QuoteDriveMapper } from '../../quotes/model/quotes-drive.mapper';
+import { RelationDriveMapper } from '../../relations/model/relations-drive.mapper';
 import { Domain, DomainRaw } from './domain-shared-model';
 
 interface TimestampMapper {
@@ -18,17 +18,17 @@ interface TimestampMapper {
 }
 
 const mappers: [string, TimestampMapper][] = [
-  ['INDEX', new IndexGASMapper() as unknown as TimestampMapper],
-  ['ASSOCIATIONS', new AssociationGASMapper() as unknown as TimestampMapper],
-  ['CHARACTER', new CharacterGASMapper() as unknown as TimestampMapper],
-  ['CONCEPTS', new ConceptGASMapper() as unknown as TimestampMapper],
-  ['BOOK_EVENTS', new BookEventGASMapper() as unknown as TimestampMapper],
-  ['GLOSARY', new GlossaryGASMapper() as unknown as TimestampMapper],
-  ['PASSAGES', new PassageGASMapper() as unknown as TimestampMapper],
-  ['PLACES', new PlaceGASMapper() as unknown as TimestampMapper],
-  ['QUESTIONS', new QuestionGASMapper() as unknown as TimestampMapper],
-  ['QUOTES', new QuoteGASMapper() as unknown as TimestampMapper],
-  ['RELATIONS', new RelationGASMapper() as unknown as TimestampMapper],
+  ['INDEX', new IndexDriveMapper() as unknown as TimestampMapper],
+  ['ASSOCIATIONS', new AssociationDriveMapper() as unknown as TimestampMapper],
+  ['CHARACTER', new CharacterDriveMapper() as unknown as TimestampMapper],
+  ['CONCEPTS', new ConceptDriveMapper() as unknown as TimestampMapper],
+  ['BOOK_EVENTS', new BookEventDriveMapper() as unknown as TimestampMapper],
+  ['GLOSARY', new GlossaryDriveMapper() as unknown as TimestampMapper],
+  ['PASSAGES', new PassageDriveMapper() as unknown as TimestampMapper],
+  ['PLACES', new PlaceDriveMapper() as unknown as TimestampMapper],
+  ['QUESTIONS', new QuestionDriveMapper() as unknown as TimestampMapper],
+  ['QUOTES', new QuoteDriveMapper() as unknown as TimestampMapper],
+  ['RELATIONS', new RelationDriveMapper() as unknown as TimestampMapper],
 ];
 
 describe('Domain timestamps', () => {
@@ -48,9 +48,9 @@ describe('Domain timestamps', () => {
   });
 
   it('ignores malformed and missing raw timestamps', () => {
-    const mapper = new IndexGASMapper();
+    const mapper = new IndexDriveMapper();
     const record = mapper.toRecord({
-      id: 'item', bookId: 'book', bookRow: 3, itemRow: 4, chapter: '', theme: '', subtheme: '',
+      id: 'item', bookId: 'book', bookRow: 3, itemRow: 4, parentId: '', name: '',
       tags: '', contributor: '', syncStatus: 'synced', created: 'not-a-date', updated: '',
     });
     expect(record.created).toBeUndefined();

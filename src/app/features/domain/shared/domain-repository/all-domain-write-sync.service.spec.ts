@@ -12,16 +12,16 @@ import { GlobalMessageService } from '../../../../core/services/global-message.s
 import { IndexedDB, LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { DomainName } from '../../../catalog/book-detail/models/domain-sheet-config';
 import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
-import { AssociationGASRepository } from '../../associations/services/associations-gas-repository';
-import { CharacterGASRepository } from '../../characters/services/characters-gas-repository';
-import { ConceptGASRepository } from '../../concepts/services/concepts-gas-repository';
-import { BookEventGASRepository } from '../../events/services/book-events-gas-repository';
-import { GlossaryGASRepository } from '../../glossary/services/glossary-gas-repository';
-import { PlaceGASRepository } from '../../places/services/places-gas-repository';
-import { QuestionGASRepository } from '../../questions/services/questions-gas-repository';
-import { QuoteGASRepository } from '../../quotes/services/quotes-gas-repository';
-import { RelationGASRepository } from '../../relations/services/relations-gas-repository';
-import { NoteGASRepository } from '../../notes/services/notes-gas-repository';
+import { AssociationDriveRepository } from '../../associations/services/associations-drive-repository';
+import { CharacterDriveRepository } from '../../characters/services/characters-drive-repository';
+import { ConceptDriveRepository } from '../../concepts/services/concepts-drive-repository';
+import { BookEventDriveRepository } from '../../events/services/book-events-drive-repository';
+import { GlossaryDriveRepository } from '../../glossary/services/glossary-drive-repository';
+import { PlaceDriveRepository } from '../../places/services/places-drive-repository';
+import { QuestionDriveRepository } from '../../questions/services/questions-drive-repository';
+import { QuoteDriveRepository } from '../../quotes/services/quotes-drive-repository';
+import { RelationDriveRepository } from '../../relations/services/relations-drive-repository';
+import { NoteDriveRepository } from '../../notes/services/notes-drive-repository';
 import { Domain } from '../model/domain-shared-model';
 import { AllDomainWriteSyncService } from './all-domain-write-sync.service';
 
@@ -81,7 +81,7 @@ describe('AllDomainWriteSyncService', () => {
           useValue: {
             localSampleDataEnabled: signal(false),
             isLocalSampleDataEnabled: () => false,
-            getGasTimeoutMs: () => 60_000,
+            getPersistenceTimeoutMs: () => 60_000,
           },
         },
         {
@@ -94,16 +94,16 @@ describe('AllDomainWriteSyncService', () => {
         { provide: GlobalMessageService, useValue: { showError } },
         { provide: TranslocoService, useValue: { translate: (key: string) => key } },
         ...[
-          AssociationGASRepository,
-          CharacterGASRepository,
-          ConceptGASRepository,
-          BookEventGASRepository,
-          GlossaryGASRepository,
-          PlaceGASRepository,
-          QuestionGASRepository,
-          QuoteGASRepository,
-          RelationGASRepository,
-          NoteGASRepository,
+          AssociationDriveRepository,
+          CharacterDriveRepository,
+          ConceptDriveRepository,
+          BookEventDriveRepository,
+          GlossaryDriveRepository,
+          PlaceDriveRepository,
+          QuestionDriveRepository,
+          QuoteDriveRepository,
+          RelationDriveRepository,
+          NoteDriveRepository,
         ].map((provide) => ({ provide, useValue: gateway })),
       ],
     });
@@ -118,7 +118,7 @@ describe('AllDomainWriteSyncService', () => {
   it.each(cases)('queues %s locally and syncs it after reconnecting', async (domain, table) => {
     await database.books.put({
       id: 'book', row: 3, name: 'Catalog book', author: 'Catalog author',
-      isbn: '', subject: '', topic: '', language: '', active: true,
+      isbn: '', thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] }, language: '', active: true,
       page: 0, pages: 0, updatedAt: '', count: 0,
     });
     const service = TestBed.inject(AllDomainWriteSyncService);

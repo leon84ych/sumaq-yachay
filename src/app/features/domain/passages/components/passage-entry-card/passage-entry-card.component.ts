@@ -7,6 +7,7 @@ import { DomainEntryHeaderComponent } from '../../../shared/domain-entry-header/
 import { DomainEntryFooterComponent } from '../../../shared/domain-entry-footer/domain-entry-footer.component';
 import { PassageRecord } from '../../model/passages-model';
 import { ReaderComponent } from '../../../shared/reader/reader.component';
+import { MarkdownRenderService } from '../../../../../shared/markdown/markdown-render.service';
 
 @Component({
   selector: 'app-passage-entry-card',
@@ -22,6 +23,7 @@ import { ReaderComponent } from '../../../shared/reader/reader.component';
 })
 export class PassageEntryCardComponent {
   private readonly permissionService = inject(PermissionService);
+  private readonly markdown = inject(MarkdownRenderService);
 
   readonly row = input.required<PassageRecord>();
   readonly bookName = input('');
@@ -40,6 +42,7 @@ export class PassageEntryCardComponent {
     const wordCount = this.row().passageText.trim().split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.ceil(wordCount / 200));
   });
+  readonly textPreview = computed(() => this.markdown.plainText(this.row().passageText));
   readonly editRequested = output<PassageRecord>();
   readonly deleteRequested = output<string>();
   readonly retryRequested = output<PassageRecord>();

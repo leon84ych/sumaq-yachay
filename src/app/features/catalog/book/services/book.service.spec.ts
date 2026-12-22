@@ -3,23 +3,21 @@
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { firstValueFrom, of, Subject, throwError } from 'rxjs';
+import { firstValueFrom, Observable, of } from 'rxjs';
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
-import { BookGASRepository } from './book-gas-repository';
+import { BookDriveRepository } from './book-drive-repository';
 import { BookService } from './book.service';
 import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
 
 describe('BookService', () => {
   let logoutSpy: ReturnType<typeof vi.fn>;
-  let getBooksSpy: ReturnType<typeof vi.fn>;
+  let getBooksSpy: ReturnType<typeof vi.fn<(...args: unknown[]) => Observable<unknown>>>;
   let idToken: ReturnType<typeof signal<string | null>>;
   let booksToArray: ReturnType<typeof vi.fn>;
   let bulkPutSpy: ReturnType<typeof vi.fn>;
   let clearAllTablesSpy: ReturnType<typeof vi.fn>;
-  let createBookSpy: ReturnType<typeof vi.fn>;
-  let cloneBooksSpy: ReturnType<typeof vi.fn>;
-  let cloneBookItemSpy: ReturnType<typeof vi.fn>;
+  let createBookSpy: ReturnType<typeof vi.fn<(...args: unknown[]) => Observable<unknown>>>;
   let seedLocalSampleDataSpy: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
@@ -30,15 +28,13 @@ describe('BookService', () => {
     booksToArray = vi.fn().mockResolvedValue([]);
     bulkPutSpy = vi.fn().mockResolvedValue(undefined);
     clearAllTablesSpy = vi.fn().mockResolvedValue(undefined);
-    createBookSpy = vi.fn();
-    cloneBooksSpy = vi.fn();
-    cloneBookItemSpy = vi.fn();
+    createBookSpy = vi.fn((..._args: unknown[]) => of<unknown>());
     seedLocalSampleDataSpy = vi.fn().mockResolvedValue(undefined);
-    getBooksSpy = vi.fn().mockReturnValue(
+    getBooksSpy = vi.fn((..._args: unknown[]) =>
       of({
         status: 'error',
         message: 'Error: Authentication error: Invalid or expired Google token.',
-      })
+      }),
     );
 
     TestBed.configureTestingModule({
@@ -50,7 +46,8 @@ describe('BookService', () => {
             seedLocalSampleData: seedLocalSampleDataSpy,
             indexedDB: {
               tables: [],
-              transaction: async (_mode: string, _table: unknown, operation: () => Promise<void>) => operation(),
+              transaction: async (_mode: string, _table: unknown, operation: () => Promise<void>) =>
+                operation(),
               books: {
                 toArray: booksToArray,
                 clear: vi.fn().mockResolvedValue(undefined),
@@ -62,12 +59,10 @@ describe('BookService', () => {
           },
         },
         {
-          provide: BookGASRepository,
+          provide: BookDriveRepository,
           useValue: {
             getBooks: (...args: unknown[]) => firstValueFrom(getBooksSpy(...args)),
             createItem: (...args: unknown[]) => firstValueFrom(createBookSpy(...args)),
-            cloneBook: (...args: unknown[]) => firstValueFrom(cloneBooksSpy(...args)),
-            cloneBookItem: (...args: unknown[]) => firstValueFrom(cloneBookItemSpy(...args)),
             deleteItem: vi.fn().mockResolvedValue({ status: 'success' }),
           },
         },
@@ -168,13 +163,17 @@ describe('BookService', () => {
     await service.saveItem(
       {
         id: 'local-book-entry',
-        subject: 'Knowledge',
-        topic: 'Local',
+        thema: {
+          version: '1.7' as const,
+          mainSubject: 'FBA',
+          additionalSubjects: [],
+          qualifiers: [],
+        },
         name: 'Local entry',
         author: 'Local user',
         isbn: '',
         language: 'English',
-        active: true,
+        studying: true,
         page: 0,
         pages: 0,
         count: 0,
@@ -185,142 +184,5 @@ describe('BookService', () => {
 
     expect(createBookSpy).not.toHaveBeenCalled();
     expect(service.items()[0]).toMatchObject({ row: 1, syncStatus: 'synced' });
-  });
-
-  it('clones books from a public sheet through the book repository', async () => {
-    cloneBooksSpy.mockReturnValue(of({ status: 'success' }));
-    getBooksSpy.mockReturnValue(
-      of({ status: 'success', timestamp: '2026-01-01T00:00:00.000Z', data: { rows: [], totalPages: 0 } }),
-    );
-    idToken.set('valid-token');
-    const service = TestBed.inject(BookService);
-
-    const imported = await service.addBookFromSheet(
-      'https://docs.google.com/spreadsheets/d/sheet-id/edit',
-    );
-
-    expect(imported).toBe(true);
-    expect(cloneBooksSpy).toHaveBeenCalledWith('https://docs.google.com/spreadsheets/d/sheet-id/edit');
-    expect(clearAllTablesSpy).toHaveBeenCalled();
-  });
-
-  it('clones a single sheet into an existing book and refreshes the entries', async () => {
-    const service = TestBed.inject(BookService);
-    await service.loadFromLocal();
-    idToken.set('valid-token');
-    const existing = {
-      id: 'existing', row: 1, isbn: '', name: 'Existing Book', author: 'Owner', language: 'English', subject: 'Literature',
-      topic: 'Memory', active: true, page: 0, pages: 100, count: 0, updatedAt: '',
-    };
-    const cloned = { ...existing, id: 'cloned', row: 2, name: 'Cloned Book' };
-    service.items.set([existing]);
-    cloneBookItemSpy.mockReturnValue(of({ status: 'success' }));
-    getBooksSpy.mockReturnValue(of({ status: 'success', data: { rows: [existing, cloned], totalPages: 1 } }));
-    const result = await service.cloneBookItemFromSheet('https://docs.google.com/spreadsheets/d/source-id/edit');
-    expect(result).toBe(true);
-    expect(cloneBookItemSpy).toHaveBeenCalledExactlyOnceWith('https://docs.google.com/spreadsheets/d/source-id/edit');
-    expect(cloneBooksSpy).not.toHaveBeenCalled();
-    expect(createBookSpy).not.toHaveBeenCalled();
-    expect(service.items().map((entry) => entry.id)).toEqual(['existing', 'cloned']);
-    expect(service.isLoading()).toBe(false);
-  });
-
-  it('keeps the existing book and reports backend clone errors', async () => {
-    const service = TestBed.inject(BookService);
-    await service.loadFromLocal();
-    idToken.set('valid-token');
-    cloneBookItemSpy.mockReturnValue(of({ status: 'error', message: 'Cannot access this sheet.' }));
-    expect(await service.cloneBookItemFromSheet('https://docs.google.com/spreadsheets/d/source-id/edit')).toBe(false);
-    expect(service.errorMessage()).toBe('Cannot access this sheet.');
-    expect(service.isLoading()).toBe(false);
-    expect(getBooksSpy).not.toHaveBeenCalled();
-  });
-
-  it('reports clone transport errors without sending a manual create request', async () => {
-    const service = TestBed.inject(BookService);
-    await service.loadFromLocal();
-    idToken.set('valid-token');
-    cloneBookItemSpy.mockReturnValue(throwError(() => new Error('Request timed out.')));
-    expect(await service.cloneBookItemFromSheet('https://docs.google.com/spreadsheets/d/source-id/edit')).toBe(false);
-    expect(service.errorMessage()).toBe('Request timed out.');
-    expect(createBookSpy).not.toHaveBeenCalled();
-    expect(service.isLoading()).toBe(false);
-  });
-
-  it('distinguishes an already-cloned sheet from a failed book refresh', async () => {
-    const service = TestBed.inject(BookService);
-    await service.loadFromLocal();
-    idToken.set('valid-token');
-    cloneBookItemSpy.mockReturnValue(of({ status: 'success' }));
-    getBooksSpy.mockReturnValue(throwError(() => new Error('Refresh failed.')));
-    expect(await service.cloneBookItemFromSheet('https://docs.google.com/spreadsheets/d/source-id/edit')).toBe(false);
-    expect(service.errorMessage()).toBe('BOOK.ERRORS.cloneItemRefreshFailed');
-  });
-
-  it('prevents a second source clone while one is pending', async () => {
-    const service = TestBed.inject(BookService);
-    await service.loadFromLocal();
-    idToken.set('valid-token');
-    const response = new Subject<{ status: string }>();
-    cloneBookItemSpy.mockReturnValue(response);
-    getBooksSpy.mockReturnValue(of({ status: 'success', data: { rows: [], totalPages: 0 } }));
-    const first = service.cloneBookItemFromSheet('https://docs.google.com/spreadsheets/d/source-id/edit');
-    expect(await service.cloneBookItemFromSheet('https://docs.google.com/spreadsheets/d/source-id/edit')).toBe(false);
-    expect(cloneBookItemSpy).toHaveBeenCalledTimes(1);
-    response.next({ status: 'success' });
-    response.complete();
-    expect(await first).toBe(true);
-  });
-
-  it('does not clone individual sources without authentication or in sample mode', async () => {
-    const service = TestBed.inject(BookService);
-    await service.loadFromLocal();
-    expect(await service.cloneBookItemFromSheet('https://docs.google.com/spreadsheets/d/source-id/edit')).toBe(false);
-    expect(service.errorMessage()).toBe('BOOK.ERRORS.authRequired');
-    idToken.set('valid-token');
-    TestBed.inject(ConfigService).setLocalSampleDataEnabled(true);
-    expect(await service.cloneBookItemFromSheet('https://docs.google.com/spreadsheets/d/source-id/edit')).toBe(false);
-    expect(service.errorMessage()).toBe('BOOK.ERRORS.cloneItemUnavailable');
-    expect(cloneBookItemSpy).not.toHaveBeenCalled();
-  });
-
-  it('does not request a book copy in LocalSampleData mode', async () => {
-    TestBed.inject(ConfigService).setLocalSampleDataEnabled(true);
-    const service = TestBed.inject(BookService);
-
-    const result = await service.addBookFromSheet(
-      'https://docs.google.com/spreadsheets/d/sheet-id/edit',
-    );
-
-    expect(result).toBe(false);
-    expect(cloneBooksSpy).not.toHaveBeenCalled();
-  });
-
-  it('does not request a book copy when book items already exist', async () => {
-    const service = TestBed.inject(BookService);
-    service.items.set([
-      {
-        id: 'existing',
-        subject: 'Knowledge',
-        topic: 'Existing',
-        name: 'Existing book',
-        author: 'Owner',
-        isbn: '',
-        language: 'English',
-        active: true,
-        page: 0,
-        pages: 100,
-        count: 0,
-        row: 1,
-        updatedAt: '2026-01-01T00:00:00.000Z',
-      },
-    ]);
-
-    const result = await service.addBookFromSheet(
-      'https://docs.google.com/spreadsheets/d/sheet-id/edit',
-    );
-
-    expect(result).toBe(false);
-    expect(cloneBooksSpy).not.toHaveBeenCalled();
   });
 });

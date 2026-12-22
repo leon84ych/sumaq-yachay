@@ -1,25 +1,29 @@
 import { inject, Injectable } from '@angular/core';
 import { LocalDomainRepositoryAbstract } from '../../shared/domain-repository/local-domain-repository-abstract';
-import { PlaceGASMapper } from '../model/places-gas.mapper';
+import { PlaceDriveMapper } from '../model/places-drive.mapper';
 import { PlaceRaw, PlaceRecord } from '../model/places-model';
-import { PlaceGASRepository } from './places-gas-repository';
+import { PlaceDriveRepository } from './places-drive-repository';
 
 @Injectable({ providedIn: 'root' })
 export class PlaceRepository extends LocalDomainRepositoryAbstract<PlaceRecord> {
-  private readonly mapper = inject(PlaceGASMapper);
-  private readonly gasRepository = inject(PlaceGASRepository);
+  private readonly mapper = inject(PlaceDriveMapper);
+  private readonly driveRepository = inject(PlaceDriveRepository);
 
   protected get localTable() {
     return this.localDBService.indexedDB.places;
   }
 
   protected get writeGateway() {
-    return this.gasRepository;
+    return this.driveRepository;
   }
 
-  async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<PlaceRecord[]> {
+  async getDomain(
+    bookRow: number,
+    total: number | null = null,
+    onPage?: (retrieved: number) => void,
+  ): Promise<PlaceRecord[]> {
     const snapshot = await this.snapshotForRefresh(bookRow);
-    const raws: PlaceRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
+    const raws: PlaceRaw[] = await this.driveRepository.getDomain(bookRow, total, onPage);
     const ownerBook = snapshot.book;
 
     const records = raws.map((raw) => ({
@@ -30,6 +34,4 @@ export class PlaceRepository extends LocalDomainRepositoryAbstract<PlaceRecord> 
 
     return this.mergeRemoteRecords(persistable, snapshot);
   }
-
-
 }

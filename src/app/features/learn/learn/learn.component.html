@@ -22,6 +22,12 @@
     </div>
   }
 
+  @if (learningDisabledBooks().length) {
+    <p class="learn-status" role="status">
+      {{ 'LEARN.LEARNING_DISABLED' | transloco: { books: learningDisabledBooks().join(', ') } }}
+    </p>
+  }
+
   @if (entries().length === 0 && isLoading()) {
     <p class="learn-status" role="status" aria-live="polite">
       {{ 'COMMON.LOADING' | transloco }}

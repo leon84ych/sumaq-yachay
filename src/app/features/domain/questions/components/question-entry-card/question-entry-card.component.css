@@ -31,13 +31,22 @@
   overflow-wrap: anywhere;
 }
 
+.question-source-link {
+  justify-self: start;
+  color: var(--primary);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
 .question-card h3 {
   color: var(--text);
   font-size: 1rem;
+  white-space: pre-wrap;
 }
 
 .question-answer {
   color: var(--text-secondary);
+  white-space: pre-wrap;
 }
 
 .question-source {

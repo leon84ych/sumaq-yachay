@@ -50,8 +50,9 @@ src/app/
 
 ## Environment Configuration
 
-- The Google Apps Script URL defaults to `DEFAULT_WEB_APP_URL` in `src/app/core/services/config.service.ts`; a URL saved from the settings panel (localStorage) takes priority
-- There is no `src/environments/` folder
+- `src/environments/environment.ts` controls the persistence adapter at startup.
+- Google Drive/Sheets is the only remote persistence provider.
+- Provider configuration is not user-editable in Settings.
 
 ## Prettier
 

@@ -1,0 +1,72 @@
+import { Injectable } from '@angular/core';
+import { PersistenceMapper } from '../../../../core/infrastructure/persistence-mapper';
+import { parseSyncStatus } from '../../../../core/infrastructure/persistence-mappers';
+import { mapTagsToArray, mapTagsToString } from '../../../../shared/tag-picker/tag-picker.mapper';
+import {
+  domainTimestampsFromRaw,
+  domainTimestampsToRaw,
+} from '../../shared/model/domain-shared-model';
+import { NoteRaw, NoteRawValues, NoteRecord } from './notes-model';
+
+@Injectable({ providedIn: 'root' })
+export class NoteDriveMapper implements PersistenceMapper<NoteRecord, NoteRaw, NoteRawValues> {
+  toRecord(raw: NoteRaw): NoteRecord {
+    const type = typeof raw.type === 'string' && raw.type.trim() ? raw.type.trim() : 'Idea';
+    return {
+      id: String(raw.id),
+      bookId: raw.bookId,
+      bookRow: Number(raw.bookRow ?? 0),
+      itemRow: Number(raw.itemRow ?? 0),
+      title: raw.title ?? '',
+      type,
+      text: raw.text ?? '',
+      color: raw.color ?? '',
+      page: raw.page === 0 ? '' : String(raw.page ?? ''),
+      book: raw.book ?? '',
+      author: raw.author ?? '',
+      tags: mapTagsToArray(raw.tags),
+      contributor: raw.contributor ?? '',
+      syncStatus: parseSyncStatus(raw.syncStatus),
+      ...domainTimestampsFromRaw(raw),
+    };
+  }
+
+  toRaw(record: NoteRecord): NoteRaw {
+    return {
+      id: record.id,
+      bookId: record.bookId,
+      bookRow: record.bookRow,
+      itemRow: record.itemRow,
+      title: record.title,
+      type: record.type,
+      text: record.text,
+      color: record.color,
+      page: record.page,
+      book: record.book,
+      author: record.author,
+      tags: mapTagsToString(record.tags),
+      contributor: record.contributor,
+      syncStatus: record.syncStatus,
+      ...domainTimestampsToRaw(record),
+    };
+  }
+
+  toRowValues(record: NoteRecord): NoteRawValues {
+    const raw = this.toRaw(record);
+    return [
+      raw.id,
+      raw.title,
+      raw.type,
+      raw.text,
+      raw.color,
+      String(raw.page ?? ''),
+      raw.tags,
+      raw.contributor,
+      raw.syncStatus,
+      raw.book ?? '',
+      raw.author ?? '',
+      raw.created ?? '',
+      raw.updated ?? '',
+    ];
+  }
+}

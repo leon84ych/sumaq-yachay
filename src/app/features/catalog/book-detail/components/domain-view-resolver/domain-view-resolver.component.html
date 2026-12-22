@@ -6,6 +6,7 @@
       (closeEntry)="closeEntry.emit()"
     />
   }
+
   @case ('QUOTES') {
     <app-domain-quotes
       [bookId]="bookId()"
@@ -158,6 +159,8 @@
     <p class="unsupported-sheet">{{ 'BOOK_DETAIL.UNSUPPORTED_SHEET' | transloco }}</p>
   }
 }
+
+<app-domain-scroll-controls />
 <!-- 
 @if (sheet(); as currentSheet) {
   @if (viewKind() !== 'INDEX' && domainDataService.canLoadMore(currentSheet.name)) {

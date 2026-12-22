@@ -12,15 +12,18 @@ import { routes } from './app.routes';
 import { GlobalErrorHandler } from './core/error/global-error.handler';
 import { TranslocoHttpLoader } from './core/i18n/transloco-loader';
 import { errorInterceptor } from './error/error.intereptor';
+import { GoogleDriveBookApiService } from './core/infrastructure/google-drive/google-book-api.service';
+import { GoogleDriveDomainApiService } from './core/infrastructure/google-drive/google-domain-api.service';
+import { BOOK_API, DOMAIN_API } from './core/infrastructure/persistence-api.port';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
     provideRouter(routes),
-    provideHttpClient(
-      withInterceptors([errorInterceptor]) 
-    ),
+    provideHttpClient(withInterceptors([errorInterceptor])),
+    { provide: BOOK_API, useClass: GoogleDriveBookApiService },
+    { provide: DOMAIN_API, useClass: GoogleDriveDomainApiService },
     provideTransloco({
       config: {
         availableLangs: ['en', 'es'],

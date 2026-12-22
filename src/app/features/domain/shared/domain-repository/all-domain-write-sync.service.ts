@@ -3,16 +3,16 @@ import { liveQuery, Table } from 'dexie';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { LocalDBService, PendingDomainWrite } from '../../../../shared/local-db/local-db.service';
 import { DomainName } from '../../../catalog/book-detail/models/domain-sheet-config';
-import { AssociationGASRepository } from '../../associations/services/associations-gas-repository';
-import { CharacterGASRepository } from '../../characters/services/characters-gas-repository';
-import { ConceptGASRepository } from '../../concepts/services/concepts-gas-repository';
-import { BookEventGASRepository } from '../../events/services/book-events-gas-repository';
-import { GlossaryGASRepository } from '../../glossary/services/glossary-gas-repository';
-import { PlaceGASRepository } from '../../places/services/places-gas-repository';
-import { QuestionGASRepository } from '../../questions/services/questions-gas-repository';
-import { QuoteGASRepository } from '../../quotes/services/quotes-gas-repository';
-import { RelationGASRepository } from '../../relations/services/relations-gas-repository';
-import { NoteGASRepository } from '../../notes/services/notes-gas-repository';
+import { AssociationDriveRepository } from '../../associations/services/associations-drive-repository';
+import { CharacterDriveRepository } from '../../characters/services/characters-drive-repository';
+import { ConceptDriveRepository } from '../../concepts/services/concepts-drive-repository';
+import { BookEventDriveRepository } from '../../events/services/book-events-drive-repository';
+import { GlossaryDriveRepository } from '../../glossary/services/glossary-drive-repository';
+import { PlaceDriveRepository } from '../../places/services/places-drive-repository';
+import { QuestionDriveRepository } from '../../questions/services/questions-drive-repository';
+import { QuoteDriveRepository } from '../../quotes/services/quotes-drive-repository';
+import { RelationDriveRepository } from '../../relations/services/relations-drive-repository';
+import { NoteDriveRepository } from '../../notes/services/notes-drive-repository';
 import { Domain } from '../model/domain-shared-model';
 import { DomainWriteSyncWorker } from './domain-write-sync.service';
 
@@ -66,32 +66,32 @@ export class AllDomainWriteSyncService {
   private readonly messages = inject(GlobalMessageService);
   private readonly workers: Partial<Record<DomainName, Worker>> = {
     CONCEPTS: workerAdapter(
-      new OtherDomainWorker('CONCEPTS', this.db.concepts, inject(ConceptGASRepository)),
+      new OtherDomainWorker('CONCEPTS', this.db.concepts, inject(ConceptDriveRepository)),
     ),
     QUOTES: workerAdapter(
-      new OtherDomainWorker('QUOTES', this.db.quotes, inject(QuoteGASRepository)),
+      new OtherDomainWorker('QUOTES', this.db.quotes, inject(QuoteDriveRepository)),
     ),
     CHARACTER: workerAdapter(
-      new OtherDomainWorker('CHARACTER', this.db.characters, inject(CharacterGASRepository)),
+      new OtherDomainWorker('CHARACTER', this.db.characters, inject(CharacterDriveRepository)),
     ),
     PLACES: workerAdapter(
-      new OtherDomainWorker('PLACES', this.db.places, inject(PlaceGASRepository)),
+      new OtherDomainWorker('PLACES', this.db.places, inject(PlaceDriveRepository)),
     ),
     BOOK_EVENTS: workerAdapter(
-      new OtherDomainWorker('BOOK_EVENTS', this.db.bookEvents, inject(BookEventGASRepository)),
+      new OtherDomainWorker('BOOK_EVENTS', this.db.bookEvents, inject(BookEventDriveRepository)),
     ),
     RELATIONS: workerAdapter(
-      new OtherDomainWorker('RELATIONS', this.db.relations, inject(RelationGASRepository)),
+      new OtherDomainWorker('RELATIONS', this.db.relations, inject(RelationDriveRepository)),
     ),
     ASSOCIATIONS: workerAdapter(
-      new OtherDomainWorker('ASSOCIATIONS', this.db.associations, inject(AssociationGASRepository)),
+      new OtherDomainWorker('ASSOCIATIONS', this.db.associations, inject(AssociationDriveRepository)),
     ),
     GLOSARY: workerAdapter(
-      new OtherDomainWorker('GLOSARY', this.db.glossary, inject(GlossaryGASRepository)),
+      new OtherDomainWorker('GLOSARY', this.db.glossary, inject(GlossaryDriveRepository)),
     ),
-    NOTES: workerAdapter(new OtherDomainWorker('NOTES', this.db.notes, inject(NoteGASRepository))),
+    NOTES: workerAdapter(new OtherDomainWorker('NOTES', this.db.notes, inject(NoteDriveRepository))),
     QUESTIONS: workerAdapter(
-      new OtherDomainWorker('QUESTIONS', this.db.questions, inject(QuestionGASRepository)),
+      new OtherDomainWorker('QUESTIONS', this.db.questions, inject(QuestionDriveRepository)),
     ),
   };
   private readonly tables: Partial<Record<DomainName, string>> = {

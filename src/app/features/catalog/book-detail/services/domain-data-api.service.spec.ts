@@ -43,7 +43,7 @@ describe('DomainDataApiService.deleteRow', () => {
     TestBed.resetTestingModule();
   });
 
-  it('sends the authenticated DELETE_ROW payload using the GAS CORS content type', async () => {
+  it('sends the authenticated DELETE_ROW payload using the Drive CORS content type', async () => {
     const service = TestBed.inject(DomainDataApiService);
 
     await firstValueFrom(service.deleteRow(3, 'CONCEPTS', 'concept-7', 'book-item-3'));
@@ -82,12 +82,12 @@ describe('DomainDataApiService.deleteRow', () => {
     });
   });
 
-  it('creates only the supplied row without its local id and returns the GAS id', async () => {
+  it('creates only the supplied row without its local id and returns the Drive id', async () => {
     fetchSpy.mockResolvedValue({
       ok: true,
       json: vi.fn().mockResolvedValue({
         status: 'success',
-        data: { id: 'gas-row-9' },
+        data: { id: 'drive-row-9' },
       }),
     } as unknown as Response);
     const service = TestBed.inject(DomainDataApiService);
@@ -114,10 +114,10 @@ describe('DomainDataApiService.deleteRow', () => {
         idToken: 'auth-token',
       }),
     });
-    expect(response.createdRowId).toBe('gas-row-9');
+    expect(response.createdRowId).toBe('drive-row-9');
   });
 
-  it('rejects CREATE_ROW when GAS reports an error', async () => {
+  it('rejects CREATE_ROW when Drive reports an error', async () => {
     fetchSpy.mockResolvedValue({
       ok: true,
       json: vi.fn().mockResolvedValue({ status: 'error', message: 'Write rejected.' }),

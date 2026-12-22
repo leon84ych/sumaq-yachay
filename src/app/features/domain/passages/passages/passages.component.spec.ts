@@ -107,7 +107,6 @@ describe('PassagesComponent', () => {
     TestBed.inject(StudySearchService).query.set('nothing matches');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('app-passage-entry-card')).toHaveLength(0);
-    expect(fixture.nativeElement.querySelector('.domain-search')).not.toBeNull();
   });
 
   it('creates a passage with bookRow, itemRow 0 and normalized tags, then resets the form', async () => {
@@ -116,11 +115,11 @@ describe('PassagesComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('#passage-book')).toBeNull();
     expect(fixture.nativeElement.querySelector('#passage-author')).toBeNull();
-    const saved = passage('gas-1', { itemRow: 0, tags: ['#memory'] });
+    const saved = passage('drive-1', { itemRow: 0, tags: ['#memory'] });
     dataService.saveLocally.mockResolvedValue(saved);
 
     component.newTitle.set('  New title ');
-    component.newPassageText.set('  New text  ');
+    component.newPassageText.set('  New text\n\nSecond paragraph  ');
     component.newTags.set(['Memory']);
     await component.savePassage();
 
@@ -131,12 +130,13 @@ describe('PassagesComponent', () => {
         bookRow: 7,
         itemRow: 0,
         title: 'New title',
-        passageText: 'New text',
+        passageText: 'New text\n\nSecond paragraph',
         book: 'Book One',
         author: 'Author One',
         tags: ['#memory'],
         syncStatus: 'pending',
-      }), false,
+      }),
+      false,
     );
     expect(component.rows()).toEqual([saved]);
     expect(component.newTitle()).toBe('');
@@ -159,7 +159,8 @@ describe('PassagesComponent', () => {
         itemRow: 15,
         contributor: 'admin@example.com',
         title: 'Edited',
-      }), true,
+      }),
+      true,
     );
     expect(component.rows()).toEqual([updated]);
     expect(component.editingId()).toBeNull();
@@ -215,7 +216,7 @@ describe('PassagesComponent', () => {
       vi.fn(() => true),
     );
 
-    writeSync.delete.mockRejectedValueOnce(new Error('GAS failed'));
+    writeSync.delete.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('p1');
     expect(component.rows()).toHaveLength(2);
 

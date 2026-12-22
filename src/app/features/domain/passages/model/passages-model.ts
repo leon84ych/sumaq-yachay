@@ -2,7 +2,7 @@ import type { DomainPageRaw } from '../../shared/model/domain-shared-model';
 import { Feed } from '../../shared/model/domain-shared-model';
 
 /**
- * Raw representation of a passage as returned by the GAS backend
+ * Raw representation of a passage as returned by the Drive backend
  */
 export interface PassageRaw extends DomainPageRaw {
   title: string;

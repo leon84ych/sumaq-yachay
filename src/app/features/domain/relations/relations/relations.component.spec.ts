@@ -143,7 +143,7 @@ describe('RelationsComponent', () => {
 
   it('creates a normalized relation with both character IDs and book row metadata', async () => {
     await create([]);
-    const saved = relation('gas-1', { itemRow: 0, contributor: '' });
+    const saved = relation('drive-1', { itemRow: 0, contributor: '' });
     dataService.addDomainItem.mockResolvedValue(saved);
     component.newSourceCharacterId.set('character-1');
     component.newTargetCharacterId.set('character-2');
@@ -200,7 +200,7 @@ describe('RelationsComponent', () => {
       'confirm',
       vi.fn(() => true),
     );
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('r1');
     expect(component.rows()).toHaveLength(2);
 

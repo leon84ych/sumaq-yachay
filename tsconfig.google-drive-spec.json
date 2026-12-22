@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "include": [
+    "src/**/*.d.ts",
+    "src/app/features/authentication/services/google-auth-service.spec.ts",
+    "src/app/core/infrastructure/google-drive/**/*.spec.ts"
+  ]
+}

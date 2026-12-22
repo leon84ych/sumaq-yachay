@@ -1,6 +1,6 @@
 <div
   class="card"
-  [class.inactive]="!item().active"
+  [class.inactive]="!item().studying"
   [class.highlighted]="highlighted()"
   [routerLink]="['/catalog', item().id]"
 >
@@ -10,12 +10,15 @@
       <span class="type-badge topic-badge"> #{{ item().row }} </span>
       <!-- Subject Badge (Dynamic) -->
       <span class="category-badge subject-badge">
-        {{ item().subject }}
+        {{
+          thema().mainSubject
+            ? themaService.description(thema().mainSubject)
+            : ('BOOK.THEMA.UNCLASSIFIED' | transloco)
+        }}
       </span>
-      <!-- Topic Badge (Dynamic) -->
-      <span class="type-badge topic-badge">
-        {{ item().topic }}
-      </span>
+      @for (subject of thema().additionalSubjects; track subject) {
+        <span class="type-badge topic-badge">{{ themaService.description(subject) }}</span>
+      }
     </div>
     <app-book-sync-badge [status]="item().syncStatus" />
   </div>
@@ -29,6 +32,33 @@
         <span class="card-author">{{ item().author }}</span>
       }
     </h3>
+    @if (item().year || item().firstPublishedYear || item().country || item().source) {
+      <div class="publication-meta">
+        @if (item().country) {
+          <span>{{ countryService.label(item().country!) }}</span>
+        }
+        @if (item().source) {
+          @if (item().country) {
+            <span aria-hidden="true">·</span>
+          }
+          <span>{{ item().source }}</span>
+        }
+        @if (item().firstPublishedYear) {
+          @if (item().country || item().source) {
+            <span aria-hidden="true">·</span>
+          }
+          <span
+            >{{ 'BOOK.CARD.FIRST_PUBLISHED' | transloco }}: {{ item().firstPublishedYear }}</span
+          >
+        }
+        @if (item().year) {
+          @if (item().country || item().source || item().firstPublishedYear) {
+            <span aria-hidden="true">·</span>
+          }
+          <span>{{ item().year }}</span>
+        }
+      </div>
+    }
     <!-- Author Row -->
     <div class="author-meta">
       @if (item().isbn) {
@@ -37,14 +67,25 @@
         >
       }
       @if (item().language) {
-        <small
-          >{{ 'BOOK.MODAL.LANGUAGE_LABEL' | transloco }}:
-          <strong>{{ item().language }}</strong></small
-        >
+        <small>
+          {{
+            (item().language2 ? 'BOOK.MODAL.LANGUAGES_LABEL' : 'BOOK.MODAL.LANGUAGE_LABEL')
+              | transloco
+          }}:
+          <strong>{{ languageLabel(item().language) }}</strong>
+          @if (item().language2) {
+            <strong>/{{ languageLabel(item().language2!) }}</strong>
+          }
+        </small>
       }
     </div>
 
     <p class="card-desc">{{ item().description || ('BOOK.CARD.NO_DESCRIPTION' | transloco) }}</p>
+
+    <div class="entry-count">
+      <span>{{ 'BOOK.CARD.ENTRIES' | transloco }}</span>
+      <strong>{{ item().count ?? 0 }}</strong>
+    </div>
 
     <div class="progress">
       <div class="progress-labels">
@@ -65,10 +106,22 @@
       </div>
     </div>
 
-    <div class="entry-count">
-      <span>{{ 'BOOK.CARD.ENTRIES' | transloco }}</span>
-      <strong>{{ item().count }}</strong>
-    </div>
+    @if (item().startDate || item().endDate) {
+      <div class="reading-dates">
+        @if (item().startDate) {
+          <div>
+            <span>{{ 'BOOK.MODAL.START_DATE_LABEL' | transloco }}</span>
+            <strong>{{ readingDate(item().startDate!) | date: 'mediumDate' }}</strong>
+          </div>
+        }
+        @if (item().endDate) {
+          <div>
+            <span>{{ 'BOOK.MODAL.END_DATE_LABEL' | transloco }}</span>
+            <strong>{{ readingDate(item().endDate!) | date: 'mediumDate' }}</strong>
+          </div>
+        }
+      </div>
+    }
 
     <!-- Metadata Grid (Sheet ID & Source URL) -->
     <div class="meta-links-group">
@@ -115,10 +168,10 @@
     </div>
 
     @if (permissionService.validatePermission(role(), 'UPDATE_BOOK')) {
-      <label class="active-toggle" title="Toggle active in Master Index">
-        <input type="checkbox" [checked]="item().active" (change)="toggleActive.emit(item())" />
+      <label class="active-toggle" [title]="'BOOK.CARD.TOGGLE_STUDYING' | transloco">
+        <input type="checkbox" [checked]="item().studying" (change)="toggleStudying.emit(item())" />
         <span class="status-label">{{
-          (item().active ? 'BOOK.CARD.ACTIVE' : 'BOOK.CARD.INACTIVE') | transloco
+          (item().studying ? 'BOOK.CARD.STUDYING' : 'BOOK.CARD.NOT_STUDYING') | transloco
         }}</span>
       </label>
     }

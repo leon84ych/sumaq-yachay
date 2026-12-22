@@ -44,6 +44,7 @@ export class Learn {
   readonly isLoading = signal(false);
   readonly hasMore = signal(true);
   readonly errorMessage = signal<string | null>(null);
+  readonly learningDisabledBooks = signal<string[]>([]);
   private searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
   private requestVersion = 0;
 
@@ -190,7 +191,7 @@ export class Learn {
 
     this.searchDebounceTimer = setTimeout(() => {
       this.searchDebounceTimer = null;
-      void this.loadBatch(requestVersion, query.trim(), false);
+      void this.loadBatch(requestVersion, query.trim());
     }, 250);
   }
 
@@ -201,19 +202,17 @@ export class Learn {
 
     this.isLoading.set(true);
     this.errorMessage.set(null);
-    await this.loadBatch(this.requestVersion, this.searchQuery().trim(), true);
+    await this.loadBatch(this.requestVersion, this.searchQuery().trim());
   }
 
-  private async loadBatch(
-    requestVersion: number,
-    query: string,
-    allowRemote: boolean,
-  ): Promise<void> {
+  private async loadBatch(requestVersion: number, query: string): Promise<void> {
     try {
-      let batch = await this.learnFeedService.loadRandomBatch(this.seenEntryIds, BATCH_SIZE, query);
-      if (allowRemote && batch.length < BATCH_SIZE && this.learnFeedService.canFetchRemote()) {
-        batch = await this.learnFeedService.loadRemoteBatch(this.seenEntryIds, BATCH_SIZE, query);
-      }
+      const batch = await this.learnFeedService.loadRandomBatch(
+        this.seenEntryIds,
+        BATCH_SIZE,
+        query,
+      );
+      this.learningDisabledBooks.set(await this.learnFeedService.disabledBookNamesForQuery(query));
       if (requestVersion !== this.requestVersion) {
         return;
       }
@@ -225,7 +224,7 @@ export class Learn {
         this.seenEntryIds.add(entry.id);
       }
       this.entries.update((current) => [...current, ...batch]);
-      this.hasMore.set(batch.length === BATCH_SIZE || this.learnFeedService.canFetchRemote());
+      this.hasMore.set(batch.length === BATCH_SIZE);
     } catch {
       if (requestVersion === this.requestVersion) {
         this.errorMessage.set('LEARN.ERROR');

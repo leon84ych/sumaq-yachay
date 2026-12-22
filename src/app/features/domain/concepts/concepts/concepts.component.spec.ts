@@ -20,7 +20,6 @@ const concept = (id: string, overrides: Partial<ConceptRecord> = {}): ConceptRec
   term: `Term ${id}`,
   definition: `Definition ${id}`,
   category: '',
-  source: 'Book One',
   tags: ['#memory'],
   syncStatus: 'synced',
   contributor: 'admin@example.com',
@@ -133,9 +132,9 @@ describe('ConceptsComponent', () => {
     expect(fixture.nativeElement.querySelector('.concept-search')).not.toBeNull();
   });
 
-  it('creates a concept with bookRow, itemRow 0, category, source and normalized tags', async () => {
+  it('creates a concept with bookRow, itemRow 0, category and normalized tags', async () => {
     await create([]);
-    const saved = concept('gas-1', { itemRow: 0 });
+    const saved = concept('drive-1', { itemRow: 0 });
     dataService.addDomainItem.mockResolvedValue(saved);
 
     component.newTerm.set('  New term  ');
@@ -156,7 +155,6 @@ describe('ConceptsComponent', () => {
         term: 'New term',
         definition: 'A definition',
         category: 'Custom',
-        source: 'Book One',
         page: '12-14',
         tags: ['#memory'],
         syncStatus: 'pending',
@@ -183,8 +181,11 @@ describe('ConceptsComponent', () => {
     await fixture.whenStable();
 
     const select: HTMLSelectElement = fixture.nativeElement.querySelector('#concept-category');
-    expect([...select.options].slice(1, -1).map((option) => option.textContent?.trim()))
-      .toEqual(['Alpha', 'other', 'Zulu']);
+    expect([...select.options].slice(1, -1).map((option) => option.textContent?.trim())).toEqual([
+      'Alpha',
+      'other',
+      'Zulu',
+    ]);
     select.selectedIndex = 2;
     select.dispatchEvent(new Event('change'));
     fixture.detectChanges();
@@ -357,13 +358,13 @@ describe('ConceptsComponent', () => {
 
   it('keeps the form state and shows an error when saving fails', async () => {
     await create([]);
-    dataService.addDomainItem.mockRejectedValue(new Error('GAS failed'));
+    dataService.addDomainItem.mockRejectedValue(new Error('Drive failed'));
 
     component.newTerm.set('A term');
     component.newDefinition.set('A definition');
     await component.saveConcept();
 
-    expect(showError).toHaveBeenCalledWith('GAS failed');
+    expect(showError).toHaveBeenCalledWith('Drive failed');
     expect(component.rows()).toEqual([]);
     expect(component.newTerm()).toBe('A term');
   });
@@ -394,7 +395,7 @@ describe('ConceptsComponent', () => {
       vi.fn(() => true),
     );
 
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('c1');
     expect(component.rows()).toHaveLength(2);
 

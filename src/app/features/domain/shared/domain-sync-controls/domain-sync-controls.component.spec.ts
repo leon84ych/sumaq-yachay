@@ -32,4 +32,24 @@ describe('DomainSyncControlsComponent', () => {
     button.click();
     expect(retry).toHaveBeenCalledOnce();
   });
+
+  it('shows pending and error states but hides synced state', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { en: { COMMON: { STATUS: { pending: 'Pending', error: 'Error' } } } },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
+    });
+    const fixture = TestBed.createComponent(DomainSyncControlsComponent);
+    fixture.componentRef.setInput('status', 'pending');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Pending');
+
+    fixture.componentRef.setInput('status', 'synced');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent.trim()).toBe('');
+  });
 });

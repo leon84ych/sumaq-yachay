@@ -1,0 +1,61 @@
+<div class="thema-selector">
+  @if (value().length > 0) {
+    <div class="thema-selections">
+      @for (code of value(); track code) {
+        <span class="thema-chip">
+          <strong>{{ code }}</strong>
+          <span>{{ themaService.description(code) }}</span>
+          <button
+            type="button"
+            [attr.aria-label]="'BOOK.THEMA.REMOVE_CODE' | transloco:{ code: code }"
+            (click)="remove(code)"
+          >×</button>
+        </span>
+      }
+    </div>
+  }
+
+  <div class="thema-field">
+    <input
+      [id]="inputId()"
+      type="search"
+      role="combobox"
+      autocomplete="off"
+      [value]="query()"
+      [attr.required]="required() ? '' : null"
+      [attr.aria-invalid]="invalid() ? 'true' : null"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="inputId() + '-options'"
+      [placeholder]="type() === 'subject'
+        ? ('BOOK.THEMA.SUBJECT_SEARCH' | transloco)
+        : ('BOOK.THEMA.QUALIFIER_SEARCH' | transloco)"
+      (focus)="onFocus()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    />
+  </div>
+
+  @if (open() && themaService.state() === 'ready') {
+    <div [id]="inputId() + '-options'" class="thema-options" role="listbox">
+      @for (code of filtered(); track code.code; let index = $index) {
+        <button
+          type="button"
+          role="option"
+          [class.active]="index === activeIndex()"
+          [attr.aria-selected]="index === activeIndex()"
+          (mousedown)="$event.preventDefault()"
+          (click)="select(code)"
+        >
+          <span class="thema-option-code">{{ code.code }}</span>
+          <span>
+            <strong>{{ code.description }}</strong>
+            <small>{{ displayPath(code.code) }}</small>
+          </span>
+        </button>
+      }
+      @if (filtered().length === 0) {
+        <p class="thema-no-results">{{ 'BOOK.THEMA.NO_RESULTS' | transloco }}</p>
+      }
+    </div>
+  }
+</div>

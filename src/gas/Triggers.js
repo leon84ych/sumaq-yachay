@@ -1,3 +1,0 @@
-function countRows(){
-  ModuleCatalogSync.syncAllExternalBooksCount();
-}

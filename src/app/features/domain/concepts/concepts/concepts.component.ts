@@ -24,10 +24,7 @@ import {
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { ConceptEntryCardComponent } from '../components/concept-entry-card/concept-entry-card.component';
 import { ConceptEntryFormComponent } from '../components/concept-entry-form/concept-entry-form.component';
-import {
-  CONCEPT_DEFINITION_MAX_LENGTH,
-  ConceptRecord,
-} from '../model/concepts-model';
+import { CONCEPT_DEFINITION_MAX_LENGTH, ConceptRecord } from '../model/concepts-model';
 import { ConceptCategoryService } from '../services/concept-category.service';
 import { ConceptDataService } from '../services/concepts.service';
 
@@ -63,7 +60,6 @@ export class ConceptsComponent implements OnInit {
   readonly newDefinition = signal('');
   readonly newCategory = signal<string | null>('');
   readonly customCategory = signal('');
-  readonly newSource = signal('');
   readonly newPage = signal('');
   readonly newTags = signal<string[]>([]);
   readonly editingId = signal<string | null>(null);
@@ -120,7 +116,6 @@ export class ConceptsComponent implements OnInit {
             row.term,
             row.definition,
             row.category,
-            row.source,
             row.contributor,
             ...row.tags,
           ],
@@ -145,15 +140,14 @@ export class ConceptsComponent implements OnInit {
       this.bookName.set(book?.name ?? '');
       this.bookAuthor.set(book?.author ?? '');
       this.bookRow.set(book?.row ?? null);
-      this.newSource.set(this.bookName());
-
       await this.refreshAllowedTags();
       const subscription = this.categoryService.watch(
         this.bookId(),
         (categories) => this.availableCategories.set(categories),
-        (error) => this.globalMessageService.showError(
-          error instanceof Error ? error.message : 'Failed to load concept categories.',
-        ),
+        (error) =>
+          this.globalMessageService.showError(
+            error instanceof Error ? error.message : 'Failed to load concept categories.',
+          ),
       );
       this.destroyRef.onDestroy(() => subscription.unsubscribe());
       this.sync.observe();
@@ -200,7 +194,6 @@ export class ConceptsComponent implements OnInit {
     this.newDefinition.set(row.definition);
     this.newCategory.set(row.category);
     this.customCategory.set('');
-    this.newSource.set(row.source);
     this.newPage.set(row.page ?? '');
     this.newTags.set(row.tags);
     void this.refreshAllowedTags();
@@ -214,7 +207,6 @@ export class ConceptsComponent implements OnInit {
     this.newDefinition.set('');
     this.newCategory.set('');
     this.customCategory.set('');
-    this.newSource.set(this.bookName());
     this.newPage.set('');
     this.newTags.set([]);
     this.closeEntry.emit();
@@ -251,7 +243,6 @@ export class ConceptsComponent implements OnInit {
       term: this.newTerm().trim(),
       definition: this.newDefinition().trim(),
       category: selectedCategory === null ? this.customCategory().trim() : selectedCategory.trim(),
-      source: this.newSource().trim() || this.bookName().trim(),
       page: this.newPage().trim(),
       tags: normalizeTagsFromArray(this.newTags()),
       contributor: original?.contributor ?? '',

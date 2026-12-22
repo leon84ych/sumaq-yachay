@@ -1,18 +1,19 @@
-
-import { PAGE_SIZE } from "../../../../core/infrastructure/gas/gas-domain-api.service";
-import { BookRecord } from '../models/book-item.model';
+import { PAGE_SIZE } from '../../../../core/infrastructure/google-drive/google-domain-api.service';
+import { BookRecord, getBookThema } from '../models/book-item.model';
 import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { GlobalLoadingService } from '../../../../core/services/loading/global-loading.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { StudySearchService } from '../../../../core/services/search/study-search.service';
 import { matchesStudySearch, parseStudySearch } from '../../../../shared/utils/study-search';
-import { BookGASRepository } from './book-gas-repository';
+import { BookDriveRepository } from './book-drive-repository';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { LanguageService } from '../../../../shared/language/language.service';
 import { Status } from '../../../domain/shared/model/domain-shared-model';
-import { computed, effect, inject, Injectable, signal } from "@angular/core";
-
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
+import { BookEntryCountService } from './book-entry-count.service';
+import { DOCUMENT } from '@angular/common';
+import { BOOK_ENTRY_COUNT_UPDATED_EVENT } from './book-entry-count.events';
 
 const CONTENT_SEARCH_TERMS: Record<string, string[]> = {
   indexes: ['index', 'índice'],
@@ -34,22 +35,21 @@ const CONTENT_SEARCH_TERMS: Record<string, string[]> = {
   providedIn: 'root',
 })
 export class BookService {
-
   private authService = inject(GoogleAuthService);
   private configService = inject(ConfigService);
   private globalLoadingService = inject(GlobalLoadingService);
   private permissionService = inject(PermissionService);
 
-
-  private bookGASRepository = inject(BookGASRepository);
+  private bookDriveRepository = inject(BookDriveRepository);
   private localDBService = inject(LocalDBService);
   private languageService = inject(LanguageService);
+  private readonly entryCounts = inject(BookEntryCountService);
 
   // State Signals
   readonly items = signal<BookRecord[]>([]);
   readonly selectedSubject = signal<string>('ALL');
   readonly searchQuery = inject(StudySearchService).query;
-  readonly showActiveOnly = signal<boolean>(false);
+  readonly showStudyingOnly = signal<boolean>(false);
   readonly isLoading = signal<boolean>(false);
   readonly catalogSyncMode = signal<'download' | 'merge' | null>(null);
   readonly errorMessage = signal<string | null>(null);
@@ -62,18 +62,29 @@ export class BookService {
     const list = this.items();
     const subject = this.selectedSubject();
     const query = this.searchQuery().toLowerCase().trim();
-    const activeOnly = this.showActiveOnly();
+    const studyingOnly = this.showStudyingOnly();
     const related = this.relatedMatches();
 
     return list.filter((item) => {
-      const matchesSubject = subject === 'ALL' || item.subject === subject;
-      const matchesActive = !activeOnly || item.active;
+      const thema = getBookThema(item);
+      const matchesSubject = subject === 'ALL' || thema.mainSubject === subject;
+      const matchesActive = !studyingOnly || item.studying;
       const matchesQuery =
         !query ||
         (related.query === query && related.rows.has(item.row)) ||
-        matchesStudySearch(query,
-          [item.name, item.subject, item.topic, item.author, item.description ?? '', item.source ?? ''],
-          [], { book: item.name, author: item.author },
+        matchesStudySearch(
+          query,
+          [
+            item.name,
+            thema.mainSubject,
+            ...thema.additionalSubjects,
+            ...thema.qualifiers,
+            item.author,
+            item.description ?? '',
+            item.source ?? '',
+          ],
+          [],
+          { book: item.name, author: item.author },
         );
 
       return matchesSubject && matchesActive && matchesQuery;
@@ -91,9 +102,9 @@ export class BookService {
 
     for (const item of all) {
       total++;
-      if (item.active) active++;
+      if (item.studying) active++;
       if (item.syncStatus === 'pending' || item.syncStatus === 'error') pendingSync++;
-      const subjectKey = item.subject?.trim() || 'Unknown';
+      const subjectKey = getBookThema(item).mainSubject || 'Unclassified';
       subjects[subjectKey] = (subjects[subjectKey] || 0) + 1;
     }
 
@@ -101,11 +112,21 @@ export class BookService {
       total,
       active,
       pendingSync,
-      subjects // This contains your dynamic counts per subject
+      subjects, // This contains your dynamic counts per subject
     };
   });
 
   constructor() {
+    const view = inject(DOCUMENT).defaultView;
+    const countUpdated = (event: Event) => {
+      const detail = (event as CustomEvent<{ bookId: string; count: number }>).detail;
+      if (!detail) return;
+      this.items.update((items) =>
+        items.map((item) => (item.id === detail.bookId ? { ...item, count: detail.count } : item)),
+      );
+    };
+    view?.addEventListener(BOOK_ENTRY_COUNT_UPDATED_EVENT, countUpdated);
+
     effect((onCleanup) => {
       const query = this.searchQuery().toLowerCase().trim();
       const items = this.items();
@@ -114,8 +135,12 @@ export class BookService {
       let active = true;
       const timer = setTimeout(() => {
         void this.loadRelatedMatches(query).then(
-          (rows) => { if (active) this.relatedMatches.set({ query, rows }); },
-          () => { if (active) this.relatedMatches.set({ query, rows: new Set<number>() }); },
+          (rows) => {
+            if (active) this.relatedMatches.set({ query, rows });
+          },
+          () => {
+            if (active) this.relatedMatches.set({ query, rows: new Set<number>() });
+          },
         );
       }, 250);
       onCleanup(() => {
@@ -144,27 +169,46 @@ export class BookService {
     const search = parseStudySearch(query);
     const bookByRow = new Map(this.items().map((item) => [item.row, item]));
     const bookById = new Map(this.items().map((item) => [item.id, item]));
-    const tables = (this.localDBService.indexedDB.tables ?? [])
-      .filter((table) => Object.hasOwn(CONTENT_SEARCH_TERMS, table.name));
-    await Promise.all(tables.map(async (table) => {
-      const rows = await table.toArray() as Record<string, unknown>[];
-      for (const row of rows) {
-        const storedRow = Number(row['bookRow'] ?? row['row']);
-        const book = bookById.get(String(row['bookId'] ?? '')) ?? bookByRow.get(storedRow);
-        const bookRow = book?.row ?? storedRow;
-        const fields = Object.values(row).flatMap((value) =>
-          typeof value === 'string' ? [value] : Array.isArray(value)
-            ? value.filter((entry): entry is string => typeof entry === 'string') : [],
-        );
-        const tags = table.name === 'tags' ? [row['name']] : row['tags'];
-        if (matchesStudySearch(search, [
-          ...fields, ...CONTENT_SEARCH_TERMS[table.name],
-          book?.name, book?.author, book?.subject, book?.topic,
-        ], tags, { book: book?.name, author: book?.author, contributor: row['contributor'] })) {
-          if (Number.isFinite(bookRow)) matches.add(bookRow);
+    const tables = (this.localDBService.indexedDB.tables ?? []).filter((table) =>
+      Object.hasOwn(CONTENT_SEARCH_TERMS, table.name),
+    );
+    await Promise.all(
+      tables.map(async (table) => {
+        const rows = (await table.toArray()) as Record<string, unknown>[];
+        for (const row of rows) {
+          const storedRow = Number(row['bookRow'] ?? row['row']);
+          const book = bookById.get(String(row['bookId'] ?? '')) ?? bookByRow.get(storedRow);
+          const bookRow = book?.row ?? storedRow;
+          const thema = book ? getBookThema(book) : getBookThema({});
+          const fields = Object.values(row).flatMap((value) =>
+            typeof value === 'string'
+              ? [value]
+              : Array.isArray(value)
+                ? value.filter((entry): entry is string => typeof entry === 'string')
+                : [],
+          );
+          const tags = table.name === 'tags' ? [row['name']] : row['tags'];
+          if (
+            matchesStudySearch(
+              search,
+              [
+                ...fields,
+                ...CONTENT_SEARCH_TERMS[table.name],
+                book?.name,
+                book?.author,
+                thema.mainSubject,
+                ...thema.additionalSubjects,
+                ...thema.qualifiers,
+              ],
+              tags,
+              { book: book?.name, author: book?.author, contributor: row['contributor'] },
+            )
+          ) {
+            if (Number.isFinite(bookRow)) matches.add(bookRow);
+          }
         }
-      }
-    }));
+      }),
+    );
     return matches;
   }
 
@@ -189,7 +233,6 @@ export class BookService {
     }
   }
 
-
   /**
    * Load stored items from IndexedDB
    */
@@ -206,7 +249,7 @@ export class BookService {
   }
 
   /**
-   * HTTP GET: Syncs the book from Google Apps Script Web App
+   * Synchronizes the book catalog from Google Drive.
    */
   async syncFromRemote(): Promise<void> {
     if (this.configService.isLocalSampleDataEnabled() || this.catalogSyncMode()) {
@@ -232,7 +275,7 @@ export class BookService {
       let totalPages = 1;
 
       while (page <= totalPages) {
-        const response = await this.bookGASRepository.getBooks(page, PAGE_SIZE);
+        const response = await this.bookDriveRepository.getBooks(page, PAGE_SIZE);
         const message = typeof response.message === 'string' ? response.message : '';
         if (
           response.status === Status.ERROR &&
@@ -246,7 +289,7 @@ export class BookService {
           throw new Error(message || 'BOOK.ERRORS.malformedBook');
         }
         //progressively update the items signal with each page of data
-        this.items.update(items => [...items, ...response.data.rows]);
+        this.items.update((items) => [...items, ...response.data.rows]);
         //remove loading after first page successfuly retrieved
         this.globalLoadingService.end(operation);
         this.isLoading.set(false);
@@ -257,11 +300,15 @@ export class BookService {
       this.lastSyncedAt.set(new Date().toLocaleTimeString());
 
       //save all items in IndexedDB
-      await this.localDBService.indexedDB.transaction('rw', this.localDBService.indexedDB.books, async () => {
-        await this.localDBService.indexedDB.books.bulkPut(this.items());
-      });
-
-
+      await this.localDBService.indexedDB.transaction(
+        'rw',
+        this.localDBService.indexedDB.books,
+        async () => {
+          await this.localDBService.indexedDB.books.bulkPut(this.items());
+        },
+      );
+      await this.entryCounts.recalculateBooks(this.items().map((book) => book.row));
+      this.items.set(await this.localDBService.indexedDB.books.toArray());
     } catch (err: unknown) {
       this.errorMessage.set('BOOK.ERRORS.syncFailed');
       console.warn('Sync from remote failed; maintaining local cache:', err);
@@ -289,9 +336,12 @@ export class BookService {
       const remoteBooks: BookRecord[] = [];
       let totalPages = 1;
       for (let page = 1; page <= totalPages; page++) {
-        const response = await this.bookGASRepository.getBooks(page, PAGE_SIZE);
+        const response = await this.bookDriveRepository.getBooks(page, PAGE_SIZE);
         const message = typeof response.message === 'string' ? response.message : '';
-        if (response.status === Status.ERROR && message.includes('Invalid or expired Google token')) {
+        if (
+          response.status === Status.ERROR &&
+          message.includes('Invalid or expired Google token')
+        ) {
           this.authService.logout();
         }
         if (
@@ -315,9 +365,14 @@ export class BookService {
           (book) => currentById.get(book.id) === initialById.get(book.id),
         );
         await database.books.bulkPut(unchanged);
-        return { merged: await database.books.toArray(), skipped: remoteBooks.length - unchanged.length };
+        return {
+          merged: await database.books.toArray(),
+          skipped: remoteBooks.length - unchanged.length,
+        };
       });
       this.items.set(merged);
+      await this.entryCounts.recalculateBooks(this.items().map((book) => book.row));
+      this.items.set(await database.books.toArray());
       this.lastSyncedAt.set(new Date().toLocaleTimeString());
       if (skipped > 0) this.errorMessage.set('BOOK.ERRORS.catalogSyncChanged');
     } catch (error: unknown) {
@@ -329,17 +384,14 @@ export class BookService {
     }
   }
 
-
-
   /**
- * HTTP POST: Optimistically save or update an item locally and push to Google Sheets
- */
+   * HTTP POST: Optimistically save or update an item locally and push to Google Sheets
+   */
   async saveItem(
     itemInput: Omit<BookRecord, 'updatedAt'>,
     isEdit: boolean,
-    originalId?: string // Pass original ID to handle primary key renames during edits
+    originalId?: string, // Pass original ID to handle primary key renames during edits
   ): Promise<void> {
-
     const now = new Date().toISOString();
     const item: BookRecord = {
       ...itemInput,
@@ -355,12 +407,18 @@ export class BookService {
         const table = database.books;
         const localItem = await database.transaction('rw', [table, database.metadata], async () => {
           const localItems = await table.toArray();
-          if ((!isEdit || (originalId && originalId !== item.id)) && localItems.some(book => book.id === item.id)) {
+          if (
+            (!isEdit || (originalId && originalId !== item.id)) &&
+            localItems.some((book) => book.id === item.id)
+          ) {
             throw new Error('BOOK.ERRORS.duplicateBookId');
           }
-          const existing = localItems.find(book => book.id === (originalId ?? item.id));
+          const existing = localItems.find((book) => book.id === (originalId ?? item.id));
           const metadata = await database.metadata.get('sample-data-seeded');
-          const lastRow = Math.max(metadata?.lastBookRow ?? 0, ...localItems.map(book => book.row));
+          const lastRow = Math.max(
+            metadata?.lastBookRow ?? 0,
+            ...localItems.map((book) => book.row),
+          );
           const savedItem: BookRecord = {
             ...item,
             row: existing?.row ?? lastRow + 1,
@@ -375,27 +433,27 @@ export class BookService {
           }
           return savedItem;
         });
-        this.items.update(items => [
-          ...items.filter(book => book.id !== localItem.id && book.id !== originalId),
+        this.items.update((items) => [
+          ...items.filter((book) => book.id !== localItem.id && book.id !== originalId),
           localItem,
         ]);
         await this.languageService.remember(localItem.language);
         return;
       }
-      // Delete item in update local 
+      // Delete item in update local
       if (isEdit && originalId) {
         await this.deleteItem(originalId);
       }
       // Save or update the item locally
       await this.localDBService.indexedDB.books.put(item);
       // Push the item to server
-      const createResponse = await this.bookGASRepository.createItem(item);
+      const createResponse = await this.bookDriveRepository.createItem(item);
       // Merge server response with local item to create a synced item
       const syncedItem: BookRecord = {
         ...item,
         id: createResponse.data?.id ?? item.id,
         row: createResponse.data?.row ?? item.row,
-        syncStatus: createResponse.data?.syncStatus ?? item.syncStatus,
+        syncStatus: 'synced',
         updatedAt: createResponse.data?.updatedAt ?? item.updatedAt,
       };
       // Update local record with server response
@@ -403,9 +461,9 @@ export class BookService {
       await this.languageService.remember(syncedItem.language);
 
       // Return a new array: mutating in place would not notify the signal
-      this.items.update(items =>
-        items.some(i => i.id === syncedItem.id)
-          ? items.map(i => (i.id === syncedItem.id ? syncedItem : i))
+      this.items.update((items) =>
+        items.some((i) => i.id === syncedItem.id)
+          ? items.map((i) => (i.id === syncedItem.id ? syncedItem : i))
           : [...items, syncedItem],
       );
     } finally {
@@ -413,129 +471,13 @@ export class BookService {
     }
   }
 
-  async cloneBookRecordFromSheet(sheetUrl: string): Promise<boolean> {
-    if (this.configService.isLocalSampleDataEnabled()) {
-      this.errorMessage.set('BOOK.ERRORS.cloneItemUnavailable');
-      return false;
-    }
-    if (!this.authService.idToken()) {
-      this.errorMessage.set('BOOK.ERRORS.authRequired');
-      return false;
-    }
-    if (this.isLoading()) return false;
-
-    const operation = this.globalLoadingService.begin();
-    this.isLoading.set(true);
-    this.errorMessage.set(null);
-
-    try {
-      // Clone the item on the server
-      const cloneResponse = await this.bookGASRepository.cloneBookItem(sheetUrl);
-      if (cloneResponse.status !== Status.SUCCESS || !cloneResponse.data) {
-        throw new Error(cloneResponse.message || 'BOOK.ERRORS.cloneItemFailed');
-      }
-      const clonedItem: BookRecord = { ...cloneResponse.data };
-      // Save the cloned record locally
-      await this.localDBService.indexedDB.books.put(clonedItem);
-
-      // Show the new item first; a new array is needed so the signal notifies
-      this.items.update(items => [clonedItem, ...items.filter(i => i.id !== clonedItem.id)]);
-      // Clear filters that could hide the new item
-      this.selectedSubject.set('ALL');
-      this.searchQuery.set('');
-      this.showActiveOnly.set(false);
-      this.recentlyAddedId.set(clonedItem.id);
-      return true;
-    } catch (error: unknown) {
-      this.errorMessage.set(error instanceof Error && error.message
-        ? error.message : 'BOOK.ERRORS.cloneItemFailed');
-      return false;
-    } finally {
-      this.isLoading.set(false);
-      this.globalLoadingService.end(operation);
-    }
-  }
-
-  async addBookFromSheet(sheetUrl: string): Promise<boolean> {
-    if (this.configService.isLocalSampleDataEnabled() || this.items().length > 0) {
-      this.errorMessage.set('BOOK.ERRORS.copyBookUnavailable');
-      return false;
-    }
-    if (!this.authService.idToken()) {
-      this.errorMessage.set('BOOK.ERRORS.authRequired');
-      return false;
-    }
-
-    const operation = this.globalLoadingService.begin();
-    this.isLoading.set(true);
-    this.errorMessage.set(null);
-
-    try {
-      // Clone the whole book on the server
-      const response = await this.bookGASRepository.cloneBook(sheetUrl);
-      if (response.status !== Status.SUCCESS) {
-        throw new Error(response.message || 'BOOK.ERRORS.copyBookFailed');
-      }
-      // Reload the cloned rows into IndexedDB and the items signal
-      await this.syncFromRemote();
-      return !this.errorMessage();
-    } catch (error: unknown) {
-      console.error('Google Sheet book request failed:', error);
-      this.errorMessage.set(
-        error instanceof Error && error.message
-          ? error.message
-          : 'BOOK.ERRORS.copyBookFailed',
-      );
-      return false;
-    } finally {
-      this.isLoading.set(false);
-      this.globalLoadingService.end(operation);
-    }
-  }
-
-
   /**
-   * 
-   * @param sheetUrl Pending validation TODO 
-   * @returns 
+   * Toggle the studying status of a book item
    */
-  async cloneBookItemFromSheet(sheetUrl: string): Promise<boolean> {
-    if (this.configService.isLocalSampleDataEnabled()) {
-      this.errorMessage.set('BOOK.ERRORS.cloneItemUnavailable');
-      return false;
-    }
-    const operation = this.globalLoadingService.begin();
-    this.isLoading.set(true);
-    this.errorMessage.set(null);
-
-    try {
-      const response = await this.bookGASRepository.cloneBookItem(sheetUrl);
-      if (response.status !== Status.SUCCESS) {
-        throw new Error(response.message || 'BOOK.ERRORS.cloneItemFailed');
-      }
-      await this.syncFromRemote();
-      return !this.errorMessage();
-    } catch (error: unknown) {
-      console.error('Google Sheet book item request failed:', error);
-      this.errorMessage.set(
-        error instanceof Error && error.message
-          ? error.message
-          : 'BOOK.ERRORS.cloneItemFailed',
-      );
-      return false;
-    } finally {
-      this.isLoading.set(false);
-      this.globalLoadingService.end(operation);
-    }
-  }
-
-  /**
-   * Toggle the active status of a book item
-   */
-  async toggleActive(item: BookRecord): Promise<void> {
+  async toggleStudying(item: BookRecord): Promise<void> {
     const updated: BookRecord = {
       ...item,
-      active: !item.active,
+      studying: !item.studying,
     };
     await this.saveItem(updated, true);
   }
@@ -559,7 +501,7 @@ export class BookService {
     this.errorMessage.set(null);
 
     try {
-      const response = await this.bookGASRepository.deleteItem(item);
+      const response = await this.bookDriveRepository.deleteItem(item);
       if (response.status !== Status.SUCCESS) {
         throw new Error(response.message || 'BOOK.ERRORS.deleteItemFailed');
       }
@@ -568,9 +510,7 @@ export class BookService {
     } catch (error: unknown) {
       console.error('Delete book item request failed:', error);
       this.errorMessage.set(
-        error instanceof Error && error.message
-          ? error.message
-          : 'BOOK.ERRORS.deleteItemFailed',
+        error instanceof Error && error.message ? error.message : 'BOOK.ERRORS.deleteItemFailed',
       );
       return false;
     } finally {
@@ -596,14 +536,14 @@ export class BookService {
     this.searchQuery.set(query);
   }
 
-  setShowActiveOnly(show: boolean): void {
-    this.showActiveOnly.set(show);
+  setShowStudyingOnly(show: boolean): void {
+    this.showStudyingOnly.set(show);
   }
 
   /**
- * Removes an item from the local reactive state array by its ID
- */
+   * Removes an item from the local reactive state array by its ID
+   */
   private removeLocalItemInState(idToRemove: string): void {
-    this.items.update(currentItems => currentItems.filter(item => item.id !== idToRemove));
+    this.items.update((currentItems) => currentItems.filter((item) => item.id !== idToRemove));
   }
 }

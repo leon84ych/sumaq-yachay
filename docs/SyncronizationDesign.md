@@ -12,7 +12,7 @@ The solution uses:
 
 - Angular for the application UI.
 - IndexedDB with Dexie.js for local storage.
-- Google Apps Script as the cloud API.
+- Google Drive API as the cloud API.
 - Google Sheets as the cloud data store.
 
 ```text
@@ -24,7 +24,7 @@ IndexedDB / Dexie
     +---- Local Sync Queue
     |
     v
-Google Apps Script
+Google Drive API
     |
     v
 Google Sheets
@@ -88,7 +88,7 @@ Example:
 }
 ```
 
-This date is sent to Google Apps Script when checking for cloud changes.
+This date is sent to Google Drive API when checking for cloud changes.
 
 ## 6. Application Startup
 
@@ -109,7 +109,7 @@ The user should not have to wait for cloud synchronization before viewing locall
 
 ## 7. Pulling Cloud Changes
 
-The application sends the latest successful synchronization date to Google Apps Script.
+The application sends the latest successful synchronization date to Google Drive API.
 
 Example request:
 
@@ -215,14 +215,14 @@ For each pending queue item:
 ```text
 1. Set the queue entry to syncing.
 2. Set the item's syncStatus to syncing.
-3. Send the latest item data to Google Apps Script.
+3. Send the latest item data to Google Drive API.
 4. Wait for the cloud response.
 ```
 
 ### Successful update
 
 ```text
-1. Use the server-generated updatedAt returned by Google Apps Script.
+1. Use the server-generated updatedAt returned by Google Drive API.
 2. Update the local item's updatedAt.
 3. Set the item's syncStatus to synced.
 4. Remove the queue entry.
@@ -240,7 +240,7 @@ For each pending queue item:
 
 ## 11. Server Update Date
 
-Google Apps Script should generate the final `updatedAt` value when it accepts an update.
+Google Drive API should generate the final `updatedAt` value when it accepts an update.
 
 Example successful response:
 

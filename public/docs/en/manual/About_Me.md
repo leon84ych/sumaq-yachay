@@ -19,7 +19,7 @@ I'm a Systems Engineer interested in building tools that help learn, understand 
 | Domain | Technologies and tools |
 | :--- | :--- |
 | **Languages** | Java, JavaScript / TypeScript, Python |
-| **Backend and Cloud** | Spring Boot, Node.js, REST APIs, Microservices, GAS, Azure / Cloud Infrastructure |
+| **Backend and Cloud** | Spring Boot, Node.js, REST APIs, Microservices, Drive, Azure / Cloud Infrastructure |
 | **Frontend** | Angular, HTML5, CSS3, Web Development |
 | **Databases and Tools** | SQL, PostgreSQL, Git, GitHub Actions, Docker |
 

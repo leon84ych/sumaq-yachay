@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { TranslocoService } from '@jsverse/transloco';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BookGASRepository } from '../../../features/catalog/book/services/book-gas-repository';
+import { BookDriveRepository } from '../../../features/catalog/book/services/book-drive-repository';
 import { BookService } from '../../../features/catalog/book/services/book.service';
 import { GoogleAuthService } from '../../../features/authentication/services/google-auth-service';
 import { AssociationsComponent } from '../../../features/domain/associations/associations/associations.component';
@@ -63,31 +63,53 @@ describe('StudySearchService', () => {
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
-        { provide: LearnFeedService, useValue: { loadRandomBatch: loadLearnBatch, canFetchRemote: () => false } },
-        { provide: QuestionPracticeService, useValue: {
-          loadRandomBatch: loadQuestionBatch, optionsFor: () => [],
-        } },
+        {
+          provide: LearnFeedService,
+          useValue: { loadRandomBatch: loadLearnBatch, canFetchRemote: () => false },
+        },
+        {
+          provide: QuestionPracticeService,
+          useValue: {
+            loadRandomBatch: loadQuestionBatch,
+            optionsFor: () => [],
+          },
+        },
         { provide: QuestionAttemptService, useValue: {} },
         { provide: AllDomainWriteSyncService, useValue: {} },
         { provide: TranslocoService, useValue: { translate: (key: string) => key } },
-        { provide: PermissionService, useValue: {
-          role: signal('admin'), validatePermission: () => true,
-        } },
-        { provide: ConfigService, useValue: {
-          isLocalSampleDataEnabled: () => false, localSampleDataEnabled: signal(false),
-          getFeedMaxIntervalDays: () => 32,
-        } },
-        { provide: LocalDBService, useValue: {
-          indexedDB: {
-            books: { toArray: async () => [] },
-            tables: [{ name: 'concepts', toArray: async () => relatedRows }],
+        {
+          provide: PermissionService,
+          useValue: {
+            role: signal('admin'),
+            validatePermission: () => true,
           },
-        } },
-        { provide: BookGASRepository, useValue: {} },
+        },
+        {
+          provide: ConfigService,
+          useValue: {
+            isLocalSampleDataEnabled: () => false,
+            localSampleDataEnabled: signal(false),
+            getFeedMaxIntervalDays: () => 32,
+          },
+        },
+        {
+          provide: LocalDBService,
+          useValue: {
+            indexedDB: {
+              books: { toArray: async () => [] },
+              tables: [{ name: 'concepts', toArray: async () => relatedRows }],
+            },
+          },
+        },
+        { provide: BookDriveRepository, useValue: {} },
         { provide: GoogleAuthService, useValue: { idToken: signal(null) } },
       ],
     });
-    for (const component of [Learn, QuestionPracticeComponent, ...domainViews.map((view) => view.component)]) {
+    for (const component of [
+      Learn,
+      QuestionPracticeComponent,
+      ...domainViews.map((view) => view.component),
+    ]) {
       TestBed.overrideComponent(component, { set: { template: '', imports: [] } });
     }
   });
@@ -115,12 +137,28 @@ describe('StudySearchService', () => {
     const book = TestBed.inject(BookService);
     await book.loadFromLocal();
     const entry = {
-      id: 'book-1', row: 1, name: 'Book One', author: 'Author One', subject: 'Science',
-      topic: 'Physics', active: true, count: 1, updatedAt: '', isbn: '', language: 'en', page: 0, pages: 0,
+      id: 'book-1',
+      row: 1,
+      name: 'Book One',
+      author: 'Author One',
+      thema: { version: '1.7', mainSubject: 'P', additionalSubjects: ['PFB'], qualifiers: [] },
+      active: true,
+      count: 1,
+      updatedAt: '',
+      isbn: '',
+      language: 'en',
+      page: 0,
+      pages: 0,
     };
     book.items.set([entry]);
     const search = TestBed.inject(StudySearchService);
-    for (const query of ['Book One', 'Author One', 'Physics', 'book:"Book One"', 'author:"Author One"']) {
+    for (const query of [
+      'Book One',
+      'Author One',
+      'Physics',
+      'book:"Book One"',
+      'author:"Author One"',
+    ]) {
       search.query.set(query);
       expect(book.filteredItems()).toEqual([entry]);
     }
@@ -138,7 +176,8 @@ describe('StudySearchService', () => {
     search.addTag('#identity');
     expect(search.query()).toBe('James Joyce #memory #identity');
     expect(parseStudySearch(search.query())).toEqual({
-      text: 'james joyce', tags: ['#memory', '#identity'],
+      text: 'james joyce',
+      tags: ['#memory', '#identity'],
     });
   });
 
@@ -153,8 +192,12 @@ describe('StudySearchService', () => {
     expect(search.hasText('James Joyce')).toBe(true);
     expect(search.hasText('Ulysses')).toBe(true);
     expect(matchesStudySearch(search.query(), ['James Joyce', 'Ulysses'], ['#memory'])).toBe(true);
-    expect(matchesStudySearch(search.query(), ['James Joyce', 'Other Book'], ['#memory'])).toBe(false);
-    expect(matchesStudySearch(search.query(), ['Other Author', 'Ulysses'], ['#memory'])).toBe(false);
+    expect(matchesStudySearch(search.query(), ['James Joyce', 'Other Book'], ['#memory'])).toBe(
+      false,
+    );
+    expect(matchesStudySearch(search.query(), ['Other Author', 'Ulysses'], ['#memory'])).toBe(
+      false,
+    );
     expect(matchesStudySearch(search.query(), ['James Joyce', 'Ulysses'], [])).toBe(false);
   });
 
@@ -164,10 +207,13 @@ describe('StudySearchService', () => {
     search.addText('Book #1: "Memory"');
     search.addTag('#identity');
     expect(parseStudySearch(search.query())).toEqual({
-      text: '', phrases: ['author one', 'book #1: "memory"'], tags: ['#identity'],
+      text: '',
+      phrases: ['author one', 'book #1: "memory"'],
+      tags: ['#identity'],
     });
-    expect(matchesStudySearch(search.query(), ['Author One', 'Book #1: "Memory"'], ['#identity']))
-      .toBe(true);
+    expect(
+      matchesStudySearch(search.query(), ['Author One', 'Book #1: "Memory"'], ['#identity']),
+    ).toBe(true);
     expect(search.hasText('Book #1: "Memory"')).toBe(true);
     search.query.set('');
     expect(search.hasText('Author One')).toBe(false);
@@ -182,12 +228,24 @@ describe('StudySearchService', () => {
     expect(search.query()).toBe('#memory book:"Ulysses" author:"James Joyce"');
     expect(search.hasText('James Joyce', 'author')).toBe(true);
     const fields = ['Ulysses is a book by James Joyce'];
-    expect(matchesStudySearch(search.query(), fields, ['#memory'],
-      { book: 'Ulysses', author: 'James Joyce' })).toBe(true);
-    expect(matchesStudySearch(search.query(), fields, ['#memory'],
-      { book: 'Other Book', author: 'James Joyce' })).toBe(false);
-    expect(matchesStudySearch(search.query(), fields, ['#memory'],
-      { book: 'Ulysses', author: 'Other Author' })).toBe(false);
+    expect(
+      matchesStudySearch(search.query(), fields, ['#memory'], {
+        book: 'Ulysses',
+        author: 'James Joyce',
+      }),
+    ).toBe(true);
+    expect(
+      matchesStudySearch(search.query(), fields, ['#memory'], {
+        book: 'Other Book',
+        author: 'James Joyce',
+      }),
+    ).toBe(false);
+    expect(
+      matchesStudySearch(search.query(), fields, ['#memory'], {
+        book: 'Ulysses',
+        author: 'Other Author',
+      }),
+    ).toBe(false);
   });
 
   it('adds an exact contributor filter while preserving all current study filters', () => {
@@ -195,24 +253,41 @@ describe('StudySearchService', () => {
     search.query.set('#memory book:"Ulysses" author:"James Joyce"');
     search.addText('leon84ych@gmail.com', 'contributor');
     search.addText('LEON84YCH@gmail.com', 'contributor');
-    expect(search.query()).toBe('#memory book:"Ulysses" author:"James Joyce" contributor:"leon84ych@gmail.com"');
+    expect(search.query()).toBe(
+      '#memory book:"Ulysses" author:"James Joyce" contributor:"leon84ych@gmail.com"',
+    );
     expect(search.hasText('leon84ych@gmail.com', 'contributor')).toBe(true);
     const context = { book: 'Ulysses', author: 'James Joyce', contributor: 'leon84ych@gmail.com' };
     expect(matchesStudySearch(search.query(), [], ['#memory'], context)).toBe(true);
-    expect(matchesStudySearch(search.query(), ['leon84ych@gmail.com'], ['#memory'],
-      { ...context, contributor: 'other@gmail.com' })).toBe(false);
-    expect(matchesStudySearch(search.query(), [], ['#memory'],
-      { ...context, contributor: 'leon84ych@example.org' })).toBe(false);
-    expect(matchesStudySearch(search.query(), [], ['#memory'],
-      { book: 'Ulysses', author: 'James Joyce' })).toBe(false);
+    expect(
+      matchesStudySearch(search.query(), ['leon84ych@gmail.com'], ['#memory'], {
+        ...context,
+        contributor: 'other@gmail.com',
+      }),
+    ).toBe(false);
+    expect(
+      matchesStudySearch(search.query(), [], ['#memory'], {
+        ...context,
+        contributor: 'leon84ych@example.org',
+      }),
+    ).toBe(false);
+    expect(
+      matchesStudySearch(search.query(), [], ['#memory'], {
+        book: 'Ulysses',
+        author: 'James Joyce',
+      }),
+    ).toBe(false);
     expect(matchesStudySearch('leon84ych', [], [], context)).toBe(true);
   });
 
   it('requires the text and all exact tags, allowing book or author context in another field', () => {
-    expect(matchesStudySearch('James Joyce #memory', ['Ulysses', 'James Joyce'], ['#memory']))
-      .toBe(true);
+    expect(matchesStudySearch('James Joyce #memory', ['Ulysses', 'James Joyce'], ['#memory'])).toBe(
+      true,
+    );
     expect(matchesStudySearch('James Joyce #memory', ['Other Author'], ['#memory'])).toBe(false);
-    expect(matchesStudySearch('James Joyce #memory', ['James Joyce'], ['#memory-loss'])).toBe(false);
+    expect(matchesStudySearch('James Joyce #memory', ['James Joyce'], ['#memory-loss'])).toBe(
+      false,
+    );
     expect(matchesStudySearch('#memory #identity', [], ['#memory'])).toBe(false);
     expect(matchesStudySearch('#memory #identity', [], ['#memory', '#identity'])).toBe(true);
     expect(matchesStudySearch('', [], [])).toBe(true);
@@ -225,28 +300,55 @@ describe('StudySearchService', () => {
     ];
     const concepts = [
       { id: 'matching', bookId: 'one', bookRow: 1, term: 'Memory', tags: ['#memory', '#identity'] },
-      { id: 'prefix-only', bookId: 'one', bookRow: 1, term: 'Memory loss', tags: ['#memory-loss', '#identity'] },
-      { id: 'other-author', bookId: 'two', bookRow: 2, term: 'Memory', tags: ['#memory', '#identity'] },
+      {
+        id: 'prefix-only',
+        bookId: 'one',
+        bookRow: 1,
+        term: 'Memory loss',
+        tags: ['#memory-loss', '#identity'],
+      },
+      {
+        id: 'other-author',
+        bookId: 'two',
+        bookRow: 2,
+        term: 'Memory',
+        tags: ['#memory', '#identity'],
+      },
     ].map((row) => ({ ...row, contributor: 'leon84ych@gmail.com' }));
     concepts.push({
-      id: 'other-contributor', bookId: 'one', bookRow: 1, term: 'Memory', tags: ['#memory', '#identity'],
+      id: 'other-contributor',
+      bookId: 'one',
+      bookRow: 1,
+      term: 'Memory',
+      tags: ['#memory', '#identity'],
       contributor: 'other@gmail.com',
     });
     const questions = concepts.map((row) => ({
-      ...row, question: row.term, answer: 'Answer', sourceDomain: 'CONCEPTS', type: 'open',
+      ...row,
+      question: row.term,
+      answer: 'Answer',
+      sourceDomain: 'CONCEPTS',
+      type: 'open',
     }));
     const emptyTable = { toArray: async () => [] };
     Object.assign(TestBed.inject(LocalDBService).indexedDB, {
       books: { toArray: async () => books },
       concepts: { toArray: async () => concepts },
       questions: { toArray: async () => questions },
-      quotes: emptyTable, passages: emptyTable, characters: emptyTable, places: emptyTable,
-      indexes: emptyTable, bookEvents: emptyTable, relations: emptyTable,
-      associations: emptyTable, glossary: emptyTable,
+      quotes: emptyTable,
+      passages: emptyTable,
+      characters: emptyTable,
+      places: emptyTable,
+      indexes: emptyTable,
+      bookEvents: emptyTable,
+      relations: emptyTable,
+      associations: emptyTable,
+      glossary: emptyTable,
     });
     const feed = TestBed.runInInjectionContext(() => new LearnFeedService());
     const practice = TestBed.runInInjectionContext(() => new QuestionPracticeService());
-    const query = 'book:"Book One" author:"Author One" #memory #identity contributor:"leon84ych@gmail.com"';
+    const query =
+      'book:"Book One" author:"Author One" #memory #identity contributor:"leon84ych@gmail.com"';
     const entries = await feed.loadRandomBatch(new Set(), 20, query);
     const batch = await practice.loadRandomBatch({ query });
     expect(entries).toHaveLength(1);
@@ -265,24 +367,71 @@ describe('StudySearchService', () => {
     await Promise.resolve();
     await book.loadFromLocal();
     book.items.set([
-      { id: 'one', row: 1, name: 'Book One', author: 'Author', subject: 'Science',
-        topic: 'Physics', active: true, count: 1, updatedAt: '', isbn: '', language: 'en', page: 0, pages: 0 },
-      { id: 'two', row: 2, name: 'Book Two', author: 'Author', subject: 'Science',
-        topic: 'Biology', active: true, count: 1, updatedAt: '', isbn: '', language: 'en', page: 0, pages: 0 },
+      {
+        id: 'one',
+        row: 1,
+        name: 'Book One',
+        author: 'Author',
+        thema: { version: '1.7', mainSubject: 'P', additionalSubjects: ['PFB'], qualifiers: [] },
+        active: true,
+        count: 1,
+        updatedAt: '',
+        isbn: '',
+        language: 'en',
+        page: 0,
+        pages: 0,
+      },
+      {
+        id: 'two',
+        row: 2,
+        name: 'Book Two',
+        author: 'Author',
+        thema: { version: '1.7', mainSubject: 'P', additionalSubjects: ['PS'], qualifiers: [] },
+        active: true,
+        count: 1,
+        updatedAt: '',
+        isbn: '',
+        language: 'en',
+        page: 0,
+        pages: 0,
+      },
     ]);
-    relatedRows = [{ id: 'concept', bookId: 'one', bookRow: 1, term: 'Entropy', tags: ['#study-tag'], contributor: 'leon84ych@gmail.com' }];
+    relatedRows = [
+      {
+        id: 'concept',
+        bookId: 'one',
+        bookRow: 1,
+        term: 'Entropy',
+        tags: ['#study-tag'],
+        contributor: 'leon84ych@gmail.com',
+      },
+    ];
     const search = TestBed.inject(StudySearchService);
-    for (const query of ['study-tag', 'concepts', 'Author #study-tag', 'Book One #study-tag',
+    for (const query of [
+      'study-tag',
+      'concepts',
+      'Author #study-tag',
+      'Book One #study-tag',
       'book:"Book One" author:"Author" #study-tag',
-      'book:"Book One" author:"Author" #study-tag contributor:"leon84ych@gmail.com"']) {
+      'book:"Book One" author:"Author" #study-tag contributor:"leon84ych@gmail.com"',
+    ]) {
       search.query.set(query);
       TestBed.tick();
       await vi.advanceTimersByTimeAsync(250);
       expect(book.filteredItems().map((entry) => entry.id)).toEqual(['one']);
     }
-    relatedRows.push({ id: 'other-concept', bookId: 'two', bookRow: 2, term: 'Entropy', tags: ['#study-tag'],
-      contributor: 'other@gmail.com' });
-    for (const [contributor, expectedId] of [['leon84ych@gmail.com', 'one'], ['other@gmail.com', 'two']]) {
+    relatedRows.push({
+      id: 'other-concept',
+      bookId: 'two',
+      bookRow: 2,
+      term: 'Entropy',
+      tags: ['#study-tag'],
+      contributor: 'other@gmail.com',
+    });
+    for (const [contributor, expectedId] of [
+      ['leon84ych@gmail.com', 'one'],
+      ['other@gmail.com', 'two'],
+    ]) {
       search.query.set(`contributor:${JSON.stringify(contributor)}`);
       TestBed.tick();
       await vi.advanceTimersByTimeAsync(250);
@@ -299,23 +448,51 @@ describe('StudySearchService', () => {
     it(`filters ${domain} by shared book, author, domain, and tag, and supports clearing`, () => {
       const fixture = TestBed.createComponent(component);
       const row = {
-        id: 'entry-1', name: 'Entry', term: 'Entry', question: 'Entry', answer: 'Answer',
-        quote: 'Entry', analysis: '', roleType: 'supporting', title: 'Entry', passageText: 'Text',
-        definition: 'Text', sourceDomain: 'MANUAL', book: '', author: '', page: '',
-        tags: ['#study-tag'], event: 'Entry', description: 'Text', eventOrder: 1,
-        dateTimeStart: '', mainCharacterId: 'main', secondaryCharacterIds: [],
-        sourceConceptId: 'source', targetConceptId: 'target', sourceCharacterId: 'source',
-        targetCharacterId: 'target', relationType: 'related',
+        id: 'entry-1',
+        name: 'Entry',
+        term: 'Entry',
+        question: 'Entry',
+        answer: 'Answer',
+        quote: 'Entry',
+        analysis: '',
+        roleType: 'supporting',
+        title: 'Entry',
+        passageText: 'Text',
+        definition: 'Text',
+        sourceDomain: 'MANUAL',
+        book: '',
+        author: '',
+        page: '',
+        tags: ['#study-tag'],
+        event: 'Entry',
+        description: 'Text',
+        eventOrder: 1,
+        dateTimeStart: '',
+        mainCharacterId: 'main',
+        secondaryCharacterIds: [],
+        sourceConceptId: 'source',
+        targetConceptId: 'target',
+        sourceCharacterId: 'source',
+        targetCharacterId: 'target',
+        relationType: 'related',
         contributor: 'leon84ych@gmail.com',
       };
       fixture.componentInstance.rows.set([row] as never[]);
       fixture.componentInstance.bookName.set('Book One');
       fixture.componentInstance.bookAuthor.set('Author One');
       const search = TestBed.inject(StudySearchService);
-      for (const query of ['Book One', 'Author One', domain, 'study-tag', '#study-tag',
-        'Book One #study-tag', 'Author One #study-tag',
-        'book:"Book One" author:"Author One" #study-tag', 'leon84ych',
-        'book:"Book One" author:"Author One" #study-tag contributor:"leon84ych@gmail.com"']) {
+      for (const query of [
+        'Book One',
+        'Author One',
+        domain,
+        'study-tag',
+        '#study-tag',
+        'Book One #study-tag',
+        'Author One #study-tag',
+        'book:"Book One" author:"Author One" #study-tag',
+        'leon84ych',
+        'book:"Book One" author:"Author One" #study-tag contributor:"leon84ych@gmail.com"',
+      ]) {
         search.query.set(query);
         expect(fixture.componentInstance.searchTerm()).toBe(query);
         expect(fixture.componentInstance.filteredRows()).toEqual([row]);
@@ -373,8 +550,18 @@ describe('StudySearchService', () => {
     vi.useFakeTimers();
     let resolveLearn!: (entries: unknown[]) => void;
     let resolveQuiz!: (entries: unknown[]) => void;
-    loadLearnBatch.mockImplementationOnce(() => new Promise((resolve) => { resolveLearn = resolve; }));
-    loadQuestionBatch.mockImplementationOnce(() => new Promise((resolve) => { resolveQuiz = resolve; }));
+    loadLearnBatch.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveLearn = resolve;
+        }),
+    );
+    loadQuestionBatch.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveQuiz = resolve;
+        }),
+    );
     const learn = TestBed.createComponent(Learn);
     const quiz = TestBed.createComponent(QuestionPracticeComponent);
     learn.detectChanges();

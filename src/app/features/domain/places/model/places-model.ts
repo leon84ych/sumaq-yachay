@@ -15,7 +15,6 @@ export interface PlaceRaw extends DomainPageRaw {
   coordinates?: string;
   color: string;
   description?: string;
-  source?: string;
 }
 
 export interface PlaceRecord extends Feed {
@@ -25,7 +24,6 @@ export interface PlaceRecord extends Feed {
   coordinates?: string;
   color: string;
   description?: string;
-  source?: string;
 }
 
 export type PlaceRawValues = [
@@ -34,7 +32,6 @@ export type PlaceRawValues = [
   string,
   PlaceType,
   PlaceNature,
-  string,
   string,
   string,
   string,

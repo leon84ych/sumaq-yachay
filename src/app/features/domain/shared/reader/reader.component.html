@@ -23,7 +23,10 @@
         <span aria-hidden="true">←</span>
         {{ 'COMMON.BACK' | transloco }}
       </button>
-      <div class="reader-controls" [attr.aria-label]="'DOMAINS.PASSAGE.READER_CONTROLS' | transloco">
+      <div
+        class="reader-controls"
+        [attr.aria-label]="'DOMAINS.PASSAGE.READER_CONTROLS' | transloco"
+      >
         <div class="reader-font-size-control">
           <button
             type="button"
@@ -112,12 +115,7 @@
       </div>
       @if (copyStatus() !== 'idle') {
         <span class="reader-copy-feedback" role="status" aria-live="polite">
-          {{
-            (copyStatus() === 'copied'
-              ? copiedLabelKey()
-              : copyFailedLabelKey()
-            ) | transloco
-          }}
+          {{ (copyStatus() === 'copied' ? copiedLabelKey() : copyFailedLabelKey()) | transloco }}
         </span>
       }
       <button
@@ -147,16 +145,18 @@
             }}
           </span>
         </div>
-        <div
+        <app-markdown-content
           class="reader-text"
+          [markdown]="text()"
           [class.reader-font-sans]="readerFontFamily() === 'sans'"
           [class.reader-justified]="readerJustified()"
           [style.font-size.rem]="readerFontSize()"
-        >
-          {{ text() }}
-        </div>
+        />
         @if (entry().tags.length > 0) {
-          <div class="passage-tags reader-tags" [attr.aria-label]="'DOMAINS.PASSAGE.TAGS' | transloco">
+          <div
+            class="passage-tags reader-tags"
+            [attr.aria-label]="'DOMAINS.PASSAGE.TAGS' | transloco"
+          >
             @for (tag of splitTags(entry().tags); track $index) {
               <button type="button" class="passage-tag" [appStudyTag]="tag">{{ tag }}</button>
             }

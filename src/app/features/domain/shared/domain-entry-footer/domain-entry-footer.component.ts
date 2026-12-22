@@ -19,6 +19,11 @@ import {
   DomainEntryReviewOutcome,
   DomainEntryReviewService,
 } from './domain-entry-review.service';
+import {
+  QuestionDraft,
+  QuestionDraftService,
+} from '../../questions/services/question-draft.service';
+import { domainEntryAnchor } from '../domain-entry-anchor';
 
 export interface DomainEntryExportData {
   id: string;
@@ -66,8 +71,10 @@ export class DomainEntryFooterComponent {
   readonly reviewData = input<DomainEntryReviewData | null>(null);
   readonly showDelete = input(false);
   readonly showEdit = input(false);
+  readonly questionDraft = input<QuestionDraft | null>(null);
   readonly deleteRequested = output<void>();
   readonly editRequested = output<void>();
+  private readonly questionDraftService = inject(QuestionDraftService);
   readonly isExporting = this.exportService.isExporting;
   readonly isReviewing = signal(false);
   readonly forgottenSelected = signal(false);
@@ -90,6 +97,10 @@ export class DomainEntryFooterComponent {
         }
       : null;
   });
+  readonly entryAnchor = computed(() => {
+    const entry = this.exportData();
+    return entry ? domainEntryAnchor(entry.domain, entry.id) : null;
+  });
   readonly hasContributor = computed(() => {
     const contributor = this.contributor();
     return typeof contributor === 'string' && contributor.trim().length > 0;
@@ -102,6 +113,7 @@ export class DomainEntryFooterComponent {
     () =>
       this.showDelete() ||
       this.showEdit() ||
+      this.questionDraft() !== null ||
       this.hasContributor() ||
       this.pageText().length > 0 ||
       this.reviewData() !== null ||
@@ -111,6 +123,11 @@ export class DomainEntryFooterComponent {
   readonly exportTheme = signal<'dark' | 'light'>('dark');
   readonly exportUrl = signal('');
   @ViewChild('ghostExportCard') private ghostExportCard?: ElementRef<HTMLElement>;
+
+  createQuestion(): void {
+    const draft = this.questionDraft();
+    if (draft) void this.questionDraftService.open(draft);
+  }
 
   async recordReview(outcome: DomainEntryReviewOutcome): Promise<void> {
     const entry = this.reviewData();

@@ -2,6 +2,7 @@ import { inject, Injectable } from "@angular/core";
 import { LocalDBService } from "../local-db/local-db.service";
 import { normalizeTagsFromArray } from "./tag-picker.mapper";
 import { BookRecord } from "../../features/catalog/book/models/book-item.model";
+import { getBookThema } from "../../features/catalog/book/models/book-item.model";
 
 
 @Injectable({
@@ -64,11 +65,8 @@ export class TagPickerService {
                     ...((book.author ?? existing?.author)
                         ? { author: book.author ?? existing?.author }
                         : {}),
-                    ...((book.subject ?? existing?.subject)
-                        ? { subject: book.subject ?? existing?.subject }
-                        : {}),
-                    ...((book.topic ?? existing?.topic)
-                        ? { topic: book.topic ?? existing?.topic }
+                    ...((getBookThema(book).mainSubject ?? existing?.themaMainSubject)
+                        ? { themaMainSubject: getBookThema(book).mainSubject ?? existing?.themaMainSubject }
                         : {}),
                     name: tag,
                     usageCount: (existing?.usageCount ?? 0) + 1,

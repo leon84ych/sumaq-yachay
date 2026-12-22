@@ -7,20 +7,27 @@ const sampleBookItems = bookItems as Array<Partial<BookRecord>>;
 export const LOCAL_SAMPLE_BOOKS: BookRecord[] = sampleBookItems.map((item, index) => ({
   id: item.id ?? `book-${index + 1}`,
   isbn: item.isbn?.trim() || '',
-  subject: item.subject ?? '',
-  topic: item.topic ?? '',
+  thema: item.thema ?? { version: '1.7', mainSubject: '', additionalSubjects: [], qualifiers: [] },
   name: item.name ?? '',
+  subtitle: item.subtitle?.trim() || '',
   author: item.author ?? '',
+  publisher: item.publisher?.trim() || '',
   language: item.language?.trim() || 'English',
+  language2: item.language2?.trim() || '',
+  year: item.year,
+  country: item.country?.trim().toUpperCase(),
   description: item.description,
+  rawCategories: item.rawCategories ?? [],
+  workKey: item.workKey?.trim() || '',
+  coverUrl: item.coverUrl?.trim() || '',
   source: item.source,
-  active: item.active ?? true,
+  studying: item.studying ?? true,
   page: item.page ?? 0,
   pages: item.pages ?? 0,
   updatedAt: item.updatedAt ?? new Date().toISOString(),
   count: item.count ?? 0,
   row: index + 1,
-  syncStatus: 'pending',
+  syncStatus: 'synced',
 }));
 
 export const LOCAL_SAMPLE_DOMAIN_TABLES: Record<string, string> = {
@@ -87,6 +94,7 @@ export function normalizeSampleDomainRow(row: Record<string, unknown>): Record<s
   const normalized = { ...row };
   delete normalized['feed'];
   normalized['tags'] = normalizeTagsFromArray(normalized['tags']);
+  normalized['syncStatus'] = 'synced';
   if (!normalized['contributor'] || normalized['contributor'] === 'Local Sample Data') {
     normalized['contributor'] = 'leon84ych';
   }

@@ -19,16 +19,6 @@
   @if (rows().length === 0) {
     <p class="empty-state">{{ 'COMMON.NO_ENTRIES' | transloco }}</p>
   } @else {
-    <label class="domain-search">
-      <span class="visually-hidden">{{ 'DOMAINS.BOOK_EVENTS.SEARCH' | transloco }}</span>
-      <input
-        type="search"
-        [ngModel]="searchTerm()"
-        (ngModelChange)="searchTerm.set($event)"
-        [placeholder]="'DOMAINS.BOOK_EVENTS.SEARCH' | transloco"
-      />
-    </label>
-
     @if (filteredRows().length === 0) {
       <p class="empty-state">{{ 'DOMAINS.BOOK_EVENTS.NO_MATCHES' | transloco }}</p>
     } @else {

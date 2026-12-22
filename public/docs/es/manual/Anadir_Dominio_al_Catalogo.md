@@ -6,7 +6,7 @@ Añadirlo crea una hoja para esa fuente; no registra un libro nuevo ni importa u
 ## Antes de comenzar
 
 - Registra o carga una fuente del catálogo y ábrela desde **Catálogo**.
-- Configura el servicio de Google Apps Script e inicia sesión con permiso para crear hojas. La acción **Dominio** requiere permisos de administrador.
+- Configura el servicio de Google Drive API e inicia sesión con permiso para crear hojas. La acción **Dominio** requiere permisos de administrador.
 - Desactiva los **datos de ejemplo locales** para este procedimiento. Crear hojas de dominios predefinidos desde el selector no está disponible en ese modo; utiliza los dominios que ya incluyen los libros de ejemplo.
 
 ## Crear un dominio

@@ -1,0 +1,150 @@
+:host {
+  display: block;
+}
+
+.history-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.history-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.history-card-summary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 0;
+  padding: 1rem;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.history-card-summary h2,
+.history-card-summary p {
+  margin: 0;
+}
+
+.history-card-summary h2 {
+  font-size: 1.05rem;
+}
+
+.history-card-summary p,
+.history-card-meta {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.history-score {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+
+.history-score strong {
+  font-size: 1.6rem;
+}
+
+.history-score span {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.history-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+}
+
+.history-sessions {
+  display: grid;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding: 1rem;
+  background: var(--background);
+}
+
+.history-session {
+  display: grid;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  background: var(--surface);
+}
+
+.history-session > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.history-item p {
+  display: -webkit-box;
+  margin: 0.2rem 0 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.history-domain,
+.history-result {
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.history-result.correct {
+  color: var(--success);
+}
+
+.history-result.incorrect {
+  color: var(--error);
+}
+
+.history-empty,
+.practice-state {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.history-empty {
+  margin: 0;
+}
+
+.practice-empty h2 {
+  color: var(--text);
+  font-size: 1.15rem;
+}
+
+.practice-error {
+  margin: 0 0 1rem;
+  color: var(--error);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}

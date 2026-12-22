@@ -3,11 +3,11 @@ import { DomainInfo, DomainSheet } from '../models/domain-sheet.model';
 import { sortDomainTabs } from '../models/domain-sheet-config';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
-import { BookGASRepository } from '../../book/services/book-gas-repository';
+import { BookDriveRepository } from '../../book/services/book-drive-repository';
 import { BookRecord } from '../../book/models/book-item.model';
 import { IndexRepository } from '../../../domain/index/services/index-repository';
 import { TagPickerService } from '../../../../shared/tag-picker/tag-picker.service';
-import { GASDomainAPI } from '../../../../core/infrastructure/gas/gas-domain-api.service';
+import { DOMAIN_API } from '../../../../core/infrastructure/persistence-api.port';
 import { GlobalLoadingService } from '../../../../core/services/loading/global-loading.service';
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { LOCAL_SAMPLE_DOMAIN_TABLES } from '../../../../core/services/storage/local-sample-data';
@@ -26,6 +26,9 @@ import { AssociationRepository } from '../../../domain/associations/services/ass
 import { GlossaryRepository } from '../../../domain/glossary/services/glossary-repository';
 import { QuestionRepository } from '../../../domain/questions/services/questions-repository';
 import { NoteRepository } from '../../../domain/notes/services/notes-repository';
+import type { Table } from 'dexie';
+import { liveQuery } from 'dexie';
+import { BookEntryCountService } from '../../book/services/book-entry-count.service';
 
 const DOMAIN_REPOSITORIES: Record<string, Type<LocalDomainRepositoryAbstract<Domain>>> = {
   INDEX: IndexRepository,
@@ -57,17 +60,18 @@ export class DomainDataService {
       .map((sheet) => sheet.name),
   );
 
-  private bookGASRepository = inject(BookGASRepository);
+  private bookDriveRepository = inject(BookDriveRepository);
   private globalMessageService = inject(GlobalMessageService);
   private tagPickerService = inject(TagPickerService);
   private injector = inject(Injector);
   private backgroundRetrieval = inject(BackgroundRetrievalService);
-  private gasDomainAPI = inject(GASDomainAPI<Record<string, unknown>, unknown>);
+  private gasDomainAPI = inject(DOMAIN_API);
   private globalLoadingService = inject(GlobalLoadingService);
   private localDBService = inject(LocalDBService);
   private configService = inject(ConfigService);
   private transloco = inject(TranslocoService);
   private loadRequestId = 0;
+  private readonly entryCounts = inject(BookEntryCountService);
 
   readonly domainsInfo = signal<DomainInfo[]>([]);
   readonly domainsNames = computed(() =>
@@ -138,6 +142,14 @@ export class DomainDataService {
       if (requestId !== this.loadRequestId) return;
 
       this.applyRemoteDomains(domains, localBook, row);
+      const count = await this.entryCounts
+        .recalculate(row)
+        .catch((error) =>
+          console.warn(`Could not recalculate entry count for catalog row ${row}:`, error),
+        );
+      if (typeof count === 'number') {
+        this.bookInfo.update(book => book ? { ...book, count } : book);
+      }
       await this.retrieveDomains(row);
     } catch (error: unknown) {
       if (requestId !== this.loadRequestId) return;
@@ -151,7 +163,7 @@ export class DomainDataService {
   }
 
   private async fetchRemoteDomains(row: number) {
-    const response = await this.bookGASRepository.getBookInfo(row);
+    const response = await this.bookDriveRepository.getBookInfo(row);
     if (response.status !== 'success' || !Array.isArray(response.data?.domains)) {
       throw new Error(response.message || 'Failed to load domain sheets.');
     }
@@ -231,6 +243,63 @@ export class DomainDataService {
       this.isLoading.set(false);
       this.globalLoadingService.end(operation);
     }
+  }
+
+  async countLocalDomainRecords(bookId: string, domainName: string): Promise<number> {
+    const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domainName];
+    if (!tableName) return 0;
+    return this.localDBService.indexedDB.table(tableName).where('bookId').equals(bookId).count();
+  }
+
+  watchLocalDomainRecords(bookId: string, domainName: string, update: (count: number) => void) {
+    const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domainName];
+    if (!tableName) return null;
+    return liveQuery(() =>
+      this.localDBService.indexedDB.table(tableName).where('bookId').equals(bookId).count(),
+    ).subscribe({
+      next: update,
+      error: (error) =>
+        this.globalMessageService.showError(
+          error instanceof Error ? error.message : 'Failed to watch local domain records.',
+        ),
+    });
+  }
+
+  async deleteDomain(row: number, bookId: string, domainName: string): Promise<void> {
+    const tableName = LOCAL_SAMPLE_DOMAIN_TABLES[domainName];
+    if (!tableName) throw new Error(`Unsupported domain: ${domainName}`);
+
+    if (!this.configService.isLocalSampleDataEnabled()) {
+      const response = await this.gasDomainAPI.deleteDomain(row, domainName);
+      if (response.status !== 'success') {
+        throw new Error(response.message || 'Failed to delete domain sheet.');
+      }
+    }
+
+    const database = this.localDBService.indexedDB;
+    const tables: Table[] = [database.table(tableName), database.pendingDomainWrites];
+    if (domainName === 'INDEX') tables.push(database.tags);
+    if (domainName === 'CONCEPTS') tables.push(database.conceptCategories);
+    if (domainName === 'QUESTIONS') tables.push(database.questionAttempts);
+
+    await database.transaction('rw', tables, async () => {
+      await database.table(tableName).where('bookId').equals(bookId).delete();
+      await database.pendingDomainWrites
+        .where('bookId')
+        .equals(bookId)
+        .filter((write) => write.domain === domainName)
+        .delete();
+
+      if (domainName === 'INDEX') {
+        await database.tags.where('bookId').equals(bookId).delete();
+      } else if (domainName === 'CONCEPTS') {
+        await database.conceptCategories.where('bookId').equals(bookId).delete();
+      } else if (domainName === 'QUESTIONS') {
+        await database.questionAttempts.where('bookId').equals(bookId).delete();
+      }
+    });
+
+    this.domainsInfo.update((domains) => domains.filter((domain) => domain.id !== domainName));
   }
 
   async retrieveDomains(row: number): Promise<void> {

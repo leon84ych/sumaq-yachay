@@ -119,7 +119,6 @@ describe('QuotesComponent', () => {
     TestBed.inject(StudySearchService).query.set('nothing matches');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('app-quote-entry-card')).toHaveLength(0);
-    expect(fixture.nativeElement.querySelector('.domain-search')).not.toBeNull();
   });
 
   it('shows only the quote or reflection label in the card header', async () => {
@@ -138,10 +137,12 @@ describe('QuotesComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('#quote-book')).toBeNull();
     expect(fixture.nativeElement.querySelector('#quote-author')).toBeNull();
-    const saved = quote('gas-1', { itemRow: 0, tags: ['#memory'] });
+    const saved = quote('drive-1', { itemRow: 0, tags: ['#memory'] });
     dataService.addDomainItem.mockResolvedValue(saved);
 
-    component.newQuote.set('  New quote  ');
+    component.newQuote.set('  New quote\nSecond line  ');
+    component.newAnalysis.set('First thought\n\nSecond thought');
+    component.newTitle.set('  A title  ');
     component.newTags.set(['Memory']);
     await component.saveQuote();
 
@@ -151,7 +152,9 @@ describe('QuotesComponent', () => {
         bookId: 'book-1',
         bookRow: 7,
         itemRow: 0,
-        quote: 'New quote',
+        title: 'A title',
+        quote: 'New quote\nSecond line',
+        analysis: 'First thought\n\nSecond thought',
         book: 'Book One',
         author: 'Author One',
         tags: ['#memory'],
@@ -160,6 +163,7 @@ describe('QuotesComponent', () => {
     );
     expect(component.rows()).toEqual([saved]);
     expect(component.newQuote()).toBe('');
+    expect(component.newTitle()).toBe('');
   });
 
   it('updates the original record keeping itemRow and contributor when editing', async () => {
@@ -201,6 +205,19 @@ describe('QuotesComponent', () => {
     expect(dataService.addDomainItem).not.toHaveBeenCalled();
   });
 
+  it('rejects quote titles over 120 characters', async () => {
+    await create([]);
+    component.newQuote.set('A quote');
+    component.newTitle.set('a'.repeat(component.titleMaxLength + 1));
+
+    expect(component.titleMaxLength).toBe(120);
+    expect(component.isTitleTooLong()).toBe(true);
+    expect(component.isFormInvalid()).toBe(true);
+
+    await component.saveQuote();
+    expect(dataService.addDomainItem).not.toHaveBeenCalled();
+  });
+
   it('rejects analysis over the shared 400-character export limit', async () => {
     await create([]);
     component.newQuote.set('A quote');
@@ -229,12 +246,12 @@ describe('QuotesComponent', () => {
 
   it('keeps the form state and shows an error when saving fails', async () => {
     await create([]);
-    dataService.addDomainItem.mockRejectedValue(new Error('GAS failed'));
+    dataService.addDomainItem.mockRejectedValue(new Error('Drive failed'));
 
     component.newQuote.set('A quote');
     await component.saveQuote();
 
-    expect(showError).toHaveBeenCalledWith('GAS failed');
+    expect(showError).toHaveBeenCalledWith('Drive failed');
     expect(component.rows()).toEqual([]);
     expect(component.newQuote()).toBe('A quote');
   });
@@ -247,7 +264,7 @@ describe('QuotesComponent', () => {
       vi.fn(() => true),
     );
 
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('q1');
     expect(component.rows()).toHaveLength(2);
 

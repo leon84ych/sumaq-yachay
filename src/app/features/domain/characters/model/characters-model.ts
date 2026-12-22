@@ -17,27 +17,24 @@ export type CharacterNature = (typeof CHARACTER_NATURES)[number];
 export interface CharacterRaw extends DomainPageRaw {
   name: string;
   roleType: CharacterRoleType;
+  role?: string;
   nature?: CharacterNature;
   description?: string;
-  archetype?: string;
   color?: string;
-  role?: string;
 }
 
 export interface CharacterRecord extends Feed {
   name: string;
   roleType: CharacterRoleType;
+  role?: string;
   nature?: CharacterNature;
   description?: string;
-  archetype?: string;
   color?: string;
-  role?: string;
 }
 
 export type CharacterRawValues = [
   string,
   number,
-  string,
   string,
   string,
   string,

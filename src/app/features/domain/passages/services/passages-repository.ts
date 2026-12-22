@@ -1,22 +1,22 @@
 import { inject, Injectable } from '@angular/core';
 import { LocalDomainRepositoryAbstract } from '../../shared/domain-repository/local-domain-repository-abstract';
-import { PassageGASMapper } from '../model/passages-gas.mapper';
+import { PassageDriveMapper } from '../model/passages-drive.mapper';
 import { PassageRaw, PassageRecord } from '../model/passages-model';
-import { PassageGASRepository } from './passages-gas-repository';
+import { PassageDriveRepository } from './passages-drive-repository';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PassageRepository extends LocalDomainRepositoryAbstract<PassageRecord> {
-  private readonly mapper = inject(PassageGASMapper);
-  private readonly gasRepository = inject(PassageGASRepository);
+  private readonly mapper = inject(PassageDriveMapper);
+  private readonly driveRepository = inject(PassageDriveRepository);
 
   protected get localTable() {
     return this.localDBService.indexedDB.passages;
   }
 
   protected get writeGateway() {
-    return this.gasRepository;
+    return this.driveRepository;
   }
 
   async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<PassageRecord[]> {
@@ -26,9 +26,9 @@ export class PassageRepository extends LocalDomainRepositoryAbstract<PassageReco
       ? await database.passages.where('bookId').equals(ownerBook.id).toArray()
       : [];
     const initialById = new Map(initialRecords.map((record) => [record.id, JSON.stringify(record)]));
-    const raws: PassageRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
+    const raws: PassageRaw[] = await this.driveRepository.getDomain(bookRow, total, onPage);
 
-    // Rows from GAS may omit the owning book; the fetch argument is the source of truth.
+    // Rows from Drive may omit the owning book; the fetch argument is the source of truth.
     const records = raws.map((raw) => ({
       ...this.mapper.toRecord({ ...raw, bookId: raw.bookId || (ownerBook?.id ?? '') }),
       bookRow,

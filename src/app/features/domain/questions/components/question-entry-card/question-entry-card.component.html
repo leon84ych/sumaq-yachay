@@ -11,9 +11,19 @@
   </header>
   <h3>{{ row().question }}</h3>
   <p class="question-answer">{{ row().answer }}</p>
-  <p class="question-source">
-    {{ row().sourceTerm || row().sourceDomain }}
-  </p>
+  @if (sourceAvailable()) {
+    <a
+      class="question-source question-source-link"
+      [routerLink]="['/catalog', row().bookId]"
+      [queryParams]="sourceQueryParams()"
+    >
+      {{ row().sourceTerm || row().sourceDomain }}
+    </a>
+  } @else {
+    <p class="question-source">
+      {{ row().sourceTerm || row().sourceDomain }}
+    </p>
+  }
   @if (row().tags.length > 0) {
     <div class="question-tags" [attr.aria-label]="'DOMAINS.QUESTIONS.TAGS' | transloco">
       @for (tag of splitTags(row().tags); track tag) {

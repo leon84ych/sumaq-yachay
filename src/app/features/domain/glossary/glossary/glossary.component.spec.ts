@@ -1,12 +1,13 @@
 import { AllDomainWriteSyncService } from '../../shared/domain-repository/all-domain-write-sync.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { StudySearchService } from '../../../../core/services/search/study-search.service';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { LanguageService } from '../../../../shared/language/language.service';
+import { normalizeLanguageName } from '../../../../shared/language/language.service';
 import { signal } from '@angular/core';
 import { GlossaryRecord } from '../model/glossary-model';
 import { GlossaryDataService } from '../services/glossary.service';
@@ -64,8 +65,8 @@ describe('GlossaryComponent', () => {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
-          langs: { en: {} },
-          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+          langs: { en: {}, es: {} },
+          translocoConfig: { availableLangs: ['en', 'es'], defaultLang: 'en' },
         }),
       ],
       providers: [
@@ -104,7 +105,10 @@ describe('GlossaryComponent', () => {
   });
 
   it('filters entries by glossary text and normalized tags', async () => {
-    await create([entry('g1', { antonyms: 'opposite' }), entry('g2', { term: 'Something else', tags: [] })]);
+    await create([
+      entry('g1', { antonyms: 'opposite' }),
+      entry('g2', { term: 'Something else', tags: [] }),
+    ]);
 
     TestBed.inject(StudySearchService).query.set('something');
     expect(component.filteredRows().map((row) => row.id)).toEqual(['g2']);
@@ -121,7 +125,7 @@ describe('GlossaryComponent', () => {
 
   it('creates a normalized glossary entry and resets the form after success', async () => {
     await create([]);
-    const saved = entry('gas-1', { itemRow: 0, tags: ['#memory'] });
+    const saved = entry('drive-1', { itemRow: 0, tags: ['#memory'] });
     dataService.addDomainItem.mockResolvedValue(saved);
 
     component.newTerm.set('  Logos  ');
@@ -166,7 +170,8 @@ describe('GlossaryComponent', () => {
 
     fixture.componentRef.setInput('isAddingEntry', true);
     fixture.detectChanges();
-    const languageInput: HTMLInputElement = fixture.nativeElement.querySelector('#glossary-language');
+    const languageInput: HTMLInputElement =
+      fixture.nativeElement.querySelector('#glossary-language');
     expect(languageInput.value).toBe('English');
 
     component.newTerm.set('Second');
@@ -184,14 +189,56 @@ describe('GlossaryComponent', () => {
 
   it('requires a language when the book has none', async () => {
     dataService.getBookRecord.mockResolvedValue({
-      id: 'book-1', row: 8, name: 'Book One', author: 'Author One', language: '',
+      id: 'book-1',
+      row: 8,
+      name: 'Book One',
+      author: 'Author One',
+      language: '',
     });
+
     await create([]);
     component.newTerm.set('Term');
     component.newDefinition.set('Definition');
     expect(component.isFormInvalid()).toBe(true);
     component.resetForm();
     expect(component.newLanguage()).toBe('');
+  });
+
+  it('normalizes a stored language code before preloading a new entry', async () => {
+    expect(normalizeLanguageName('es')).toBe('Spanish');
+    dataService.getBookRecord.mockResolvedValue({
+      id: 'book-1',
+      row: 8,
+      name: 'Book One',
+      author: 'Author One',
+      language: 'es',
+    });
+
+    await create([]);
+
+    expect(component.newLanguage()).toBe('Spanish');
+  });
+
+  it('displays the book language in the active application language', async () => {
+    dataService.getBookRecord.mockResolvedValue({
+      id: 'book-1',
+      row: 8,
+      name: 'Book One',
+      author: 'Author One',
+      language: 'Spanish',
+    });
+    TestBed.inject(TranslocoService).setActiveLang('es');
+    fixture = TestBed.createComponent(GlossaryComponent);
+    fixture.componentRef.setInput('bookId', 'book-1');
+    fixture.componentRef.setInput('isAddingEntry', true);
+    component = fixture.componentInstance;
+    await component.ngOnInit();
+    fixture.detectChanges();
+
+    const languageInput: HTMLInputElement =
+      fixture.nativeElement.querySelector('#glossary-language');
+    expect(component.newLanguage()).toBe('Spanish');
+    expect(languageInput.value).toBe('Español');
   });
 
   it('displays the entry language on the glossary card', async () => {
@@ -236,11 +283,16 @@ describe('GlossaryComponent', () => {
     component.editEntry(original);
     expect(component.newAntonyms()).toBe('nonsense');
     const showModal = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'showModal');
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', { value: vi.fn(), configurable: true });
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+      value: vi.fn(),
+      configurable: true,
+    });
     try {
       fixture.detectChanges();
       await fixture.whenStable();
-      const antonymsInput = fixture.nativeElement.querySelector('#glossary-antonyms') as HTMLInputElement;
+      const antonymsInput = fixture.nativeElement.querySelector(
+        '#glossary-antonyms',
+      ) as HTMLInputElement;
       expect(antonymsInput.value).toBe('nonsense');
       antonymsInput.value = '';
       antonymsInput.dispatchEvent(new Event('input'));
@@ -268,13 +320,13 @@ describe('GlossaryComponent', () => {
 
   it('retains form values and rows when a save fails', async () => {
     await create([]);
-    dataService.addDomainItem.mockRejectedValue(new Error('GAS failed'));
+    dataService.addDomainItem.mockRejectedValue(new Error('Drive failed'));
     component.newTerm.set('Logos');
     component.newDefinition.set('A principle of reason.');
 
     await component.saveEntry();
 
-    expect(showError).toHaveBeenCalledWith('GAS failed');
+    expect(showError).toHaveBeenCalledWith('Drive failed');
     expect(component.rows()).toEqual([]);
     expect(component.newTerm()).toBe('Logos');
   });
@@ -286,7 +338,7 @@ describe('GlossaryComponent', () => {
       'confirm',
       vi.fn(() => true),
     );
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('g1');
     expect(component.rows()).toHaveLength(2);
 

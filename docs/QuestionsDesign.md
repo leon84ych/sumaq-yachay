@@ -87,11 +87,11 @@ QuestionsComponent or QuestionGeneratorComponent
   -> AppDbService.db.questions
 ```
 
-`DomainDataService` owns local-first writes, remote synchronization, and routing to the registered domain feature handler. `DomainQuestionsService` owns QUESTIONS-specific Dexie loading, synchronization, and tag sanitation. New question creation UI should call this established flow rather than calling Google Apps Script or Dexie directly.
+`DomainDataService` owns local-first writes, remote synchronization, and routing to the registered domain feature handler. `DomainQuestionsService` owns QUESTIONS-specific Dexie loading, synchronization, and tag sanitation. New question creation UI should call this established flow rather than calling Google Drive API or Dexie directly.
 
 The IndexedDB table is `questions`, keyed and indexed using the existing domain-table schema in `AppDatabase`. The `row` property identifies the owning catalog/book row; the question's `id` identifies the row within that domain sheet.
 
-The current QUESTIONS model includes an `options` field, while the implementation's serialization behavior is owned by the API/backend contract. Before changing its wire representation, verify the existing `DomainDataApiService` and Apps Script expectations; do not assume that a new modal should stringify options itself.
+The current QUESTIONS model includes an `options` field, while the implementation's serialization behavior is owned by the API/backend contract. Before changing its wire representation, verify the existing `DomainDataApiService` and Google Drive expectations; do not assume that a new modal should stringify options itself.
 
 ### 4.2 Learner Attempts
 
@@ -159,7 +159,7 @@ After submission, persist question ID, owning book row, timestamp, response, que
 1. Question content remains in `domain-questions` and saves through `DomainDataService` and `DomainQuestionsService`.
 2. The practice service searches book, author, domain, tags, and question text, shuffles matching questions, and caps each sample at 10.
 3. Answer attempts are persisted only to the additive Dexie v2 `questionAttempts` table; the version-1 question store and rows remain available.
-4. Focused tests cover question filtering and batch limits, attempt storage, and the local database schema. External Apps Script behavior remains governed by the unchanged QUESTIONS sheet contract.
+4. Focused tests cover question filtering and batch limits, attempt storage, and the local database schema. External Google Drive behavior remains governed by the unchanged QUESTIONS sheet contract.
 5. The concept-card question generator continues to reuse `QuestionGeneratorComponent`; no second question-creation path is introduced by the practice view.
 
 ## 7. Acceptance Criteria

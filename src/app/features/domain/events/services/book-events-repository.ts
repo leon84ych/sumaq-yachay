@@ -1,25 +1,25 @@
 import { inject, Injectable } from '@angular/core';
 import { LocalDomainRepositoryAbstract } from '../../shared/domain-repository/local-domain-repository-abstract';
-import { BookEventGASMapper } from '../model/book-events-gas.mapper';
+import { BookEventDriveMapper } from '../model/book-events-drive.mapper';
 import { BookEventRaw, EventRecord } from '../model/event-model';
-import { BookEventGASRepository } from './book-events-gas-repository';
+import { BookEventDriveRepository } from './book-events-drive-repository';
 
 @Injectable({ providedIn: 'root' })
 export class BookEventRepository extends LocalDomainRepositoryAbstract<EventRecord> {
-  private readonly mapper = inject(BookEventGASMapper);
-  private readonly gasRepository = inject(BookEventGASRepository);
+  private readonly mapper = inject(BookEventDriveMapper);
+  private readonly driveRepository = inject(BookEventDriveRepository);
 
   protected get localTable() {
     return this.localDBService.indexedDB.bookEvents;
   }
 
   protected get writeGateway() {
-    return this.gasRepository;
+    return this.driveRepository;
   }
 
   async getDomain(bookRow: number, total: number | null = null, onPage?: (retrieved: number) => void): Promise<EventRecord[]> {
     const snapshot = await this.snapshotForRefresh(bookRow);
-    const raws: BookEventRaw[] = await this.gasRepository.getDomain(bookRow, total, onPage);
+    const raws: BookEventRaw[] = await this.driveRepository.getDomain(bookRow, total, onPage);
     const ownerBook = snapshot.book;
 
     const records = raws.map((raw, index) => {

@@ -72,7 +72,7 @@ src/app/features/
 
 ---
 
-## 4. Sheet-Name → Component Mapping
+## 4. Sheet-Name â†’ Component Mapping
 
 There is still no `Type` column. The Angular dispatcher normalizes the Domain Data Sheet's **tab name** (trim, lowercase, singular/plural tolerant) and looks it up in `sheet-view.registry.ts`:
 
@@ -97,7 +97,7 @@ Unknown tab names never crash the UI — they fall back to a generic read-only t
 ```typescript
 // models/domain-sheet.model.ts
 export interface DomainSheet {
-  name: string;              // Raw tab name as returned by Apps Script (e.g. "Concepts")
+  name: string;              // Raw tab name as returned by Google Drive (e.g. "Concepts")
   rows: Record<string, unknown>[]; // Row objects keyed by column header
 }
 
@@ -109,7 +109,7 @@ export interface GetDomainSheetsResponse {
 }
 ```
 
-* **No `sheetId` anywhere in this model** — consistent with the [SheetID Security Model](./BACKEND_ARCHITECTURE.md#-sheetid-security-model). The client only ever knows the Catalog entry's own `id` (from `CatalogItem`); Apps Script resolves the Domain Data Spreadsheet ID internally and returns rows grouped by **tab name**.
+* **No `sheetId` anywhere in this model** — consistent with the [SheetID Security Model](./BACKEND_ARCHITECTURE.md#-sheetid-security-model). The client only ever knows the Catalog entry's own `id` (from `CatalogItem`); Google Drive resolves the Domain Data Spreadsheet ID internally and returns rows grouped by **tab name**.
 * Local cache: a single Dexie table `domainSheets` keyed by `[catalogId+name]`, storing the same shape as `DomainSheet`, refreshed on `syncFromRemote()`-style pulls scoped to one `catalogId`.
 
 ```typescript
@@ -133,7 +133,7 @@ getDomainSheets(catalogId: string): Observable<GetDomainSheetsResponse> {
 }
 ```
 
-* Apps Script's `doGet(e)` branches on `action=GET_SHEETS_NAMES`, looks up the row for `catalogId` in the Master Index (never trusting a client-supplied Sheet ID), opens the linked Domain Data Spreadsheet via its internally-resolved `SheetID`, and returns every tab's rows grouped by tab name.
+* Google Drive's `doGet(e)` branches on `action=GET_SHEETS_NAMES`, looks up the row for `catalogId` in the Master Index (never trusting a client-supplied Sheet ID), opens the linked Domain Data Spreadsheet via its internally-resolved `SheetID`, and returns every tab's rows grouped by tab name.
 * If the Catalog entry has no linked Domain Data Spreadsheet yet, respond with `sheets: []` and `status: 'success'` so the UI shows an empty state rather than an error.
 
 ---
@@ -161,29 +161,29 @@ getDomainSheets(catalogId: string): Observable<GetDomainSheetsResponse> {
 
 ## 8. Roadmap
 
-### Phase A — Routing & Static Overview — ⬜ Not Started
+### Phase A — Routing & Static Overview — â¬œ Not Started
 * **Tasks:**
-  1. Add `catalog/:id` route (`loadComponent` → `CatalogDetailComponent`).
+  1. Add `catalog/:id` route (`loadComponent` â†’ `CatalogDetailComponent`).
   2. Make `CatalogCardComponent` navigate to `/catalog/:id` on click (non-toggle/edit/delete areas).
   3. Build `CatalogOverviewComponent` showing full entry metadata + description.
 * **Milestone A:** Clicking a Catalog card opens a detail page showing the entry's full description.
 
-### Phase B — Domain Data Fetch & Caching — ⬜ Not Started
+### Phase B — Domain Data Fetch & Caching — â¬œ Not Started
 * **Tasks:**
   1. Define `DomainSheet`/`GetDomainSheetsResponse` models.
   2. Add `domainSheets` Dexie table (schema version bump).
   3. Implement `DomainDataApiService.getDomainSheets()` and `DomainDataService` (signals + cache-first load + background refresh).
-  4. Extend the Apps Script `doGet(e)` handler with `action=GET_SHEETS_NAMES` (internal-only `SheetID` resolution per [SheetID Security Model](./BACKEND_ARCHITECTURE.md#-sheetid-security-model)).
+  4. Extend the Google Drive `doGet(e)` handler with `action=GET_SHEETS_NAMES` (internal-only `SheetID` resolution per [SheetID Security Model](./BACKEND_ARCHITECTURE.md#-sheetid-security-model)).
 * **Milestone B:** Given a Catalog entry with a linked Domain Data Spreadsheet, the app fetches and caches its tabs' rows offline.
 
-### Phase C — Sheet Tabs & Dynamic View Dispatch — ⬜ Not Started
+### Phase C — Sheet Tabs & Dynamic View Dispatch — â¬œ Not Started
 * **Tasks:**
   1. Build `CatalogSheetTabsComponent` (dynamic tab strip from fetched sheet names).
   2. Build `sheet-view.registry.ts` + `SheetViewResolverComponent`.
   3. Build `UnsupportedSheetViewComponent` fallback (raw table renderer).
 * **Milestone C:** Selecting a tab renders *some* view for every returned sheet, even unmapped ones.
 
-### Phase D — Individual View Components — ⬜ Not Started
+### Phase D — Individual View Components — â¬œ Not Started
 *(Tracks 1:1 with [LEARNING_COMPONENTS_SPEC.md](./LEARNING_COMPONENTS_SPEC.md); reuse if already built by other roadmap phases.)*
 * **Tasks:**
   1. `DefinitionsViewComponent` (`Words` / `Definitions` / `Concepts`).
@@ -194,7 +194,7 @@ getDomainSheets(catalogId: string): Observable<GetDomainSheetsResponse> {
   6. `ProcessSequenceViewComponent`, `MindMapViewComponent` (lower priority — less common tab names).
 * **Milestone D:** All documented sheet-name mappings render a purpose-built view instead of the raw-table fallback.
 
-### Phase E — Polish — ⬜ Not Started
+### Phase E — Polish — â¬œ Not Started
 * **Tasks:**
   1. Loading/empty/error states per tab.
   2. Deep-linkable active tab (`/catalog/:id?tab=Relations`).
@@ -211,7 +211,7 @@ getDomainSheets(catalogId: string): Observable<GetDomainSheetsResponse> {
 | 2 | Build `CatalogOverviewComponent` | A |
 | 3 | Define `DomainSheet` models + Dexie schema bump | B |
 | 4 | Implement `DomainDataApiService` + `DomainDataService` | B |
-| 5 | Extend Apps Script `doGet` with `GET_SHEETS_NAMES` | B |
+| 5 | Extend Google Drive `doGet` with `GET_SHEETS_NAMES` | B |
 | 6 | Build `CatalogSheetTabsComponent` | C |
 | 7 | Build `sheet-view.registry.ts` + `SheetViewResolverComponent` + fallback view | C |
 | 8 | Build the 7 `learning-views/*` components | D |

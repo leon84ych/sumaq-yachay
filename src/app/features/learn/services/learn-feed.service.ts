@@ -1,5 +1,4 @@
-import { Injectable, Injector, inject } from '@angular/core';
-import { GoogleAuthService } from '../../authentication/services/google-auth-service';
+import { Injectable, inject } from '@angular/core';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
 import {
   ConfigService,
@@ -14,16 +13,6 @@ import {
 } from '../../domain/shared/model/feed-interval';
 import { matchesStudySearch, parseStudySearch } from '../../../shared/utils/study-search';
 import { parseTagsFromArray } from '../../../shared/tag-picker/tag-picker.mapper';
-import { ConceptRepository } from '../../domain/concepts/services/concepts-repository';
-import { QuoteRepository } from '../../domain/quotes/services/quotes-repository';
-import { PassageRepository } from '../../domain/passages/services/passages-repository';
-import { CharacterRepository } from '../../domain/characters/services/characters-repository';
-import { PlaceRepository } from '../../domain/places/services/places-repository';
-import { BookEventRepository } from '../../domain/events/services/book-events-repository';
-import { RelationRepository } from '../../domain/relations/services/relations-repository';
-import { AssociationRepository } from '../../domain/associations/services/associations-repository';
-import { GlossaryRepository } from '../../domain/glossary/services/glossary-repository';
-import { NoteRepository } from '../../domain/notes/services/notes-repository';
 
 export type LearnFeedDomain = Exclude<DomainName, 'INDEX' | 'QUESTIONS'>;
 
@@ -41,11 +30,6 @@ export interface LearnFeedEntry {
 }
 
 const BATCH_SIZE = 20;
-const DOMAIN_REPOSITORIES = [ConceptRepository, QuoteRepository,
-  PassageRepository, CharacterRepository, PlaceRepository, BookEventRepository,
-  RelationRepository, AssociationRepository, GlossaryRepository, NoteRepository] as const;
-const DOMAIN_TABLES = ['concepts', 'quotes', 'passages', 'characters', 'places',
-  'bookEvents', 'relations', 'associations', 'glossary', 'notes'] as const;
 const DOMAIN_TABLE_BY_DOMAIN: Record<LearnFeedDomain, string> = {
   CONCEPTS: 'concepts',
   QUOTES: 'quotes',
@@ -85,10 +69,7 @@ export function selectLearnFeedBatch(
     (isFeedIntervalDue(lastSeen, interval, now) ? dueEntries : notDueEntries).push(entry);
   }
   const dueBatch = selectDistinctDomainBatch(dueEntries, batchSize);
-  return [
-    ...dueBatch,
-    ...selectDistinctDomainBatch(notDueEntries, batchSize - dueBatch.length),
-  ];
+  return [...dueBatch, ...selectDistinctDomainBatch(notDueEntries, batchSize - dueBatch.length)];
 }
 
 function selectDistinctDomainBatch(
@@ -105,35 +86,22 @@ function selectDistinctDomainBatch(
     }
   }
 
-  return [...firstEntryByDomain.values(), ...remainingEntries].slice(
-    0,
-    Math.max(0, batchSize),
-  );
+  return [...firstEntryByDomain.values(), ...remainingEntries].slice(0, Math.max(0, batchSize));
 }
 
 @Injectable({ providedIn: 'root' })
 export class LearnFeedService {
   private readonly localDBService = inject(LocalDBService);
   private readonly configService = inject(ConfigService);
-  private readonly injector = inject(Injector);
-  private readonly authService = inject(GoogleAuthService);
-  private remoteExhausted = false;
-  private readonly remoteFetched = new Set<string>();
-
-  canFetchRemote(): boolean {
-    return (
-      !this.configService.isLocalSampleDataEnabled() &&
-      !!this.authService.idToken() &&
-      !this.remoteExhausted
-    );
-  }
 
   async markAsShown(entries: readonly LearnFeedEntry[]): Promise<void> {
     const updates = entries.map((entry) => {
       const bookId = entry.sourceRow['bookId'];
       const recordId = entry.sourceRow['id'];
       if (typeof bookId !== 'string' || typeof recordId !== 'string') {
-        throw new Error(`Cannot record last seen for feed entry ${entry.id}: record keys are missing.`);
+        throw new Error(
+          `Cannot record last seen for feed entry ${entry.id}: record keys are missing.`,
+        );
       }
       const key: [string, string] = [bookId, recordId];
       return {
@@ -172,9 +140,7 @@ export class LearnFeedService {
 
     await Promise.all(
       updatesWithSchedule.map(async ({ entry, key, tableName, changes }) => {
-        const updated = await this.localDBService.indexedDB
-          .table(tableName)
-          .update(key, changes);
+        const updated = await this.localDBService.indexedDB.table(tableName).update(key, changes);
         if (!updated) {
           throw new Error(`Could not record last seen for feed entry ${entry.id}.`);
         }
@@ -185,50 +151,13 @@ export class LearnFeedService {
     }
   }
 
-  async loadRemoteBatch(
-    excludedIds: ReadonlySet<string>,
-    batchSize = BATCH_SIZE,
-    query = '',
-  ): Promise<LearnFeedEntry[]> {
-    let batch = await this.loadRandomBatch(excludedIds, batchSize, query);
-    if (!this.canFetchRemote()) {
-      return batch;
-    }
-
-    const books = await this.localDBService.indexedDB.books.toArray();
-    for (const book of books) {
-      for (const [domainIndex, repositoryType] of DOMAIN_REPOSITORIES.entries()) {
-        if (batch.length >= batchSize) break;
-        const key = JSON.stringify([book.id, domainIndex]);
-        if (this.remoteFetched.has(key)) continue;
-        this.remoteFetched.add(key);
-        try {
-          const table = this.localDBService.indexedDB.table(DOMAIN_TABLES[domainIndex]);
-          const hasUnsynced = await table.where('bookId').equals(book.id)
-            .filter((record: { syncStatus?: string }) => record.syncStatus === 'pending' || record.syncStatus === 'error')
-            .count();
-          if (hasUnsynced) continue;
-          const repository = this.injector.get(repositoryType as typeof ConceptRepository);
-          await repository.getDomain(book.row);
-          batch = await this.loadRandomBatch(excludedIds, batchSize, query);
-        } catch {
-          continue;
-        }
-      }
-    }
-
-    if (batch.length < batchSize) {
-      this.remoteExhausted = true;
-    }
-    return batch;
-  }
-
   async loadRandomBatch(
     excludedIds: ReadonlySet<string>,
     batchSize = BATCH_SIZE,
     query = '',
   ): Promise<LearnFeedEntry[]> {
-    if (this.configService.isLocalSampleDataEnabled()) await this.localDBService.seedLocalSampleData();
+    if (this.configService.isLocalSampleDataEnabled())
+      await this.localDBService.seedLocalSampleData();
     const db = this.localDBService.indexedDB;
     const [bookItems, domainRows] = await Promise.all([
       db.books.toArray(),
@@ -239,12 +168,8 @@ export class LearnFeedService {
         db.passages.toArray().then((rows) => ['PASSAGES', rows] as const),
         db.characters.toArray().then((rows) => ['CHARACTER', rows] as const),
         db.places.toArray().then((rows) => ['PLACES', rows] as const),
-        db.relations
-          .toArray()
-          .then((rows) => ['RELATIONS', rows] as const),
-        db.associations
-          .toArray()
-          .then((rows) => ['ASSOCIATIONS', rows] as const),
+        db.relations.toArray().then((rows) => ['RELATIONS', rows] as const),
+        db.associations.toArray().then((rows) => ['ASSOCIATIONS', rows] as const),
         db.glossary.toArray().then((rows) => ['GLOSARY', rows] as const),
         db.notes.toArray().then((rows) => ['NOTES', rows] as const),
       ]),
@@ -256,11 +181,17 @@ export class LearnFeedService {
     for (const [domain, rows] of domainRows) {
       if (domain === 'CHARACTER') {
         for (const row of rows as unknown as Record<string, unknown>[]) {
-          characterNames.set(JSON.stringify([row['bookId'], row['id']]), String(row['name'] ?? row['id']));
+          characterNames.set(
+            JSON.stringify([row['bookId'], row['id']]),
+            String(row['name'] ?? row['id']),
+          );
         }
       } else if (domain === 'CONCEPTS') {
         for (const row of rows as unknown as Record<string, unknown>[]) {
-          conceptNames.set(JSON.stringify([row['bookId'], row['id']]), String(row['term'] ?? row['id']));
+          conceptNames.set(
+            JSON.stringify([row['bookId'], row['id']]),
+            String(row['term'] ?? row['id']),
+          );
         }
       }
     }
@@ -270,7 +201,7 @@ export class LearnFeedService {
     for (const [domain, rows] of domainRows) {
       for (const sourceRow of rows as unknown as Record<string, unknown>[]) {
         const bookRecord = bookById.get(String(sourceRow['bookId']));
-        if (!bookRecord) {
+        if (!bookRecord?.studying) {
           continue;
         }
 
@@ -294,7 +225,8 @@ export class LearnFeedService {
             ]
           : [];
         const matchesQuery = matchesStudySearch(search, searchFields, entry?.tags, {
-          book: entry?.bookName, author: entry?.bookAuthor,
+          book: entry?.bookName,
+          author: entry?.bookAuthor,
           contributor: entry?.sourceRow['contributor'],
         });
 
@@ -311,6 +243,23 @@ export class LearnFeedService {
       new Date(),
       this.configService.getFeedMaxIntervalDays(),
     );
+  }
+
+  async disabledBookNamesForQuery(query: string): Promise<string[]> {
+    const trimmed = query.trim();
+    if (!trimmed) return [];
+    const search = parseStudySearch(trimmed);
+    const books = await this.localDBService.indexedDB.books.toArray();
+    return books
+      .filter(
+        (book) =>
+          !book.studying &&
+          matchesStudySearch(search, [book.name, book.author], [], {
+            book: book.name,
+            author: book.author,
+          }),
+      )
+      .map((book) => book.name);
   }
 
   private toLearnFeedEntry(
@@ -349,7 +298,7 @@ export class LearnFeedService {
       case 'CHARACTER':
         title = getText('name');
         body = getText('description');
-        note = [getText('role'), getText('archetype')].filter(Boolean).join(' · ');
+        note = getText('role');
         break;
       case 'PLACES':
         title = getText('name');

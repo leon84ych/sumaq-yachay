@@ -4,13 +4,12 @@ import { Feed } from '../../shared/model/domain-shared-model';
 export const CONCEPT_DEFINITION_MAX_LENGTH = 600;
 
 /**
- * Raw representation of a concept as returned by the GAS backend
+ * Raw representation of a concept as returned by the Drive backend
  */
 export interface ConceptRaw extends DomainPageRaw {
   term: string;
   definition: string;
   category: string;
-  source: string;
 }
 
 /**
@@ -20,7 +19,6 @@ export interface ConceptRecord extends Feed {
   term: string;
   definition: string;
   category: string;
-  source: string;
 }
 
 export type ConceptRawValues = [
@@ -29,7 +27,6 @@ export type ConceptRawValues = [
   string, //term
   string, //definition
   string, //category
-  string, //source
   string, //tags
   string, //contributor
   string, //syncStatus

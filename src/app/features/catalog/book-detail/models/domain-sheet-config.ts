@@ -16,13 +16,40 @@ export interface DomainDefinition {
   headers: readonly string[];
 }
 
+export const FEED_STATE_HEADERS = [
+  'affinity',
+  'forgotten',
+  'recalled',
+  'interval',
+  'easeFactor',
+  'complexity',
+  'lastSeen',
+  'lastReview',
+] as const;
+
+export const FEED_DOMAINS = new Set<DomainName>([
+  'CONCEPTS',
+  'QUOTES',
+  'PASSAGES',
+  'CHARACTER',
+  'PLACES',
+  'BOOK_EVENTS',
+  'RELATIONS',
+  'ASSOCIATIONS',
+  'GLOSARY',
+]);
+
+export function isFeedDomain(domain: string): boolean {
+  return FEED_DOMAINS.has(domain.toUpperCase() as DomainName);
+}
+
 export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
   INDEX: {
     headers: [
       'id',
-      'chapter',
-      'theme',
-      'subtheme',
+      'parentId',
+      'name',
+      'page',
       'tags',
       'syncStatus',
       'book',
@@ -37,7 +64,6 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'term',
       'definition',
       'category',
-      'source',
       'page',
       'tags',
       'syncStatus',
@@ -50,6 +76,7 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
   QUOTES: {
     headers: [
       'id',
+      'title',
       'quote',
       'analysis',
       'author',
@@ -81,11 +108,10 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'id',
       'name',
       'roleType',
+      'role',
       'nature',
       'description',
-      'archetype',
       'color',
-      'role',
       'page',
       'tags',
       'contributor',
@@ -105,7 +131,6 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'coordinates',
       'color',
       'description',
-      'source',
       'page',
       'tags',
       'contributor',
@@ -282,6 +307,24 @@ export function sortDomainTabs<T extends SheetTabOrder>(sheets: readonly T[]): T
 export const ALL_AVAILABLE_DOMAINS = Object.keys(DOMAIN_DEFINITIONS) as DomainName[];
 
 export function getDefaultHeadersForDomain(domain: string): readonly string[] {
+  if (domain.toUpperCase() === QUIZ_HISTORY_DOMAIN) return QUIZ_HISTORY_HEADERS;
   const normalizedDomain = domain.toUpperCase() as DomainName;
-  return DOMAIN_DEFINITIONS[normalizedDomain]?.headers ?? ['id', 'tag', 'syncStatus'];
+  const base = DOMAIN_DEFINITIONS[normalizedDomain]?.headers ?? ['id', 'tag', 'syncStatus'];
+  return FEED_DOMAINS.has(normalizedDomain) ? [...base, ...FEED_STATE_HEADERS] : base;
 }
+
+export const QUIZ_HISTORY_DOMAIN = 'QUIZ_HISTORY';
+export const QUIZ_HISTORY_HEADERS = [
+  'id',
+  'sessionId',
+  'batchId',
+  'bookId',
+  'bookName',
+  'bookAuthor',
+  'startedAt',
+  'completedAt',
+  'updatedAt',
+  'status',
+  'questions',
+  'attempts',
+] as const;

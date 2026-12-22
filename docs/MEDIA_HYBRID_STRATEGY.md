@@ -229,7 +229,7 @@ export class ImageContainerComponent {
 ### 1. `diagramCode` (For `RelationsView` or `ProcessSequenceView`)
 ```text
 graph TD
-    A[Client App] -->|HTTP GET| B(Apps Script)
+    A[Client App] -->|HTTP GET| B(Google Drive)
     B -->|Read Rows| C[(Google Sheet)]
     B -->|JSON Payload| A
     A -->|Persist| D[(IndexedDB)]

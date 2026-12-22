@@ -1,5 +1,5 @@
 import { Component, inject, input, output } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { PermissionService } from '../../../../../core/services/permission/permission.service';
 import { parseTagsFromArray } from '../../../../../shared/tag-picker/tag-picker.mapper';
 import { StudyTagDirective } from '../../../../../shared/directives/study-tag.directive';
@@ -7,6 +7,7 @@ import { DomainEntryCardComponent } from '../../../shared/domain-entry-card/doma
 import { DomainEntryFooterComponent } from '../../../shared/domain-entry-footer/domain-entry-footer.component';
 import { DomainSyncControlsComponent } from '../../../shared/domain-sync-controls/domain-sync-controls.component';
 import { GlossaryRecord } from '../../model/glossary-model';
+import { localizeLanguageName } from '../../../../../shared/language/language.service';
 
 @Component({
   selector: 'app-glossary-entry-card',
@@ -22,6 +23,7 @@ import { GlossaryRecord } from '../../model/glossary-model';
 })
 export class GlossaryEntryCardComponent {
   private readonly permissionService = inject(PermissionService);
+  private readonly transloco = inject(TranslocoService);
   readonly row = input.required<GlossaryRecord>();
   readonly bookName = input('');
   readonly bookAuthor = input('');
@@ -37,5 +39,9 @@ export class GlossaryEntryCardComponent {
 
   splitTags(tags: string[]): string[] {
     return parseTagsFromArray(tags);
+  }
+
+  languageLabel(value: string): string {
+    return localizeLanguageName(value, this.transloco.getActiveLang());
   }
 }

@@ -26,6 +26,7 @@ import { QuoteEntryFormComponent } from '../components/quote-entry-form/quote-en
 import {
   QUOTE_ANALYSIS_MAX_LENGTH,
   QUOTE_TEXT_MAX_LENGTH,
+  QUOTE_TITLE_MAX_LENGTH,
   QuoteRecord,
 } from '../model/quotes-model';
 import { QuoteDataService } from '../services/quotes.service';
@@ -51,6 +52,7 @@ export class QuotesComponent implements OnInit {
   private readonly allowedTags = signal<ReadonlySet<string>>(new Set());
 
   readonly newQuote = signal('');
+  readonly newTitle = signal('');
   readonly newAnalysis = signal('');
   readonly newPage = signal('');
   readonly newTags = signal<string[]>([]);
@@ -59,6 +61,9 @@ export class QuotesComponent implements OnInit {
   readonly isSaving = signal(false);
   readonly searchTerm = inject(StudySearchService).query;
   readonly quoteMaxLength = QUOTE_TEXT_MAX_LENGTH;
+  readonly titleMaxLength = QUOTE_TITLE_MAX_LENGTH;
+  readonly titleCharactersRemaining = computed(() => this.titleMaxLength - this.newTitle().length);
+  readonly isTitleTooLong = computed(() => this.newTitle().length > this.titleMaxLength);
   readonly quoteCharactersRemaining = computed(() => this.quoteMaxLength - this.newQuote().length);
   readonly isQuoteTooLong = computed(() => this.newQuote().length > this.quoteMaxLength);
   readonly analysisMaxLength = QUOTE_ANALYSIS_MAX_LENGTH;
@@ -84,6 +89,7 @@ export class QuotesComponent implements OnInit {
   readonly isFormInvalid = computed<boolean>(
     () =>
       !this.newQuote().trim() ||
+      this.isTitleTooLong() ||
       this.isQuoteTooLong() ||
       this.isAnalysisTooLong() ||
       this.invalidTagsDetected().length > 0,
@@ -105,6 +111,7 @@ export class QuotesComponent implements OnInit {
             'quotes',
             'citas',
             row.quote,
+            row.title ?? '',
             row.analysis,
             row.author,
             row.book,
@@ -180,6 +187,7 @@ export class QuotesComponent implements OnInit {
     this.submitted.set(false);
     this.editingId.set(row.id);
     this.newQuote.set(row.quote);
+    this.newTitle.set(row.title ?? '');
     this.newAnalysis.set(row.analysis);
 
     this.newPage.set(row.page ?? '');
@@ -192,6 +200,7 @@ export class QuotesComponent implements OnInit {
     this.submitted.set(false);
     this.editingId.set(null);
     this.newQuote.set('');
+    this.newTitle.set('');
     this.newAnalysis.set('');
 
     this.newPage.set('');
@@ -226,6 +235,7 @@ export class QuotesComponent implements OnInit {
       bookId: this.bookId(),
       bookRow,
       itemRow: original?.itemRow ?? 0,
+      title: this.newTitle().trim() || undefined,
       quote: this.newQuote().trim(),
       analysis: this.newAnalysis().trim(),
       book: this.bookName().trim(),

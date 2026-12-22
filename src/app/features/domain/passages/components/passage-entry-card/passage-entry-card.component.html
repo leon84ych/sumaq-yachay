@@ -24,7 +24,7 @@
     </span>
   </header>
 
-  <p class="passage-preview">{{ row().passageText }}</p>
+  <p class="passage-preview">{{ textPreview() }}</p>
 
   @if (row().tags.length > 0 || showReadAction()) {
     <div class="passage-card__tag-actions">
@@ -44,11 +44,25 @@
   }
 
   <app-domain-entry-footer
+    [questionDraft]="{
+      bookId: row().bookId,
+      sourceDomain: 'PASSAGES',
+      sourceRowId: row().id,
+      sourceTerm: row().title,
+      sourceText: row().passageText,
+      page: row().page,
+      tags: row().tags,
+      bookName: contextualBookName()
+    }"
     [contributor]="row().contributor"
     [page]="row().page"
     [reviewData]="showFeedReview() ? { domain: 'PASSAGES', record: row() } : null"
-    [showDelete]="showActions() && !pendingDeletion() && permissions.validatePermission(role(), 'DELETE_ROW')"
-    [showEdit]="showActions() && !pendingDeletion() && permissions.validatePermission(role(), 'CREATE_ROW')"
+    [showDelete]="
+      showActions() && !pendingDeletion() && permissions.validatePermission(role(), 'DELETE_ROW')
+    "
+    [showEdit]="
+      showActions() && !pendingDeletion() && permissions.validatePermission(role(), 'CREATE_ROW')
+    "
     [exportData]="{
       id: row().id,
       domain: 'PASSAGES',
@@ -66,5 +80,9 @@
 </article>
 
 @if (readerMode() === 'internal' && selectedPassage(); as passage) {
-  <app-domain-reader [entry]="passage" [text]="passage.passageText" (closeRequested)="selectedPassage.set(null)" />
+  <app-domain-reader
+    [entry]="passage"
+    [text]="passage.passageText"
+    (closeRequested)="selectedPassage.set(null)"
+  />
 }

@@ -23,10 +23,7 @@ import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { PassageEntryCardComponent } from '../components/passage-entry-card/passage-entry-card.component';
 import { PassageFormComponent } from '../components/passage-form/passage-form.component';
 import { ReaderComponent } from '../../shared/reader/reader.component';
-import {
-  PASSAGE_TEXT_MAX_LENGTH,
-  PassageRecord,
-} from '../model/passages-model';
+import { PASSAGE_TEXT_MAX_LENGTH, PassageRecord } from '../model/passages-model';
 import { PassageDataService } from '../services/passages.service';
 import { PassageWriteSyncService } from '../../shared/domain-repository/domain-write-sync.service';
 import { createDomainId } from '../../shared/model/domain-shared-model';
@@ -145,16 +142,22 @@ export class PassagesComponent implements OnInit {
       this.bookAuthor.set(book?.author ?? '');
       this.bookRow.set(book?.row ?? null);
 
-
-
       await this.refreshAllowedTags();
       const bookId = this.bookId();
       const recordsSubscription = this.passageDataService.watchRecords(bookId, (records) => {
         if (this.bookId() === bookId) this.rows.set(records);
       });
       const writesSubscription = this.writeSync.watchWrites(bookId, (writes) => {
-        this.retryableIds.set(new Set(writes.filter((write) => write.state !== 'sending').map((write) => write.id)));
-        this.pendingDeletionIds.set(new Set(writes.filter((write) => write.operation === 'delete' || write.deleteAfterCreate).map((write) => write.id)));
+        this.retryableIds.set(
+          new Set(writes.filter((write) => write.state !== 'sending').map((write) => write.id)),
+        );
+        this.pendingDeletionIds.set(
+          new Set(
+            writes
+              .filter((write) => write.operation === 'delete' || write.deleteAfterCreate)
+              .map((write) => write.id),
+          ),
+        );
       });
       this.destroyRef.onDestroy(() => {
         recordsSubscription.unsubscribe();
@@ -200,9 +203,11 @@ export class PassagesComponent implements OnInit {
       if (result === 'pending') {
         this.pendingDeletionIds.update((ids) => new Set([...ids, id]));
       }
-      this.rows.update((rows) => result === 'deleted'
-        ? rows.filter((item) => item.id !== id)
-        : rows.map((item) => item.id === id ? { ...item, syncStatus: 'pending' } : item));
+      this.rows.update((rows) =>
+        result === 'deleted'
+          ? rows.filter((item) => item.id !== id)
+          : rows.map((item) => (item.id === id ? { ...item, syncStatus: 'pending' } : item)),
+      );
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to delete passage.';
       this.globalMessageService.showError(message);
@@ -217,7 +222,6 @@ export class PassagesComponent implements OnInit {
     this.newTitle.set(row.title);
     this.newPassageText.set(row.passageText);
 
-
     this.newPage.set(row.page ?? '');
     this.newTags.set(row.tags);
     void this.refreshAllowedTags();
@@ -229,7 +233,6 @@ export class PassagesComponent implements OnInit {
     this.editingOriginal.set(null);
     this.newTitle.set('');
     this.newPassageText.set('');
-
 
     this.newPage.set('');
     this.newTags.set([]);
@@ -248,7 +251,9 @@ export class PassagesComponent implements OnInit {
     const editingId = this.editingId();
     const resolvedId = editingId ? this.writeSync.resolveId(this.bookId(), editingId) : null;
     const original = editingId
-      ? this.rows().find((row) => row.id === resolvedId || row.id === editingId) ?? this.editingOriginal() ?? undefined
+      ? (this.rows().find((row) => row.id === resolvedId || row.id === editingId) ??
+        this.editingOriginal() ??
+        undefined)
       : undefined;
     if (editingId && !original) {
       this.globalMessageService.showError('The passage being edited is no longer available.');
@@ -315,11 +320,20 @@ export class PassagesComponent implements OnInit {
       }
       let confirmedAccount = false;
       if (!write.ownerEmail) {
-        if (!window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_SYNC_ACCOUNT', { account }))) return;
+        if (
+          !window.confirm(
+            this.transloco.translate('DOMAINS.INDEX.CONFIRM_SYNC_ACCOUNT', { account }),
+          )
+        )
+          return;
         confirmedAccount = true;
       }
-      if (write.state === 'uncertain' && write.operation === 'create' &&
-          !window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_UNCERTAIN_RETRY'))) return;
+      if (
+        write.state === 'uncertain' &&
+        write.operation === 'create' &&
+        !window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_UNCERTAIN_RETRY'))
+      )
+        return;
       if (write.state === 'uncertain' && write.operation === 'delete') {
         if (window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_DELETE_ALREADY_DONE'))) {
           if (await this.writeSync.confirmDeletion(record, confirmedAccount)) {
@@ -327,11 +341,16 @@ export class PassagesComponent implements OnInit {
           }
           return;
         }
-        if (!window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_UNCERTAIN_DELETE_RETRY'))) return;
+        if (
+          !window.confirm(this.transloco.translate('DOMAINS.INDEX.CONFIRM_UNCERTAIN_DELETE_RETRY'))
+        )
+          return;
       }
       await this.writeSync.retry(record, confirmedAccount, write.state === 'uncertain');
     } catch (error) {
-      this.globalMessageService.showError(error instanceof Error ? error.message : 'Failed to retry synchronization.');
+      this.globalMessageService.showError(
+        error instanceof Error ? error.message : 'Failed to retry synchronization.',
+      );
     }
   }
 }

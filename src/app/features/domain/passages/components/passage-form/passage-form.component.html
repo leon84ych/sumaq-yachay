@@ -30,16 +30,33 @@
         {{ 'DOMAINS.PASSAGE.PASSAGE_TEXT' | transloco }}
         <span class="required" aria-hidden="true">*</span>
       </label>
-      <textarea
-        id="passage-text"
-        rows="6"
-        [attr.maxLength]="form().passageTextMaxLength"
-        [ngModel]="form().newPassageText()"
-        (ngModelChange)="form().newPassageText.set($event)"
-        aria-describedby="passage-text-count"
-        required
-        [attr.aria-invalid]="form().submitted() && !form().newPassageText().trim() ? 'true' : null"
-      ></textarea>
+      <div class="markdown-editor-tabs">
+        <button type="button" [class.active]="!preview()" (click)="preview.set(false)">
+          {{ 'COMMON.EDIT' | transloco }}
+        </button>
+        <button type="button" [class.active]="preview()" (click)="preview.set(true)">
+          {{ 'COMMON.PREVIEW' | transloco }}
+        </button>
+      </div>
+      @if (preview()) {
+        <app-markdown-content
+          class="markdown-editor-preview"
+          [markdown]="form().newPassageText()"
+        />
+      } @else {
+        <textarea
+          id="passage-text"
+          rows="6"
+          [attr.maxLength]="form().passageTextMaxLength"
+          [ngModel]="form().newPassageText()"
+          (ngModelChange)="form().newPassageText.set($event)"
+          aria-describedby="passage-text-count"
+          required
+          [attr.aria-invalid]="
+            form().submitted() && !form().newPassageText().trim() ? 'true' : null
+          "
+        ></textarea>
+      }
       @if (form().submitted() && !form().newPassageText().trim()) {
         <span class="field-error" role="alert">{{
           'DOMAINS.PASSAGE.PASSAGE_TEXT_REQUIRED' | transloco

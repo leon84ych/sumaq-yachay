@@ -1,5 +1,5 @@
 @if (hasFooterContent()) {
-  <footer class="domain-card-footer">
+  <footer class="domain-card-footer" [attr.id]="entryAnchor()">
     @if (showDelete()) {
       <button
         type="button"
@@ -23,6 +23,20 @@
       >
         <svg viewBox="0 0 20 20" aria-hidden="true">
           <path d="m13.5 4.5 2 2M4 16l3.5-.8 8.7-8.7a1.4 1.4 0 0 0-2-2l-8.7 8.7L4 16Z" />
+        </svg>
+      </button>
+    }
+    @if (questionDraft() && showEdit()) {
+      <button
+        type="button"
+        class="domain-question-button"
+        [attr.aria-label]="'DOMAINS.QUESTIONS.CREATE_FROM_ENTRY' | transloco"
+        [title]="'DOMAINS.QUESTIONS.CREATE_FROM_ENTRY' | transloco"
+        (click)="createQuestion()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9.1 9a3 3 0 1 1 5.2 2.1c-1.3 1.2-2.3 1.7-2.3 3.4M12 18h.01" />
+          <circle cx="12" cy="12" r="9" />
         </svg>
       </button>
     }

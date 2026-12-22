@@ -10,6 +10,7 @@
 }
 
 .domain-card-footer__review,
+.domain-question-button,
 .domain-card-footer__export {
   display: inline-flex;
   width: 2.25rem;
@@ -39,6 +40,7 @@
 }
 
 .domain-card-footer__review:hover:not(:disabled),
+.domain-question-button:hover:not(:disabled),
 .domain-card-footer__export:hover:not(:disabled) {
   border-color: var(--primary);
   color: var(--primary);
@@ -58,6 +60,7 @@
 }
 
 .domain-card-footer__review svg,
+.domain-question-button svg,
 .domain-card-footer__export svg {
   width: 1.15rem;
   height: 1.15rem;

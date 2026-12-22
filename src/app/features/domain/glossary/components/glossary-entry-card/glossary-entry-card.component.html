@@ -16,7 +16,8 @@
 
   <div class="glossary-entry-card__details">
     <p class="glossary-entry-card__language">
-      <strong>{{ 'DOMAINS.GLOSSARY.LANGUAGE' | transloco }}:</strong> {{ row().language }}
+      <strong>{{ 'DOMAINS.GLOSSARY.LANGUAGE' | transloco }}:</strong>
+      {{ languageLabel(row().language) }}
     </p>
     <p class="glossary-entry-card__definition">{{ row().definition }}</p>
     @if (row().etymology) {
@@ -35,9 +36,14 @@
       </p>
     }
     @if (row().contextSentence) {
-      <blockquote class="glossary-entry-card__context-sentence">
-        {{ row().contextSentence }}
-      </blockquote>
+      <div class="glossary-entry-card__context">
+        <span class="glossary-entry-card__context-label">
+          {{ 'DOMAINS.GLOSSARY.CONTEXT_SENTENCE' | transloco }}
+        </span>
+        <blockquote class="glossary-entry-card__context-sentence">
+          {{ row().contextSentence }}
+        </blockquote>
+      </div>
     }
     @if (row().tags.length > 0) {
       <div
@@ -52,6 +58,7 @@
   </div>
 
   <app-domain-sync-controls
+    [status]="row().syncStatus"
     [canRetry]="
       canRetry() &&
       (pendingDeletion()
@@ -62,6 +69,16 @@
     (retryRequested)="retryRequested.emit(row())"
   />
   <app-domain-entry-footer
+    [questionDraft]="{
+      bookId: row().bookId,
+      sourceDomain: 'GLOSARY',
+      sourceRowId: row().id,
+      sourceTerm: row().term,
+      sourceText: row().definition,
+      page: row().page,
+      tags: row().tags,
+      bookName: bookName() || row().book || '',
+    }"
     [contributor]="row().contributor"
     [page]="row().page"
     [reviewData]="showFeedReview() ? { domain: 'GLOSARY', record: row() } : null"

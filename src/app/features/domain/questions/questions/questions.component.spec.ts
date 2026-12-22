@@ -1,6 +1,7 @@
 import { AllDomainWriteSyncService } from '../../shared/domain-repository/all-domain-write-sync.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
+import { signal } from '@angular/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
@@ -9,6 +10,7 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { QuestionRecord } from '../model/questions-model';
 import { QuestionDataService } from '../services/questions.service';
 import { QuestionsComponent } from './questions.component';
+import { QuestionDraft, QuestionDraftService } from '../services/question-draft.service';
 
 const question = (id: string, overrides: Partial<QuestionRecord> = {}): QuestionRecord => ({
   id,
@@ -43,6 +45,7 @@ describe('QuestionsComponent', () => {
   const showError = vi.fn();
   let fixture: ComponentFixture<QuestionsComponent>;
   let component: QuestionsComponent;
+  const pendingDraft = signal<QuestionDraft | null>(null);
 
   async function create(rows: QuestionRecord[]): Promise<void> {
     dataService.getRecords.mockResolvedValue(rows);
@@ -55,6 +58,7 @@ describe('QuestionsComponent', () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
+    pendingDraft.set(null);
     dataService.getBookRecord.mockResolvedValue({
       id: 'book-1',
       row: 8,
@@ -72,6 +76,17 @@ describe('QuestionsComponent', () => {
       ],
       providers: [
         { provide: QuestionDataService, useValue: dataService },
+        {
+          provide: QuestionDraftService,
+          useValue: {
+            draft: pendingDraft,
+            consume: () => {
+              const draft = pendingDraft();
+              pendingDraft.set(null);
+              return draft;
+            },
+          },
+        },
 
         {
           provide: AllDomainWriteSyncService,
@@ -112,6 +127,29 @@ describe('QuestionsComponent', () => {
     expect(component.filteredRows().map((row) => row.id)).toEqual(['q1']);
   });
 
+  it('prefills a draft with source domain, item id, text, page and tags', async () => {
+    pendingDraft.set({
+      bookId: 'book-1',
+      sourceDomain: 'CONCEPTS',
+      sourceRowId: 'concept-1',
+      sourceTerm: 'Entropy',
+      sourceText: 'A measure of disorder.',
+      page: '12',
+      tags: ['#physics'],
+      bookName: 'Book One',
+    });
+
+    await create([]);
+
+    expect(component.newQuestion()).toBe('');
+    expect(component.newAnswer()).toBe('A measure of disorder.');
+    expect(component.newSourceDomain()).toBe('CONCEPTS');
+    expect(component.newSourceRowId()).toBe('concept-1');
+    expect(component.newSourceTerm()).toBe('Entropy');
+    expect(component.newPage()).toBe('12');
+    expect(component.newTags()).toEqual(['#physics']);
+  });
+
   it('requires a valid correct option for multiple-choice questions', async () => {
     await create([]);
     component.newQuestion.set('Which answer?');
@@ -127,7 +165,7 @@ describe('QuestionsComponent', () => {
 
   it('creates a normalized question with typed options and book metadata', async () => {
     await create([]);
-    const saved = question('gas-1', { itemRow: 0, contributor: '' });
+    const saved = question('drive-1', { itemRow: 0, contributor: '' });
     dataService.addDomainItem.mockResolvedValue(saved);
     component.newQuestion.set(' Which concept? ');
     component.newAnswer.set(' Entropy ');
@@ -187,7 +225,7 @@ describe('QuestionsComponent', () => {
       'confirm',
       vi.fn(() => true),
     );
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('q1');
     expect(component.rows()).toHaveLength(2);
 

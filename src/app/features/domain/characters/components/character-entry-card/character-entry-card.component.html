@@ -20,16 +20,12 @@
 
   <div class="character-entry-card__details">
     @if (row().role) {
-      <p><strong>{{ 'DOMAINS.CHARACTERS.ROLE' | transloco }}:</strong> {{ row().role }}</p>
+      <p>
+        <strong>{{ 'DOMAINS.CHARACTERS.ROLE' | transloco }}:</strong> {{ row().role }}
+      </p>
     }
     @if (row().description) {
       <p>{{ row().description }}</p>
-    }
-    @if (row().archetype) {
-      <p>
-        <strong>{{ 'DOMAINS.CHARACTERS.ARCHETYPE' | transloco }}:</strong>
-        {{ row().archetype }}
-      </p>
     }
     @if (row().tags.length > 0) {
       <div
@@ -44,6 +40,7 @@
   </div>
 
   <app-domain-sync-controls
+    [status]="row().syncStatus"
     [canRetry]="
       canRetry() &&
       (pendingDeletion()
@@ -54,6 +51,16 @@
     (retryRequested)="retryRequested.emit(row())"
   />
   <app-domain-entry-footer
+    [questionDraft]="{
+      bookId: row().bookId,
+      sourceDomain: 'CHARACTER',
+      sourceRowId: row().id,
+      sourceTerm: row().name,
+      sourceText: row().description || row().role || row().name,
+      page: row().page,
+      tags: row().tags,
+      bookName: contextualBookName(),
+    }"
     [contributor]="row().contributor"
     [page]="row().page"
     [reviewData]="showFeedReview() ? { domain: 'CHARACTER', record: row() } : null"
@@ -70,7 +77,7 @@
       bookAuthor: bookAuthor() || row()['author'],
       title: row().name,
       body: row().description,
-      note: row().roleType + (row().archetype ? ' · ' + row().archetype : ''),
+      note: row().role || row().roleType,
       tags: splitTags(row().tags),
       accentColor: row()['color'],
     }"

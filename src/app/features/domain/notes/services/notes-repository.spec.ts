@@ -7,9 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConfigService } from '../../../../core/services/config/config.service';
 import { IndexedDB, LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { NoteRaw, NoteRecord } from '../model/notes-model';
-import { NoteGASRepository } from './notes-gas-repository';
-import { NoteQueryService } from './notes-query.service';
+import { NoteDriveRepository } from './notes-drive-repository';
 import { NoteRepository } from './notes-repository';
+import { NoteQueryService } from './notes-query.service';
 
 describe('NoteRepository refresh', () => {
   const databaseName = 'notes-refresh-spec';
@@ -20,13 +20,13 @@ describe('NoteRepository refresh', () => {
     gateway.getDomain.mockReset();
     database = new IndexedDB(databaseName);
     await database.books.put({
-      id: 'book-1', row: 7, name: 'Book One', author: 'Author', isbn: '', subject: '', topic: '',
+      id: 'book-1', row: 7, name: 'Book One', author: 'Author', isbn: '', thema: { version: '1.7', mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] },
       language: '', active: true, page: 0, pages: 0, updatedAt: '', count: 0,
     });
     TestBed.configureTestingModule({ providers: [
       { provide: LocalDBService, useValue: { indexedDB: database } },
       { provide: ConfigService, useValue: { isLocalSampleDataEnabled: () => false } },
-      { provide: NoteGASRepository, useValue: gateway },
+      { provide: NoteDriveRepository, useValue: gateway },
     ] });
   });
 

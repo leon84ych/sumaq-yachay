@@ -1,78 +1,23 @@
 import { Injectable, signal } from '@angular/core';
 
-const WEB_APP_URL_KEY = 'sumaq_yachay_web_app_url';
 const LOCAL_SAMPLE_DATA_KEY = 'sumaq_yachay_local_sample_data_enabled';
 const FEED_MAX_INTERVAL_DAYS_KEY = 'sumaq_yachay_feed_max_interval_days';
-const DEFAULT_GAS_TIMEOUT_MS = 60_000;
 export const DEFAULT_FEED_MAX_INTERVAL_DAYS = 256;
-const PREVIOUS_DEFAULT_WEB_APP_URL =
-  'https://script.google.com/macros/s/AKfycbyQ541zFbZU4FEbXJM0ppG1cVdX35DGFToUzRBwH_m9OoDASUaHoZgN5KTECqZ7C_zjpg/exec';
+export const PERSISTENCE_TIMEOUT_MS = 60_000;
 
 @Injectable({
   providedIn: 'root',
 })
 export class ConfigService {
-  private urlSignal = signal<string>(this.loadStoredUrl());
-  private timeoutSignal = signal(DEFAULT_GAS_TIMEOUT_MS);
   private localSampleDataSignal = signal<boolean>(this.loadStoredLocalSampleDataEnabled());
   private feedMaxIntervalDaysSignal = signal<number>(this.loadStoredFeedMaxIntervalDays());
 
-  readonly webAppUrl = this.urlSignal.asReadonly();
-  readonly gasRequestTimeoutMs = this.timeoutSignal.asReadonly();
+  readonly persistenceTimeoutMs = signal(PERSISTENCE_TIMEOUT_MS).asReadonly();
   readonly localSampleDataEnabled = this.localSampleDataSignal.asReadonly();
   readonly feedMaxIntervalDays = this.feedMaxIntervalDaysSignal.asReadonly();
 
-  getWebAppUrl(): string {
-    return this.urlSignal();
-  }
-
-  getGasTimeoutMs(): number {
-    return this.timeoutSignal();
-  }
-
-  setWebAppUrl(url: string): string {
-    const normalized = this.normalizeWebAppUrl(url);
-    if (normalized === null) {
-      throw new Error('Enter a valid Google Apps Script Web App URL ending in /exec.');
-    }
-
-    const previous = this.getStoredWebAppUrl();
-    this.urlSignal.set(normalized);
-    if (normalized) {
-      localStorage.setItem(WEB_APP_URL_KEY, normalized);
-    } else {
-      localStorage.removeItem(WEB_APP_URL_KEY);
-    }
-
-    return previous ?? '';
-  }
-
-  normalizeWebAppUrl(url: string): string | null {
-    const trimmed = url.trim();
-    if (!trimmed) {
-      return '';
-    }
-
-    try {
-      const parsed = new URL(trimmed);
-      const isHttps = parsed.protocol === 'https:';
-      const isGoogleAppsScript = parsed.hostname === 'script.google.com';
-      const isExec = parsed.pathname.replace(/\/+$/, '').endsWith('/exec');
-      if (!isHttps || !isGoogleAppsScript || !isExec) {
-        return null;
-      }
-      return parsed.toString().replace(/\/+$/, '');
-    } catch {
-      return null;
-    }
-  }
-
-  getStoredWebAppUrl(): string | null {
-    try {
-      return localStorage.getItem(WEB_APP_URL_KEY);
-    } catch {
-      return null;
-    }
+  getPersistenceTimeoutMs(): number {
+    return PERSISTENCE_TIMEOUT_MS;
   }
 
   isLocalSampleDataEnabled(): boolean {
@@ -95,14 +40,6 @@ export class ConfigService {
 
     this.feedMaxIntervalDaysSignal.set(days);
     localStorage.setItem(FEED_MAX_INTERVAL_DAYS_KEY, String(days));
-  }
-
-  private loadStoredUrl(): string {
-    try {
-      return localStorage.getItem(WEB_APP_URL_KEY) || PREVIOUS_DEFAULT_WEB_APP_URL;
-    } catch {
-      return PREVIOUS_DEFAULT_WEB_APP_URL;
-    }
   }
 
   private loadStoredLocalSampleDataEnabled(): boolean {

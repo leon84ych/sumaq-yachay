@@ -1,14 +1,14 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-domain-sync-controls',
   imports: [TranslocoPipe],
   template: `
-    @if (status() || pendingDeletion() || canRetry()) {
+    @if (visibleStatus() || pendingDeletion() || canRetry()) {
       <div class="sync-controls">
-        @if (status()) {
-          <span role="status">{{ 'COMMON.STATUS.' + status() | transloco }}</span>
+        @if (visibleStatus(); as status) {
+          <span role="status">{{ 'COMMON.STATUS.' + status | transloco }}</span>
         }
         @if (pendingDeletion()) {
           <span role="status">{{ 'DOMAINS.INDEX.DELETE_PENDING' | transloco }}</span>
@@ -48,6 +48,9 @@ import { TranslocoPipe } from '@jsverse/transloco';
 })
 export class DomainSyncControlsComponent {
   readonly status = input<string | null>(null);
+  readonly visibleStatus = computed(() =>
+    this.status() === 'pending' || this.status() === 'error' ? this.status() : null,
+  );
   readonly canRetry = input(false);
   readonly pendingDeletion = input(false);
   readonly retryRequested = output<void>();

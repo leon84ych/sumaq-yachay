@@ -31,7 +31,11 @@ describe('ReaderComponent', () => {
       imports: [
         TranslocoTestingModule.forRoot({
           langs: { en, es },
-          translocoConfig: { availableLangs: ['en', 'es'], defaultLang: 'en', reRenderOnLangChange: true },
+          translocoConfig: {
+            availableLangs: ['en', 'es'],
+            defaultLang: 'en',
+            reRenderOnLangChange: true,
+          },
         }),
       ],
     });
@@ -50,6 +54,18 @@ describe('ReaderComponent', () => {
     expect(text).toContain('Book One');
     expect(text).toContain('Page 12');
     expect(fixture.nativeElement.querySelectorAll('.passage-tag')).toHaveLength(1);
+  });
+
+  it('renders Markdown formatting in the reader', () => {
+    fixture.componentRef.setInput(
+      'text',
+      '## Heading\n\n- first\n- second\n\n<script>alert(1)</script>',
+    );
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.reader-text h2').textContent).toBe('Heading');
+    expect(fixture.nativeElement.querySelectorAll('.reader-text li')).toHaveLength(2);
+    expect(fixture.nativeElement.querySelector('.reader-text script')).toBeNull();
   });
 
   it('updates the page label when the language changes and hides missing pages', () => {
@@ -122,12 +138,16 @@ describe('ReaderComponent', () => {
     fixture.componentRef.setInput('copyFailedLabelKey', 'DOMAINS.NOTES.COPY_FAILED');
     TestBed.inject(TranslocoService).setActiveLang('es');
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.reader-copy-button').getAttribute('aria-label')).toBe('Copiar nota');
+    expect(
+      fixture.nativeElement.querySelector('.reader-copy-button').getAttribute('aria-label'),
+    ).toBe('Copiar nota');
 
     await component.copyText();
     fixture.detectChanges();
     expect(writeText).toHaveBeenCalledWith('A note');
-    expect(fixture.nativeElement.querySelector('.reader-copy-feedback').textContent).toContain('Nota copiada');
+    expect(fixture.nativeElement.querySelector('.reader-copy-feedback').textContent).toContain(
+      'Nota copiada',
+    );
     vi.unstubAllGlobals();
   });
 

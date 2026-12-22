@@ -18,7 +18,7 @@ export class PassageDataService {
   private readonly writeSync = inject(PassageWriteSyncService);
   private readonly messages = inject(GlobalMessageService);
 
-  /** Returns locally stored passages for a book, or fetches them from GAS when none are stored. */
+  /** Returns locally stored passages for a book, or fetches them from Drive when none are stored. */
   async getRecords(bookId: string): Promise<PassageRecord[]> {
     const passages = await this.passageQueryService.getPassagesByBookId(bookId);
     if (passages.length > 0) {

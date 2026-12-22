@@ -1,4 +1,13 @@
-import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -13,7 +22,9 @@ import { ConfigService } from '../../../../core/services/config/config.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { BackgroundRetrievalService } from '../../../../core/services/sync/background-retrieval.service';
-
+import { DomainToolbarComponent } from '../components/domain-toolbar/domain-toolbar.component';
+import { QuestionDraftService } from '../../../domain/questions/services/question-draft.service';
+import { domainEntryAnchor } from '../../../domain/shared/domain-entry-anchor';
 
 @Component({
   selector: 'app-book-detail',
@@ -22,57 +33,119 @@ import { BackgroundRetrievalService } from '../../../../core/services/sync/backg
     CommonModule,
     TranslocoPipe,
     BookSheetTabsComponent,
+    DomainToolbarComponent,
     DomainViewResolverComponent,
   ],
   templateUrl: './book-detail.html',
   styleUrl: './book-detail.css',
 })
 export class BookDetail {
-
   private route = inject(ActivatedRoute);
   private readonly document = inject(DOCUMENT);
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
   readonly bookService = inject(BookService);
   readonly domainDataService = inject(DomainDataService);
-  
+
   readonly configService = inject(ConfigService);
   readonly permissionService = inject(PermissionService);
   readonly role = this.permissionService.role;
-  
+
   private readonly globalMessageService = inject(GlobalMessageService);
   private readonly backgroundRetrieval = inject(BackgroundRetrievalService);
   private readonly transloco = inject(TranslocoService);
+  private readonly questionDraftService = inject(QuestionDraftService);
+  private openingQuestionDomain = false;
   private readonly paramMap = toSignal(this.route.paramMap);
+  private readonly queryParamMap = toSignal(this.route.queryParamMap);
 
   readonly itemId = computed(() => this.paramMap()?.get('id') ?? null);
 
   readonly item = computed(
     () => this.bookService.items().find((i) => i.id === this.itemId()) ?? null,
   );
+  readonly itemRow = computed(() => this.item()?.row ?? null);
 
   readonly activeDomainName = signal<string | null>(null);
+  readonly domainRecordCounts = signal<Record<string, number>>({});
+  readonly isDeletingDomain = signal(false);
 
   readonly activeDomain = computed(
-    () => this.domainDataService.domainsInfo().find((s) => s.id === this.activeDomainName()) ?? null,
+    () =>
+      this.domainDataService.domainsInfo().find((s) => s.id === this.activeDomainName()) ?? null,
   );
 
   readonly isAddingEntry = signal<boolean>(false);
   readonly isAddingDomain = signal(false);
   readonly isCreatingDomain = signal(false);
   readonly availableDomains = computed(() => {
-     const existingDomains = new Set(
-       this.domainDataService.domainsInfo().map((domain) => domain.id.toUpperCase()),
-     );
+    const existingDomains = new Set(
+      this.domainDataService.domainsInfo().map((domain) => domain.id.toUpperCase()),
+    );
     return ALL_AVAILABLE_DOMAINS.filter((domain) => !existingDomains.has(domain));
   });
 
   constructor() {
+    effect(() => {
+      const draft = this.questionDraftService.draft();
+      if (draft && draft.bookId === this.itemId()) {
+        this.isAddingEntry.set(true);
+        if (this.domainDataService.domainsNames().includes('QUESTIONS')) {
+          this.activeDomainName.set('QUESTIONS');
+          return;
+        }
+        const row = this.item()?.row;
+        if (row && !this.openingQuestionDomain) {
+          this.openingQuestionDomain = true;
+          void this.domainDataService
+            .createDomain(row, 'QUESTIONS', [...getDefaultHeadersForDomain('QUESTIONS')])
+            .then(() => this.activeDomainName.set('QUESTIONS'))
+            .catch((error) =>
+              this.globalMessageService.showError(
+                error instanceof Error ? error.message : 'Failed to create Questions domain.',
+              ),
+            )
+            .finally(() => {
+              this.openingQuestionDomain = false;
+            });
+        }
+      }
+    });
+
+    effect(() => {
+      const params = this.queryParamMap();
+      const domain = params?.get('domain')?.toUpperCase();
+      if (domain && this.domainDataService.domainsNames().includes(domain)) {
+        this.activeDomainName.set(domain);
+      }
+    });
+
+    effect(() => {
+      const domain = this.queryParamMap()?.get('domain')?.toUpperCase();
+      const entry = this.queryParamMap()?.get('entry');
+      if (!domain || !entry || this.activeDomainName() !== domain) return;
+      const targetId = domainEntryAnchor(domain, entry);
+      const focus = () => {
+        const target = this.document.getElementById(targetId);
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.animate?.(
+          [{ outline: '3px solid var(--primary)' }, { outline: '0 solid transparent' }],
+          { duration: 1400 },
+        );
+      };
+      setTimeout(focus, 100);
+      setTimeout(focus, 700);
+    });
+
     afterNextRender(() => {
       const navbar = this.document.querySelector('.app-navbar');
       if (!navbar) return;
       const updateOffset = () => {
-        this.host.nativeElement.style.setProperty('--domain-nav-height', `${navbar.getBoundingClientRect().height}px`);
+        this.host.nativeElement.style.setProperty(
+          '--domain-nav-height',
+          `${navbar.getBoundingClientRect().height}px`,
+        );
       };
       updateOffset();
       if (typeof ResizeObserver === 'undefined') return;
@@ -82,7 +155,7 @@ export class BookDetail {
     });
     // Load the entry's Domain Data Sheets whenever the routed id changes.
     effect(() => {
-      const row = this.item()?.row;
+      const row = this.itemRow();
       if (row !== undefined && row !== null) {
         this.activeDomainName.set(null);
         void this.domainDataService.loadForCatalog(row);
@@ -96,12 +169,78 @@ export class BookDetail {
         this.activeDomainName.set(names[0]);
       }
     });
+
+    effect((onCleanup) => {
+      const bookId = this.item()?.id;
+      const domainName = this.activeDomainName();
+      if (!bookId || !domainName) {
+        this.domainRecordCounts.set({});
+        return;
+      }
+      const subscription = this.domainDataService.watchLocalDomainRecords(
+        bookId,
+        domainName,
+        (count) => this.domainRecordCounts.update((counts) => ({ ...counts, [domainName]: count })),
+      );
+      onCleanup(() => subscription?.unsubscribe());
+    });
   }
 
   selectTab(name: string): void {
     this.activeDomainName.set(name);
   }
 
+  async closeEntry(): Promise<void> {
+    this.isAddingEntry.set(false);
+    await this.refreshActiveDomainCount();
+  }
+
+  private async refreshActiveDomainCount(): Promise<void> {
+    const bookId = this.item()?.id;
+    const domainName = this.activeDomainName();
+    if (!bookId || !domainName) return;
+    const count = await this.domainDataService.countLocalDomainRecords(bookId, domainName);
+    this.domainRecordCounts.update((counts) => ({ ...counts, [domainName]: count }));
+  }
+
+  async deleteDomain(domainName: string): Promise<void> {
+    const item = this.item();
+    if (!item || this.isDeletingDomain()) return;
+    const domainLabel = this.transloco.translate(`DOMAINS.DOMAINS.${domainName}`);
+    const count = await this.domainDataService.countLocalDomainRecords(item.id, domainName);
+    const confirmed = window.confirm(
+      this.transloco.translate(
+        this.configService.isLocalSampleDataEnabled()
+          ? 'BOOK_DETAIL.DELETE_DOMAIN.LOCAL_CONFIRM'
+          : 'BOOK_DETAIL.DELETE_DOMAIN.CONFIRM',
+        {
+          domain: domainLabel,
+          count,
+        },
+      ),
+    );
+    if (!confirmed) return;
+
+    this.isDeletingDomain.set(true);
+    try {
+      await this.domainDataService.deleteDomain(item.row, item.id, domainName);
+      if (this.activeDomainName() === domainName) {
+        this.activeDomainName.set(this.domainDataService.domainsNames()[0] ?? null);
+      }
+      this.globalMessageService.showSuccess(
+        this.transloco.translate('BOOK_DETAIL.DELETE_DOMAIN.SUCCESS', {
+          domain: domainLabel,
+          count,
+        }),
+      );
+    } catch (error: unknown) {
+      this.globalMessageService.showError(
+        error instanceof Error ? error.message : 'Failed to delete domain.',
+      );
+    } finally {
+      this.isDeletingDomain.set(false);
+    }
+  }
 
   toggleAddingEntry(): void {
     this.isAddingEntry.update((isAddingEntry) => !isAddingEntry);

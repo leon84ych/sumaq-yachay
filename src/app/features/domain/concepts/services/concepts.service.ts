@@ -13,7 +13,7 @@ export class ConceptDataService {
   private readonly bookQueryService = inject(BookQueryService);
   private readonly conceptQueryService = inject(ConceptQueryService);
 
-  /** Returns locally stored concepts for a book, or fetches them from GAS when none are stored. */
+  /** Returns locally stored concepts for a book, or fetches them from Drive when none are stored. */
   async getRecords(bookId: string): Promise<ConceptRecord[]> {
     const concepts = await this.conceptQueryService.getConceptsByBookId(bookId);
     if (concepts.length > 0) {

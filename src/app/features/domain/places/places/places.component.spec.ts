@@ -113,7 +113,7 @@ describe('PlacesComponent', () => {
 
   it('creates a normalized place and updates the list after success', async () => {
     await create([]);
-    const saved = place('gas-1', { itemRow: 0, tags: ['#setting'] });
+    const saved = place('drive-1', { itemRow: 0, tags: ['#setting'] });
     dataService.addDomainItem.mockResolvedValue(saved);
     component.newName.set('  Dublin  ');
     component.newCoordinates.set('53.3498, -6.2603');
@@ -192,12 +192,12 @@ describe('PlacesComponent', () => {
 
   it('keeps form state when saving fails', async () => {
     await create([]);
-    dataService.addDomainItem.mockRejectedValue(new Error('GAS failed'));
+    dataService.addDomainItem.mockRejectedValue(new Error('Drive failed'));
     component.newName.set('Dublin');
 
     await component.saveEntry();
 
-    expect(showError).toHaveBeenCalledWith('GAS failed');
+    expect(showError).toHaveBeenCalledWith('Drive failed');
     expect(component.rows()).toEqual([]);
     expect(component.newName()).toBe('Dublin');
   });
@@ -209,7 +209,7 @@ describe('PlacesComponent', () => {
       'confirm',
       vi.fn(() => true),
     );
-    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('GAS failed'));
+    dataService.deleteDomainItem.mockRejectedValueOnce(new Error('Drive failed'));
     await component.deleteEntry('p1');
     expect(component.rows()).toHaveLength(2);
 

@@ -157,6 +157,18 @@
         name="sourceTerm"
       />
     </div>
+    <div class="form-group">
+      <label for="question-source-row-id">{{
+        'DOMAINS.QUESTIONS.SOURCE_ITEM_ID' | transloco
+      }}</label>
+      <input
+        id="question-source-row-id"
+        type="text"
+        name="sourceRowId"
+        [ngModel]="form().newSourceRowId()"
+        [readOnly]="!!form().newSourceRowId()"
+      />
+    </div>
     <div class="question-form-row">
       <div class="form-group">
         <label for="question-page">{{ 'DOMAINS.PAGE' | transloco }}</label>

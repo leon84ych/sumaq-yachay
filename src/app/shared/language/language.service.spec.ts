@@ -21,7 +21,7 @@ describe('LanguageService', () => {
 
   it('stores defaults and discovers languages in cached and newly loaded records', async () => {
     const database = new IndexedDB(databaseName);
-    await database.books.put({ id: 'book', language: '  Quechua  ' } as never);
+    await database.books.put({ id: 'book', language: '  Quechua  ', language2: 'Guaraní' } as never);
     await database.glossary.put({ id: 'term', bookId: 'book', language: 'Aymara' } as never);
     TestBed.configureTestingModule({ providers: [{ provide: LocalDBService, useValue: { indexedDB: database } }] });
     const service = TestBed.inject(LanguageService);
@@ -31,7 +31,8 @@ describe('LanguageService', () => {
     expect(service.languages()).toContain('Japanese');
     expect(service.languages()).toContain('Japonés');
     expect(service.languages()).toContain('Aymara');
-    expect(await database.languages.count()).toBe(DEFAULT_LANGUAGES.length + 2);
+    expect(service.languages()).toContain('Guaraní');
+    expect(await database.languages.count()).toBe(DEFAULT_LANGUAGES.length + 3);
 
     await database.books.put({ id: 'second', language: 'quechua' } as never);
     await database.glossary.put({ id: 'second', bookId: 'book', language: 'Kichwa' } as never);

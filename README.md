@@ -1,6 +1,6 @@
 # sumaq-yachay 🧠✨
 
-`sumaq-yachay` (Quechua for *Beautiful Knowledge*) is a modular, offline-first active recall and interactive learning application built with Angular 17+, IndexedDB (Dexie.js), and Google Sheets / Google Apps Script as a lightweight bi-directional backend.
+`sumaq-yachay` (Quechua for *Beautiful Knowledge*) is a modular, offline-first active recall and interactive learning application built with Angular, IndexedDB (Dexie.js), and direct Google Drive and Sheets APIs.
 
 It features a **Universal 5-Entity Learning Schema** that seamlessly adapts to technical architectures (e.g., Apache Kafka), philosophical texts (e.g., Nietzsche), and narrative fiction (e.g., Isabel Allende).
 
@@ -24,22 +24,6 @@ Run the documentation tests independently with:
 ```bash
 npm test -- --watch=false --ts-config=tsconfig.focused-spec.json --include=src/app/features/documentation/**/*.spec.ts
 ```
-
-## Master Catalog Cloning
-
-**Clone Master Catalog** is the only master-catalog import operation. The dialog retains a clone
-warning but has no clone/shared mode selector. It submits `{ action: 'CLONE_CATALOG', SheetId: url }`;
-the HTTP client adds `idToken`, with no `option` field. GAS requests wait up to 60 seconds.
-Cloning remains unavailable in Local Sample Data mode or while catalog items already exist.
-
-## Registering Data Sources
-
-**Register Source** supports **New data source** (the existing fields-based create operation) and
-**URL** (clone one existing Google Sheet). URL mode submits
-`{ action: 'CLONE_BOOK', SheetId: url }`; the HTTP client adds only `idToken`.
-It does not send catalog metadata or mode options and can add to a non-empty catalog.
-The clone operation requires administrator permissions and remote mode, retains the one-minute
-timeout, and refreshes the catalog after success. Editing remains fields-only.
 
 ## Study Session Search
 
@@ -70,7 +54,7 @@ npm test -- --watch=false --ts-config=tsconfig.focused-spec.json --include=src/a
 ## 📋 Table of Contents
 - [Architecture & Structural Design](#-architecture--structural-design)
 - [Universal 5-Entity Learning Schema](#-universal-5-entity-learning-schema)
-- [Backend (BE) Configuration & Google Apps Script Setup](#-backend-be-configuration--google-apps-script-setup)
+- [Backend Configuration](#-backend-configuration)
 - [Getting Started & Local Development](#-getting-started--local-development)
 - [GitHub Pages Deployment](#-github-pages-deployment)
 - [Code Generation & Build Commands](#-code-generation--build-commands)
@@ -103,7 +87,7 @@ The application follows a **Feature-Driven Domain-Driven Design (DDD)** structur
                                   ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                    INFRASTRUCTURE LAYER                         │
-│      (Dexie IndexedDB, Apps Script HTTP Client, WebLLM API)      │
+│        (Dexie IndexedDB, Google Drive adapter, WebLLM API)       │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -138,109 +122,28 @@ Instead of managing unique tabs for every subject, `sumaq-yachay` normalizes kno
 
 ---
 
-## ⚙️ Backend (BE) Configuration & Google Apps Script Setup
+## ⚙️ Backend Configuration
 
-`sumaq-yachay` uses **Google Sheets** as its database and **Google Apps Script** as a serverless API gateway.
-
-The Apps Script `countRows` trigger reads the master catalog's row 1 headers to locate `sheetId` and `count`, so those columns can be reordered. Each header must appear exactly once.
-
-### 1. Master Index Sheet Structure
-Create a Google Sheet titled **Master Index** with a tab named `Index`:
-
-| Type | SheetID | Name | Category | Active |
-| :--- | :--- | :--- | :--- | :--- |
-| `Definitions` | `1a8B...x9` | Kafka Core Concepts | `Technical` | `TRUE` |
-| `Timeline` | `3m4N...q7` | Allende Plot Arc | `Fiction` | `TRUE` |
-| `Quotes` | `9z2K...p1` | Zaratustra Passages | `Philosophy` | `TRUE` |
-
-### 2. Apps Script Endpoint (`Code.gs`)
-1. In your Google Sheet, navigate to **Extensions > Apps Script**.
-2. Replace the contents of `Code.gs` with the following code:
-
-```javascript
-/**
- * Handles HTTP GET requests — Syncs sheets data to client IndexedDB
- */
-function doGet(e) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const indexSheet = ss.getSheetByName("Index");
-  const indexData = getSheetData(indexSheet);
-  
-  const payload = {
-    index: indexData,
-    sheets: {}
-  };
-  
-  indexData.forEach(row => {
-    if (row.Active === true || row.Active === "TRUE") {
-      const targetSheet = ss.getSheetByName(row.Name);
-      if (targetSheet) {
-        payload.sheets[row.Name] = getSheetData(targetSheet);
-      }
-    }
-  });
-  
-  return ContentService.createTextOutput(JSON.stringify(payload))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-/**
- * Handles HTTP POST requests — Bi-directional write-back with LockService
- */
-function doPost(e) {
-  const lock = LockService.getScriptLock();
-  lock.tryLock(10000); // Prevent concurrent write race conditions
-  
-  try {
-    const contents = JSON.parse(e.postData.contents);
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const targetSheet = ss.getSheetByName(contents.targetSheet);
-    
-    if (!targetSheet) {
-      return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "Sheet not found" }))
-        .setMimeType(ContentService.MimeType.JSON);
-    }
-    
-    // Append or update row payload
-    targetSheet.appendRow(contents.rowValues);
-    
-    return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-function getSheetData(sheet) {
-  const values = sheet.getDataRange().getValues();
-  if (values.length < 2) return [];
-  const headers = values[0];
-  return values.slice(1).map(row => {
-    const obj = {};
-    headers.forEach((h, i) => obj[h] = row[i]);
-    return obj;
-  });
-}
-```
-
-### 3. Deployment Steps
-1. Click **Deploy > New deployment**.
-2. Select **Web app** as the deployment type.
-3. Configure settings:
-   * **Execute as:** `Me (your email)`
-   * **Who has access:** `Anyone` (required for seamless client fetching without OAuth prompt overhead).
-4. Copy the resulting **Web App URL** and add it to your `environment.ts` file in the Angular frontend:
+Google Drive is the only persistence provider:
 
 ```typescript
-// src/environments/environment.ts
 export const environment = {
-  production: false,
-  appsScriptUrl: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec'
-};
+  googleClientId: 'YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com',
+} as const;
 ```
+
+The client signs in with Google OAuth and uses the Drive and Sheets APIs directly. On first use it
+locates or creates the application's catalog, book folders, and spreadsheets inside the signed-in
+user's Drive.
+
+The Google OAuth client must be configured for the application's origin and must allow these scopes:
+
+```text
+https://www.googleapis.com/auth/drive.file
+https://www.googleapis.com/auth/spreadsheets
+```
+
+Set `googleClientId` to that OAuth web client ID.
 
 ---
 

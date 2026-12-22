@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
-import { PlaceGASMapper } from '../model/places-gas.mapper';
+import { PlaceDriveMapper } from '../model/places-drive.mapper';
 import { PlaceRaw, PlaceRecord } from '../model/places-model';
-import { PlaceGASRepository } from './places-gas-repository';
-import { PlaceQueryService } from './places-query.service';
+import { PlaceDriveRepository } from './places-drive-repository';
 import { PlaceRepository } from './places-repository';
+import { PlaceQueryService } from './places-query.service';
 
 const storageKey = (bookId: string, id: string): string => `${bookId}|${id}`;
 
@@ -58,7 +58,7 @@ const record: PlaceRecord = {
 
 describe('PlaceRepository', () => {
   const places = new FakePlacesTable();
-  const gasRepository = {
+  const driveRepository = {
     getDomain: vi.fn(),
     addDomainItem: vi.fn(),
     updateDomainItem: vi.fn(),
@@ -76,7 +76,7 @@ describe('PlaceRepository', () => {
     vi.resetAllMocks();
     TestBed.configureTestingModule({
       providers: [
-        { provide: PlaceGASRepository, useValue: gasRepository },
+        { provide: PlaceDriveRepository, useValue: driveRepository },
         {
           provide: LocalDBService,
           useValue: {
@@ -95,13 +95,13 @@ describe('PlaceRepository', () => {
   });
 
   it('maps and persists fetched rows with the fetch bookRow and owning bookId', async () => {
-    const mapper = new PlaceGASMapper();
+    const mapper = new PlaceDriveMapper();
     const raw: PlaceRaw = {
       ...mapper.toRaw({ ...record, id: 'place-1', itemRow: 21 }),
       bookId: '',
       bookRow: 0,
     };
-    gasRepository.getDomain.mockResolvedValue([raw]);
+    driveRepository.getDomain.mockResolvedValue([raw]);
 
     const result = await repository.getDomain(8);
 
@@ -111,20 +111,20 @@ describe('PlaceRepository', () => {
   });
 
   it('replaces the temporary ID after a successful create', async () => {
-    gasRepository.addDomainItem.mockImplementation(async () => {
+    driveRepository.addDomainItem.mockImplementation(async () => {
       expect(places.rows.get(storageKey('book-1', 'temp-1'))?.syncStatus).toBe('pending');
-      return { ...record, id: 'gas-id', syncStatus: 'synced' };
+      return { ...record, id: 'drive-id', syncStatus: 'synced' };
     });
 
     const saved = await repository.addDomainItem(record);
 
-    expect(saved.id).toBe('gas-id');
+    expect(saved.id).toBe('drive-id');
     expect(places.rows.has(storageKey('book-1', 'temp-1'))).toBe(false);
-    expect(places.rows.get(storageKey('book-1', 'gas-id'))?.syncStatus).toBe('synced');
+    expect(places.rows.get(storageKey('book-1', 'drive-id'))?.syncStatus).toBe('synced');
   });
 
   it('retains an error record when a create fails', async () => {
-    gasRepository.addDomainItem.mockRejectedValue(new Error('boom'));
+    driveRepository.addDomainItem.mockRejectedValue(new Error('boom'));
 
     await expect(repository.addDomainItem(record)).rejects.toThrow('boom');
 
@@ -135,11 +135,11 @@ describe('PlaceRepository', () => {
     const existing = { ...record, id: 'place-1', itemRow: 21, syncStatus: 'synced' as const };
     await places.put(existing);
 
-    gasRepository.deleteDomainItem.mockRejectedValueOnce(new Error('boom'));
+    driveRepository.deleteDomainItem.mockRejectedValueOnce(new Error('boom'));
     await expect(repository.deleteDomainItem(existing)).rejects.toThrow('boom');
     expect(places.rows.has(storageKey('book-1', 'place-1'))).toBe(true);
 
-    gasRepository.deleteDomainItem.mockResolvedValueOnce(undefined);
+    driveRepository.deleteDomainItem.mockResolvedValueOnce(undefined);
     await repository.deleteDomainItem(existing);
     expect(places.rows.has(storageKey('book-1', 'place-1'))).toBe(false);
   });
