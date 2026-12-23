@@ -143,15 +143,9 @@ export class GoogleDriveDomainApiService<
     const headers = this.ensuredDomains.get(`${book.spreadsheetId}:${domain}`);
     if (!headers) throw new Error(`Headers for "${domain}" were not resolved.`);
     const id = String(rowData['id'] ?? '').trim();
-    const itemRow = Number(rowData['itemRow'] ?? 0);
-    const current = itemRow
-      ? {
-          row: itemRow,
-          record: await this.readExistingRow(book.spreadsheetId, domain, itemRow, headers),
-        }
-      : (await this.readTableWithHeaders(book.spreadsheetId, domain)).rows.find(
-          (row) => String(row.record['id'] ?? '') === id,
-        );
+    const current = (await this.readTableWithHeaders(book.spreadsheetId, domain)).rows.find(
+      (row) => String(row.record['id'] ?? '') === id,
+    );
     if (!current) throw new Error(`Record "${id}" was not found in ${domain}.`);
     const row = {
       ...current.record,
@@ -176,15 +170,15 @@ export class GoogleDriveDomainApiService<
     _bookId: string,
     domain: string,
     itemId: string,
-    itemRow: number,
+    _itemRow: number,
     signal?: AbortSignal,
   ): Promise<void> {
     const book = await this.resolveBook(bookRow);
     const sheet = await this.getSheet(book.spreadsheetId, domain);
     if (!sheet) throw new Error(`Sheet "${domain}" was not found.`);
-    const current = itemRow
-      ? { row: itemRow, record: { id: itemId } }
-      : (await this.readIds(book.spreadsheetId, domain)).find((row) => row.record['id'] === itemId);
+    const current = (await this.readIds(book.spreadsheetId, domain)).find(
+      (row) => String(row.record['id'] ?? '') === itemId,
+    );
     if (!current) throw new Error(`Record "${itemId}" was not found in ${domain}.`);
     await this.api.sheets(book.spreadsheetId, ':batchUpdate', {
       method: 'POST',
@@ -334,20 +328,6 @@ export class GoogleDriveDomainApiService<
       return table.rows.map((row) => ({ row: row.row, record: { id: row.record['id'] } }));
     }
     return this.readIds(spreadsheetId, domain);
-  }
-
-  private async readExistingRow(
-    spreadsheetId: string,
-    domain: string,
-    row: number,
-    headers: string[],
-  ): Promise<Record<string, unknown>> {
-    const range = `${quoteSheetTitle(domain)}!A${row}:${this.columnLetter(headers.length)}${row}`;
-    const response = await this.api.sheets<GoogleValueRange>(
-      spreadsheetId,
-      `/values/${encodeURIComponent(range)}`,
-    );
-    return this.recordFromValues(headers, response.values?.[0] ?? []);
   }
 
   private async readTableWithHeaders(spreadsheetId: string, domain: string) {

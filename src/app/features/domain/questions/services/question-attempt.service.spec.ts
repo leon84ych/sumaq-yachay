@@ -7,6 +7,7 @@ import { QuestionAttempt, QuestionQuizSession } from '../model/question-attempt.
 import { QuestionAttemptService, QUIZ_HISTORY_PREVIEW_LENGTH } from './question-attempt.service';
 import { QuestionPracticeItem } from './question-practice.service';
 import { QuizHistoryDriveService } from './quiz-history-drive.service';
+import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
 
 describe('QuestionAttemptService', () => {
   let attempts: QuestionAttempt[];
@@ -29,6 +30,10 @@ describe('QuestionAttemptService', () => {
         {
           provide: LocalDBService,
           useValue: { indexedDB: createDatabase(attempts, sessions) },
+        },
+        {
+          provide: GoogleAuthService,
+          useValue: { currentUser: () => ({ email: 'reader@example.com' }) },
         },
       ],
     });

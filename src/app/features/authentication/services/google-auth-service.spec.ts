@@ -4,15 +4,18 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GoogleAuthService } from './google-auth-service';
+import { LocalDBService } from '../../../shared/local-db/local-db.service';
 
 describe('GoogleAuthService GIS OAuth', () => {
   let callback: ((response: { access_token?: string; expires_in?: number }) => void) | undefined;
   let requestAccessToken: ReturnType<typeof vi.fn>;
+  let clearAllTables: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     localStorage.clear();
     callback = undefined;
     requestAccessToken = vi.fn();
+    clearAllTables = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('google', {
       accounts: {
         oauth2: {
@@ -43,6 +46,7 @@ describe('GoogleAuthService GIS OAuth', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: Router, useValue: { navigateByUrl: vi.fn().mockResolvedValue(true) } },
+        { provide: LocalDBService, useValue: { clearAllTables } },
       ],
     });
   });
@@ -87,5 +91,54 @@ describe('GoogleAuthService GIS OAuth', () => {
     await vi.waitFor(() => expect(service.isSignedIn()).toBe(true));
     expect(service.idToken()).toBe('restored-token');
     expect(TestBed.inject(Router).navigateByUrl).not.toHaveBeenCalled();
+  });
+
+  it('clears local data when logging out', async () => {
+    const service = TestBed.inject(GoogleAuthService);
+
+    await service.logout();
+
+    expect(clearAllTables).toHaveBeenCalledOnce();
+    expect(localStorage.getItem('sumaq_yachay_google_session')).toBeNull();
+    expect(localStorage.getItem('sumaq_yachay_google_account')).toBeNull();
+  });
+
+  it('clears local data when a different Google account signs in', async () => {
+    localStorage.setItem('sumaq_yachay_google_account', 'previous@example.com');
+    const service = TestBed.inject(GoogleAuthService);
+    service.signIn();
+
+    callback?.({ access_token: 'new-account-token', expires_in: 3600 });
+    await vi.waitFor(() =>
+      expect(service.currentUser()).toMatchObject({ email: 'reader@example.com' }),
+    );
+
+    expect(clearAllTables).toHaveBeenCalledOnce();
+  });
+
+  it('clears unowned legacy data on the first validated sign-in', async () => {
+    const service = TestBed.inject(GoogleAuthService);
+    service.signIn();
+
+    callback?.({ access_token: 'validated-token', expires_in: 3600 });
+    await vi.waitFor(() => expect(service.isSignedIn()).toBe(true));
+
+    expect(clearAllTables).toHaveBeenCalledOnce();
+  });
+
+  it('does not publish a token when the profile cannot identify the account', async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(
+      new Response(JSON.stringify({ user: { displayName: 'Reader' } }), { status: 200 }),
+    );
+    const service = TestBed.inject(GoogleAuthService);
+    service.signIn();
+
+    callback?.({ access_token: 'unverified-token', expires_in: 3600 });
+    await vi.waitFor(() => expect(service.authError()).toContain('verified account identifier'));
+
+    expect(service.idToken()).toBeNull();
+    expect(service.isSignedIn()).toBe(false);
+    expect(service.reconnectRequired()).toBe(true);
+    expect(clearAllTables).toHaveBeenCalledOnce();
   });
 });

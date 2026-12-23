@@ -62,6 +62,7 @@ export class QuizHistoryDriveService {
     this.destroyRef.onDestroy(() => this.window?.removeEventListener('online', resume));
     effect(() => {
       this.auth.idToken();
+      this.auth.currentUser();
       this.config.localSampleDataEnabled();
       resume();
     });
@@ -82,8 +83,14 @@ export class QuizHistoryDriveService {
 
   async reconcile(): Promise<void> {
     if (!this.canSync()) return;
+    const ownerEmail = this.activeEmail();
     const pending = await this.database.quizSessions
-      .filter((session) => session.syncStatus !== 'synced')
+      .filter(
+        (session) =>
+          session.syncStatus !== 'synced' &&
+          !!ownerEmail &&
+          session.ownerEmail?.toLowerCase() === ownerEmail,
+      )
       .toArray();
     const syncResults = await Promise.allSettled(pending.map((session) => this.save(session.id)));
     for (const result of syncResults) {
@@ -102,7 +109,7 @@ export class QuizHistoryDriveService {
   }
 
   private canSync(): boolean {
-    return !this.config.isLocalSampleDataEnabled() && !!this.auth.idToken();
+    return !this.config.isLocalSampleDataEnabled() && !!this.auth.idToken() && !!this.activeEmail();
   }
 
   private async saveNow(sessionId: string): Promise<void> {
@@ -111,6 +118,10 @@ export class QuizHistoryDriveService {
       this.database.questionAttempts.where('sessionId').equals(sessionId).toArray(),
     ]);
     if (!session || attempts.length === 0) return;
+    const ownerEmail = this.activeEmail();
+    if (!ownerEmail || session.ownerEmail?.toLowerCase() !== ownerEmail) {
+      throw new Error('Quiz history belongs to a different Google account.');
+    }
     await this.database.quizSessions.update(sessionId, {
       syncStatus: 'pending',
       updatedAt: session.updatedAt ?? new Date().toISOString(),
@@ -142,6 +153,7 @@ export class QuizHistoryDriveService {
         driveItemId,
         driveItemRow,
         syncStatus: 'synced',
+        ownerEmail: this.activeEmail() || undefined,
       });
     } catch (error) {
       await this.database.quizSessions.update(sessionId, { syncStatus: 'error' });
@@ -217,6 +229,7 @@ export class QuizHistoryDriveService {
       driveItemId: remote.id,
       driveItemRow: remote.itemRow,
       syncStatus: 'synced',
+      ownerEmail: this.activeEmail() || undefined,
     };
     const questionById = new Map(
       session.questions.map((question) => [question.questionId, question]),
@@ -328,5 +341,9 @@ export class QuizHistoryDriveService {
   private parseNumber(value: unknown): number | undefined {
     const number = Number(value);
     return Number.isFinite(number) && number > 0 ? number : undefined;
+  }
+
+  private activeEmail(): string {
+    return this.auth.currentUser()?.email.trim().toLowerCase() ?? '';
   }
 }

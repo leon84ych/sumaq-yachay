@@ -42,6 +42,9 @@ I'm a Systems Engineer interested in building tools that help learn, understand 
 
 ### 🤝 Connect with me
 
+* 📧 **Email:** [leon84ych@gmail.com](mailto:leon84ych@gmail.com)
+* 📱 **Cell phone:** [+57 321 278 8749](tel:+573212788749)
+
 <p align="left">
   <a href="https://www.instagram.com/leon84ych/" target="_blank">
     <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />

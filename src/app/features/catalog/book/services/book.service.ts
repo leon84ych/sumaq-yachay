@@ -282,7 +282,7 @@ export class BookService {
           message.includes('Invalid or expired Google token')
         ) {
           console.warn('Google token expired; logging the user out.');
-          this.authService.logout();
+          await this.authService.logout();
         }
 
         if (response.status !== 'success' || !Array.isArray(response.data.rows)) {
@@ -342,7 +342,7 @@ export class BookService {
           response.status === Status.ERROR &&
           message.includes('Invalid or expired Google token')
         ) {
-          this.authService.logout();
+          await this.authService.logout();
         }
         if (
           response.status !== Status.SUCCESS ||
