@@ -22,8 +22,8 @@
 }
 
 .card.inactive {
-  opacity: 0.7;
-  background: #fafbfb;
+  background: var(--background);
+  border-style: dashed;
 }
 
 .card-header {

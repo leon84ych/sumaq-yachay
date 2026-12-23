@@ -85,7 +85,13 @@ describe('QuizHistoryDriveService', () => {
             localSampleDataEnabled: signal(false),
           },
         },
-        { provide: GoogleAuthService, useValue: { idToken: () => 'token' } },
+        {
+          provide: GoogleAuthService,
+          useValue: {
+            idToken: () => 'token',
+            currentUser: signal({ email: 'reader@example.com' }),
+          },
+        },
         {
           provide: LocalDBService,
           useValue: {
@@ -116,6 +122,7 @@ describe('QuizHistoryDriveService', () => {
   });
 
   it('creates QUIZ_HISTORY and uploads compact session data without free responses', async () => {
+    session.ownerEmail = 'reader@example.com';
     await TestBed.inject(QuizHistoryDriveService).save(session.id);
 
     expect(api['createDomain']).toHaveBeenCalledWith(
@@ -134,5 +141,16 @@ describe('QuizHistoryDriveService', () => {
     expect(String(payload['questions'])).not.toContain('question-2');
     expect(String(payload['questions'])).not.toContain('This question was not attempted');
     expect(session).toMatchObject({ driveItemId: 'drive-row-1', syncStatus: 'synced' });
+  });
+
+  it('does not upload quiz history owned by another account', async () => {
+    session.ownerEmail = 'other@example.com';
+
+    await expect(TestBed.inject(QuizHistoryDriveService).save(session.id)).rejects.toThrow(
+      'different Google account',
+    );
+
+    expect(api['createDomain']).not.toHaveBeenCalled();
+    expect(api['addDomainItem']).not.toHaveBeenCalled();
   });
 });

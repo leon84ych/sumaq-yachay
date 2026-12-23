@@ -40,4 +40,5 @@ export interface QuestionQuizSession {
   syncStatus?: 'pending' | 'synced' | 'error';
   driveItemId?: string;
   driveItemRow?: number;
+  ownerEmail?: string;
 }

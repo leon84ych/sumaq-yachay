@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { PermissionService } from '../../../core/services/permission/permission.service';
 import { environment } from '../../../../environments/environment';
+import { LocalDBService } from '../../../shared/local-db/local-db.service';
 
 export interface UserProfile {
   name: string;
@@ -41,16 +42,15 @@ declare const google: {
   };
 };
 
-const GOOGLE_SCOPES = [
-  'https://www.googleapis.com/auth/drive.file',
-  'https://www.googleapis.com/auth/spreadsheets',
-].join(' ');
+const GOOGLE_SCOPES = 'https://www.googleapis.com/auth/drive.file';
 const GOOGLE_SESSION_KEY = 'sumaq_yachay_google_session';
+const GOOGLE_ACCOUNT_KEY = 'sumaq_yachay_google_account';
 
 @Injectable({ providedIn: 'root' })
 export class GoogleAuthService {
   private readonly router = inject(Router);
   private readonly permissionService = inject(PermissionService);
+  private readonly localDB = inject(LocalDBService);
   private tokenClient: GoogleTokenClient | null = null;
   private accessTokenExpiresAt = 0;
   private requestMode: 'interactive' | 'restore' | null = null;
@@ -73,7 +73,9 @@ export class GoogleAuthService {
       error_callback: (error) => {
         if (this.requestMode === 'restore') {
           localStorage.removeItem(GOOGLE_SESSION_KEY);
+          localStorage.removeItem(GOOGLE_ACCOUNT_KEY);
           this.reconnectRequired.set(true);
+          void this.localDB.clearAllTables();
         }
         this.requestMode = null;
         console.error('Google OAuth request failed:', error);
@@ -131,17 +133,18 @@ export class GoogleAuthService {
     this.tokenClient?.requestAccessToken({ prompt: '' });
   }
 
-  clearSession(): void {
+  async clearSession(): Promise<void> {
     const token = this.idToken();
     if (token && typeof google !== 'undefined' && google.accounts?.oauth2) {
       google.accounts.oauth2.revoke(token);
     }
     this.clearToken();
+    await this.localDB.clearAllTables();
   }
 
-  logout(): void {
-    this.clearSession();
-    this.router.navigateByUrl('/catalog');
+  async logout(): Promise<void> {
+    await this.clearSession();
+    await this.router.navigateByUrl('/catalog');
   }
 
   private clearToken(removeSessionMarker = true): void {
@@ -150,12 +153,59 @@ export class GoogleAuthService {
     this.accessTokenExpiresAt = 0;
     this.permissionService.setRole('guest');
     if (removeSessionMarker) localStorage.removeItem(GOOGLE_SESSION_KEY);
+    if (removeSessionMarker) localStorage.removeItem(GOOGLE_ACCOUNT_KEY);
   }
 
   private async handleTokenResponse(response: GoogleTokenResponse): Promise<void> {
     if (!response.access_token) {
+      if (this.requestMode === 'restore') {
+        localStorage.removeItem(GOOGLE_SESSION_KEY);
+        localStorage.removeItem(GOOGLE_ACCOUNT_KEY);
+        void this.localDB.clearAllTables();
+      }
       this.authError.set(response.error || 'Google authorization did not return an access token.');
       this.requestMode = null;
+      return;
+    }
+    try {
+      const profileResponse = await fetch(
+        'https://www.googleapis.com/drive/v3/about?fields=user(displayName%2CemailAddress%2CphotoLink)',
+        { headers: { Authorization: `Bearer ${response.access_token}` } },
+      );
+      if (profileResponse.ok) {
+        const profile = (await profileResponse.json()) as GoogleDriveAbout;
+        const user = {
+          name: profile.user?.displayName ?? profile.user?.emailAddress ?? 'Google Drive',
+          email: profile.user?.emailAddress ?? '',
+          picture: profile.user?.photoLink ?? '',
+        };
+        const normalizedEmail = user.email.trim().toLowerCase();
+        if (!normalizedEmail) {
+          await this.rejectTokenResponse(
+            response.access_token,
+            'Google authorization did not provide a verified account identifier.',
+          );
+          return;
+        }
+        const previousAccount = localStorage.getItem(GOOGLE_ACCOUNT_KEY);
+        if (!previousAccount || previousAccount.toLowerCase() !== normalizedEmail) {
+          await this.localDB.clearAllTables();
+        }
+        localStorage.setItem(GOOGLE_ACCOUNT_KEY, normalizedEmail);
+        this.currentUser.set(user);
+      } else {
+        await this.rejectTokenResponse(
+          response.access_token,
+          'Google could not validate the authorized account.',
+        );
+        return;
+      }
+    } catch (error) {
+      console.warn('Failed to load Google Drive profile:', error);
+      await this.rejectTokenResponse(
+        response.access_token,
+        'Google could not validate the authorized account.',
+      );
       return;
     }
     this.idToken.set(response.access_token);
@@ -164,27 +214,20 @@ export class GoogleAuthService {
     this.reconnectRequired.set(false);
     this.authError.set(null);
     this.permissionService.setRole('admin');
-
-    try {
-      const profileResponse = await fetch(
-        'https://www.googleapis.com/drive/v3/about?fields=user(displayName%2CemailAddress%2CphotoLink)',
-        { headers: { Authorization: `Bearer ${response.access_token}` } },
-      );
-      if (profileResponse.ok) {
-        const profile = (await profileResponse.json()) as GoogleDriveAbout;
-        this.currentUser.set({
-          name: profile.user?.displayName ?? profile.user?.emailAddress ?? 'Google Drive',
-          email: profile.user?.emailAddress ?? '',
-          picture: profile.user?.photoLink ?? '',
-        });
-      }
-    } catch (error) {
-      console.warn('Failed to load Google Drive profile:', error);
-      this.currentUser.set({ name: 'Google Drive', email: '', picture: '' });
-    }
     if (this.requestMode === 'interactive') {
       await this.router.navigateByUrl('/catalog');
     }
     this.requestMode = null;
+  }
+
+  private async rejectTokenResponse(token: string, message: string): Promise<void> {
+    if (typeof google !== 'undefined' && google.accounts?.oauth2) {
+      google.accounts.oauth2.revoke(token);
+    }
+    this.clearToken();
+    this.reconnectRequired.set(true);
+    this.authError.set(message);
+    this.requestMode = null;
+    await this.localDB.clearAllTables();
   }
 }

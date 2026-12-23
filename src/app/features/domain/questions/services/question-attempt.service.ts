@@ -4,6 +4,7 @@ import { QuestionAttempt } from '../model/question-attempt.model';
 import { QuestionQuizSession, QuestionQuizSessionStatus } from '../model/question-attempt.model';
 import { QuestionPracticeItem } from './question-practice.service';
 import { QuizHistoryDriveService } from './quiz-history-drive.service';
+import { GoogleAuthService } from '../../../authentication/services/google-auth-service';
 
 export type NewQuestionAttempt = Omit<QuestionAttempt, 'id' | 'timestamp'> & {
   timestamp?: string;
@@ -43,6 +44,7 @@ export interface QuestionBookHistory {
 export class QuestionAttemptService {
   private readonly dbService = inject(LocalDBService);
   private readonly drive = inject(QuizHistoryDriveService);
+  private readonly auth = inject(GoogleAuthService);
 
   async record(attempt: NewQuestionAttempt): Promise<number> {
     const id = await this.dbService.indexedDB.questionAttempts.add({
@@ -95,6 +97,7 @@ export class QuestionAttemptService {
             status: 'abandoned',
             updatedAt: startedAt,
             syncStatus: 'pending',
+            ownerEmail: session.ownerEmail ?? this.activeEmail(),
             questions: session.questions.filter((question) =>
               attemptedIds.has(question.questionId),
             ),
@@ -114,6 +117,7 @@ export class QuestionAttemptService {
             status: 'in_progress',
             updatedAt: startedAt,
             syncStatus: 'pending',
+            ownerEmail: this.activeEmail() || undefined,
             questions: bookQuestions.map((question) => {
               const preview = question.question.replace(/\s+/g, ' ').trim();
               return {
@@ -154,6 +158,7 @@ export class QuestionAttemptService {
         status: 'abandoned',
         updatedAt,
         syncStatus: 'pending',
+        ownerEmail: (session.ownerEmail ?? this.activeEmail()) || undefined,
         questions: session.questions.filter((question) => attemptedIds.has(question.questionId)),
       });
       void this.saveToDrive(session.id);
@@ -260,5 +265,9 @@ export class QuestionAttemptService {
     } catch (error) {
       console.warn(`Could not persist quiz session "${sessionId}" to Drive:`, error);
     }
+  }
+
+  private activeEmail(): string {
+    return this.auth.currentUser()?.email.trim().toLowerCase() ?? '';
   }
 }

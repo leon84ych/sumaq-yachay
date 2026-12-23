@@ -142,8 +142,8 @@ export class LoginComponent implements AfterViewInit {
     this.authService.signIn();
   }
 
-  logout(): void {
-    this.authService.logout();
+  async logout(): Promise<void> {
+    await this.authService.logout();
     setTimeout(() => this.initializeGoogleIdentity(), 0);
   }
 }
