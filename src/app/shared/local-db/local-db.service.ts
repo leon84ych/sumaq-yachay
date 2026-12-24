@@ -26,7 +26,6 @@ import {
 } from '../../core/services/storage/local-sample-data';
 import { Domain } from '../../features/domain/shared/model/domain-shared-model';
 import type { ThemaStandard } from '../thema/thema.service';
-import { normalizeThema } from '../../features/catalog/book/models/book-item.model';
 import type { BookLookupCacheEntry } from '../book-lookup/book-lookup.models';
 
 export interface PendingDomainWrite {
@@ -46,15 +45,14 @@ export interface PendingDomainWrite {
   deleteAfterCreate?: boolean;
 }
 
-const VERSION_ONE_STORES = {
-  books:
-    'id, row, subject, topic, name, author, description, source, studying, syncStatus, updatedAt',
+const STORES = {
+  books: 'id, row, name, author, description, source, studying, syncStatus, updatedAt',
   indexes: '[bookId+id], bookId, id, row, book, author, *tags',
   tags: '[bookId+id], bookId, id, row, name, scope, subject, topic, book, author',
   quotes: '[bookId+id], bookId, id, bookRow, itemRow, author, *tags',
   concepts: '[bookId+id], bookId, id, bookRow, itemRow, category, *tags',
   passages: '[bookId+id], bookId, id, bookRow, itemRow, author, *tags',
-  characters: '[bookId+id], bookId, id, bookRow, itemRow, role, nature, *tags',
+  characters: '[bookId+id], bookId, id, bookRow, itemRow, roleType, nature, *tags',
   glossary: '[bookId+id], bookId, id, bookRow, itemRow, term, partOfSpeech, *tags',
   places: '[bookId+id], bookId, id, bookRow, itemRow, name, type, nature, *tags',
   relations:
@@ -64,6 +62,15 @@ const VERSION_ONE_STORES = {
   bookEvents:
     '[bookId+id], bookId, id, bookRow, itemRow, eventOrder, mainCharacterId, placeId, *tags',
   questions: '[bookId+id], bookId, id, bookRow, itemRow, type, sourceDomain, *tags',
+  notes: '[bookId+id], bookId, id, bookRow, itemRow, title, type, *tags',
+  questionAttempts: '++id, questionId, bookId, bookRow, sessionId, timestamp, type',
+  quizSessions: 'id, batchId, bookId, startedAt, status, completedAt',
+  metadata: 'key',
+  languages: 'key',
+  pendingDomainWrites: '[domain+bookId+id], [domain+state], bookId',
+  conceptCategories: '[bookId+key], bookId',
+  themaStandards: 'id, version, language',
+  bookLookupCache: 'isbn, cachedAt',
 } as const;
 
 function migrateCharacterRole(record: Record<string, unknown>): void {
@@ -115,93 +122,7 @@ export class IndexedDB extends Dexie {
 
   constructor(databaseName = 'LocalDB') {
     super(databaseName);
-    this.version(1).stores(VERSION_ONE_STORES);
-    this.version(2).stores({
-      questionAttempts: '++id, questionId, bookId, bookRow, timestamp, type',
-    });
-    this.version(3).stores({ metadata: 'key' });
-    this.version(4).stores({ languages: 'key' });
-    this.version(5).stores({ pendingDomainWrites: '[domain+bookId+id], [domain+state], bookId' });
-    this.version(6).stores({
-      notes: '[bookId+id], bookId, id, bookRow, itemRow, title, type, *tags',
-    });
-    this.version(7)
-      .stores({
-        characters: '[bookId+id], bookId, id, bookRow, itemRow, roleType, nature, *tags',
-      })
-      .upgrade(async (transaction) => {
-        await transaction.table('characters').toCollection().modify(migrateCharacterRole);
-        await transaction
-          .table<PendingDomainWrite>('pendingDomainWrites')
-          .toCollection()
-          .modify((write) => {
-            if (write.domain === 'CHARACTER') migrateCharacterRole(write.record);
-          });
-      });
-    this.version(8)
-      .stores({})
-      .upgrade(async (transaction) => {
-        await transaction.table('characters').toCollection().modify(migrateCharacterSource);
-        await transaction
-          .table<PendingDomainWrite>('pendingDomainWrites')
-          .toCollection()
-          .modify((write) => {
-            if (write.domain === 'CHARACTER') migrateCharacterSource(write.record);
-          });
-      });
-    this.version(9).stores({ conceptCategories: '[bookId+key], bookId' });
-    this.version(10)
-      .stores({})
-      .upgrade(async (transaction) => {
-        await transaction
-          .table('indexes')
-          .toCollection()
-          .filter((record: IndexRecord) => !record.name)
-          .delete();
-        await transaction
-          .table<PendingDomainWrite>('pendingDomainWrites')
-          .toCollection()
-          .filter((write) => write.domain === 'INDEX')
-          .delete();
-      });
-    this.version(11).stores({ themaStandards: 'id, version, language' });
-    this.version(12)
-      .stores({})
-      .upgrade(async (transaction) => {
-        await transaction
-          .table('books')
-          .toCollection()
-          .modify((record) => {
-            if (!record['thema']) record['thema'] = normalizeThema(undefined);
-          });
-      });
-    this.version(13).stores({ bookLookupCache: 'isbn, cachedAt' });
-    this.version(14)
-      .stores({
-        questionAttempts: '++id, questionId, bookId, bookRow, sessionId, timestamp, type',
-        quizSessions: 'id, batchId, bookId, startedAt, status, completedAt',
-      })
-      .upgrade(async (transaction) => {
-        await transaction
-          .table<QuestionAttempt>('questionAttempts')
-          .toCollection()
-          .modify((attempt) => {
-            if (!attempt.sessionId) attempt.sessionId = `legacy-${attempt.bookId}-${attempt.id}`;
-          });
-        this.version(15)
-          .stores({
-            books: 'id, row, name, author, description, source, studying, syncStatus, updatedAt',
-          })
-          .upgrade(async (transaction) => {
-            await transaction
-              .table<BookRecord>('books')
-              .toCollection()
-              .modify((book) => {
-                if (typeof book.studying !== 'boolean') book.studying = true;
-                delete (book as BookRecord & { active?: boolean }).active;
-              });
-          });
-      });
+    this.version(1).stores(STORES);
   }
 }
 

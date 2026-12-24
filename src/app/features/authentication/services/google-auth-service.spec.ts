@@ -5,17 +5,25 @@ import { Router } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GoogleAuthService } from './google-auth-service';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
+import { BeAuthApiService } from '../../../core/infrastructure/be-api/be-auth-api.service';
+import { ConfigService } from '../../../core/services/config/config.service';
 
 describe('GoogleAuthService GIS OAuth', () => {
   let callback: ((response: { access_token?: string; expires_in?: number }) => void) | undefined;
   let requestAccessToken: ReturnType<typeof vi.fn>;
   let clearAllTables: ReturnType<typeof vi.fn>;
+  let sampleMode: boolean;
+  let setLocalSampleDataEnabled: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     localStorage.clear();
     callback = undefined;
     requestAccessToken = vi.fn();
     clearAllTables = vi.fn().mockResolvedValue(undefined);
+    sampleMode = false;
+    setLocalSampleDataEnabled = vi.fn((enabled: boolean) => {
+      sampleMode = enabled;
+    });
     vi.stubGlobal('google', {
       accounts: {
         oauth2: {
@@ -47,6 +55,22 @@ describe('GoogleAuthService GIS OAuth', () => {
       providers: [
         { provide: Router, useValue: { navigateByUrl: vi.fn().mockResolvedValue(true) } },
         { provide: LocalDBService, useValue: { clearAllTables } },
+        {
+          provide: ConfigService,
+          useValue: {
+            isLocalSampleDataEnabled: () => sampleMode,
+            setLocalSampleDataEnabled,
+          },
+        },
+        {
+          provide: BeAuthApiService,
+          useValue: {
+            enabled: false,
+            signIn: vi.fn(),
+            currentUser: vi.fn(),
+            logout: vi.fn(),
+          },
+        },
       ],
     });
   });
@@ -140,5 +164,65 @@ describe('GoogleAuthService GIS OAuth', () => {
     expect(service.isSignedIn()).toBe(false);
     expect(service.reconnectRequired()).toBe(true);
     expect(clearAllTables).toHaveBeenCalledOnce();
+  });
+
+  it('uses backend session login when the backend API is configured', async () => {
+    const backend = {
+      enabled: true,
+      signIn: vi.fn().mockResolvedValue(undefined),
+      logout: vi.fn().mockResolvedValue(undefined),
+      currentUser: vi.fn().mockResolvedValue({
+        id: 'user-1',
+        provider: 'google',
+        providerSubject: 'google-1',
+        email: 'reader@example.com',
+        name: 'Reader',
+        pictureUrl: 'https://example.com/avatar.png',
+        role: 'USER',
+      }),
+    };
+    TestBed.overrideProvider(BeAuthApiService, { useValue: backend });
+    const service = TestBed.inject(GoogleAuthService);
+
+    service.signIn();
+    expect(backend.signIn).toHaveBeenCalledOnce();
+
+    service.restoreSession();
+    await vi.waitFor(() =>
+      expect(service.currentUser()).toMatchObject({
+        email: 'reader@example.com',
+      }),
+    );
+    expect(service.isSignedIn()).toBe(true);
+    expect(service.idToken()).toBeNull();
+    expect(requestAccessToken).not.toHaveBeenCalled();
+  });
+
+  it('removes loaded sample data after a backend session is restored', async () => {
+    sampleMode = true;
+    localStorage.setItem('sumaq_yachay_google_account', 'reader@example.com');
+    TestBed.overrideProvider(BeAuthApiService, {
+      useValue: {
+        enabled: true,
+        signIn: vi.fn(),
+        logout: vi.fn(),
+        currentUser: vi.fn().mockResolvedValue({
+          id: 'user-1',
+          provider: 'google',
+          providerSubject: 'google-1',
+          email: 'reader@example.com',
+          name: 'Reader',
+          pictureUrl: '',
+          role: 'USER',
+        }),
+      },
+    });
+    const service = TestBed.inject(GoogleAuthService);
+
+    service.restoreSession();
+    await vi.waitFor(() => expect(service.currentUser()).not.toBeNull());
+
+    expect(clearAllTables).toHaveBeenCalledOnce();
+    expect(setLocalSampleDataEnabled).toHaveBeenCalledWith(false);
   });
 });

@@ -239,13 +239,42 @@ export class BookService {
   async loadFromLocal(): Promise<void> {
     this.isLoading.set(true);
     try {
-      const localItems = await this.localDBService.indexedDB.books.toArray();
+      const localItems = await this.removeSyncedBookDuplicates();
       this.items.set(localItems);
     } catch (err) {
       console.error('Failed to load books from IndexedDB:', err);
     } finally {
       this.isLoading.set(false);
     }
+  }
+
+  private async removeSyncedBookDuplicates(): Promise<BookRecord[]> {
+    const table = this.localDBService.indexedDB.books;
+    const books = await table.toArray();
+    const syncedKeys = new Set(
+      books
+        .filter((book) => book.syncStatus === 'synced')
+        .map((book) => this.bookDuplicateKey(book)),
+    );
+    const staleIds = books
+      .filter((book) => book.syncStatus !== 'synced' && syncedKeys.has(this.bookDuplicateKey(book)))
+      .map((book) => book.id);
+    if (staleIds.length) {
+      await this.localDBService.indexedDB.transaction('rw', table, async () => {
+        await Promise.all(staleIds.map((id) => table.delete(id)));
+      });
+      return books.filter((book) => !staleIds.includes(book.id));
+    }
+    return books;
+  }
+
+  private bookDuplicateKey(book: BookRecord): string {
+    return JSON.stringify([
+      book.name.trim().toLocaleLowerCase(),
+      book.author.trim().toLocaleLowerCase(),
+      book.isbn.trim(),
+      book.row,
+    ]);
   }
 
   /**
@@ -256,7 +285,7 @@ export class BookService {
       return;
     }
 
-    if (!this.authService.idToken()) {
+    if (!this.authService.isSignedIn()) {
       this.errorMessage.set('BOOK.ERRORS.authRequired');
       console.warn('Sync aborted: User is not authenticated with Google.');
       return;
@@ -321,7 +350,7 @@ export class BookService {
 
   async mergeFromRemote(): Promise<void> {
     if (this.configService.isLocalSampleDataEnabled() || this.catalogSyncMode()) return;
-    if (!this.authService.idToken()) {
+    if (!this.authService.isSignedIn()) {
       this.errorMessage.set('BOOK.ERRORS.authRequired');
       return;
     }
@@ -456,15 +485,25 @@ export class BookService {
         syncStatus: 'synced',
         updatedAt: createResponse.data?.updatedAt ?? item.updatedAt,
       };
-      // Update local record with server response
-      await this.localDBService.indexedDB.books.put(syncedItem);
+      await this.localDBService.indexedDB.transaction(
+        'rw',
+        this.localDBService.indexedDB.books,
+        async () => {
+          if (syncedItem.id !== item.id) {
+            await this.localDBService.indexedDB.books.delete(item.id);
+          }
+          await this.localDBService.indexedDB.books.put(syncedItem);
+        },
+      );
       await this.languageService.remember(syncedItem.language);
 
       // Return a new array: mutating in place would not notify the signal
       this.items.update((items) =>
         items.some((i) => i.id === syncedItem.id)
-          ? items.map((i) => (i.id === syncedItem.id ? syncedItem : i))
-          : [...items, syncedItem],
+          ? items
+              .filter((i) => i.id !== item.id || i.id === syncedItem.id)
+              .map((i) => (i.id === syncedItem.id ? syncedItem : i))
+          : [...items.filter((i) => i.id !== item.id), syncedItem],
       );
     } finally {
       this.globalLoadingService.end(operation);
@@ -490,7 +529,7 @@ export class BookService {
       await this.deleteItem(item.id);
       return true;
     }
-    if (!this.authService.idToken()) {
+    if (!this.authService.isSignedIn()) {
       this.errorMessage.set('BOOK.ERRORS.authRequired');
       return false;
     }
