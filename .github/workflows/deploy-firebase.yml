@@ -27,7 +27,7 @@ jobs:
         run: npm ci
 
       - name: Build Angular production bundle
-        run: npm run build -- --configuration=production
+        run: npm run build:firebase
 
       - name: Authenticate to Google Cloud via WIF
         uses: google-github-actions/auth@v2

@@ -10,13 +10,16 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((error: unknown) => {
       const httpError =
         error instanceof HttpErrorResponse ? error : new HttpErrorResponse({ error });
+      if (req.url.endsWith('/api/auth/me') && httpError.status === 401) {
+        return throwError(() => httpError);
+      }
       const errorMessage = getErrorMessage(httpError);
 
       globalMessageService.showError(errorMessage);
       console.error('HTTP interceptor caught error:', errorMessage);
 
       return throwError(() => new Error(errorMessage));
-    })
+    }),
   );
 };
 

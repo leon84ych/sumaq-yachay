@@ -14,7 +14,9 @@
             type="button"
             class="btn-sync btn-download"
             [disabled]="
-              !authService.idToken() || bookService.isLoading() || !!bookService.catalogSyncMode()
+              !authService.isSignedIn() ||
+              bookService.isLoading() ||
+              !!bookService.catalogSyncMode()
             "
             [class.btn-sync--busy]="bookService.catalogSyncMode() === 'download'"
             (click)="handleSync()"
@@ -44,7 +46,7 @@
             type="button"
             class="btn-sync btn-catalog-sync"
             [disabled]="
-              !authService.idToken() ||
+              !authService.isSignedIn() ||
               configService.isLocalSampleDataEnabled() ||
               bookService.isLoading() ||
               !!bookService.catalogSyncMode()

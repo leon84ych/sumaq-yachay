@@ -19,6 +19,7 @@ describe('BookService', () => {
   let clearAllTablesSpy: ReturnType<typeof vi.fn>;
   let createBookSpy: ReturnType<typeof vi.fn<(...args: unknown[]) => Observable<unknown>>>;
   let seedLocalSampleDataSpy: ReturnType<typeof vi.fn>;
+  let deleteBookSpy: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     TestBed.resetTestingModule();
@@ -30,6 +31,7 @@ describe('BookService', () => {
     clearAllTablesSpy = vi.fn().mockResolvedValue(undefined);
     createBookSpy = vi.fn((..._args: unknown[]) => of<unknown>());
     seedLocalSampleDataSpy = vi.fn().mockResolvedValue(undefined);
+    deleteBookSpy = vi.fn().mockResolvedValue(undefined);
     getBooksSpy = vi.fn((..._args: unknown[]) =>
       of({
         status: 'error',
@@ -53,7 +55,7 @@ describe('BookService', () => {
                 clear: vi.fn().mockResolvedValue(undefined),
                 bulkPut: bulkPutSpy,
                 put: vi.fn().mockResolvedValue(undefined),
-                delete: vi.fn().mockResolvedValue(undefined),
+                delete: deleteBookSpy,
               },
             },
           },
@@ -70,6 +72,7 @@ describe('BookService', () => {
           provide: GoogleAuthService,
           useValue: {
             idToken: () => idToken(),
+            isSignedIn: () => !!idToken(),
             logout: logoutSpy,
           },
         },
@@ -111,6 +114,25 @@ describe('BookService', () => {
 
     expect(service.items()).toEqual([]);
     expect(bulkPutSpy).not.toHaveBeenCalled();
+  });
+
+  it('removes a stale pending duplicate when the synced canonical book exists', async () => {
+    const pending = {
+      id: 'temporary',
+      row: 7,
+      name: 'Book',
+      author: 'Author',
+      isbn: '9780000000000',
+      syncStatus: 'pending',
+    };
+    const synced = { ...pending, id: 'canonical', syncStatus: 'synced' };
+    booksToArray.mockResolvedValue([pending, synced]);
+    const service = TestBed.inject(BookService);
+
+    await service.loadFromLocal();
+
+    expect(deleteBookSpy).toHaveBeenCalledWith('temporary');
+    expect(service.items()).toEqual([synced]);
   });
 
   it('reports loading while the initial IndexedDB book read is pending', async () => {
@@ -184,5 +206,52 @@ describe('BookService', () => {
 
     expect(createBookSpy).not.toHaveBeenCalled();
     expect(service.items()[0]).toMatchObject({ row: 1, syncStatus: 'synced' });
+  });
+
+  it('removes the temporary pending ID after the backend returns a canonical ID', async () => {
+    idToken.set('backend-session');
+    createBookSpy.mockReturnValue(
+      of({
+        status: 'success',
+        data: {
+          id: 'server-book-id',
+          row: 12,
+          updatedAt: '2026-01-01T00:00:00.000Z',
+        },
+      }),
+    );
+    const service = TestBed.inject(BookService);
+
+    await service.saveItem(
+      {
+        id: 'temporary-book-id',
+        thema: {
+          version: '1.7' as const,
+          mainSubject: 'FBA',
+          additionalSubjects: [],
+          qualifiers: [],
+        },
+        name: 'Backend entry',
+        author: 'Reader',
+        isbn: '',
+        language: 'English',
+        studying: true,
+        page: 0,
+        pages: 0,
+        count: 0,
+        row: 0,
+        syncStatus: 'pending',
+      },
+      false,
+    );
+
+    expect(deleteBookSpy).toHaveBeenCalledWith('temporary-book-id');
+    expect(service.items()).toEqual([
+      expect.objectContaining({
+        id: 'server-book-id',
+        row: 12,
+        syncStatus: 'synced',
+      }),
+    ]);
   });
 });

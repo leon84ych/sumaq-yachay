@@ -122,6 +122,10 @@ export class LoginComponent implements AfterViewInit {
   readonly authService = inject(GoogleAuthService);
 
   ngAfterViewInit(): void {
+    if (this.authService.usesBackendLogin) {
+      this.authService.restoreSession();
+      return;
+    }
     this.initializeGoogleIdentity();
   }
 

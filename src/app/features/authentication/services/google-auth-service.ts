@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { PermissionService } from '../../../core/services/permission/permission.service';
 import { environment } from '../../../../environments/environment';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
+import { BeAuthApiService } from '../../../core/infrastructure/be-api/be-auth-api.service';
+import { ConfigService } from '../../../core/services/config/config.service';
 
 export interface UserProfile {
   name: string;
@@ -51,6 +53,8 @@ export class GoogleAuthService {
   private readonly router = inject(Router);
   private readonly permissionService = inject(PermissionService);
   private readonly localDB = inject(LocalDBService);
+  private readonly backendAuth = inject(BeAuthApiService);
+  private readonly config = inject(ConfigService);
   private tokenClient: GoogleTokenClient | null = null;
   private accessTokenExpiresAt = 0;
   private requestMode: 'interactive' | 'restore' | null = null;
@@ -61,8 +65,10 @@ export class GoogleAuthService {
   readonly currentUser = signal<UserProfile | null>(null);
   readonly reconnectRequired = signal(false);
   readonly authError = signal<string | null>(null);
+  readonly usesBackendLogin = this.backendAuth.enabled;
 
   initializeGoogleIdentity(_ignoredClientId?: string): void {
+    if (this.usesBackendLogin) return;
     if (this.tokenClient || !environment.googleClientId) return;
     if (typeof google === 'undefined' || !google.accounts?.oauth2) return;
 
@@ -85,6 +91,11 @@ export class GoogleAuthService {
   }
 
   signIn(): void {
+    if (this.usesBackendLogin) {
+      this.authError.set(null);
+      void this.backendAuth.signIn();
+      return;
+    }
     this.initializeGoogleIdentity();
     if (!this.tokenClient) {
       this.authError.set('Google Identity Services is not ready.');
@@ -98,6 +109,12 @@ export class GoogleAuthService {
   }
 
   restoreSession(): void {
+    if (this.usesBackendLogin) {
+      if (this.restorationAttempted) return;
+      this.restorationAttempted = true;
+      void this.restoreBackendSession();
+      return;
+    }
     if (
       this.restorationAttempted ||
       this.isSignedIn() ||
@@ -116,7 +133,9 @@ export class GoogleAuthService {
   }
 
   isSignedIn(): boolean {
-    return Boolean(this.idToken() && this.accessTokenExpiresAt > Date.now());
+    return this.usesBackendLogin
+      ? !!this.currentUser()
+      : Boolean(this.idToken() && this.accessTokenExpiresAt > Date.now());
   }
 
   async getAccessToken(): Promise<string> {
@@ -143,7 +162,17 @@ export class GoogleAuthService {
   }
 
   async logout(): Promise<void> {
-    await this.clearSession();
+    if (this.usesBackendLogin) {
+      try {
+        await this.backendAuth.logout();
+      } catch (error) {
+        console.warn('Backend logout failed:', error);
+      }
+      this.clearToken();
+      await this.localDB.clearAllTables();
+    } else {
+      await this.clearSession();
+    }
     await this.router.navigateByUrl('/catalog');
   }
 
@@ -154,6 +183,39 @@ export class GoogleAuthService {
     this.permissionService.setRole('guest');
     if (removeSessionMarker) localStorage.removeItem(GOOGLE_SESSION_KEY);
     if (removeSessionMarker) localStorage.removeItem(GOOGLE_ACCOUNT_KEY);
+  }
+
+  private async restoreBackendSession(): Promise<void> {
+    const user = await this.backendAuth.currentUser();
+    if (!user) {
+      this.currentUser.set(null);
+      this.permissionService.setRole('guest');
+      return;
+    }
+    const normalizedEmail = user.email.trim().toLowerCase();
+    if (!normalizedEmail) {
+      this.currentUser.set(null);
+      this.permissionService.setRole('guest');
+      this.authError.set('The backend session has no account identifier.');
+      return;
+    }
+    const previousAccount = localStorage.getItem(GOOGLE_ACCOUNT_KEY);
+    const removingSampleData = this.config.isLocalSampleDataEnabled();
+    if (
+      removingSampleData ||
+      !previousAccount ||
+      previousAccount.toLowerCase() !== normalizedEmail
+    ) {
+      await this.localDB.clearAllTables();
+    }
+    if (removingSampleData) this.config.setLocalSampleDataEnabled(false);
+    localStorage.setItem(GOOGLE_ACCOUNT_KEY, normalizedEmail);
+    this.currentUser.set({
+      name: user.name,
+      email: user.email,
+      picture: user.pictureUrl,
+    });
+    this.permissionService.setRole(user.role);
   }
 
   private async handleTokenResponse(response: GoogleTokenResponse): Promise<void> {

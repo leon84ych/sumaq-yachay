@@ -15,6 +15,8 @@ import { errorInterceptor } from './error/error.intereptor';
 import { GoogleDriveBookApiService } from './core/infrastructure/google-drive/google-book-api.service';
 import { GoogleDriveDomainApiService } from './core/infrastructure/google-drive/google-domain-api.service';
 import { BOOK_API, DOMAIN_API } from './core/infrastructure/persistence-api.port';
+import { environment } from '../environments/environment';
+import { BeBookApiService } from './core/infrastructure/be-api/be-book-api.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -22,7 +24,14 @@ export const appConfig: ApplicationConfig = {
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
     provideRouter(routes),
     provideHttpClient(withInterceptors([errorInterceptor])),
-    { provide: BOOK_API, useClass: GoogleDriveBookApiService },
+    GoogleDriveBookApiService,
+    BeBookApiService,
+    {
+      provide: BOOK_API,
+      useFactory: (backend: BeBookApiService, drive: GoogleDriveBookApiService) =>
+        environment.backendApiUrl ? backend : drive,
+      deps: [BeBookApiService, GoogleDriveBookApiService],
+    },
     { provide: DOMAIN_API, useClass: GoogleDriveDomainApiService },
     provideTransloco({
       config: {

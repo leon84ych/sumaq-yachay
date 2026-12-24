@@ -8,10 +8,11 @@
     "start": "ng serve",
     "prebuild": "npm run docs:index",
     "build": "ng build",
+    "build:firebase": "ng build --configuration firebase",
     "prewatch": "npm run docs:index",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "deploy": "ng build --base-href \"https://leon84ych.github.io/sumaq-yachay/\" && npx angular-cli-ghpages --dir=dist/sumaq-yachay/browser"
+    "deploy": "ng build --configuration production --base-href \"https://leon84ych.github.io/sumaq-yachay/\" && npx angular-cli-ghpages --dir=dist/sumaq-yachay/browser"
   },
   "private": true,
   "packageManager": "npm@11.16.0",

@@ -24,12 +24,12 @@ describe('PermissionService', () => {
     expect(service.validatePermission(service.role(), 'DELETE_BOOK')).toBe(true);
   });
 
-  it('allows user to read but not write', () => {
+  it('allows user to create catalog books without granting domain writes', () => {
     const service = new PermissionService();
     service.setRole('user');
 
     expect(service.validatePermission(service.role(), 'GET_SHEETS_NAMES')).toBe(true);
-    expect(service.validatePermission(service.role(), 'CREATE_BOOK')).toBe(false);
+    expect(service.validatePermission(service.role(), 'CREATE_BOOK')).toBe(true);
     expect(service.validatePermission(service.role(), 'CREATE_ROW')).toBe(false);
     expect(service.validatePermission(service.role(), 'DELETE_ROW')).toBe(false);
   });
