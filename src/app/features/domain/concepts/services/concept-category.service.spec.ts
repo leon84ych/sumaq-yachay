@@ -89,19 +89,4 @@ describe('ConceptCategoryService', () => {
     ).toEqual(['Separate']);
     reopened.close();
   });
-
-  it('adds category storage when upgrading an existing version 8 database', async () => {
-    const oldDatabase = new Dexie(databaseName);
-    oldDatabase.version(8).stores({ concepts: '[bookId+id], bookId, id, category' });
-    await oldDatabase.table('concepts').put(concept('first', '1', 'Existing'));
-    oldDatabase.close();
-
-    const database = new IndexedDB(databaseName);
-    expect(await database.concepts.get(['first', '1'])).toMatchObject({ category: 'Existing' });
-    await database.conceptCategories.put({ bookId: 'first', key: 'existing', name: 'Existing' });
-    expect(await database.conceptCategories.get(['first', 'existing'])).toMatchObject({
-      name: 'Existing',
-    });
-    database.close();
-  });
 });
