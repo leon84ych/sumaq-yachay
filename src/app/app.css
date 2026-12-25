@@ -97,7 +97,7 @@
 .brand-symbol {
   width: 34px;
   height: 34px;
-  background-color: var(--nav-accent);
+  background-color: #ffffff;
   color: #ffffff;
   border-radius: var(--radius-sm);
   display: flex;
@@ -106,9 +106,10 @@
   padding: 5px;
 }
 
-.brand-symbol svg {
+.brand-symbol img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
 }
 
 .brand-titles {

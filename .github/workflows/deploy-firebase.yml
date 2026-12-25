@@ -3,7 +3,7 @@ name: Deploy Sumaq-Yachay to Firebase Hosting
 on:
   push:
     branches:
-      - main
+      - sumyac
   workflow_dispatch:
 
 permissions:
