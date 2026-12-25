@@ -42,6 +42,9 @@ Soy un Ingeniero de Sistemas interesado en construir herramientas que permitan a
 
 ### 🤝 Conéctate conmigo
 
+* 📧 **Correo:** [leon84ych@gmail.com](mailto:leon84ych@gmail.com)
+* 📱 **Celular:** [+57 321 278 8749](tel:+573212788749)
+
 <p align="left">
   <a href="https://www.instagram.com/leon84ych/" target="_blank">
     <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
