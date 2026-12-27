@@ -1,4 +1,4 @@
-name: Deploy Sumaq-Yachay to Firebase Hosting
+name: Deploy Sumaq-Yachay Pro to Firebase Hosting
 
 on:
   push:
@@ -36,4 +36,4 @@ jobs:
           service_account: ${{ vars.GCP_DEPLOY_SA }}
 
       - name: Deploy to Firebase Hosting
-        run: npx --yes firebase-tools@16.0.1 deploy --only hosting --project ${{ vars.FIREBASE_PROJECT_ID }}
+        run: npx --yes firebase-tools@16.0.1 deploy --only hosting:sumaqyachayapp --project ${{ vars.FIREBASE_PROJECT_ID }}

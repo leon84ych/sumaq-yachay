@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "sumaqyachayapp",
     "public": "dist/sumaq-yachay/browser",
     "ignore": [
       "firebase.json",
