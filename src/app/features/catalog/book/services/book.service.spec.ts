@@ -116,6 +116,22 @@ describe('BookService', () => {
     expect(bulkPutSpy).not.toHaveBeenCalled();
   });
 
+  it('caches a returned personal copy without creating another remote book', async () => {
+    const service = TestBed.inject(BookService);
+    await service.loadFromLocal();
+    const book = {
+      id: 'personal-copy', row: 3, name: 'Shared', author: 'Writer', isbn: '9780306406157',
+      language: 'English', studying: true, page: 0, pages: 250, updatedAt: '2026-01-01',
+      syncStatus: 'synced' as const,
+      thema: { version: '1.7' as const, mainSubject: 'FBA', additionalSubjects: [], qualifiers: [] },
+    };
+    await service.cacheBackendCopy(book);
+    expect(TestBed.inject(LocalDBService).indexedDB.books.put).toHaveBeenCalledWith(book);
+    expect(service.items()).toContainEqual(book);
+    expect(createBookSpy).not.toHaveBeenCalled();
+    await expect(service.cacheBackendCopy({ ...book, row: 0 })).rejects.toThrow();
+  });
+
   it('removes a stale pending duplicate when the synced canonical book exists', async () => {
     const pending = {
       id: 'temporary',

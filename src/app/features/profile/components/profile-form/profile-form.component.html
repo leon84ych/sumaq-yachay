@@ -1,0 +1,164 @@
+@let profileForm = form();
+
+<div class="profile-content">
+  <form [formGroup]="profileForm" novalidate (ngSubmit)="save.emit()">
+    <div class="form-heading">
+      <h2>{{ 'PROFILE.EDIT_TITLE' | transloco }}</h2>
+      <p>{{ 'PROFILE.VISIBILITY_HELP' | transloco }}</p>
+    </div>
+
+    <div class="form-field">
+      <label for="profile-username">{{ 'PROFILE.USERNAME' | transloco }}</label>
+      <input id="profile-username" type="text" formControlName="username"
+        autocomplete="username" [attr.aria-invalid]="profileForm.controls.username.invalid"
+        [attr.aria-describedby]="'profile-username-status profile-username-errors'" />
+      <span id="profile-username-status" class="availability" aria-live="polite">
+        @switch (availability()) {
+          @case ('checking') { {{ 'PROFILE.USERNAME_CHECKING' | transloco }} }
+          @case ('available') { {{ 'PROFILE.USERNAME_AVAILABLE' | transloco }} }
+          @case ('unavailable') { {{ 'PROFILE.USERNAME_UNAVAILABLE' | transloco }} }
+          @case ('invalid') { {{ 'PROFILE.USERNAME_INVALID' | transloco }} }
+        }
+      </span>
+      @if (profileForm.controls.username.invalid) {
+        <span id="profile-username-errors" class="field-error">
+          {{ 'PROFILE.USERNAME_INVALID' | transloco }}
+        </span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="profile-bio">{{ 'PROFILE.BIO' | transloco }}</label>
+      <textarea id="profile-bio" formControlName="bio" rows="5"
+        [maxlength]="bioMaxLength" [attr.aria-describedby]="'profile-bio-count'"></textarea>
+      <span id="profile-bio-count" class="character-count" aria-live="polite">
+        {{ profileForm.controls.bio.value.length }}/{{ bioMaxLength }}
+      </span>
+      @if (profileForm.controls.bio.errors?.['maxlength']) {
+        <span class="field-error">{{ 'PROFILE.BIO_ERROR' | transloco }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="profile-profession">{{ 'PROFILE.PROFESSION' | transloco }}</label>
+      <input id="profile-profession" type="text" formControlName="profession"
+        [maxlength]="professionMaxLength"
+        [attr.aria-invalid]="profileForm.controls.profession.invalid"
+        [attr.aria-describedby]="profileForm.controls.profession.invalid ? 'profile-profession-error' : null" />
+      @if (profileForm.controls.profession.invalid) {
+        <span id="profile-profession-error" class="field-error">
+          {{ 'PROFILE.PROFESSION_ERROR' | transloco }}
+        </span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="profile-birth-date">{{ 'PROFILE.BIRTH_DATE' | transloco }}</label>
+      <input id="profile-birth-date" type="date" formControlName="birthDate"
+        autocomplete="bday" [max]="maxBirthDate"
+        [attr.aria-invalid]="profileForm.controls.birthDate.invalid"
+        [attr.aria-describedby]="profileForm.controls.birthDate.invalid ? 'profile-birth-date-error' : null" />
+      @if (profileForm.controls.birthDate.invalid) {
+        <span id="profile-birth-date-error" class="field-error">
+          {{ 'PROFILE.BIRTH_DATE_ERROR' | transloco }}
+        </span>
+      }
+    </div>
+    <label class="show-age">
+      <input type="checkbox" formControlName="showAge" />
+      {{ 'PROFILE.SHOW_AGE' | transloco }}
+    </label>
+
+    <div class="social-grid">
+      @for (social of [
+        { key: 'instagram', label: 'PROFILE.INSTAGRAM' },
+        { key: 'facebook', label: 'PROFILE.FACEBOOK' },
+        { key: 'x', label: 'PROFILE.X' },
+        { key: 'threads', label: 'PROFILE.THREADS' }
+      ]; track social.key) {
+        <div class="form-field">
+          <label [for]="'profile-' + social.key">{{ social.label | transloco }}</label>
+          <input [id]="'profile-' + social.key" type="text"
+            [formControlName]="social.key"
+            [attr.aria-invalid]="profileForm.get(social.key)?.invalid ? 'true' : null"
+            [attr.aria-describedby]="profileForm.get(social.key)?.invalid ? 'profile-' + social.key + '-error' : null" />
+          @if (profileForm.get(social.key)?.invalid) {
+            <span class="field-error" [id]="'profile-' + social.key + '-error'">
+              {{ 'PROFILE.SOCIAL_INVALID' | transloco }}
+            </span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="location-grid">
+      <div class="form-field">
+        <label for="profile-country">{{ 'PROFILE.COUNTRY' | transloco }}</label>
+        <app-country-selector inputId="profile-country"
+          [value]="profileForm.controls.countryCode.value"
+          (valueChange)="changeCountry($event)" />
+        @if (profileForm.controls.countryCode.invalid) {
+          <span class="field-error">{{ 'PROFILE.COUNTRY_ERROR' | transloco }}</span>
+        }
+      </div>
+      <div class="form-field">
+        <label for="profile-city">{{ 'PROFILE.CITY' | transloco }}</label>
+        @if (profileForm.controls.countryCode.value === 'COL') {
+          <input id="profile-city" type="text" formControlName="city" list="colombian-cities"
+            [attr.aria-invalid]="profileForm.controls.city.invalid ? 'true' : null"
+            [attr.aria-describedby]="profileForm.controls.city.invalid ? 'profile-city-error' : 'profile-city-hint'" />
+          <datalist id="colombian-cities">
+            @for (city of colombianCities; track city) {
+              <option [value]="city"></option>
+            }
+          </datalist>
+          <span id="profile-city-hint">{{ 'PROFILE.CITY_HINT' | transloco }}</span>
+          @if (profileForm.controls.city.invalid) {
+            <span id="profile-city-error" class="field-error">
+              {{ 'PROFILE.CITY_ERROR' | transloco }}
+            </span>
+          }
+        } @else {
+          <input id="profile-city" type="text" [value]="profileForm.controls.city.value"
+            disabled aria-describedby="profile-city-unavailable" />
+          <span id="profile-city-unavailable">{{ 'PROFILE.CITY_UNAVAILABLE' | transloco }}</span>
+        }
+      </div>
+    </div>
+
+    <fieldset class="visibility-field">
+      <legend>{{ 'PROFILE.VISIBILITY' | transloco }}</legend>
+      <label>
+        <input type="radio" formControlName="visibility" value="PUBLIC" />
+        <span><strong>{{ 'PROFILE.VISIBILITY_PUBLIC' | transloco }}</strong>
+          {{ 'PROFILE.VISIBILITY_PUBLIC_HELP' | transloco }}</span>
+      </label>
+      <label>
+        <input type="radio" formControlName="visibility" value="PRIVATE" />
+        <span><strong>{{ 'PROFILE.VISIBILITY_PRIVATE' | transloco }}</strong>
+          {{ 'PROFILE.VISIBILITY_PRIVATE_HELP' | transloco }}</span>
+      </label>
+      <label>
+        <input type="radio" formControlName="visibility" value="READING_CLUBS_ONLY" />
+        <span><strong>{{ 'PROFILE.VISIBILITY_READING_CLUBS_ONLY' | transloco }}</strong>
+          {{ 'PROFILE.VISIBILITY_CLUB_HELP' | transloco }}</span>
+      </label>
+    </fieldset>
+
+    @if (saveError()) {
+      <p class="save-error" role="alert">
+        {{ saveError().startsWith('PROFILE.') ? (saveError() | transloco) : saveError() }}
+      </p>
+    }
+
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" [disabled]="saving()" (click)="cancel.emit()">
+        {{ 'COMMON.CANCEL' | transloco }}
+      </button>
+      <button type="submit" class="btn-primary"
+        [disabled]="saving() || profileForm.invalid || availability() === 'checking'">
+        {{ saving() ? ('PROFILE.SAVING' | transloco) : ('COMMON.SAVE' | transloco) }}
+      </button>
+    </div>
+  </form>
+</div>

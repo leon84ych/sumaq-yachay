@@ -1,5 +1,15 @@
 # Architecture Overview — sumaq-yachay
 
+## Backend shared catalog and roles
+
+When `backendApiUrl` is configured, authenticated users can browse the shared
+catalog at `/master-catalog`. Shared-book copies are created by the backend and
+the returned personal book is added to the existing local catalog cache. Shared
+metadata editing is available to backend Librarians and Admins. The
+`/admin/profiles` route is restricted to Admins and only grants or revokes
+Librarian access. Permissions are verified by the backend on every request.
+Direct Google Drive and local sample data do not provide these backend features.
+
 `sumaq-yachay` is a lightweight, client-heavy web application designed for personal knowledge management and learning. It leverages **Google Sheets** as a cloud-hosted content management system, supports either direct **Google Drive/Sheets API** access or a **Google Drive API** proxy, uses **Angular** for reactive user interfaces, and **IndexedDB** (via **Dexie.js**) for an offline-first local data layer.
 
 Backend selection is deployment configuration in `src/environments/environment.ts`:

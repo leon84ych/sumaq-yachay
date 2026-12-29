@@ -1,6 +1,7 @@
 import { Component, AfterViewInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { RouterLink } from '@angular/router';
 import { GoogleAuthService } from '../../services/google-auth-service';
 
 declare const google: any;
@@ -8,13 +9,15 @@ declare const google: any;
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, TranslocoPipe],
+  imports: [CommonModule, TranslocoPipe, RouterLink],
   template: `
     <div class="auth-container">
       @if (authService.isSignedIn() && authService.currentUser(); as user) {
         <div class="user-badge">
-          <img [src]="user.picture" [alt]="user.name" class="avatar" />
-          <span class="user-name">{{ user.name }}</span>
+          <a routerLink="/profile" class="profile-link" [attr.aria-label]="'PROFILE.TITLE' | transloco">
+            <img [src]="user.picture" [alt]="user.name" class="avatar" />
+            <span class="user-name">{{ user.name }}</span>
+          </a>
           <button type="button" (click)="logout()" class="btn-logout">
             {{ 'AUTH.SIGN_OUT' | transloco }}
           </button>
@@ -48,6 +51,13 @@ declare const google: any;
       gap: 0.5rem;
       min-height: 0;
       max-height: 32px;
+    }
+    .profile-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e3ebed;
+      text-decoration: none;
     }
 
     .avatar {

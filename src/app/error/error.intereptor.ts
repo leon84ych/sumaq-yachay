@@ -10,7 +10,12 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((error: unknown) => {
       const httpError =
         error instanceof HttpErrorResponse ? error : new HttpErrorResponse({ error });
-      if (req.url.endsWith('/api/auth/me') && httpError.status === 401) {
+      if (
+        req.url.includes('/api/v1/profiles') ||
+        req.url.includes('/api/v1/master-catalog') ||
+        req.url.includes('/api/v1/admin/profiles') ||
+        req.url.endsWith('/api/auth/me')
+      ) {
         return throwError(() => httpError);
       }
       const errorMessage = getErrorMessage(httpError);

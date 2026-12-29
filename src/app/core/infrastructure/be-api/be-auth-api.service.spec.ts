@@ -52,4 +52,23 @@ describe('BeAuthApiService', () => {
 
     await expect(requestPromise).resolves.toBeUndefined();
   });
+
+  it('does not restore a stale backend role after the session is cleared', async () => {
+    const pending = service.refreshSession();
+    const request = http.expectOne('http://localhost:8080/api/auth/me');
+    service.clearSession();
+    request.flush({ id: 'user-1', role: 'ADMIN' });
+    await expect(pending).resolves.toBeNull();
+    expect(service.session()).toBeNull();
+  });
+
+  it('shares concurrent session checks between navigation and login restoration', async () => {
+    const navigation = service.refreshSession();
+    const restoration = service.currentUser();
+    const request = http.expectOne('http://localhost:8080/api/auth/me');
+    request.flush({ id: 'user-1', role: 'LIBRARIAN' });
+    await expect(navigation).resolves.toMatchObject({ role: 'LIBRARIAN' });
+    await expect(restoration).resolves.toMatchObject({ role: 'LIBRARIAN' });
+    expect(service.session()?.id).toBe('user-1');
+  });
 });

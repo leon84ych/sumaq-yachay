@@ -1,0 +1,94 @@
+<section class="panel" aria-labelledby="master-form-title">
+  <h2 id="master-form-title" #heading tabindex="-1">{{ (book() ? 'MASTER.EDIT' : 'MASTER.CREATE') | transloco }}</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (error()) { <p class="error" role="alert">{{ error() | transloco }}</p> }
+    @if (form.touched && form.invalid) { <p class="error" role="alert">{{ 'MASTER.FIELD_INVALID' | transloco }}</p> }
+    @if (fieldErrors().length) {
+      <ul class="error" role="alert">
+        @for (item of fieldErrors(); track $index) { <li>{{ item.field }}: {{ item.message }}</li> }
+      </ul>
+    }
+    <div class="form-grid">
+      @for (field of [
+        { key: 'isbn', type: 'text' }, { key: 'name', type: 'text' },
+        { key: 'subtitle', type: 'text' }, { key: 'author', type: 'text' },
+        { key: 'publisher', type: 'text' }, { key: 'year', type: 'number' },
+        { key: 'firstPublishedYear', type: 'number' }, { key: 'pages', type: 'number' },
+        { key: 'workKey', type: 'text' }, { key: 'coverUrl', type: 'url' }
+      ]; track field.key) {
+        <div class="field">
+          <label [for]="'master-' + field.key">
+            {{ 'MASTER.FIELDS.' + field.key | transloco }}
+            @if (field.key === 'isbn' || field.key === 'name' || field.key === 'author') {
+              <span aria-hidden="true">*</span>
+            }
+          </label>
+          @if (field.type === 'number') {
+            <input [id]="'master-' + field.key" type="number" [formControlName]="field.key"
+              [attr.aria-invalid]="form.get(field.key)?.touched && form.get(field.key)?.invalid ? 'true' : null"
+              [attr.aria-describedby]="form.get(field.key)?.touched && form.get(field.key)?.invalid ? 'master-error-' + field.key : null" />
+          } @else {
+            <input [id]="'master-' + field.key" [type]="field.type" [formControlName]="field.key"
+              [readOnly]="field.key === 'isbn' && !!book()"
+              [attr.aria-required]="field.key === 'isbn' || field.key === 'name' || field.key === 'author' ? 'true' : null"
+              [attr.aria-invalid]="form.get(field.key)?.touched && form.get(field.key)?.invalid ? 'true' : null"
+              [attr.aria-describedby]="form.get(field.key)?.touched && form.get(field.key)?.invalid ? 'master-error-' + field.key : null" />
+          }
+          @if (form.get(field.key)?.touched && form.get(field.key)?.invalid) {
+            <span class="error" [id]="'master-error-' + field.key">{{ 'MASTER.FIELD_INVALID' | transloco }}</span>
+          }
+        </div>
+      }
+      <div class="field">
+        <label for="master-language">{{ 'MASTER.FIELDS.language' | transloco }}</label>
+        <app-language-selector inputId="master-language" [required]="true"
+          [value]="form.controls.language.value" [invalid]="form.controls.language.touched && form.controls.language.invalid"
+          (valueChange)="form.controls.language.setValue($event)" />
+        @if (form.controls.language.touched && form.controls.language.invalid) {
+          <span class="error">{{ 'MASTER.FIELD_INVALID' | transloco }}</span>
+        }
+      </div>
+      <div class="field">
+        <label for="master-language2">{{ 'MASTER.FIELDS.language2' | transloco }}</label>
+        <app-language-selector inputId="master-language2" [value]="form.controls.language2.value"
+          (valueChange)="form.controls.language2.setValue($event)" />
+      </div>
+      <div class="field">
+        <label for="master-country">{{ 'MASTER.FIELDS.country' | transloco }}</label>
+        <app-country-selector inputId="master-country" [value]="form.controls.country.value"
+          [invalid]="form.controls.country.touched && form.controls.country.invalid"
+          (valueChange)="form.controls.country.setValue($event)" />
+        @if (form.controls.country.touched && form.controls.country.invalid) {
+          <span class="error">{{ 'MASTER.FIELD_INVALID' | transloco }}</span>
+        }
+      </div>
+      <div class="field">
+        <label for="master-categories">{{ 'MASTER.FIELDS.rawCategories' | transloco }}</label>
+        <textarea id="master-categories" formControlName="rawCategories" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label for="master-main">{{ 'MASTER.FIELDS.mainSubject' | transloco }}</label>
+        <app-thema-selector inputId="master-main" type="subject" [multiple]="false"
+          [value]="form.controls.mainSubject.value ? [form.controls.mainSubject.value] : []"
+          (valueChange)="form.controls.mainSubject.setValue($event[0] ?? '')" />
+      </div>
+      <div class="field">
+        <label for="master-additional">{{ 'MASTER.FIELDS.additionalSubjects' | transloco }}</label>
+        <app-thema-selector inputId="master-additional" type="subject"
+          [value]="form.controls.additionalSubjects.value"
+          [excludedCodes]="form.controls.mainSubject.value ? [form.controls.mainSubject.value] : []"
+          (valueChange)="form.controls.additionalSubjects.setValue($event)" />
+      </div>
+      <div class="field">
+        <label for="master-qualifiers">{{ 'MASTER.FIELDS.qualifiers' | transloco }}</label>
+        <app-thema-selector inputId="master-qualifiers" type="qualifier" [value]="form.controls.qualifiers.value"
+          (valueChange)="form.controls.qualifiers.setValue($event)" />
+      </div>
+    </div>
+    @if (themaError()) { <p class="error" role="alert">{{ 'MASTER.THEMA_INVALID' | transloco }}</p> }
+    <div class="actions">
+      <button type="submit" [disabled]="saving()">{{ 'COMMON.SAVE' | transloco }}</button>
+      <button type="button" [disabled]="saving()" (click)="cancel.emit()">{{ 'COMMON.CANCEL' | transloco }}</button>
+    </div>
+  </form>
+</section>

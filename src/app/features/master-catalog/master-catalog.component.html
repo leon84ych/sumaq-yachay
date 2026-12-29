@@ -1,0 +1,83 @@
+<section class="backend-feature" [attr.aria-busy]="loading() || saving() || !!copying()">
+  <h1>{{ 'MASTER.TITLE' | transloco }}</h1>
+  <p>{{ 'MASTER.DESCRIPTION' | transloco }}</p>
+  <form class="panel" (submit)="searchBooks(); $event.preventDefault()" novalidate>
+    <div class="controls">
+      <div class="field">
+        <label for="master-search">{{ 'MASTER.SEARCH' | transloco }}</label>
+        <input id="master-search" type="search" [formControl]="search" />
+      </div>
+      <div class="field">
+        <label for="master-subject">{{ 'MASTER.SUBJECT' | transloco }}</label>
+        <input id="master-subject" type="text" [formControl]="subject"
+          [attr.aria-invalid]="subject.touched && subject.invalid ? 'true' : null"
+          [attr.aria-describedby]="subject.touched && subject.invalid ? 'master-subject-error' : null" />
+      </div>
+      <button type="submit" [disabled]="loading()">{{ 'MASTER.SEARCH_BUTTON' | transloco }}</button>
+    </div>
+    @if (subject.touched && subject.invalid) {
+      <p class="error" id="master-subject-error">{{ 'MASTER.SUBJECT_INVALID' | transloco }}</p>
+    }
+  </form>
+  <form class="panel" (submit)="lookup(); $event.preventDefault()" novalidate>
+    <div class="controls">
+      <div class="field">
+        <label for="master-isbn-lookup">{{ 'MASTER.ISBN_LOOKUP' | transloco }}</label>
+        <input id="master-isbn-lookup" type="text" [formControl]="isbn"
+          [attr.aria-invalid]="isbnInvalid() ? 'true' : null"
+          [attr.aria-describedby]="isbnInvalid() ? 'master-isbn-lookup-error' : null" />
+      </div>
+      <button type="submit" [disabled]="loading()">{{ 'MASTER.LOOKUP' | transloco }}</button>
+    </div>
+    @if (isbnInvalid()) { <p class="error" id="master-isbn-lookup-error">{{ 'MASTER.INVALID_ISBN' | transloco }}</p> }
+  </form>
+  @if (canEdit()) {
+    <button type="button" (click)="openEditor(null)" [disabled]="saving()">{{ 'MASTER.CREATE' | transloco }}</button>
+  }
+  @if (editorOpen() && canEdit()) {
+    <app-master-book-form [book]="editing()" [saving]="saving()" [error]="formError()"
+      [fieldErrors]="fieldErrors()" (save)="save($event)" (cancel)="closeEditor()" />
+  }
+  @if (loading()) { <p role="status">{{ 'BACKEND_ACCESS.LOADING' | transloco }}</p> }
+  @if (copying()) { <p role="status">{{ 'MASTER.COPYING' | transloco }}</p> }
+  @if (copyMessage()) { <p role="status">{{ copyMessage() | transloco }}</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() | transloco }}</p> }
+  @if (results(); as result) {
+    @if (result.rows.length) {
+      <ul class="results">
+        @for (book of result.rows; track book.id) {
+          <li class="panel">
+            <h2>{{ book.name }}</h2>
+            @if (book.subtitle) { <p>{{ book.subtitle }}</p> }
+            <dl class="metadata">
+              <dt>{{ 'MASTER.FIELDS.isbn' | transloco }}</dt><dd>{{ book.isbn }}</dd>
+              <dt>{{ 'MASTER.FIELDS.author' | transloco }}</dt><dd>{{ book.author }}</dd>
+              <dt>{{ 'MASTER.FIELDS.publisher' | transloco }}</dt><dd>{{ book.publisher || '—' }}</dd>
+              <dt>{{ 'MASTER.FIELDS.language' | transloco }}</dt><dd>{{ book.language }}</dd>
+              <dt>{{ 'MASTER.FIELDS.language2' | transloco }}</dt><dd>{{ book.language2 || '—' }}</dd>
+              <dt>{{ 'MASTER.FIELDS.year' | transloco }}</dt><dd>{{ book.year ?? '—' }}</dd>
+              <dt>{{ 'MASTER.FIELDS.firstPublishedYear' | transloco }}</dt><dd>{{ book.firstPublishedYear ?? '—' }}</dd>
+              <dt>{{ 'MASTER.FIELDS.country' | transloco }}</dt><dd>{{ book.country || '—' }}</dd>
+              <dt>{{ 'MASTER.FIELDS.pages' | transloco }}</dt><dd>{{ book.pages ?? '—' }}</dd>
+              <dt>{{ 'MASTER.SUBJECT' | transloco }}</dt><dd>{{ book.thema?.mainSubject || '—' }}</dd>
+              <dt>{{ 'MASTER.USERS' | transloco }}</dt><dd>{{ book.userCount }}</dd>
+            </dl>
+            <div class="actions">
+              <button type="button" (click)="copy(book)" [disabled]="!!copying()">{{ 'MASTER.COPY' | transloco }}</button>
+              @if (canEdit()) {
+                <button type="button" (click)="openEditor(book)" [disabled]="saving()">{{ 'MASTER.EDIT' | transloco }}</button>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    } @else { <p role="status">{{ 'MASTER.EMPTY' | transloco }}</p> }
+    @if (mode() === 'list' && result.totalPages > 1) {
+      <nav class="pagination" [attr.aria-label]="'BACKEND_ACCESS.PAGINATION' | transloco">
+        <button type="button" [disabled]="loading() || result.page <= 1" (click)="loadPage(result.page - 1)">{{ 'BACKEND_ACCESS.PREVIOUS' | transloco }}</button>
+        <span>{{ 'BACKEND_ACCESS.PAGE' | transloco: { page: result.page, total: result.totalPages } }}</span>
+        <button type="button" [disabled]="loading() || result.page >= result.totalPages || result.page >= 100000" (click)="loadPage(result.page + 1)">{{ 'BACKEND_ACCESS.NEXT' | transloco }}</button>
+      </nav>
+    }
+  }
+</section>

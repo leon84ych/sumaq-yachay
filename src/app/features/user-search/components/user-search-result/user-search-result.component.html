@@ -1,0 +1,4 @@
+<a class="user-result" [routerLink]="['/users', user().username]">
+  <span class="avatar" aria-hidden="true">{{ user().username.charAt(0).toUpperCase() }}</span>
+  <span>{{ '@' + user().username }}</span>
+</a>

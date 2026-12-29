@@ -1,0 +1,61 @@
+<section class="user-search" [attr.aria-busy]="loading()">
+  <h1>{{ 'USER_SEARCH.TITLE' | transloco }}</h1>
+  <p>{{ 'USER_SEARCH.DESCRIPTION' | transloco }}</p>
+
+  <form class="search-form" (submit)="submit(); $event.preventDefault()" novalidate>
+    <label for="user-search-query">{{ 'USER_SEARCH.LABEL' | transloco }}</label>
+    <div class="search-controls">
+      <input id="user-search-query" type="search" [formControl]="search" maxlength="30"
+        autocomplete="off" [attr.aria-invalid]="attempted() && search.invalid"
+        aria-describedby="user-search-help" />
+      <button type="submit">{{ 'USER_SEARCH.SEARCH' | transloco }}</button>
+    </div>
+    <p id="user-search-help" [class.validation-error]="attempted() && search.invalid">
+      {{ 'USER_SEARCH.HELP' | transloco }}
+    </p>
+  </form>
+
+  @if (loading()) {
+    <p role="status">{{ 'USER_SEARCH.LOADING' | transloco }}</p>
+  }
+  @if (error()) {
+    <div class="search-error" role="alert">
+      @if (error() === 'auth') {
+        <p>{{ 'USER_SEARCH.AUTH_ERROR' | transloco }}</p>
+      } @else {
+        <p>{{ 'USER_SEARCH.ERROR' | transloco }}</p>
+        <button type="button" (click)="loadPage(requestedPage())">{{ 'COMMON.RETRY' | transloco }}</button>
+      }
+    </div>
+  }
+  @if (results(); as page) {
+    <section aria-labelledby="user-search-results-heading">
+      <h2 id="user-search-results-heading">
+        {{ 'USER_SEARCH.RESULTS_FOR' | transloco: { query: submittedQuery() } }}
+      </h2>
+      @if (page.rows.length) {
+        <ul class="results-list">
+          @for (user of page.rows; track user.username) {
+            <li><app-user-search-result [user]="user" /></li>
+          }
+        </ul>
+        @if (page.totalPages > 1) {
+          <nav class="pagination" [attr.aria-label]="'USER_SEARCH.PAGINATION' | transloco">
+            <button type="button" [disabled]="page.page <= 1" (click)="loadPage(page.page - 1)">
+              {{ 'USER_SEARCH.PREVIOUS' | transloco }}
+            </button>
+            <span aria-live="polite">
+              {{ 'USER_SEARCH.PAGE' | transloco: { page: page.page, total: page.totalPages } }}
+            </span>
+            <button type="button" [disabled]="page.page >= page.totalPages || page.page >= 100000"
+              (click)="loadPage(page.page + 1)">
+              {{ 'USER_SEARCH.NEXT' | transloco }}
+            </button>
+          </nav>
+        }
+      } @else {
+        <p role="status">{{ 'USER_SEARCH.EMPTY' | transloco }}</p>
+      }
+    </section>
+  }
+</section>

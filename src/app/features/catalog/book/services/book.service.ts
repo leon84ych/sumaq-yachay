@@ -248,6 +248,14 @@ export class BookService {
     }
   }
 
+  async cacheBackendCopy(book: BookRecord): Promise<void> {
+    if (!book.id || !Number.isInteger(book.row) || book.row < 1) {
+      throw new Error('The returned personal book is missing its ID or row.');
+    }
+    await this.localDBService.indexedDB.books.put(book);
+    this.items.update((items) => [...items.filter((item) => item.id !== book.id), book]);
+  }
+
   private async removeSyncedBookDuplicates(): Promise<BookRecord[]> {
     const table = this.localDBService.indexedDB.books;
     const books = await table.toArray();

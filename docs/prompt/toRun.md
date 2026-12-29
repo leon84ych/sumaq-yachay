@@ -1,341 +1,193 @@
-# Prompt: Connect the Angular catalog to the Spring Boot backend
+# Task: Implement the Master Catalog and Admin Role Management UI
 
-You are working in the Sumaq Yachay Angular application (Angular 22, standalone components,
-signals, Transloco, Vitest specs). The Spring Boot backend now has a catalog API, and your task
-is to make the application use it for the book catalog whenever a backend URL is configured,
-while keeping Google Drive as the provider when it is not.
+Implement the frontend for the latest backend Master Catalog and administrative
+role-management changes. Work in the existing Angular frontend repository, not
+in the backend repository.
 
-The backend half is finished and tested; do not change it. The frontend already signs in
-through the backend (`BeAuthApiService` in `src/app/core/infrastructure/be-api/`) and selects
-that mode with `environment.backendApiUrl`. The catalog still always goes to Google Drive:
-`app.config.ts` binds `BOOK_API` to `GoogleDriveBookApiService` unconditionally.
+First inspect the frontend's existing architecture, routes, authentication,
+backend API client, catalog providers, forms, UI components, translations, and
+tests. Follow its established conventions and reuse existing functionality.
+Do not introduce a new authentication system or break existing personal catalog
+and Google Drive functionality.
 
-Read `AGENTS.md` and `.github/copilot-instructions.md` first and follow their conventions.
+## Backend contract
 
-## What done looks like
+Use the configured backend base URL. All endpoints below require the backend
+session. Send credentials using the existing HTTP infrastructure. Mutating
+requests require the `X-XSRF-TOKEN` header with the matching `XSRF-TOKEN` cookie,
+including `PATCH`. Reuse the frontend's existing CSRF handling.
 
-With `environment.backendApiUrl` set (the development build):
+The backend returns successful feature API responses as
+`{"status":"success","data":...}`. Errors have `status`, `code`, and `message`,
+and may include a `fields` object. `GET /api/auth/me` is different: it returns
+the user object directly, including `id` and `role`.
 
-1. A signed-in user can add a book, edit it, toggle "studying", and delete it, and each change
-   reaches the backend.
-2. The two catalog sync actions load the user's books from the backend.
-3. Reloading the page and syncing again shows the same books, including edits made before the
-   reload.
-4. Nothing calls Google Drive or Sheets for catalog operations.
+The current roles are:
 
-With `environment.backendApiUrl` empty (GitHub Pages), the application behaves exactly as it
-does today, and no request goes to the backend.
+- `USER`: browse and copy shared books.
+- `LIBRARIAN`: all user actions, plus create and edit shared books.
+- `ADMIN`: all librarian actions, plus manage librarian assignments.
 
-## The backend as it is now
+The backend is authoritative for permissions. Use the role from
+`GET /api/auth/me` for navigation and UI affordances, but handle `401` and `403`
+from every request, including when a role changes in an existing session. Do
+not trust locally supplied roles as authorization or add any Admin provisioning
+or assignment UI.
 
-Everything in this section was verified against the running backend. The full reference is
-`docs/catalog-api.md` in the backend repository (`sumaq-yachay-be`, normally a sibling
-folder); read it if you need a detail that is not here.
+### Master Catalog endpoints
 
-### Access
-
-- Every endpoint needs the backend session cookie, so requests must use
-  `withCredentials: true`.
-- `POST`, `PUT` and `DELETE` need the header `X-XSRF-TOKEN` with the current value of the
-  `XSRF-TOKEN` cookie. Read the cookie when sending; its value changes at login and logout.
-- CORS allows only the request headers `Accept`, `Content-Type`, `If-Match` and
-  `X-XSRF-TOKEN`. Any other custom header makes the browser's preflight fail. The response
-  headers `ETag` and `Location` are readable.
-- The owner of a book is always the signed-in account. There is no user ID to send.
-
-### Endpoints
-
-| Request | Success | Purpose |
+| Method and path | Access | Behavior |
 | --- | --- | --- |
-| `GET /api/v1/catalog?page=1&pageSize=50` | `200` | One page of the user's books, ordered by `row` |
-| `GET /api/v1/catalog/{id}` | `200` | One book |
-| `POST /api/v1/catalog` | `201` | Create a book |
-| `PUT /api/v1/catalog/{id}` | `200` | Replace a book's content |
-| `DELETE /api/v1/catalog/{id}` | `204` | Delete a book |
+| `GET /api/v1/master-catalog` | All signed-in users | Browse and search shared books |
+| `GET /api/v1/master-catalog/isbn/{isbn}` | All signed-in users | Look up one shared book by ISBN |
+| `POST /api/v1/master-catalog/{id}/add-to-catalog` | All signed-in users | Add a personal copy; no request body |
+| `POST /api/v1/master-catalog` | Librarian or Admin | Create a shared book |
+| `PATCH /api/v1/master-catalog/{id}` | Librarian or Admin | Update shared metadata |
 
-`{id}` is the backend's own ID (a UUID), not the catalog ID the user types. `page` starts at
-1 and `pageSize` can be 1 to 200. The list also accepts `search`, `subject` and
-`studyingOnly`, which this task does not need because the application filters locally.
+List parameters are `page` (1-based, default 1, maximum 100000), `pageSize`
+(default 50, maximum 200), optional `search`, and optional `subject`. `search`
+matches ISBN, name, subtitle, author, or publisher case-insensitively;
+`subject` matches a Thema subject prefix. Do not send unsupported filtering or
+sorting parameters.
 
-Responses with a body are wrapped: `{ "status": "success", "data": ... }`. For the list,
-`data` is `{ rows, page, pageSize, totalItems, totalPages }`. For one book, `data` is the book
-and the `ETag` header carries its version, for example `"3"`.
-
-### A book
+List response data:
 
 ```json
 {
-  "id": "90903276-abb0-4490-83ab-cba9a6cf0d57",
-  "externalId": "dune-1965",
-  "row": 1,
-  "isbn": "9780441172719",
-  "name": "Dune",
-  "subtitle": null,
-  "author": "Frank Herbert",
-  "publisher": null,
-  "language": "English",
-  "language2": null,
-  "year": 1965,
-  "firstPublishedYear": null,
-  "country": "USA",
-  "thema": { "version": "1.7", "mainSubject": "FL", "additionalSubjects": [], "qualifiers": [] },
-  "description": null,
-  "page": 0,
-  "pages": 412,
-  "startDate": null,
-  "endDate": null,
-  "source": null,
-  "rawCategories": [],
-  "workKey": null,
-  "coverUrl": null,
-  "studying": true,
-  "count": 0,
-  "createdAt": "2026-12-24T04:33:19.720226Z",
-  "updatedAt": "2026-12-24T04:33:19.720226Z",
-  "version": 0
+  "rows": [],
+  "page": 1,
+  "pageSize": 50,
+  "totalItems": 0,
+  "totalPages": 0
 }
 ```
 
-How this differs from the frontend's `BookRaw`:
-
-- **Two identifiers.** In a response, `id` is the backend UUID and `externalId` is the
-  frontend's catalog ID (`BookRaw.id`). In a request, the backend reads the catalog ID from
-  `externalId`, or from `id` when `externalId` is absent, so sending the frontend's `id` works.
-  The catalog ID is unique per account, ignoring case, and cannot be changed afterwards.
-- **`thema` is an object.** The compact JSON string that `BookDriveMapper.toRaw` produces
-  (`{"v":"1.7","m":"FL"}`) is rejected with `400`. `normalizeThema` already converts it.
-- **Absent values are `null`.** The Drive adapter returns empty strings instead.
-- **`row`** is assigned by the backend at creation and never changes or gets reused, so rows
-  are not consecutive after a delete.
-- **`count`** is stored as sent. The backend holds no domain entries and cannot compute it.
-- **`updatedAt`, `createdAt` and `version`** are set by the backend; values sent for them are
-  ignored, like any property the backend does not know.
-
-Rules the backend enforces, which older local records might break: `name`, `author` and
-`language` are required; `country` must be three letters; `coverUrl` must start with `http://`
-or `https://`; dates must be `YYYY-MM-DD`; years must be 1 to 9999; `page` must not exceed
-`pages` when `pages` is above 0; `endDate` must not be before `startDate`. Blank text is
-treated as absent, so empty strings are fine.
-
-`PUT` replaces the whole book: an optional field left out of the body is cleared. Always send
-the complete record. Only `count` is kept when omitted.
-
-### Versions
-
-Every change increases `version`. Send the version you last saw in `If-Match` (for example
-`If-Match: "3"`) when updating. If the book has changed since then, the backend answers `409`
-and changes nothing. Without `If-Match` the update overwrites whatever is stored.
-
-### Errors
-
-Every error has this body; `fields` appears only when specific fields are at fault.
+Each shared book contains `id` (UUID), normalized `isbn`, `name`, `subtitle`,
+`author`, `publisher`, `language`, `language2`, `year`,
+`firstPublishedYear`, `country`, `thema`, `pages`, `rawCategories`, `workKey`,
+`coverUrl`, `userCount`, `createdAt`, `updatedAt`, and `version`. Optional
+fields may be `null`; `userCount` can be zero. `thema` has the existing shape:
 
 ```json
-{ "status": 400, "code": "VALIDATION_ERROR", "message": "The request is invalid.", "fields": { "name": "must not be blank" } }
+{
+  "version": "1.7",
+  "mainSubject": "FBA",
+  "additionalSubjects": ["FV"],
+  "qualifiers": ["1DDU"]
+}
 ```
 
-| Status | `code` | Meaning |
-| --- | --- | --- |
-| `400` | `VALIDATION_ERROR`, `MALFORMED_REQUEST` | A field or parameter is invalid, or the body is not JSON |
-| `401` | `UNAUTHENTICATED` | No backend session (it expires after 30 minutes without requests) |
-| `403` | `FORBIDDEN` | CSRF token missing or wrong |
-| `404` | `BOOK_NOT_FOUND` | No such book in this account |
-| `409` | `VERSION_CONFLICT` | The book changed since the version in `If-Match` |
-| `409` | `DUPLICATE_ID` | The account already has a book with this catalog ID |
-| `422` | `INVALID_BOOK` | Fields conflict with each other, or the catalog ID was changed |
+`userCount` counts distinct users with at least one personal copy; it does not
+count copies. Do not infer the current user's ownership from this number.
 
-### What the backend does not have
+Shared books have no personal description, reading progress, dates, source, or
+study state. In particular, use `pages` for total pages; never read, display,
+or send a shared-book `page` field.
 
-- **No lookup by catalog ID or by row.** A book can only be addressed by its backend UUID.
-- **No domain sheets.** Domain entries, quiz history and their synchronization stay in Google
-  Drive and are outside this task.
-- **No health endpoint reachable from the browser.** Any successful `/api` call shows it is up.
+For `POST`, `isbn`, `name`, `author`, and `language` are required. The other
+editable shared fields are `subtitle`, `publisher`, `language2`, `year`,
+`firstPublishedYear`, `country`, `thema`, `pages`, `rawCategories`, `workKey`,
+and `coverUrl`. Follow existing form and Thema validation patterns; the backend
+validates required fields, field limits, year ranges, non-negative `pages`,
+three-letter country codes, and HTTP(S) cover URLs.
 
-## The frontend as it is now
+The backend validates ISBN-10 and ISBN-13 checksums, removes spaces and hyphens,
+and converts equivalent ISBN-10 values to ISBN-13. Show the canonical ISBN
+returned by the backend. A duplicate create returns `409 DUPLICATE_ISBN`; an
+invalid ISBN returns `400`, and a missing book returns `404`.
 
-- `BookApiPort` in `src/app/core/infrastructure/persistence-api.port.ts` is the contract.
-  It addresses books by catalog ID and row: `saveBook(id, row, rowData)` both creates and
-  updates, and `deleteBookItem(row, id)` and `getBookInfo(row)` take no backend ID.
-- `BookDriveRepository` wraps the port and passes each raw row through `BookDriveMapper`.
-  It rejects a response whose `role` is not `admin`, `user` or `guest`, and a `getBookInfo`
-  response without an `id` and a `sheets` array.
-- `BookService.saveItem` keeps only `id`, `row` and `updatedAt` from the save response, and
-  the book form builds each record from its own fields. Extra properties on a record are
-  therefore lost on every edit.
-- `BeAuthApiService` reads the CSRF cookie and sets `withCredentials` itself, privately.
-- `errorInterceptor` (`src/app/error/error.intereptor.ts`) shows a global message for every
-  failed request and rethrows a plain `Error`, which loses the HTTP status and the body.
-- In backend mode `GoogleAuthService.idToken()` is always `null`, `isSignedIn()` reflects the
-  backend session, and the permission role is set from the backend's `role`, which is `USER`
-  for every account.
+`PATCH` accepts only editable shared metadata fields, excluding ISBN and
+server-managed fields. Send only fields the user changed. Explicit `null`
+clears an optional field; replace a changed `thema` object as a whole. Do not
+send personal fields or use a personal-catalog `PUT` to update shared metadata.
+Edits must not change existing personal copies.
 
-## What to build
+Adding a shared book returns `201` with the newly created **personal** book in
+the response envelope, a personal-catalog `Location`, and an `ETag`. The
+backend creates it without a description, progress, dates, or source. It may
+create multiple copies for one user. Refresh or update the personal catalog
+using its existing integration; do not make a second create request or invent a
+duplicate-prevention rule.
 
-### Provider selection
+Adding or updating a personal book with a valid ISBN automatically associates
+it with the shared catalog on the backend. Missing or invalid ISBNs must remain
+allowed in the personal catalog. Never send a separate master creation request
+for an ordinary personal-book save.
 
-Bind `BOOK_API` through a factory that returns the new adapter when `environment.backendApiUrl`
-is non-empty and `GoogleDriveBookApiService` when it is empty. The choice is made once, when
-the application is configured, from the same value that `BeAuthApiService` uses, so login mode
-and catalog provider can never disagree. `DOMAIN_API` stays bound to Google Drive.
+### Admin profile endpoints
 
-### The adapter
+Only Admin users can call:
 
-Add `SpringBookApiService` under `src/app/core/infrastructure/be-api/`, implementing
-`BookApiPort`. Repositories, `BookService` consumers and components should not need to know
-which provider is active.
-
-| Port method | What it does against the backend |
+| Method and path | Behavior |
 | --- | --- |
-| `getBooks(page, pageSize)` | `GET /api/v1/catalog`. Map `totalItems` to `totalRows`, and use the same `sheetName` the Drive adapter returns. |
-| `saveBook(id, row, rowData)` | `POST` when the backend has no book with this catalog ID, otherwise `PUT` to its backend ID with `If-Match`. Return the saved book. |
-| `deleteBookItem(row, id)` | `DELETE` by backend ID. If the backend has no such book, report success: there is nothing left to delete, and the local record must be removable. |
-| `getBookItem(row, id)` | `GET` by backend ID. |
-| `getBookInfo(row)` | The book for that row, with `sheets: []`. |
-| `getSheetNames(row)` | `sheets: []`. |
-| `getHealth()` | A cheap authenticated call such as the first catalog page with `pageSize=1`. |
+| `GET /api/v1/admin/profiles?page=1&pageSize=50` | Paginated account list |
+| `GET /api/v1/admin/profiles/{userId}` | Account and role |
+| `PUT /api/v1/admin/profiles/{userId}/librarian` | Assign Librarian |
+| `DELETE /api/v1/admin/profiles/{userId}/librarian` | Revoke Librarian |
 
-Shape the results like the Drive adapter's, so the code downstream sees the same thing in
-both modes: `status: 'success'`, a valid `role`, the catalog ID in `id`, empty strings where
-the backend sends `null`, `thema` as the structured object, and `syncStatus: 'synced'`.
-`GoogleDriveBookApiService.valuesToBookRecord` shows the shape to match. Build the request
-body explicitly from the record rather than passing it through, converting `thema` on the
-way.
+The page has the same pagination shape and limits as the Master Catalog. Each
+record contains `id`, `email`, `displayName` (which may be `null`), and
+`role`. Grant and revoke return the updated record and are idempotent.
+Revocation changes `LIBRARIAN` to `USER`. The backend forbids changing the
+current Admin's own role or another Admin's role. There is no endpoint for
+granting Admin or editing private user data.
 
-### Finding a book's backend ID and version
+## Required frontend behavior
 
-Because the port speaks in catalog IDs and rows, and local records cannot be relied on to
-carry backend values, the adapter has to hold that mapping itself. The recommended design is
-an in-memory index inside the adapter, keyed by lower-cased catalog ID, holding each book's
-backend ID, version and row:
+### Master Catalog
 
-- Fill it from every response that returns books (list, create, update).
-- Before the first write or lookup in a page load, load it completely by reading the catalog
-  pages once. With `pageSize=200` this is usually one request.
-- Use it to decide between `POST` and `PUT`, to build URLs, to send `If-Match`, and to answer
-  `getBookInfo(row)`.
-- Drop an entry when its book is deleted, and empty it when the session ends.
+1. Add an authenticated Master Catalog feature and navigation using the
+   frontend's existing feature organization and routing.
+2. Provide browsing, search, Thema subject filtering, pagination, and ISBN
+   lookup. Display relevant metadata, total pages, and the distinct-user count.
+3. Allow a signed-in user to add a selected shared book to their personal
+   catalog. Show the operation's progress, result, and errors; avoid accidental
+   double submissions and preserve existing provider behavior.
+4. Provide create and edit controls only to Librarians and Admins. Use the
+   shared fields and contract above, including partial updates and field errors.
+5. Handle empty results, missing books, invalid ISBNs, duplicate ISBNs, expired
+   sessions, forbidden requests, and network failures without reporting success.
 
-Take `If-Match` only from this index. It is refreshed by every response, so it is current,
-whereas a version copied onto a local record goes stale after the next edit and would cause
-false conflicts.
+### Admin profiles
 
-If you find a simpler design that meets "What done looks like", including after a reload,
-use it and say why.
+1. Add an Admin-only route and navigation entry using the existing guard and
+   authorization patterns.
+2. List accounts and roles with pagination; support viewing an account's role.
+3. Let Admins grant or revoke Librarian status for eligible accounts, with a
+   clear confirmation or existing equivalent for role changes. Disable or omit
+   these actions for the current Admin and other Admin accounts.
+4. Update displayed roles from the server response; handle missing accounts,
+   access revocation, expired sessions, and errors explicitly.
 
-### Requests to the backend
+### Integration and accessibility
 
-All backend calls need credentials, and writes need the CSRF header. `BeAuthApiService`
-already does this privately; share that logic rather than copying it, for example with an
-interceptor that applies only to URLs under `environment.backendApiUrl`. Requests for
-translations, documentation and Google APIs must stay untouched. If the `XSRF-TOKEN` cookie
-does not exist yet, a `GET /api/auth/me` creates it.
+- Preserve all existing personal catalog flows, provider selection, login,
+  privacy behavior, and Drive functionality. The Master Catalog depends on the
+  backend session; handle an unconfigured backend according to existing UX.
+- Follow existing responsive design, accessibility, localization, and loading
+  state conventions. Use accessible labels and keyboard-operable controls.
+- Reuse existing typed API models, interceptors, error handling, components,
+  and tests where appropriate. Avoid unnecessary dependencies or unrelated
+  refactoring. Do not modify the backend.
+- Do not assume the backend provides sorting, user search, individual master
+  lookup by UUID, shared descriptions, or role-assignment endpoints beyond
+  those specified above.
 
-## Where the current code blocks backend mode
+## Tests and verification
 
-A correct adapter is not enough. These four places stop the catalog from working against the
-backend, and each needs a change.
+Add focused tests following the frontend's existing test tooling for:
 
-**Sync and delete are gated on the Drive token.** `BookService.syncFromRemote`,
-`mergeFromRemote` and `deleteBookRecord` return early with `BOOK.ERRORS.authRequired` when
-`authService.idToken()` is empty, and the two sync buttons in `book.html` are disabled on the
-same condition. In backend mode that token never exists. Gate these on being signed in
-instead; `authService.isSignedIn()` already answers correctly for both modes.
+- Catalog list/search, pagination, ISBN lookup, empty/not-found/error states,
+  displayed metadata, and distinct-user count.
+- Copying a shared book once per user action, using the returned personal book,
+  and not sending personal fields or a second create request.
+- Librarian/Admin creation and partial editing; regular users cannot access
+  privileged controls. Cover invalid input, duplicate ISBN, and `403` responses.
+- Admin-only navigation, account pagination, grant and revoke, protected Admin
+  accounts, and server-side authorization failures after role changes.
+- Session credentials and CSRF integration using existing test patterns, plus
+  regression coverage for the existing personal catalog and provider behavior.
 
-**The role hides every write action.** `PermissionService` allows `CREATE_BOOK`,
-`UPDATE_BOOK` and `DELETE_BOOK` only for `admin`, and backend accounts are `user`, so the add,
-edit and delete controls never render. See the decision below.
-
-**The error interceptor hides what went wrong.** The adapter must see the HTTP status and the
-error `code` to tell a version conflict from a missing book from an expired session. Give
-backend calls a way to receive the original `HttpErrorResponse`, for example an
-`HttpContextToken`, without weakening the handling of other requests. The interceptor's
-existing exception for `/api/auth/me` is the same idea.
-
-**Entry counts would be reset after every sync.** After both sync actions,
-`BookEntryCountService.recalculateBooks` calls `getBookInfo` for each book, adds up the
-counts of its domain sheets, and saves the book whenever the total differs from its `count`.
-The backend has no domain sheets, so the total would be 0: every book's count would be
-overwritten with 0 and each sync would send one update per book. Recalculation must be
-skipped when the provider cannot report domain sheets. Express that as a capability of the
-provider on the port, not as a check for which provider is active.
-
-## Decisions already made
-
-Please implement these as stated; if one turns out to be unworkable, stop and report why.
-
-- **`user` may manage books.** Add `user` to the roles allowed for `CREATE_BOOK`,
-  `UPDATE_BOOK` and `DELETE_BOOK`. Each account owns its catalog, and the backend enforces
-  that. Leave the domain operations (`CREATE_ROW`, `DELETE_ROW`, `CREATE_DOMAIN`,
-  `DELETE_DOMAIN`) for `admin` only: the backend does not support domain entries, so hiding
-  those controls in backend mode is the intended result. The role `user` occurs only in
-  backend mode, so Drive mode is unaffected. Update `permission.service.spec.ts` to match.
-- **A version conflict is shown, not resolved.** On `409 VERSION_CONFLICT`, fail the save with
-  a translated message asking the user to sync. Do not retry without `If-Match` and do not
-  merge.
-- **An expired session signs the user out.** On `401` from a catalog call, the user ends up
-  in the signed-out state with the sign-in button, as after a failed session restore. No
-  retry loop.
-- **Nothing is uploaded automatically.** Books cached in IndexedDB from Drive mode are not
-  sent to the backend on startup or on sync. A book reaches the backend only when the user
-  saves it.
-- **Book detail without domains.** In backend mode a book's detail page shows the book and no
-  domain sheets. It must open without errors; making domain entries work is a later task.
-- **The existing sync semantics stay.** The download action still clears local data first and
-  the merge action still skips locally changed books. Do not add new sync logic to components.
-
-## Out of scope
-
-- Any change to the backend.
-- Domain entries, quiz history, and anything else behind `DOMAIN_API`.
-- Using the backend's `search`, `subject` or `studyingOnly` filters; filtering stays local.
-- Removing or rewriting the Google Drive adapters.
-- Provider checks inside catalog components or services. The only places that know about the
-  backend are the provider factory, the `be-api` folder, and the HTTP plumbing.
-
-## Tests
-
-Follow the existing specs (`be-auth-api.service.spec.ts` uses `HttpTestingController` with
-the jsdom environment). Cover at least:
-
-- The factory returns the Drive adapter for an empty URL and the Spring adapter for a set one.
-- `getBooks` sends credentials to the configured URL and maps paging and every `BookRecord`
-  field, including `null` values and the two identifiers.
-- `saveBook` sends `POST` for a new catalog ID, and `PUT` with `If-Match` and the CSRF header
-  for a known one; the body carries `thema` as an object.
-- A second save of the same book uses the version returned by the first.
-- After a simulated reload (a fresh adapter), saving an existing book results in `PUT`, not a
-  duplicate `POST`.
-- `deleteBookItem` sends `DELETE` with the CSRF header and succeeds when the book is unknown.
-- `409 VERSION_CONFLICT` and `401` produce the behaviour decided above.
-- Entry counts are not recalculated, and no update is sent, after a sync in backend mode.
-- `user` can create, update and delete books but not domain rows.
-
-The development environment has the backend URL set and specs run against it, so check that
-existing specs do not start sending real requests to `localhost:8080`. Then run `npm test`
-and `npm run build`; both must pass, including the specs that already exist.
-
-## Verifying in the browser
-
-The backend must be running a build that includes the catalog. Check with
-`GET http://localhost:8080/api/v1/catalog`: a `401` whose body contains `"UNAUTHENTICATED"`
-means it is. A `401` with an empty body is an older build that needs a restart. If the backend
-is not available, do not try to start or change it; say so in your report.
-
-With it running and `npm start`:
-
-1. Open `http://localhost:4200`, sign in, and type `ada` on the mock sign-in page.
-2. Add a book. Confirm it appears, and that the network tab shows a `POST` to
-   `/api/v1/catalog` answering `201`.
-3. Edit the book and toggle "studying". Confirm each sends a `PUT` answering `200`, with an
-   `If-Match` header.
-4. Reload the page, run the download sync, and confirm the book is there with the edits.
-5. Edit it once more after the reload and confirm a `PUT`, not a second `POST`.
-6. Delete it and confirm a `DELETE` answering `204`, and that a sync does not bring it back.
-7. Confirm no request went to `googleapis.com` during these steps.
-
-## What to report back
-
-Finish with a short summary: the files you added or changed, the result of `npm test` and
-`npm run build`, and which of the seven browser steps you actually performed. State plainly
-anything you could not verify, any decision above you could not implement as written, and
-anything in this brief that did not match what you found in the code.
+Run the relevant existing tests, new tests, lint, type-check, and build commands
+available in the frontend repository. Report what passed or failed, any
+limitations, and changed files. Do not claim validation that was not run.

@@ -24,7 +24,7 @@ export class PermissionService {
 
   setRole(role: unknown): void {
     const normalizedRole = typeof role === 'string' ? role.toLowerCase() : '';
-    if (normalizedRole === 'admin') {
+    if (normalizedRole === 'admin' || normalizedRole === 'librarian') {
       this.role.set('user');
       return;
     }

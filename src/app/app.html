@@ -44,6 +44,32 @@
             </svg>
             <span class="nav-link-label">{{ 'NAV.QUIZ' | transloco }}</span>
           </a>
+          @if (auth.isSignedIn()) {
+            <a routerLink="/users" routerLinkActive="active" class="nav-link" [attr.aria-label]="'USER_SEARCH.TITLE' | transloco">
+              <svg class="nav-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-9 9a9 9 0 0 1 18 0v1H3v-1Z" />
+              </svg>
+              <span class="nav-link-label">{{ 'USER_SEARCH.TITLE' | transloco }}</span>
+            </a>
+          }
+          @if (backendAuth.session(); as session) {
+            <a routerLink="/master-catalog" routerLinkActive="active" class="nav-link"
+              [attr.aria-label]="'MASTER.TITLE' | transloco">
+              <svg class="nav-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 4h7a2 2 0 0 1 2 2 2 2 0 0 1 2-2h7v15h-7a2 2 0 0 0-2 2 2 2 0 0 0-2-2H3V4Zm9 3v11" />
+              </svg>
+              <span class="nav-link-label">{{ 'MASTER.TITLE' | transloco }}</span>
+            </a>
+            @if (session.role === 'ADMIN') {
+              <a routerLink="/admin/profiles" routerLinkActive="active" class="nav-link"
+                [attr.aria-label]="'ADMIN.TITLE' | transloco">
+                <svg class="nav-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm-4 9c1.1-1 2.4-1.5 4-1.5s2.9.5 4 1.5c-1 1.7-2.3 3-4 3.9-1.7-.9-3-2.2-4-3.9Z" />
+                </svg>
+                <span class="nav-link-label">{{ 'ADMIN.TITLE' | transloco }}</span>
+              </a>
+            }
+          }
         </nav>
 
         <app-login></app-login>

@@ -13,6 +13,7 @@ import { GoogleAuthService } from '../../../authentication/services/google-auth-
 import { BookRecord } from '../models/book-item.model';
 import { BookDriveRepository } from './book-drive-repository';
 import { BookService } from './book.service';
+import { BookEntryCountService } from './book-entry-count.service';
 
 const book = (id: string, name: string): BookRecord => ({
   id,
@@ -66,13 +67,17 @@ describe('BookService catalog-only sync', () => {
         { provide: LocalDBService, useValue: local },
         { provide: BookDriveRepository, useValue: { getBooks } },
         {
+          provide: BookEntryCountService,
+          useValue: { recalculateBooks: vi.fn().mockResolvedValue(undefined) },
+        },
+        {
           provide: ConfigService,
           useValue: {
             localSampleDataEnabled: signal(false),
             isLocalSampleDataEnabled: () => false,
           },
         },
-        { provide: GoogleAuthService, useValue: { idToken: () => 'token', logout: vi.fn() } },
+        { provide: GoogleAuthService, useValue: { idToken: () => 'token', isSignedIn: () => true, logout: vi.fn() } },
         { provide: PermissionService, useValue: { setRole: vi.fn() } },
         { provide: StudySearchService, useValue: { query: signal('') } },
       ],
@@ -99,6 +104,18 @@ describe('BookService catalog-only sync', () => {
     expect(await database.books.get('new')).toMatchObject({ name: 'New' });
     expect(await database.places.get(['shared', 'place'])).toMatchObject({ syncStatus: 'pending' });
     expect(service.items()).toHaveLength(3);
+    expect(local.clearAllTables).not.toHaveBeenCalled();
+  });
+
+  it('caches a returned personal copy without overwriting existing books or domains', async () => {
+    const { service, getBooks, local } = await setup();
+    const copy = { ...book('personal-copy', 'Copy'), row: 3 };
+    await service.cacheBackendCopy(copy);
+    expect(await database.books.get('personal-copy')).toEqual(copy);
+    expect(await database.books.get('local-only')).toMatchObject({ name: 'Kept' });
+    expect(await database.places.get(['shared', 'place'])).toMatchObject({ syncStatus: 'pending' });
+    expect(service.items()).toContainEqual(copy);
+    expect(getBooks).not.toHaveBeenCalled();
     expect(local.clearAllTables).not.toHaveBeenCalled();
   });
 

@@ -131,7 +131,7 @@ export class BeBookApiService implements BookApiPort<BookRaw> {
     };
   }
 
-  private normalize(raw: BookRaw): BookRaw {
+  normalize(raw: BookRaw): BookRaw {
     return {
       ...raw,
       id: String(raw.id ?? raw['externalId'] ?? ''),

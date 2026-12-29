@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { backendSessionGuard } from './core/infrastructure/be-api/backend-session.guard';
 
 export const routes: Routes = [
   {
@@ -52,6 +53,46 @@ export const routes: Routes = [
       import('./features/documentation/documentation.component').then(
         (m) => m.DocumentationComponent,
       ),
+  },
+  {
+    path: 'master-catalog',
+    canActivate: [backendSessionGuard],
+    loadComponent: () =>
+      import('./features/master-catalog/master-catalog.component').then((m) => m.MasterCatalogComponent),
+  },
+  {
+    path: 'admin/profiles',
+    canActivate: [backendSessionGuard],
+    data: { adminOnly: true },
+    loadComponent: () =>
+      import('./features/admin-profiles/admin-profiles.component').then((m) => m.AdminProfilesComponent),
+  },
+  {
+    path: 'users',
+    loadComponent: () =>
+      import('./features/user-search/user-search/user-search.component').then(
+        (m) => m.UserSearchComponent,
+      ),
+  },
+  {
+    path: 'users/:username',
+    loadComponent: () =>
+      import('./features/profile/profile.component').then((m) => m.ProfileComponent),
+  },
+  {
+    path: 'profile',
+    loadComponent: () =>
+      import('./features/profile/profile.component').then((m) => m.ProfileComponent),
+  },
+  {
+    path: 'up/:userId',
+    loadComponent: () =>
+      import('./features/profile/profile.component').then((m) => m.ProfileComponent),
+  },
+  {
+    path: 'profile/:userId',
+    loadComponent: () =>
+      import('./features/profile/profile.component').then((m) => m.ProfileComponent),
   },
   {
     path: '**',

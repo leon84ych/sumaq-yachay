@@ -7,9 +7,11 @@ import { GlobalMessageComponent } from './core/components/global-message/global-
 import { SettingsPanelComponent } from './core/components/settings-panel/settings-panel.component';
 import { SyncComponent } from './core/components/sync/sync.component';
 import { LoginComponent } from './features/authentication/components/login/login.component';
+import { GoogleAuthService } from './features/authentication/services/google-auth-service';
 import { DomainWriteSyncService, PassageWriteSyncService } from './features/domain/shared/domain-repository/domain-write-sync.service';
 import { AllDomainWriteSyncService } from './features/domain/shared/domain-repository/all-domain-write-sync.service';
 import { FullscreenToggleComponent } from './core/components/fullscreen-toggle/fullscreen-toggle.component';
+import { BeAuthApiService } from './core/infrastructure/be-api/be-auth-api.service';
 
 @Component({
   selector: 'app-root',
@@ -31,6 +33,8 @@ import { FullscreenToggleComponent } from './core/components/fullscreen-toggle/f
 })
 export class App {
   readonly globalMessageService = inject(GlobalMessageService);
+  readonly backendAuth = inject(BeAuthApiService);
+  readonly auth = inject(GoogleAuthService);
 
   constructor() {
     inject(DomainWriteSyncService);

@@ -1,0 +1,44 @@
+<section class="picture-editor" aria-labelledby="picture-crop-title">
+  <h2 id="picture-crop-title">{{ 'PROFILE.PICTURE.CROP_TITLE' | transloco }}</h2>
+  <p id="picture-crop-hint">{{ 'PROFILE.PICTURE.CROP_HINT' | transloco }}</p>
+  <div #cropImage class="crop-image">
+    <img [src]="source()" alt="" />
+    <div class="crop-outline" role="group" [attr.tabindex]="busy() ? -1 : 0"
+      [attr.aria-label]="'PROFILE.PICTURE.CROP_MOVE' | transloco"
+      aria-describedby="picture-crop-hint" [attr.aria-disabled]="busy()"
+      [style.left.%]="100 * crop().x / width()" [style.top.%]="100 * crop().y / height()"
+      [style.width.%]="100 * crop().width / width()"
+      [style.height.%]="100 * crop().height / height()"
+      (pointerdown)="startDrag($event, cropImage)" (pointermove)="moveDrag($event)"
+      (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)"
+      (lostpointercapture)="endDrag($event)" (keydown)="onKeydown($event)">
+      <button type="button" class="crop-handle crop-handle--nw" [disabled]="busy()"
+        [attr.aria-label]="'PROFILE.PICTURE.CROP_RESIZE_NW' | transloco"
+        aria-describedby="picture-crop-hint"
+        (pointerdown)="startDrag($event, cropImage, 'nw')" (keydown)="onKeydown($event, 'nw')"></button>
+      <button type="button" class="crop-handle crop-handle--ne" [disabled]="busy()"
+        [attr.aria-label]="'PROFILE.PICTURE.CROP_RESIZE_NE' | transloco"
+        aria-describedby="picture-crop-hint"
+        (pointerdown)="startDrag($event, cropImage, 'ne')" (keydown)="onKeydown($event, 'ne')"></button>
+      <button type="button" class="crop-handle crop-handle--sw" [disabled]="busy()"
+        [attr.aria-label]="'PROFILE.PICTURE.CROP_RESIZE_SW' | transloco"
+        aria-describedby="picture-crop-hint"
+        (pointerdown)="startDrag($event, cropImage, 'sw')" (keydown)="onKeydown($event, 'sw')"></button>
+      <button type="button" class="crop-handle crop-handle--se" [disabled]="busy()"
+        [attr.aria-label]="'PROFILE.PICTURE.CROP_RESIZE_SE' | transloco"
+        aria-describedby="picture-crop-hint"
+        (pointerdown)="startDrag($event, cropImage, 'se')" (keydown)="onKeydown($event, 'se')"></button>
+    </div>
+  </div>
+  @if (isSmall()) {
+    <p class="crop-warning" role="status">{{ 'PROFILE.PICTURE.SMALL_WARNING' | transloco }}</p>
+  }
+  <div class="picture-actions">
+    <button type="button" class="btn-secondary" [disabled]="busy()" (click)="cancel.emit()">
+      {{ 'COMMON.CANCEL' | transloco }}
+    </button>
+    <button type="button" class="btn-primary" [disabled]="busy()" (click)="upload.emit()">
+      {{ (busy() ? 'PROFILE.PICTURE.PROCESSING' : 'PROFILE.PICTURE.UPLOAD') | transloco }}
+    </button>
+  </div>
+</section>

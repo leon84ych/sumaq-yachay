@@ -1,0 +1,4 @@
+.user-result { display: flex; align-items: center; gap: 0.85rem; min-height: 64px; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.user-result:hover { border-color: var(--primary); text-decoration: underline; }
+.user-result:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.avatar { display: grid; flex: 0 0 40px; height: 40px; place-items: center; border-radius: 50%; background: var(--primary-light); color: var(--primary); }

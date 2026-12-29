@@ -1,0 +1,19 @@
+:host { display: block; }
+.picture-editor { display: grid; gap: 0.5rem; margin-top: 1rem; text-align: left; }
+.picture-editor h2 { font-size: 1rem; }
+.picture-editor p, .picture-editor label { font-size: 0.85rem; }
+.crop-image { position: relative; overflow: hidden; width: 100%; line-height: 0; }
+.crop-image img { display: block; width: 100%; height: auto; }
+.crop-outline { position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 100vmax #0009, inset 0 0 0 1px #000; cursor: move; touch-action: none; }
+.crop-outline:focus-visible, button:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.crop-warning { padding: 0.5rem; border: 1px solid var(--border-focus); border-radius: var(--radius-sm); }
+.picture-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+button { min-height: 38px; padding: 0.55rem 0.85rem; border-radius: var(--radius-sm); font: inherit; font-weight: 700; cursor: pointer; }
+.crop-handle { position: absolute; width: 24px; height: 24px; min-height: 0; padding: 0; border: 2px solid #222; border-radius: 2px; background: #fff; touch-action: none; }
+.crop-handle--nw { top: 0; left: 0; cursor: nwse-resize; }
+.crop-handle--ne { top: 0; right: 0; cursor: nesw-resize; }
+.crop-handle--sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.crop-handle--se { right: 0; bottom: 0; cursor: nwse-resize; }
+.btn-primary { border: 1px solid var(--primary); background: var(--primary); color: var(--surface); }
+.btn-secondary { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+button:disabled { cursor: wait; opacity: 0.55; }

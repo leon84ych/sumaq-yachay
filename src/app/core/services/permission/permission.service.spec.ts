@@ -37,6 +37,13 @@ describe('PermissionService', () => {
     expect(service.validatePermission(service.role(), 'DELETE_ROW')).toBe(true);
   });
 
+  it('preserves personal catalog permissions for backend librarians', () => {
+    const service = new PermissionService();
+    service.setRole('LIBRARIAN');
+    expect(service.role()).toBe('user');
+    expect(service.validatePermission(service.role(), 'CREATE_BOOK')).toBe(true);
+  });
+
   it('falls back to guest for an unknown backend role or operation', () => {
     const service = new PermissionService();
     service.setRole('owner');
