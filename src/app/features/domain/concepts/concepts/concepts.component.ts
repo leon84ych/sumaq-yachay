@@ -141,6 +141,7 @@ export class ConceptsComponent implements OnInit {
       this.bookAuthor.set(book?.author ?? '');
       this.bookRow.set(book?.row ?? null);
       await this.refreshAllowedTags();
+      if (this.destroyRef.destroyed) return;
       const subscription = this.categoryService.watch(
         this.bookId(),
         (categories) => this.availableCategories.set(categories),

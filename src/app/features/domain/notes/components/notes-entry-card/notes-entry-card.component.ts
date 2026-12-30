@@ -26,6 +26,8 @@ export class NotesEntryCardComponent {
   readonly row = input.required<NoteRecord>();
   readonly bookName = input('');
   readonly bookAuthor = input('');
+  readonly showActions = input(true);
+  readonly showFeedReview = input(false);
   readonly canRetry = input(false);
   readonly pendingDeletion = input(false);
   readonly readerOpen = signal(false);

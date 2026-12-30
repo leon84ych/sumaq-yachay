@@ -130,6 +130,7 @@ export class IndexComponent implements OnInit {
     const book = await this.indexDataService.getBookRecord(this.bookId());
     this.bookName.set(book?.name ?? '');
     this.bookAuthor.set(book?.author ?? '');
+    if (this.destroyRef.destroyed) return;
     const bookId = this.bookId();
     const recordsSubscription = this.indexDataService.watchRecords(bookId, (records) => {
       if (this.bookId() === bookId) this.rows.set(records);

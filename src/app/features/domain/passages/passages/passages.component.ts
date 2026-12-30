@@ -143,6 +143,7 @@ export class PassagesComponent implements OnInit {
       this.bookRow.set(book?.row ?? null);
 
       await this.refreshAllowedTags();
+      if (this.destroyRef.destroyed) return;
       const bookId = this.bookId();
       const recordsSubscription = this.passageDataService.watchRecords(bookId, (records) => {
         if (this.bookId() === bookId) this.rows.set(records);
