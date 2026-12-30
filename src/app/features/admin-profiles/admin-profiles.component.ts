@@ -1,127 +1,86 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { DOCUMENT } from '@angular/common';
-import { Component, ElementRef, Injector, OnDestroy, afterNextRender, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, Injector, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { BeAuthApiService } from '../../core/infrastructure/be-api/be-auth-api.service';
-import { backendErrorKey } from '../../core/infrastructure/be-api/be-feature-error';
-import { BackendPage } from '../../core/infrastructure/be-api/be-feature.models';
-import { AdminProfile, AdminProfilesApiService } from './admin-profiles-api.service';
+import { AdminProfileFormComponent } from './admin-profile-form/admin-profile-form.component';
+import { AdminProfileSearchComponent } from './admin-profile-search/admin-profile-search.component';
+import { AdminProfileViewComponent } from './admin-profile-view/admin-profile-view.component';
+
+type AdminScreen =
+  | { name: 'search' }
+  | { name: 'view'; userId: string }
+  | { name: 'form'; userId: string | null };
 
 @Component({
   selector: 'app-admin-profiles',
-  imports: [TranslocoPipe],
-  templateUrl: './admin-profiles.component.html',
+  imports: [
+    TranslocoPipe,
+    AdminProfileSearchComponent,
+    AdminProfileViewComponent,
+    AdminProfileFormComponent,
+  ],
+  template: `
+    <section class="backend-feature">
+      <h1>{{ 'ADMIN.TITLE' | transloco }}</h1>
+      <p>{{ 'ADMIN.DESCRIPTION' | transloco }}</p>
+      @if (notice()) { <p role="status">{{ notice() | transloco }}</p> }
+
+      <!-- Stays in the DOM so filters and page survive viewing or editing a profile. -->
+      <div [hidden]="screen().name !== 'search'">
+        <app-admin-profile-search (viewRequested)="openView($event)"
+          (updateRequested)="openForm($event)" (createRequested)="openForm(null)" />
+      </div>
+      @if (screen(); as current) {
+        @if (current.name === 'view') {
+          <app-admin-profile-view [userId]="current.userId" (editRequested)="openForm($event)"
+            (closed)="showSearch()" />
+        } @else if (current.name === 'form') {
+          <app-admin-profile-form [userId]="current.userId" (saved)="onSaved($event)"
+            (cancelled)="showSearch()" />
+        }
+      }
+    </section>
+  `,
   styleUrl: '../master-catalog/backend-features.css',
 })
-export class AdminProfilesComponent implements OnDestroy {
-  private readonly api = inject(AdminProfilesApiService);
-  readonly auth = inject(BeAuthApiService);
+export class AdminProfilesComponent {
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
-  private readonly confirmationHeading = viewChild<ElementRef<HTMLElement>>('confirmationHeading');
-  private confirmationTrigger: HTMLElement | null = null;
-  private version = 0;
-  readonly page = signal<BackendPage<AdminProfile> | null>(null);
-  readonly selected = signal<AdminProfile | null>(null);
-  readonly pending = signal<AdminProfile | null>(null);
-  readonly loading = signal(false);
-  readonly saving = signal(false);
-  readonly error = signal('');
+  private readonly search = viewChild.required(AdminProfileSearchComponent);
+  private trigger: HTMLElement | null = null;
 
-  constructor() {
-    effect(() => this.confirmationHeading()?.nativeElement.focus());
-    void this.load(1);
+  readonly screen = signal<AdminScreen>({ name: 'search' });
+  readonly notice = signal('');
+
+  openView(userId: string): void {
+    this.open({ name: 'view', userId });
   }
 
-  ngOnDestroy(): void {
-    this.version++;
+  openForm(userId: string | null): void {
+    this.open({ name: 'form', userId });
   }
 
-  async load(page: number): Promise<void> {
-    if (page < 1 || page > 100_000 || this.loading()) return;
-    const version = ++this.version;
-    this.loading.set(true);
-    this.error.set('');
-    this.selected.set(null);
-    this.pending.set(null);
-    try {
-      const result = await this.api.list(page, 50);
-      if (version === this.version) this.page.set(result);
-    } catch (error) {
-      if (version === this.version) {
-        this.page.set(null);
-        this.error.set(backendErrorKey(error));
-      }
-    } finally {
-      if (version === this.version) this.loading.set(false);
+  showSearch(): void {
+    this.screen.set({ name: 'search' });
+    this.notice.set('');
+    const trigger = this.trigger;
+    afterNextRender(
+      () => (trigger?.isConnected ? trigger.focus() : this.search().focus()),
+      { injector: this.injector },
+    );
+  }
+
+  onSaved(result: { userId: string; created: boolean }): void {
+    this.screen.set({ name: 'view', userId: result.userId });
+    this.notice.set(result.created ? 'ADMIN.PROFILE_CREATED' : 'ADMIN.PROFILE_SAVED');
+    void this.search().refresh();
+  }
+
+  private open(screen: AdminScreen): void {
+    if (this.screen().name === 'search') {
+      const active = this.document.activeElement;
+      this.trigger = active instanceof HTMLElement ? active : null;
     }
-  }
-
-  async view(profile: AdminProfile): Promise<void> {
-    if (this.loading() || this.saving()) return;
-    const version = ++this.version;
-    this.loading.set(true);
-    this.error.set('');
-    this.pending.set(null);
-    try {
-      const result = await this.api.get(profile.id);
-      if (version === this.version) this.selected.set(result);
-    } catch (error) {
-      if (version === this.version) {
-        this.selected.set(null);
-        this.handleError(error);
-      }
-    } finally {
-      if (version === this.version) this.loading.set(false);
-    }
-  }
-
-  eligible(profile: AdminProfile): boolean {
-    const user = this.auth.session();
-    return !!user && user.role === 'ADMIN' && profile.id !== user.id &&
-      (profile.role === 'USER' || profile.role === 'LIBRARIAN');
-  }
-
-  requestChange(profile: AdminProfile): void {
-    if (this.eligible(profile) && !this.saving()) {
-      this.confirmationTrigger = this.document.activeElement instanceof HTMLElement
-        ? this.document.activeElement
-        : null;
-      this.pending.set(profile);
-    }
-  }
-
-  cancelChange(): void {
-    this.pending.set(null);
-    const trigger = this.confirmationTrigger;
-    afterNextRender(() => trigger?.focus(), { injector: this.injector });
-  }
-
-  async confirmChange(): Promise<void> {
-    const profile = this.pending();
-    if (!profile || !this.eligible(profile) || this.saving()) return;
-    this.saving.set(true);
-    this.error.set('');
-    try {
-      const updated = await this.api.setLibrarian(profile.id, profile.role === 'USER');
-      this.page.update((page) => page
-        ? { ...page, rows: page.rows.map((row) => row.id === updated.id ? updated : row) }
-        : page);
-      this.selected.update((selected) => selected?.id === updated.id ? updated : selected);
-      this.cancelChange();
-    } catch (error) {
-      this.cancelChange();
-      this.handleError(error);
-    } finally {
-      this.saving.set(false);
-    }
-  }
-
-  private handleError(error: unknown): void {
-    this.error.set(backendErrorKey(error));
-    if (error instanceof HttpErrorResponse && (error.status === 401 || error.status === 403)) {
-      this.page.set(null);
-      this.selected.set(null);
-    }
+    this.notice.set('');
+    this.screen.set(screen);
   }
 }

@@ -1,0 +1,40 @@
+<section class="panel" aria-labelledby="admin-view-title" [attr.aria-busy]="loading()">
+  <h2 id="admin-view-title" #heading tabindex="-1">{{ 'ADMIN.VIEW_PROFILE' | transloco }}</h2>
+  @if (loading()) { <p role="status">{{ 'BACKEND_ACCESS.LOADING' | transloco }}</p> }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() | transloco }}</p>
+    <button type="button" (click)="load()">{{ 'COMMON.RETRY' | transloco }}</button>
+  }
+
+  @if (account(); as account) {
+    <p>{{ account.displayName || account.email }} — {{ account.email }}</p>
+    <p>{{ 'ADMIN.ROLE' | transloco }}: {{ account.role }}</p>
+  }
+  @if (profile(); as profile) {
+    <dl class="metadata">
+      <dt>{{ 'PROFILE.USERNAME' | transloco }}</dt><dd>{{ profile.username || '—' }}</dd>
+      <dt>{{ 'PROFILE.BIO' | transloco }}</dt><dd>{{ profile.bio || '—' }}</dd>
+      <dt>{{ 'PROFILE.PROFESSION' | transloco }}</dt><dd>{{ profile.profession || '—' }}</dd>
+      <dt>{{ 'PROFILE.BIRTH_DATE' | transloco }}</dt><dd>{{ profile.birthDate || '—' }}</dd>
+      <dt>{{ 'PROFILE.SHOW_AGE' | transloco }}</dt>
+      <dd>{{ (profile.showAge ? 'COMMON.YES' : 'COMMON.NO') | transloco }}</dd>
+      <dt>{{ 'PROFILE.COUNTRY' | transloco }}</dt><dd>{{ profile.countryCode || '—' }}</dd>
+      <dt>{{ 'PROFILE.CITY' | transloco }}</dt><dd>{{ profile.city || '—' }}</dd>
+      <dt>Facebook</dt><dd>{{ profile.socialAccounts?.facebook || '—' }}</dd>
+      <dt>Instagram</dt><dd>{{ profile.socialAccounts?.instagram || '—' }}</dd>
+      <dt>Threads</dt><dd>{{ profile.socialAccounts?.threads || '—' }}</dd>
+      <dt>X</dt><dd>{{ profile.socialAccounts?.x || '—' }}</dd>
+      <dt>{{ 'PROFILE.VISIBILITY' | transloco }}</dt><dd>{{ profile.visibility || '—' }}</dd>
+    </dl>
+  }
+  @if (missing()) { <p>{{ 'ADMIN.PROFILE_NOT_FOUND' | transloco }}</p> }
+
+  <div class="actions">
+    @if (profile() || missing()) {
+      <button type="button" class="edit" (click)="editRequested.emit(userId())">
+        {{ (missing() ? 'ADMIN.CREATE_PROFILE' : 'ADMIN.EDIT_PROFILE') | transloco }}
+      </button>
+    }
+    <button type="button" class="back" (click)="closed.emit()">{{ 'ADMIN.BACK' | transloco }}</button>
+  </div>
+</section>

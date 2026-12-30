@@ -1,193 +1,185 @@
-# Task: Implement the Master Catalog and Admin Role Management UI
+# Implement admin account and profile management
 
-Implement the frontend for the latest backend Master Catalog and administrative
-role-management changes. Work in the existing Angular frontend repository, not
-in the backend repository.
+Implement an admin-only frontend for the existing Sumaq Yachay backend. Inspect the
+frontend first and reuse its Angular architecture, routing, authentication, API
+client, components, styles, localization, and tests. Do not change unrelated features.
+Use the configured backend base URL rather than hardcoding localhost.
 
-First inspect the frontend's existing architecture, routes, authentication,
-backend API client, catalog providers, forms, UI components, translations, and
-tests. Follow its established conventions and reuse existing functionality.
-Do not introduce a new authentication system or break existing personal catalog
-and Google Drive functionality.
+## Authentication and access
+
+- Allow only signed-in users whose current role is `ADMIN` to access the admin UI.
+  Use the existing auth/session state or refresh it through `GET /api/auth/me`,
+  whose response is a **plain object** containing `id` and `role`.
+- Admin endpoints remain the authority: handle `401` by following the existing
+  sign-in/session-expiry flow, and `403` by showing an access-denied message.
+- Use the existing cookie-based session with credentials for cross-origin requests.
+  For `POST`, `PUT`, and `DELETE`, use the existing CSRF integration: send the
+  `XSRF-TOKEN` cookie value in the `X-XSRF-TOKEN` header. Do not use bearer tokens,
+  send an actor ID, or bypass CSRF.
+- Admins can read private profile details. Do not expose that data outside the admin
+  UI or store it unnecessarily in persistent browser storage.
 
 ## Backend contract
 
-Use the configured backend base URL. All endpoints below require the backend
-session. Send credentials using the existing HTTP infrastructure. Mutating
-requests require the `X-XSRF-TOKEN` header with the matching `XSRF-TOKEN` cookie,
-including `PATCH`. Reuse the frontend's existing CSRF handling.
-
-The backend returns successful feature API responses as
-`{"status":"success","data":...}`. Errors have `status`, `code`, and `message`,
-and may include a `fields` object. `GET /api/auth/me` is different: it returns
-the user object directly, including `id` and `role`.
-
-The current roles are:
-
-- `USER`: browse and copy shared books.
-- `LIBRARIAN`: all user actions, plus create and edit shared books.
-- `ADMIN`: all librarian actions, plus manage librarian assignments.
-
-The backend is authoritative for permissions. Use the role from
-`GET /api/auth/me` for navigation and UI affordances, but handle `401` and `403`
-from every request, including when a role changes in an existing session. Do
-not trust locally supplied roles as authorization or add any Admin provisioning
-or assignment UI.
-
-### Master Catalog endpoints
-
-| Method and path | Access | Behavior |
-| --- | --- | --- |
-| `GET /api/v1/master-catalog` | All signed-in users | Browse and search shared books |
-| `GET /api/v1/master-catalog/isbn/{isbn}` | All signed-in users | Look up one shared book by ISBN |
-| `POST /api/v1/master-catalog/{id}/add-to-catalog` | All signed-in users | Add a personal copy; no request body |
-| `POST /api/v1/master-catalog` | Librarian or Admin | Create a shared book |
-| `PATCH /api/v1/master-catalog/{id}` | Librarian or Admin | Update shared metadata |
-
-List parameters are `page` (1-based, default 1, maximum 100000), `pageSize`
-(default 50, maximum 200), optional `search`, and optional `subject`. `search`
-matches ISBN, name, subtitle, author, or publisher case-insensitively;
-`subject` matches a Thema subject prefix. Do not send unsupported filtering or
-sorting parameters.
-
-List response data:
+All paths below are relative to the backend base URL. Except for `204` responses,
+successful admin responses use:
 
 ```json
-{
-  "rows": [],
-  "page": 1,
-  "pageSize": 50,
-  "totalItems": 0,
-  "totalPages": 0
-}
+{ "status": "success", "data": {} }
 ```
 
-Each shared book contains `id` (UUID), normalized `isbn`, `name`, `subtitle`,
-`author`, `publisher`, `language`, `language2`, `year`,
-`firstPublishedYear`, `country`, `thema`, `pages`, `rawCategories`, `workKey`,
-`coverUrl`, `userCount`, `createdAt`, `updatedAt`, and `version`. Optional
-fields may be `null`; `userCount` can be zero. `thema` has the existing shape:
+Errors are not wrapped in `data`; they use `{ "status": 400, "code": "...",
+"message": "...", "fields": { "field": "message" } }`, with `fields` present only
+when applicable. Use the actual HTTP status and `code`; display field errors when
+available. A `204` has no response body.
 
-```json
-{
-  "version": "1.7",
-  "mainSubject": "FBA",
-  "additionalSubjects": ["FV"],
-  "qualifiers": ["1DDU"]
-}
-```
-
-`userCount` counts distinct users with at least one personal copy; it does not
-count copies. Do not infer the current user's ownership from this number.
-
-Shared books have no personal description, reading progress, dates, source, or
-study state. In particular, use `pages` for total pages; never read, display,
-or send a shared-book `page` field.
-
-For `POST`, `isbn`, `name`, `author`, and `language` are required. The other
-editable shared fields are `subtitle`, `publisher`, `language2`, `year`,
-`firstPublishedYear`, `country`, `thema`, `pages`, `rawCategories`, `workKey`,
-and `coverUrl`. Follow existing form and Thema validation patterns; the backend
-validates required fields, field limits, year ranges, non-negative `pages`,
-three-letter country codes, and HTTP(S) cover URLs.
-
-The backend validates ISBN-10 and ISBN-13 checksums, removes spaces and hyphens,
-and converts equivalent ISBN-10 values to ISBN-13. Show the canonical ISBN
-returned by the backend. A duplicate create returns `409 DUPLICATE_ISBN`; an
-invalid ISBN returns `400`, and a missing book returns `404`.
-
-`PATCH` accepts only editable shared metadata fields, excluding ISBN and
-server-managed fields. Send only fields the user changed. Explicit `null`
-clears an optional field; replace a changed `thema` object as a whole. Do not
-send personal fields or use a personal-catalog `PUT` to update shared metadata.
-Edits must not change existing personal copies.
-
-Adding a shared book returns `201` with the newly created **personal** book in
-the response envelope, a personal-catalog `Location`, and an `ETag`. The
-backend creates it without a description, progress, dates, or source. It may
-create multiple copies for one user. Refresh or update the personal catalog
-using its existing integration; do not make a second create request or invent a
-duplicate-prevention rule.
-
-Adding or updating a personal book with a valid ISBN automatically associates
-it with the shared catalog on the backend. Missing or invalid ISBNs must remain
-allowed in the personal catalog. Never send a separate master creation request
-for an ordinary personal-book save.
-
-### Admin profile endpoints
-
-Only Admin users can call:
+### Accounts and librarian roles
 
 | Method and path | Behavior |
 | --- | --- |
-| `GET /api/v1/admin/profiles?page=1&pageSize=50` | Paginated account list |
-| `GET /api/v1/admin/profiles/{userId}` | Account and role |
-| `PUT /api/v1/admin/profiles/{userId}/librarian` | Assign Librarian |
-| `DELETE /api/v1/admin/profiles/{userId}/librarian` | Revoke Librarian |
+| `GET /api/v1/admin/profiles?page=1&pageSize=50` | List accounts, including accounts that have no profile. |
+| `GET /api/v1/admin/profiles/{userId}` | Read an account and its role. |
+| `PUT /api/v1/admin/profiles/{userId}/librarian` | Assign `LIBRARIAN`. |
+| `DELETE /api/v1/admin/profiles/{userId}/librarian` | Revoke `LIBRARIAN`, making the account a `USER`. |
 
-The page has the same pagination shape and limits as the Master Catalog. Each
-record contains `id`, `email`, `displayName` (which may be `null`), and
-`role`. Grant and revoke return the updated record and are idempotent.
-Revocation changes `LIBRARIAN` to `USER`. The backend forbids changing the
-current Admin's own role or another Admin's role. There is no endpoint for
-granting Admin or editing private user data.
+An account item is `{ "id": "uuid", "email": "string", "displayName": "string or
+null", "role": "USER | LIBRARIAN | ADMIN" }`. Role updates return the updated account
+in the success envelope and are idempotent. An Admin cannot change their own role or
+another Admin's role. Hide or disable inapplicable actions, but still handle backend
+rejections. Do not offer an unsupported promotion to Admin.
 
-## Required frontend behavior
+The account list has only `page` and `pageSize` controls; it is ordered by creation
+time and ID. It does not expose a server-side filter, role sort, profile-exists flag,
+or deactivation status. Do not infer these from a page of results. Fetch the profile
+when the admin opens an account; if it is missing, offer profile creation.
 
-### Master Catalog
+### Profiles
 
-1. Add an authenticated Master Catalog feature and navigation using the
-   frontend's existing feature organization and routing.
-2. Provide browsing, search, Thema subject filtering, pagination, and ISBN
-   lookup. Display relevant metadata, total pages, and the distinct-user count.
-3. Allow a signed-in user to add a selected shared book to their personal
-   catalog. Show the operation's progress, result, and errors; avoid accidental
-   double submissions and preserve existing provider behavior.
-4. Provide create and edit controls only to Librarians and Admins. Use the
-   shared fields and contract above, including partial updates and field errors.
-5. Handle empty results, missing books, invalid ISBNs, duplicate ISBNs, expired
-   sessions, forbidden requests, and network failures without reporting success.
+In all paths, `{userId}` means the **account UUID**, not the profile's own `id`.
+Encode username path segments and query parameters.
 
-### Admin profiles
+| Method and path | Behavior |
+| --- | --- |
+| `GET /api/v1/admin/profiles/search` | Search existing profiles by associated account details; see search below. |
+| `GET /api/v1/admin/profiles/by-username/{username}` | Get a profile by exact, case-insensitive username. |
+| `GET /api/v1/admin/profiles/{userId}/profile` | Get a profile by account UUID. |
+| `POST /api/v1/admin/profiles/{userId}/profile` | Create a profile for an existing account; returns `201`, a `Location` header, and the profile. |
+| `PUT /api/v1/admin/profiles/{userId}/profile` | Update an existing profile; returns `200` and the profile. |
+| `DELETE /api/v1/admin/profiles/{userId}` | Deactivate the account; returns `204` without a body. |
 
-1. Add an Admin-only route and navigation entry using the existing guard and
-   authorization patterns.
-2. List accounts and roles with pagination; support viewing an account's role.
-3. Let Admins grant or revoke Librarian status for eligible accounts, with a
-   clear confirmation or existing equivalent for role changes. Disable or omit
-   these actions for the current Admin and other Admin accounts.
-4. Update displayed roles from the server response; handle missing accounts,
-   access revocation, expired sessions, and errors explicitly.
+The backend does **not** create accounts through this API. Profile creation targets an
+existing account, returns `404` for a missing account, and `409` (`PROFILE_EXISTS`)
+when a profile already exists. Profile lookup and update return `404` (`NOT_FOUND`)
+when no profile exists. Account lookup and role operations return `404`
+(`USER_NOT_FOUND`) for a missing account. Offer create after confirming that the
+profile lookup returned `404`, not after other errors.
 
-### Integration and accessibility
+Deactivation is not profile deletion: the account, profile, and books are retained;
+existing sessions are rejected on the next request and future sign-ins fail. Admin
+accounts cannot be deactivated, and there is no reactivation endpoint. Label the
+action **Deactivate account**, explain the effects, and require confirmation. Do not
+offer a standalone profile delete or reactivation action. A deactivated account can
+still appear in the account list/search, which does not return a `deleted` flag;
+refresh results but do not claim the account was removed or infer its status.
 
-- Preserve all existing personal catalog flows, provider selection, login,
-  privacy behavior, and Drive functionality. The Master Catalog depends on the
-  backend session; handle an unconfigured backend according to existing UX.
-- Follow existing responsive design, accessibility, localization, and loading
-  state conventions. Use accessible labels and keyboard-operable controls.
-- Reuse existing typed API models, interceptors, error handling, components,
-  and tests where appropriate. Avoid unnecessary dependencies or unrelated
-  refactoring. Do not modify the backend.
-- Do not assume the backend provides sorting, user search, individual master
-  lookup by UUID, shared descriptions, or role-assignment endpoints beyond
-  those specified above.
+### Search and pagination
 
-## Tests and verification
+Provide separate account-list and profile-search views or clearly separated modes.
+Profile search excludes accounts without profiles, including before pagination and
+counting. It filters **account** fields, not profile fields:
 
-Add focused tests following the frontend's existing test tooling for:
+| Query parameter | Behavior |
+| --- | --- |
+| `id` | Exact account UUID. |
+| `role` | Exact `USER`, `LIBRARIAN`, or `ADMIN`. |
+| `provider`, `providerSubject`, `email`, `displayName` | Trimmed, case-insensitive substring; `%`, `_`, and backslash are literal characters. |
+| `sortBy` | `id`, `provider`, `providerSubject`, `email`, `displayName`, `role`, `createdAt`, `updatedAt`, or `lastLoginAt`; default `createdAt`. |
+| `direction` | `ASC` (default) or `DESC`. |
+| `page`, `pageSize` | 1-based page `1..100000` and size `1..200`; defaults `1` and `50`. |
 
-- Catalog list/search, pagination, ISBN lookup, empty/not-found/error states,
-  displayed metadata, and distinct-user count.
-- Copying a shared book once per user action, using the returned personal book,
-  and not sending personal fields or a second create request.
-- Librarian/Admin creation and partial editing; regular users cannot access
-  privileged controls. Cover invalid input, duplicate ISBN, and `403` responses.
-- Admin-only navigation, account pagination, grant and revoke, protected Admin
-  accounts, and server-side authorization failures after role changes.
-- Session credentials and CSRF integration using existing test patterns, plus
-  regression coverage for the existing personal catalog and provider behavior.
+Filters combine with AND. Offer all supported filters, a clear/reset action, sort
+field and direction controls, and an exact username lookup. Do not present username,
+profession, birth date, visibility, or social accounts as supported search filters.
+Reset to page 1 when filters, sort, or page size change; retain filters and sorting
+when navigating pages. Use server-side results, totals, and ordering rather than
+filtering or sorting a single page in the browser.
 
-Run the relevant existing tests, new tests, lint, type-check, and build commands
-available in the frontend repository. Report what passed or failed, any
-limitations, and changed files. Do not claim validation that was not run.
+Both account list and profile search return:
+
+```json
+{
+  "status": "success",
+  "data": {
+    "items": [],
+    "currentPage": 1,
+    "totalItems": 0,
+    "totalPages": 0
+  }
+}
+```
+
+The item type differs: account-list items are accounts; profile-search items are
+profiles. Do not expect `rows`, `page`, or `pageSize` in these responses. Profile
+search results do not contain account email, display name, provider, or role. If
+the UI needs those fields, retrieve the account by the profile's `userId`, with
+appropriate loading/error handling; do not confuse the profile ID with the account
+ID. Show current page, total pages, total items, page-size selection, and disabled
+previous/next controls at boundaries. Handle empty and out-of-range pages.
+
+## Profile model and editor
+
+Admin profile responses can contain `id`, `userId`, `username`, `profilePictureUrl`,
+`bio`, `socialAccounts`, `countryCode`, `city`, `profession`, `birthDate`, `showAge`,
+`age`, `visibility`, `createdAt`, and `updatedAt`. Null-valued fields may be omitted.
+`socialAccounts` contains configured usernames under `instagram`, `facebook`, `x`,
+and `threads`; it is not `socialLinks` and contains no full URLs. Build any social
+URLs in the frontend. `birthDate` and `showAge` are available to admins even for
+private profiles; `age` is present only when enabled and calculable.
+
+Build accessible create and edit forms for `username`, `bio`, the four social
+usernames, `countryCode`, `city`, `profession`, `birthDate`, `showAge`, and
+`visibility` (`PUBLIC`, `PRIVATE`, `READING_CLUBS_ONLY`). A profile may be created
+without a username; its default visibility is `PRIVATE` and `showAge` defaults to
+`false`. When a username is supplied, use 3-30 letters, numbers, underscores, or
+periods; the server normalizes it to lowercase and checks availability/reserved
+names. Surface `409 USERNAME_UNAVAILABLE` and validation errors.
+
+- Bio is at most 240 characters; city and profession are at most 255 characters.
+- Country uses a three-letter ISO 3166-1 alpha-3 code. Birth date is an ISO
+  `YYYY-MM-DD` date from year 0001 through today in UTC. `showAge` must be a boolean
+  when sent, never `null`.
+- Social inputs are usernames, not links. A leading `@` is accepted and removed.
+  Instagram and Threads allow letters, digits, periods, and underscores; Facebook
+  allows letters, digits, and periods; X allows letters, digits, and underscores.
+  Maximum submitted lengths are 30 for Instagram, 51 for Facebook, 16 for X, and
+  31 for Threads, including any leading `@`; normalized username limits are 30,
+  50, 15, and 30 respectively. The server normalizes to lowercase.
+- Map `socialAccounts.instagram` back to `instagramUsername` in the write payload,
+  likewise for `facebookUsername`, `xUsername`, and `threadsUsername`.
+- **Do not treat `PUT` as a generic partial update.** Omitted or null social fields
+  and `countryCode` clear those values. Load the complete profile before editing and
+  send the current social usernames and country along with edits to avoid accidental
+  data loss. Empty social inputs clear them. For `profession` and `birthDate`,
+  omission preserves the existing value and explicit `null` clears it; omission of
+  `showAge` preserves it. An empty city clears it. Username, bio, city, and visibility
+  are preserved when omitted or null; the current backend does not clear bio when
+  an empty string is sent. Do not promise unsupported clearing behavior.
+- Profile picture URLs, when present, are authenticated backend URLs. Display them
+  using the existing authenticated image handling; do not invent admin upload or
+  delete-picture endpoints.
+
+## UX and acceptance criteria
+
+- Provide a navigable admin screen with account listing, profile search, exact
+  username lookup, account/profile details, create/edit forms, librarian grant and
+  revoke actions, and confirmed account deactivation.
+- Make loading, empty, not-found, validation, conflict, permission, and unexpected
+  error states explicit. Avoid duplicate submissions, preserve form input on failure,
+  and refresh affected data after successful changes.
+- Add focused tests using existing frontend tooling: role guard and `401`/`403`;
+  both pagination item types and boundaries; combined search parameters and reset;
+  username lookup; profile create/update including preservation of social/country
+  fields; `404`/`409`/validation errors; role restrictions; and deactivation with
+  `204` and refresh. Verify CSRF/credentials through the existing API client.
+- Do not add backend endpoints or assume functionality not listed above. Run the
+  relevant frontend tests and build, and report any blockers.

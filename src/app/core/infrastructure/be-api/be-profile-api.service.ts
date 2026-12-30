@@ -7,6 +7,8 @@ import { BeCsrfService } from './be-csrf.service';
 export type ProfileVisibility = 'PUBLIC' | 'PRIVATE' | 'READING_CLUBS_ONLY';
 
 export interface ProfileResponse {
+  id?: string;
+  userId?: string;
   username: string;
   profilePictureUrl?: string | null;
   bio?: string | null;
@@ -22,6 +24,9 @@ export interface ProfileResponse {
   countryCode?: string | null;
   city?: string | null;
   visibility?: ProfileVisibility | null;
+  age?: number | null;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface ProfileSearchPage {
