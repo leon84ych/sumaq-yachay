@@ -15,6 +15,7 @@ import { ConfigService } from '../../../core/services/config/config.service';
 import { StudySearchService } from '../../../core/services/search/study-search.service';
 import { PlaceEntryCardComponent } from '../../domain/places/components/place-entry-card/place-entry-card.component';
 import { GlossaryEntryCardComponent } from '../../domain/glossary/components/glossary-entry-card/glossary-entry-card.component';
+import { NotesEntryCardComponent } from '../../domain/notes/components/notes-entry-card/notes-entry-card.component';
 import { PassageEntryCardComponent } from '../../domain/passages/components/passage-entry-card/passage-entry-card.component';
 import { QuoteEntryCardComponent } from '../../domain/quotes/components/quote-entry-card/quote-entry-card.component';
 import { CharacterEntryCardComponent } from '../../domain/characters/components/character-entry-card/character-entry-card.component';
@@ -56,6 +57,8 @@ export class Learn {
         return ConceptEntryCardComponent;
       case 'GLOSARY':
         return GlossaryEntryCardComponent;
+      case 'NOTES':
+        return NotesEntryCardComponent;
       case 'PASSAGES':
         return PassageEntryCardComponent;
       case 'PLACES':
@@ -91,6 +94,7 @@ export class Learn {
           showContext: true,
         };
       case 'GLOSARY':
+      case 'NOTES':
         return {
           ...context,
           row: entry.sourceRow,
@@ -216,7 +220,10 @@ export class Learn {
       if (requestVersion !== this.requestVersion) {
         return;
       }
-      await this.learnFeedService.markAsShown(batch);
+      // Scheduling bookkeeping must not hide entries that were already loaded.
+      await this.learnFeedService
+        .markAsShown(batch)
+        .catch((error) => console.warn('Could not record shown feed entries:', error));
       if (requestVersion !== this.requestVersion) {
         return;
       }
@@ -225,7 +232,8 @@ export class Learn {
       }
       this.entries.update((current) => [...current, ...batch]);
       this.hasMore.set(batch.length === BATCH_SIZE);
-    } catch {
+    } catch (error) {
+      console.error('Could not load the study feed:', error);
       if (requestVersion === this.requestVersion) {
         this.errorMessage.set('LEARN.ERROR');
       }

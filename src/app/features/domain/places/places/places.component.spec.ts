@@ -87,7 +87,7 @@ describe('PlacesComponent', () => {
           },
         },
 
-        { provide: GlobalMessageService, useValue: { showError } },
+        { provide: GlobalMessageService, useValue: { showError, message: () => null } },
         {
           provide: LocalDBService,
           useValue: {

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { describe, expect, it, vi } from 'vitest';
+import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { DomainEntryFormOverlayComponent } from './domain-entry-form-overlay.component';
 
 @Component({
@@ -57,6 +58,26 @@ describe('DomainEntryFormOverlayComponent', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true);
     (dialog.querySelector('.overlay-close') as HTMLButtonElement).click();
     expect(fixture.componentInstance.close).toHaveBeenCalledTimes(1);
+    fixture.destroy();
+  });
+
+  it('shows save errors inside the modal dialog', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [
+        TestHostComponent,
+        TranslocoTestingModule.forRoot({
+          langs: { en: {} },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
+    });
+    const fixture = TestBed.createComponent(TestHostComponent);
+    TestBed.inject(GlobalMessageService).showError('Save failed');
+    fixture.detectChanges();
+
+    const alert = fixture.nativeElement.querySelector('dialog [role="alert"]') as HTMLElement;
+    expect(alert.textContent).toContain('Save failed');
     fixture.destroy();
   });
 

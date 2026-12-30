@@ -104,6 +104,28 @@ describe('DomainWriteView', () => {
     expect(view.startEdit(current)).toBe(false);
   });
 
+  it('does not subscribe when the view was destroyed while loading', () => {
+    const service = { watchRecords: vi.fn(), watchWrites: vi.fn() };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: AllDomainWriteSyncService, useValue: service },
+        { provide: GlobalMessageService, useValue: { showError: vi.fn() } },
+        { provide: TranslocoService, useValue: { translate: (key: string) => key } },
+      ],
+    });
+    const view = TestBed.runInInjectionContext(
+      () => new DomainWriteView<ConceptRecord>('CONCEPTS', signal('book'), signal([])),
+    );
+    TestBed.resetTestingModule();
+
+    expect(() => {
+      view.observe();
+      view.observeRelated('CONCEPTS', signal([]), []);
+    }).not.toThrow();
+    expect(service.watchRecords).not.toHaveBeenCalled();
+    expect(service.watchWrites).not.toHaveBeenCalled();
+  });
+
   it('updates related options and form selections after a server ID replacement', async () => {
     const synced: ConceptRecord = {
       id: 'server-id',

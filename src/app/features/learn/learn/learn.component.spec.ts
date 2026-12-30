@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StudySearchService } from '../../../core/services/search/study-search.service';
 import { ConfigService } from '../../../core/services/config/config.service';
 import { Learn } from './learn.component';
-import { LearnFeedService } from '../services/learn-feed.service';
+import { LearnFeedEntry, LearnFeedService } from '../services/learn-feed.service';
+import { NotesEntryCardComponent } from '../../domain/notes/components/notes-entry-card/notes-entry-card.component';
 
 class MockIntersectionObserver implements IntersectionObserver {
   static latest: MockIntersectionObserver | undefined;
@@ -86,6 +87,32 @@ describe('Learn', () => {
 
     expect(fixture.componentInstance.entries()).toEqual([sampleEntry]);
     fixture.destroy();
+  });
+
+  it('still shows loaded entries when recording them as shown fails', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    loadRandomBatch.mockResolvedValue([{ id: 'entry-1' }]);
+    markAsShown.mockRejectedValue(new Error('update failed'));
+    const fixture = TestBed.createComponent(Learn);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+
+    expect(fixture.componentInstance.entries()).toEqual([{ id: 'entry-1' }]);
+    expect(fixture.componentInstance.errorMessage()).toBeNull();
+    fixture.destroy();
+  });
+
+  it('renders notes with the card that offers the reader', () => {
+    const component = TestBed.createComponent(Learn).componentInstance;
+    const entry = { domain: 'NOTES', sourceRow: { id: 'note-1' } } as unknown as LearnFeedEntry;
+
+    expect(component.componentFor(entry)).toBe(NotesEntryCardComponent);
+    expect(component.componentInputs(entry)).toMatchObject({
+      row: entry.sourceRow,
+      showActions: false,
+      showFeedReview: true,
+    });
   });
 
   it('loads the next batch when the feed sentinel enters the viewport', async () => {
