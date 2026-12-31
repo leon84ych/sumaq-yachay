@@ -132,15 +132,7 @@
         }}
       </small>
     </div>
-    <div class="form-group">
-      <label for="place-page">{{ 'DOMAINS.PAGE' | transloco }}</label>
-      <input
-        id="place-page"
-        type="text"
-        [ngModel]="form().newPage()"
-        (ngModelChange)="form().newPage.set($event)"
-      />
-    </div>
+    <app-page-input #pageInput inputId="place-page" [(value)]="form().newPage" />
     <div class="form-group">
       <label for="places-tags">{{ 'DOMAINS.PLACES.TAGS' | transloco }}</label>
       <app-tag-picker
@@ -169,7 +161,7 @@
         <button
           type="button"
           class="btn-submit"
-          [disabled]="form().isSaving()"
+          [disabled]="form().isSaving() || pageInput.invalid()"
           (click)="form().saveEntry()"
         >
           {{ (form().editingId() ? 'COMMON.UPDATE' : 'COMMON.SAVE') | transloco }}

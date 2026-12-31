@@ -9,6 +9,7 @@ import { IndexRepository } from '../../domain/index/services/index-repository';
 import { ConceptRepository } from '../../domain/concepts/services/concepts-repository';
 import { QuestionRepository } from '../../domain/questions/services/questions-repository';
 import { LearnFeedService, type LearnFeedEntry } from './learn-feed.service';
+import { IndexRecord } from '../../domain/index/model/index-model';
 import { AllDomainWriteSyncService } from '../../domain/shared/domain-repository/all-domain-write-sync.service';
 
 describe('LearnFeedService', () => {
@@ -168,6 +169,37 @@ describe('LearnFeedService', () => {
       accentColor: '#123456',
     });
     expect(await service.loadRandomBatch(new Set(), 20, 'insight')).toHaveLength(1);
+  });
+
+  it('limits the feed to the chapter only while its book is the single match', async () => {
+    quoteRows = quoteRows.slice(0, 3).map((row, index) => ({ ...row, page: String(index + 1) }));
+    const service = TestBed.inject(LearnFeedService);
+    const chapterOf = (bookId: string) => ({
+      record: { bookId } as IndexRecord,
+      depth: 1,
+      ranges: [{ start: 2, end: 2 }],
+    });
+    const matchedBookIds = new Set<string>();
+
+    const limited = await service.loadRandomBatch(new Set(), 20, '', {
+      chapter: chapterOf('book-001'),
+      matchedBookIds,
+    });
+    expect(limited.map((entry) => entry.title)).toEqual(['Quote 2']);
+    expect([...matchedBookIds]).toEqual(['book-001']);
+    await expect(
+      service.loadRandomBatch(new Set(), 20, '', { chapter: chapterOf('other-book') }),
+    ).resolves.toHaveLength(3);
+  });
+
+  it('orders a single book batch by first page, leaving entries without one last', async () => {
+    quoteRows = ['100', '', '8-30', 'p. 9', '2'].map((page, index) => ({
+      ...quoteRows[index],
+      page,
+    }));
+    const batch = await TestBed.inject(LearnFeedService).loadRandomBatch(new Set());
+
+    expect(batch.map((entry) => entry.sourceRow['page'])).toEqual(['2', '8-30', 'p. 9', '100', '']);
   });
 
   it('records lastSeen for feed entries when they are shown', async () => {

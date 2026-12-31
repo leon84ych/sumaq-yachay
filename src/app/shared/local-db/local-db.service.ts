@@ -27,6 +27,7 @@ import {
 import { Domain } from '../../features/domain/shared/model/domain-shared-model';
 import type { ThemaStandard } from '../thema/thema.service';
 import type { BookLookupCacheEntry } from '../book-lookup/book-lookup.models';
+import type { GraphArrangement } from '../../features/domain/shared/graph/graph-arrangement';
 
 export interface PendingDomainWrite {
   domain: string;
@@ -119,10 +120,12 @@ export class IndexedDB extends Dexie {
   pendingDomainWrites!: Table<PendingDomainWrite, [string, string, string]>;
   themaStandards!: Table<ThemaStandard, string>;
   bookLookupCache!: Table<BookLookupCacheEntry, string>;
+  graphArrangements!: Table<GraphArrangement, string>;
 
   constructor(databaseName = 'LocalDB') {
     super(databaseName);
     this.version(1).stores(STORES);
+    this.version(2).stores({ graphArrangements: 'bookId' });
   }
 }
 

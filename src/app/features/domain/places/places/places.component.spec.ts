@@ -111,6 +111,31 @@ describe('PlacesComponent', () => {
     expect(component.filteredRows().map((row) => row.id)).toEqual(['p1']);
   });
 
+  it('shows the read-only place card in a popup when a map pin is selected', async () => {
+    await create([place('p1')]);
+    component.showMap.set(true);
+    fixture.detectChanges();
+    const element: HTMLElement = fixture.nativeElement;
+    const popup = () => element.querySelector('app-graph-card-dialog');
+    const pin = () => element.querySelector<HTMLElement>('.leaflet-marker-icon')!;
+    const close = () => {
+      popup()!.querySelector<HTMLButtonElement>('dialog > button')!.click();
+      fixture.detectChanges();
+    };
+
+    pin().click();
+    fixture.detectChanges();
+    expect(popup()?.querySelector('app-place-entry-card')?.textContent).toContain('Place p1');
+    expect(popup()?.querySelector('.domain-edit-button, .domain-delete-button')).toBeNull();
+
+    close();
+    expect(popup()).toBeNull();
+
+    pin().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    fixture.detectChanges();
+    expect(popup()).not.toBeNull();
+  });
+
   it('creates a normalized place and updates the list after success', async () => {
     await create([]);
     const saved = place('drive-1', { itemRow: 0, tags: ['#setting'] });

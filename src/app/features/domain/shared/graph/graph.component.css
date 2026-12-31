@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.graph {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.graph p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.graph__canvas:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.graph__canvas {
+  width: 100%;
+  height: clamp(32rem, 80vh, 52rem);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.graph__announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

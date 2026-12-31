@@ -21,6 +21,8 @@ Before choosing a type, you can close the selector with its cancel button. If th
 
 ## Choose the right domain
 
+See **Using the Domains** for what each domain needs and the views it offers.
+
 | Domain | Typical content |
 | --- | --- |
 | Index | Chapters, themes, subthemes, and the tag taxonomy |

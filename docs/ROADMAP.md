@@ -87,7 +87,7 @@ This document outlines the sequential development phases, requirements, prerequi
   * Interactive components: **Flashcard Active Recall** (Spaced Repetition / Leitner), **Multiple-Choice Quiz**, **Fill-in-the-Blank Cloze**, and **Sequence Order Reconstruction** (`@angular/cdk/drag-drop`).
 * **Tasks:**
   1. â¬œ Build `MermaidViewerComponent` to render `diagramCode` markup blocks on the fly inside card templates.
-  2. â¬œ Build `RelationsGraphView` (D3.js / Cytoscape) for character trees and system topology.
+  2. â¬œ Build `RelationsGraphView` (ECharts) for character trees and system topology.
   3. â¬œ Build `FlashcardQuizView` with Leitner / SM-2 algorithm tracking stored locally in IndexedDB.
   4. â¬œ Build `SequenceOrderQuizView` using Angular CDK drag-and-drop mechanics to test process step orders or plot chronologies.
 * **Milestone 3:** â¬œ Full visual rendering of diagrammatic/character data alongside interactive quiz views for active recall.

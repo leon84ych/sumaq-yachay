@@ -56,7 +56,7 @@
             "id": "sample-index-02",
             "parentId": "",
             "name": "Symbolic action and political idealism",
-            "page": "2",
+            "page": "31",
             "tags": [
                 "#politics"
             ],
@@ -67,7 +67,7 @@
             "id": "sample-index-03",
             "parentId": "sample-index-01",
             "name": "Institutions, prestige, and social performance",
-            "page": "3",
+            "page": "6",
             "tags": [
                 "#society"
             ],
@@ -78,7 +78,7 @@
             "id": "sample-index-04",
             "parentId": "sample-index-01",
             "name": "Alternative ways of understanding reality",
-            "page": "4",
+            "page": "21",
             "tags": [
                 "#possibility"
             ],
@@ -89,7 +89,7 @@
             "id": "sample-index-05",
             "parentId": "sample-index-03",
             "name": "Intellectual ambition and social contradiction",
-            "page": "5",
+            "page": "11",
             "tags": [
                 "#idealism"
             ],
@@ -100,7 +100,7 @@
             "id": "sample-index-06",
             "parentId": "sample-index-02",
             "name": "Psychology, judgment, and social interpretation",
-            "page": "6",
+            "page": "36",
             "tags": [
                 "#reason"
             ],
@@ -111,7 +111,7 @@
             "id": "sample-index-07",
             "parentId": "sample-index-04",
             "name": "Creativity, ambition, and instability",
-            "page": "7",
+            "page": "26",
             "tags": [
                 "#art"
             ],
@@ -122,7 +122,7 @@
             "id": "sample-index-08",
             "parentId": "sample-index-02",
             "name": "Intimacy and alternative forms of existence",
-            "page": "8",
+            "page": "46",
             "tags": [
                 "#relationship"
             ],
@@ -133,7 +133,7 @@
             "id": "sample-index-09",
             "parentId": "sample-index-03",
             "name": "Rationalization, specialization, and uncertainty",
-            "page": "9",
+            "page": "16",
             "tags": [
                 "#modernity"
             ],
@@ -144,7 +144,7 @@
             "id": "sample-index-10",
             "parentId": "sample-index-06",
             "name": "The tension between reality and possibility",
-            "page": "10",
+            "page": "41",
             "tags": [
                 "#philosophy"
             ],

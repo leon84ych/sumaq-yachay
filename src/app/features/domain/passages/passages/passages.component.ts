@@ -20,6 +20,7 @@ import {
   parseTagsFromArray,
 } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
+import { ChapterFilterService } from '../../index/services/chapter-filter.service';
 import { PassageEntryCardComponent } from '../components/passage-entry-card/passage-entry-card.component';
 import { PassageFormComponent } from '../components/passage-form/passage-form.component';
 import { ReaderComponent } from '../../shared/reader/reader.component';
@@ -93,12 +94,14 @@ export class PassagesComponent implements OnInit {
       this.invalidTagsDetected().length > 0,
   );
 
+  private readonly chapterFilter = inject(ChapterFilterService);
+
   readonly filteredRows = computed(() => {
     const query = this.searchTerm().trim();
     const bookName = this.bookName();
     const bookAuthor = this.bookAuthor();
 
-    return this.rows().filter(
+    return this.chapterFilter.limit(this.rows()).filter(
       (row) =>
         !query ||
         matchesStudySearch(

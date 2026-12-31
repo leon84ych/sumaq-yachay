@@ -8,7 +8,17 @@
     @if (filteredRows().length === 0) {
       <p class="empty-state">{{ 'DOMAINS.PLACES.NO_MATCHES' | transloco }}</p>
     } @else if (showMap()) {
-      <app-domain-map [places]="filteredRows()" />
+      <app-domain-map [places]="filteredRows()" (locationSelected)="selectedPlaceId.set($event)" />
+      @if (selectedPlace(); as place) {
+        <app-graph-card-dialog [label]="place.name" (closed)="selectedPlaceId.set(null)">
+          <app-place-entry-card
+            [row]="place"
+            [bookName]="bookName()"
+            [bookAuthor]="bookAuthor()"
+            [showActions]="false"
+          />
+        </app-graph-card-dialog>
+      }
     } @else {
       <div class="places-grid">
         @for (row of filteredRows(); track row.id) {

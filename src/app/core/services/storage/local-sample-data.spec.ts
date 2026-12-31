@@ -140,6 +140,12 @@ describe('LocalSampleData fixtures', () => {
         const parentId = String(row?.['parentId'] ?? '');
         return parentId ? 1 + depth(parentId, visited) : 1;
       };
+      const outline = (parentId: string): number[] =>
+        indexRows
+          .filter((row) => String(row['parentId']) === parentId)
+          .flatMap((row) => [Number(row['page']), ...outline(String(row['id']))]);
+      // The chapter filter relies on pages that grow along the outline.
+      expect(outline(''), bookRecord.id).toEqual(outline('').sort((left, right) => left - right));
       const depths = indexRows.map((row) => depth(String(row['id'])));
       expect(Math.max(...depths), bookRecord.id).toBeGreaterThanOrEqual(2);
       expect(Math.max(...depths), bookRecord.id).toBeLessThanOrEqual(5);
@@ -154,7 +160,15 @@ describe('LocalSampleData fixtures', () => {
       const characterRelations = domainData['RELATIONS'];
       const conceptRelations = domainData['ASSOCIATIONS'];
 
-      expect(bookEvents, bookRecord.id).toHaveLength(4);
+      // book-001 adds three events to show threads that branch and merge.
+      expect(bookEvents, bookRecord.id).toHaveLength(bookRecord.id === 'book-001' ? 7 : 4);
+      const eventIds = new Set(bookEvents.map((event) => `${bookRecord.id}-${String(event['id'])}`));
+      expect(
+        bookEvents.every((event) =>
+          ((event['followsEventIds'] ?? []) as string[]).every((id) => eventIds.has(id)),
+        ),
+        bookRecord.id,
+      ).toBe(true);
       expect(characterRelations, bookRecord.id).toHaveLength(4);
       expect(conceptRelations, bookRecord.id).toHaveLength(4);
       expect(bookEvents.every((event) => characterIds.has(String(event['mainCharacterId'])))).toBe(

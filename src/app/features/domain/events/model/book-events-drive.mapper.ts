@@ -17,6 +17,7 @@ import {
   BookEventRaw,
   BookEventRawValues,
   EventRecord,
+  originEventIds,
 } from './event-model';
 
 @Injectable({ providedIn: 'root' })
@@ -36,6 +37,7 @@ export class BookEventDriveMapper implements PersistenceMapper<
       mainCharacterId: raw.mainCharacterId ?? '',
       secondaryCharacterIds,
       placeId: this.optionalString(raw.placeId),
+      followsEventIds: originEventIds(raw),
       dateTimeStart: this.optionalString(raw.dateTimeStart),
       dateTimeEnd: this.optionalString(raw.dateTimeEnd),
       dateLabel: this.optionalString(raw.dateLabel),
@@ -63,6 +65,9 @@ export class BookEventDriveMapper implements PersistenceMapper<
       mainCharacterId: record.mainCharacterId,
       secondaryCharacterIds: serializeIdList(record.secondaryCharacterIds),
       placeId: record.placeId,
+      followsEventIds: serializeIdList(originEventIds(record)),
+      // Blanks the former column so that removed origins do not come back.
+      followsEventId: '',
       dateTimeStart: record.dateTimeStart,
       dateTimeEnd: record.dateTimeEnd,
       dateLabel: record.dateLabel,
@@ -88,6 +93,7 @@ export class BookEventDriveMapper implements PersistenceMapper<
       record.mainCharacterId,
       serializeIdList(record.secondaryCharacterIds),
       record.placeId ?? '',
+      serializeIdList(originEventIds(record)),
       record.dateTimeStart ?? '',
       record.dateTimeEnd ?? '',
       record.dateLabel ?? '',

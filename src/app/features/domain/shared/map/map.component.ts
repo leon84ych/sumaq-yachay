@@ -1,11 +1,13 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
   MapMarker,
   MapPickerComponent,
-} from '../../../../../core/components/map-picker/map-picker.component';
+} from '../../../../core/components/map-picker/map-picker.component';
 
-export interface PlaceMapLocation {
+/** Anything that can be pinned: a place, or something that happens at one. */
+export interface MapLocation {
+  id: string;
   name: string;
   coordinates?: string;
   color: string;
@@ -14,11 +16,12 @@ export interface PlaceMapLocation {
 @Component({
   selector: 'app-domain-map',
   imports: [TranslocoPipe, MapPickerComponent],
-  templateUrl: './places-map.component.html',
-  styleUrl: './places-map.component.css',
+  templateUrl: './map.component.html',
+  styleUrl: './map.component.css',
 })
-export class PlacesMapComponent {
-  readonly places = input.required<PlaceMapLocation[]>();
+export class MapComponent {
+  readonly places = input.required<MapLocation[]>();
+  readonly locationSelected = output<string>();
 
   readonly markers = computed<MapMarker[]>(() =>
     this.places().flatMap((place) => {
@@ -27,7 +30,8 @@ export class PlacesMapComponent {
         return [];
       }
 
-      return [{ lat: coordinates[0], lng: coordinates[1], title: place.name, color: place.color }];
+      const [lat, lng] = coordinates;
+      return [{ id: place.id, lat, lng, title: place.name, color: place.color }];
     }),
   );
 

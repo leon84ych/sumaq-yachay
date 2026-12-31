@@ -5,6 +5,7 @@ import { StudySearchService } from '../../../core/services/search/study-search.s
 import { ConfigService } from '../../../core/services/config/config.service';
 import { Learn } from './learn.component';
 import { LearnFeedEntry, LearnFeedService } from '../services/learn-feed.service';
+import { Chapter } from '../../domain/index/model/chapter-pages';
 import { NotesEntryCardComponent } from '../../domain/notes/components/notes-entry-card/notes-entry-card.component';
 
 class MockIntersectionObserver implements IntersectionObserver {
@@ -100,6 +101,40 @@ describe('Learn', () => {
 
     expect(fixture.componentInstance.entries()).toEqual([{ id: 'entry-1' }]);
     expect(fixture.componentInstance.errorMessage()).toBeNull();
+    fixture.destroy();
+  });
+
+  it('offers the chapter filter for a single matching book and reloads with the chapter', async () => {
+    vi.useFakeTimers();
+    let books = ['book-1'];
+    loadRandomBatch.mockImplementation(async (_ids, _size, _query, filter) => {
+      books.forEach((book) => filter.matchedBookIds.add(book));
+      return [];
+    });
+    const fixture = TestBed.createComponent(Learn);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+    const component = fixture.componentInstance;
+    expect(component.singleBookIds()).toEqual(['book-1']);
+
+    const chapter = { record: { id: 'one', bookId: 'book-1' } } as unknown as Chapter;
+    component.chapterFilter.chapter.set(chapter);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+    expect(loadRandomBatch).toHaveBeenCalledTimes(2);
+    expect(loadRandomBatch.mock.lastCall?.[3].chapter).toBe(chapter);
+
+    books = ['book-1', 'book-2'];
+    component.onSearchInput('book');
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+    expect(component.singleBookIds()).toEqual([]);
+
+    // Removing the select clears its chapter; the feed is already unfiltered.
+    component.chapterFilter.chapter.set(null);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+    expect(loadRandomBatch).toHaveBeenCalledTimes(3);
     fixture.destroy();
   });
 

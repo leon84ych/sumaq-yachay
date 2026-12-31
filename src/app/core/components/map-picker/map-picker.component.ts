@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import * as L from 'leaflet';
 
 export interface MapMarker {
+  /** Makes the marker selectable. */
+  id?: string;
   lat: number;
   lng: number;
   title: string;
@@ -32,6 +34,46 @@ export interface MapMarker {
       height: 100%;
       z-index: 1;
     }
+    /* Leaflet creates the labels, outside the component's style scope. */
+    /* Nearby places can cover each other's labels until zoomed in. */
+    ::ng-deep .leaflet-tooltip:hover,
+    ::ng-deep .leaflet-tooltip:focus-within {
+      z-index: 1;
+    }
+    ::ng-deep .map-spot-list {
+      display: flex;
+      flex-direction: column;
+      width: max-content;
+      max-width: 12rem;
+      white-space: normal;
+    }
+    ::ng-deep .map-spot-entry {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 1.5rem;
+      padding: 0 0.15rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+    }
+    ::ng-deep button.map-spot-entry {
+      cursor: pointer;
+    }
+    ::ng-deep button.map-spot-entry:hover {
+      text-decoration: underline;
+    }
+    ::ng-deep button.map-spot-entry:focus-visible {
+      outline: 2px solid var(--border-focus);
+    }
+    ::ng-deep .map-spot-swatch {
+      flex: none;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+    }
   `]
 })
 export class MapPickerComponent implements AfterViewInit, OnDestroy {
@@ -48,6 +90,7 @@ export class MapPickerComponent implements AfterViewInit, OnDestroy {
 
   // Evento que emite las coordenadas seleccionadas al hacer clic
   readonly coordinatesChange = output<string>();
+  readonly markerSelected = output<string>();
 
   private mapElement = viewChild.required<ElementRef<HTMLElement>>('mapContainer');
   private map?: L.Map;
@@ -149,14 +192,34 @@ export class MapPickerComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
+    // Pins at the same spot would hide each other, so they share one that lists them all.
+    const spots = new Map<string, MapMarker[]>();
     for (const item of validItems) {
+      const key = `${item.lat},${item.lng}`;
+      spots.set(key, [...(spots.get(key) ?? []), item]);
+    }
+
+    for (const spot of spots.values()) {
+      const [item] = spot;
       const marker = L.marker([item.lat, item.lng], {
         icon: this.createPinIcon(item.color),
-        title: item.title,
+        title: spot.map(({ title }) => title).join(', '),
       });
-      const label = document.createElement('span');
-      label.textContent = item.title;
-      marker.bindTooltip(label, { permanent: true, direction: 'top' });
+      const label =
+        spot.length > 1 ? this.createSpotList(spot) : document.createElement('span');
+      if (spot.length === 1) label.textContent = item.title;
+      const { id } = item;
+      // An interactive tooltip makes the name clickable too.
+      marker.bindTooltip(label, { permanent: true, direction: 'top', interactive: !!id });
+      if (id) {
+        marker.on('click', () => this.markerSelected.emit(id));
+        marker.on('keydown', (event) => {
+          const { originalEvent } = event as L.LeafletKeyboardEvent;
+          if (originalEvent.key !== 'Enter' && originalEvent.key !== ' ') return;
+          originalEvent.preventDefault();
+          this.markerSelected.emit(id);
+        });
+      }
       this.groupMarkers.addLayer(marker);
     }
 
@@ -169,6 +232,31 @@ export class MapPickerComponent implements AfterViewInit, OnDestroy {
       L.latLngBounds(validItems.map(({ lat, lng }) => [lat, lng] as L.LatLngTuple)).pad(0.12),
       { maxZoom: 12 },
     );
+  }
+
+  private createSpotList(spot: MapMarker[]): HTMLElement {
+    const list = document.createElement('span');
+    list.className = 'map-spot-list';
+    for (const { id, title, color } of spot) {
+      const entry = document.createElement(id ? 'button' : 'span');
+      entry.className = 'map-spot-entry';
+      const swatch = document.createElement('span');
+      swatch.className = 'map-spot-swatch';
+      swatch.style.backgroundColor = color || 'var(--primary)';
+      swatch.setAttribute('aria-hidden', 'true');
+      entry.append(swatch, title);
+      if (id) {
+        (entry as HTMLButtonElement).type = 'button';
+        // Keeps the shared pin from also selecting its first item.
+        entry.addEventListener('click', (event) => {
+          event.stopPropagation();
+          this.markerSelected.emit(id);
+        });
+        entry.addEventListener('keydown', (event) => event.stopPropagation());
+      }
+      list.append(entry);
+    }
+    return list;
   }
 
   private createPinIcon(color?: string): L.DivIcon {

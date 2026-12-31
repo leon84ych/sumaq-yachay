@@ -13,6 +13,8 @@ import {
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ConfigService } from '../../../core/services/config/config.service';
 import { StudySearchService } from '../../../core/services/search/study-search.service';
+import { IndexSelectListComponent } from '../../domain/index/components/index-select-list/index-select-list.component';
+import { ChapterFilterService } from '../../domain/index/services/chapter-filter.service';
 import { PlaceEntryCardComponent } from '../../domain/places/components/place-entry-card/place-entry-card.component';
 import { GlossaryEntryCardComponent } from '../../domain/glossary/components/glossary-entry-card/glossary-entry-card.component';
 import { NotesEntryCardComponent } from '../../domain/notes/components/notes-entry-card/notes-entry-card.component';
@@ -27,7 +29,7 @@ const BATCH_SIZE = 20;
 
 @Component({
   selector: 'app-learn',
-  imports: [TranslocoPipe, NgComponentOutlet],
+  imports: [TranslocoPipe, NgComponentOutlet, IndexSelectListComponent],
   templateUrl: './learn.component.html',
   styleUrls: ['./learn.component.css'],
 })
@@ -35,17 +37,23 @@ export class Learn {
   private readonly destroyRef = inject(DestroyRef);
   private readonly learnFeedService = inject(LearnFeedService);
   private readonly configService = inject(ConfigService);
+  readonly chapterFilter = inject(ChapterFilterService);
   private readonly seenEntryIds = new Set<string>();
+  private requestedChapterId = '';
   private readonly loadMoreTrigger = viewChild<ElementRef<HTMLElement>>('loadMoreTrigger');
   private intersectionObserver: IntersectionObserver | null = null;
   private observedLoadTrigger: HTMLElement | null = null;
 
+  readonly helpOpen = signal(false);
+  readonly helpSections = ['SEARCH', 'INDEX', 'SELECTION', 'REVIEW'];
   readonly entries = signal<LearnFeedEntry[]>([]);
   readonly searchQuery = inject(StudySearchService).query;
   readonly isLoading = signal(false);
   readonly hasMore = signal(true);
   readonly errorMessage = signal<string | null>(null);
   readonly learningDisabledBooks = signal<string[]>([]);
+  /** Holds the book only when it is the single one matching the search. */
+  readonly singleBookIds = signal<string[]>([]);
   private searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
   private requestVersion = 0;
 
@@ -156,6 +164,14 @@ export class Learn {
       this.configService.localSampleDataEnabled();
       untracked(() => this.scheduleSearch(query));
     });
+    effect(() => {
+      const chapterId = this.chapterFilter.chapter()?.record.id ?? '';
+      untracked(() => {
+        if (chapterId !== this.requestedChapterId) {
+          this.scheduleSearch(this.searchQuery());
+        }
+      });
+    });
   }
 
   onSearchInput(query: string): void {
@@ -187,6 +203,7 @@ export class Learn {
     }
 
     const requestVersion = ++this.requestVersion;
+    this.requestedChapterId = this.chapterFilter.chapter()?.record.id ?? '';
     this.seenEntryIds.clear();
     this.entries.set([]);
     this.hasMore.set(true);
@@ -211,14 +228,23 @@ export class Learn {
 
   private async loadBatch(requestVersion: number, query: string): Promise<void> {
     try {
+      const chapter = this.chapterFilter.chapter();
+      const matchedBookIds = new Set<string>();
       const batch = await this.learnFeedService.loadRandomBatch(
         this.seenEntryIds,
         BATCH_SIZE,
         query,
+        { chapter, matchedBookIds },
       );
       this.learningDisabledBooks.set(await this.learnFeedService.disabledBookNamesForQuery(query));
       if (requestVersion !== this.requestVersion) {
         return;
+      }
+      const singleBookIds = matchedBookIds.size === 1 ? [...matchedBookIds] : [];
+      this.singleBookIds.set(singleBookIds);
+      // Another book's chapter was ignored, so dropping it must not reload the feed.
+      if (chapter && !singleBookIds.includes(chapter.record.bookId)) {
+        this.requestedChapterId = '';
       }
       // Scheduling bookkeeping must not hide entries that were already loaded.
       await this.learnFeedService

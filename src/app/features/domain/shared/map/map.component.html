@@ -5,6 +5,7 @@
     [interactive]="false"
     [markers]="markers()"
     height="min(130vh, 1360px)"
+    (markerSelected)="locationSelected.emit($event)"
   />
 } @else {
   <p class="empty-state">{{ 'DOMAINS.PLACES.NO_MAPPED_LOCATIONS' | transloco }}</p>

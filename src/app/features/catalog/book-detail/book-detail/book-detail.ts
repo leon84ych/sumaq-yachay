@@ -7,6 +7,8 @@ import {
   ElementRef,
   inject,
   signal,
+  untracked,
+  viewChild,
 } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
@@ -24,7 +26,8 @@ import { GlobalMessageService } from '../../../../core/services/global-message.s
 import { BackgroundRetrievalService } from '../../../../core/services/sync/background-retrieval.service';
 import { DomainToolbarComponent } from '../components/domain-toolbar/domain-toolbar.component';
 import { QuestionDraftService } from '../../../domain/questions/services/question-draft.service';
-import { domainEntryAnchor } from '../../../domain/shared/domain-entry-anchor';
+import { domainEntryAnchor, revealDomainEntry } from '../../../domain/shared/domain-entry-anchor';
+import { IndexSelectListComponent } from '../../../domain/index/components/index-select-list/index-select-list.component';
 
 @Component({
   selector: 'app-book-detail',
@@ -35,6 +38,7 @@ import { domainEntryAnchor } from '../../../domain/shared/domain-entry-anchor';
     BookSheetTabsComponent,
     DomainToolbarComponent,
     DomainViewResolverComponent,
+    IndexSelectListComponent,
   ],
   templateUrl: './book-detail.html',
   styleUrl: './book-detail.css',
@@ -58,6 +62,7 @@ export class BookDetail {
   private openingQuestionDomain = false;
   private readonly paramMap = toSignal(this.route.paramMap);
   private readonly queryParamMap = toSignal(this.route.queryParamMap);
+  private readonly chapterSelect = viewChild(IndexSelectListComponent);
 
   readonly itemId = computed(() => this.paramMap()?.get('id') ?? null);
 
@@ -76,6 +81,12 @@ export class BookDetail {
   );
 
   readonly isAddingEntry = signal<boolean>(false);
+  readonly canAddEntry = computed(
+    () =>
+      !!this.activeDomainName() &&
+      this.permissionService.validatePermission(this.role(), 'CREATE_ROW') &&
+      !this.isAddingEntry(),
+  );
   readonly isAddingDomain = signal(false);
   readonly isCreatingDomain = signal(false);
   readonly availableDomains = computed(() => {
@@ -125,14 +136,11 @@ export class BookDetail {
       const entry = this.queryParamMap()?.get('entry');
       if (!domain || !entry || this.activeDomainName() !== domain) return;
       const targetId = domainEntryAnchor(domain, entry);
+      // A linked entry may be outside the selected chapter.
+      untracked(() => this.chapterSelect()?.selectedId.set(''));
       const focus = () => {
         const target = this.document.getElementById(targetId);
-        if (!target) return;
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        target.animate?.(
-          [{ outline: '3px solid var(--primary)' }, { outline: '0 solid transparent' }],
-          { duration: 1400 },
-        );
+        if (target) revealDomainEntry(target);
       };
       setTimeout(focus, 100);
       setTimeout(focus, 700);

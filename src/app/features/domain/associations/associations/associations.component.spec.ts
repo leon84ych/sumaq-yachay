@@ -1,7 +1,10 @@
 import { AllDomainWriteSyncService } from '../../shared/domain-repository/all-domain-write-sync.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { DomainToolbarActionsService } from '../../../catalog/book-detail/components/domain-toolbar/domain-toolbar-actions.service';
+import { GraphComponent } from '../../shared/graph/graph.component';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { PermissionService } from '../../../../core/services/permission/permission.service';
 import { StudySearchService } from '../../../../core/services/search/study-search.service';
@@ -114,7 +117,10 @@ describe('AssociationsComponent', () => {
         {
           provide: LocalDBService,
           useValue: {
-            indexedDB: { tags: { where: () => ({ equals: () => ({ toArray: async () => [] }) }) } },
+            indexedDB: {
+              tags: { where: () => ({ equals: () => ({ toArray: async () => [] }) }) },
+              graphArrangements: { get: async () => undefined },
+            },
           },
         },
       ],
@@ -139,6 +145,31 @@ describe('AssociationsComponent', () => {
     expect(component.filteredRows().map((row) => row.id)).toEqual(['a1']);
     TestBed.inject(StudySearchService).query.set('causality');
     expect(component.filteredRows().map((row) => row.id)).toEqual(['a1']);
+  });
+
+  it('graphs concepts and their associations and shows an entry as a popup', async () => {
+    await create([association('a1')]);
+    const element: HTMLElement = fixture.nativeElement;
+
+    component.toggleGraph();
+    fixture.detectChanges();
+    const graph = fixture.debugElement.query(By.directive(GraphComponent))
+      .componentInstance as GraphComponent;
+    expect(graph.graph().nodes.map((node) => node.name)).toEqual(['Reason', 'Causality']);
+    expect(graph.graph().edges.map((edge) => edge.itemId)).toEqual(['a1']);
+    const actions = TestBed.inject(DomainToolbarActionsService).actionsFor('ASSOCIATIONS');
+    expect(actions.map((action) => action.label)).toContain('DOMAINS.GRAPH.EXPORT');
+
+    const popup = () => element.querySelector('app-graph-card-dialog');
+    graph.selectedNodeId.set('concept-1');
+    fixture.detectChanges();
+    expect(popup()?.querySelector('app-concept-entry-card')?.textContent).toContain('Reason');
+    expect(popup()?.querySelector('.domain-entry-header__domain')).not.toBeNull();
+
+    graph.closeCard();
+    graph.selectedEdgeId.set('a1');
+    fixture.detectChanges();
+    expect(popup()?.querySelector('app-association-entry-card')).not.toBeNull();
   });
 
   it('rejects invalid endpoints and self-associations', async () => {

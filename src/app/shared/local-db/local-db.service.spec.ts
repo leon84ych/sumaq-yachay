@@ -13,11 +13,25 @@ describe('LocalDBService', () => {
     await Dexie.delete(databaseName);
   });
 
-  it('creates the complete final schema in version 1', async () => {
+  it('adds the graph arrangements to an existing database without losing data', async () => {
+    const previous = new Dexie(databaseName);
+    previous.version(1).stores({ metadata: 'key' });
+    await previous.table('metadata').put({ key: 'kept' });
+    previous.close();
+
     const db = new IndexedDB(databaseName);
     await db.open();
 
-    expect(db.verno).toBe(1);
+    expect(await db.metadata.get('kept')).toBeDefined();
+    expect(await db.graphArrangements.count()).toBe(0);
+    db.close();
+  });
+
+  it('creates the complete final schema', async () => {
+    const db = new IndexedDB(databaseName);
+    await db.open();
+
+    expect(db.verno).toBe(2);
     expect(db.tables.map((table) => table.name).sort()).toEqual([
       'associations',
       'bookEvents',
@@ -27,6 +41,7 @@ describe('LocalDBService', () => {
       'conceptCategories',
       'concepts',
       'glossary',
+      'graphArrangements',
       'indexes',
       'languages',
       'metadata',
