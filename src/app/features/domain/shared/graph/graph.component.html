@@ -1,0 +1,36 @@
+<div class="graph">
+  @if (loadFailed()) {
+    <p role="alert">{{ 'DOMAINS.GRAPH.LOAD_ERROR' | transloco }}</p>
+  } @else if (graph().nodes.length === 0) {
+    <p role="status">{{ messagesKey() + '.GRAPH_EMPTY' | transloco }}</p>
+  } @else if (graph().edges.length === 0) {
+    <p role="status">{{ messagesKey() + '.GRAPH_NO_EDGES' | transloco }}</p>
+  }
+  @if (graph().omitted > 0) {
+    <p role="status">
+      {{ messagesKey() + '.GRAPH_OMITTED' | transloco: { count: graph().omitted } }}
+    </p>
+  }
+
+  <div
+    #canvas
+    class="graph__canvas"
+    role="application"
+    tabindex="0"
+    [attr.aria-label]="messagesKey() + '.GRAPH_LABEL' | transloco"
+    (keydown)="onKeydown($event)"
+    (blur)="clearHighlight()"
+  ></div>
+  <p class="graph__announcement" aria-live="polite">{{ announcement() }}</p>
+</div>
+
+@if (selectedNode(); as node) {
+  <app-graph-card-dialog [label]="node.name" (closed)="closeCard()">
+    <ng-container *ngTemplateOutlet="nodeCard(); context: { $implicit: node.id }" />
+  </app-graph-card-dialog>
+}
+@if (selectedEdge(); as edge) {
+  <app-graph-card-dialog [label]="edge.title" (closed)="closeCard()">
+    <ng-container *ngTemplateOutlet="edgeCard(); context: { $implicit: edge.itemId }" />
+  </app-graph-card-dialog>
+}

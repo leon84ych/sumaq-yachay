@@ -1,0 +1,122 @@
+<div
+  class="chart-orientation"
+  role="group"
+  [attr.aria-label]="'DOMAINS.BOOK_EVENTS.CHART_ORIENTATION' | transloco"
+>
+  @for (option of orientations; track option) {
+    <button type="button" [attr.aria-pressed]="orientation() === option" (click)="orientation.set(option)">
+      {{ 'DOMAINS.BOOK_EVENTS.CHART_' + option.toUpperCase() | transloco }}
+    </button>
+  }
+</div>
+
+<div
+  class="chart-scroll"
+  role="region"
+  tabindex="0"
+  [attr.aria-label]="'DOMAINS.BOOK_EVENTS.CHART' | transloco"
+>
+  @if (lanes().length === 0) {
+    <ol class="event-axis" [class.event-axis--horizontal]="orientation() === 'horizontal'">
+      @for (slot of slots(); track slot.key) {
+        <li class="event-axis__slot">
+          @for (event of slot.events; track event.id) {
+            <ng-container
+              *ngTemplateOutlet="marker; context: { $implicit: event, showPlace: true }"
+            />
+          }
+        </li>
+      }
+    </ol>
+  } @else if (orientation() === 'horizontal') {
+    <table class="event-matrix event-matrix--horizontal">
+      <thead>
+        <tr>
+          <th scope="col">{{ 'DOMAINS.BOOK_EVENTS.PLACE' | transloco }}</th>
+          @for (slot of slots(); track slot.key; let position = $index) {
+            <th scope="col">#{{ position + 1 }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (lane of lanes(); track lane) {
+          <tr>
+            <th scope="row">
+              <ng-container *ngTemplateOutlet="place; context: { $implicit: lane }" />
+            </th>
+            @for (slot of slots(); track slot.key) {
+              <td>
+                @for (event of eventsAt(slot.events, lane); track event.id) {
+                  <ng-container *ngTemplateOutlet="marker; context: { $implicit: event }" />
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <table class="event-matrix event-matrix--vertical">
+      <thead>
+        <tr>
+          <th scope="col">{{ 'DOMAINS.BOOK_EVENTS.CHART_POSITION' | transloco }}</th>
+          @for (lane of lanes(); track lane) {
+            <th scope="col">
+              <ng-container *ngTemplateOutlet="place; context: { $implicit: lane }" />
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (slot of slots(); track slot.key; let position = $index) {
+          <tr>
+            <th scope="row">#{{ position + 1 }}</th>
+            @for (lane of lanes(); track lane) {
+              <td>
+                @for (event of eventsAt(slot.events, lane); track event.id) {
+                  <ng-container *ngTemplateOutlet="marker; context: { $implicit: event }" />
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
+
+<ng-template #marker let-event let-showPlace="showPlace">
+  <button type="button" class="chart-event" (click)="eventSelected.emit(event.id)">
+    <span
+      class="chart-event__dot"
+      [style.background-color]="event.color || defaultColor"
+      aria-hidden="true"
+    ></span>
+    <span class="chart-event__title">{{ event.event }}</span>
+    <span class="chart-event__meta">
+      @if (event.dateLabel) {
+        {{ event.dateLabel }}
+      } @else if (event.dateTimeStart) {
+        {{ event.dateTimeStart | date: 'medium' }}
+      } @else {
+        {{ 'DOMAINS.BOOK_EVENTS.EVENT_ORDER' | transloco }} {{ event.eventOrder }}
+      }
+    </span>
+    @if (participants(event); as names) {
+      <span class="chart-event__meta">{{ names }}</span>
+    }
+  </button>
+  @if (showPlace && event.placeId) {
+    <ng-container *ngTemplateOutlet="place; context: { $implicit: event.placeId }" />
+  }
+</ng-template>
+
+<ng-template #place let-id>
+  @if (hasPlace(id)) {
+    <button type="button" class="chart-place" (click)="placeSelected.emit(id)">
+      {{ placeName(id) }}
+    </button>
+  } @else {
+    {{ placeName(id) || ('DOMAINS.BOOK_EVENTS.NO_PLACE' | transloco) }}
+  }
+</ng-template>

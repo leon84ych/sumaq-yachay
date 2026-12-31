@@ -21,6 +21,7 @@ import {
   parseTagsFromArray,
 } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
+import { ChapterFilterService } from '../../index/services/chapter-filter.service';
 import { CharacterEntryCardComponent } from '../components/character-entry-card/character-entry-card.component';
 import { CharacterEntryFormComponent } from '../components/character-entry-form/character-entry-form.component';
 import {
@@ -90,12 +91,14 @@ export class CharactersComponent implements OnInit {
       this.invalidTagsDetected().length > 0,
   );
 
+  private readonly chapterFilter = inject(ChapterFilterService);
+
   readonly filteredRows = computed(() => {
     const query = this.searchTerm().trim();
     const bookName = this.bookName();
     const bookAuthor = this.bookAuthor();
 
-    return this.rows().filter(
+    return this.chapterFilter.limit(this.rows()).filter(
       (row) =>
         !query ||
         matchesStudySearch(

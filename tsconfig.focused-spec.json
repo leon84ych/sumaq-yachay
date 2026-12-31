@@ -46,7 +46,7 @@
     "src/app/features/domain/glossary/services/glossary-repository.spec.ts",
     "src/app/features/domain/glossary/glossary/glossary.component.spec.ts",
     "src/app/features/domain/events/components/book-event-entry-form/book-event-entry-form.component.spec.ts",
-    "src/app/features/domain/places/components/places-map/places-map.component.spec.ts",
+    "src/app/features/domain/shared/map/map.component.spec.ts",
     "src/app/features/domain/places/model/places-drive.mapper.spec.ts",
     "src/app/features/domain/places/services/places-drive-repository.spec.ts",
     "src/app/features/domain/places/services/places-repository.spec.ts",

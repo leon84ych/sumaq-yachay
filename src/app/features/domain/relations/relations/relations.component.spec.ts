@@ -1,5 +1,6 @@
 import { AllDomainWriteSyncService } from '../../shared/domain-repository/all-domain-write-sync.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
@@ -7,6 +8,7 @@ import { PermissionService } from '../../../../core/services/permission/permissi
 import { StudySearchService } from '../../../../core/services/search/study-search.service';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { CharacterRecord } from '../../characters/model/characters-model';
+import { GraphComponent } from '../../shared/graph/graph.component';
 import { RelationRecord } from '../model/relations-model';
 import { RelationDataService } from '../services/relations.service';
 import { RelationsComponent } from './relations.component';
@@ -127,6 +129,27 @@ describe('RelationsComponent', () => {
     expect(component.filteredRows().map((row) => row.id)).toEqual(['r1']);
     TestBed.inject(StudySearchService).query.set('family');
     expect(component.filteredRows().map((row) => row.id)).toEqual(['r1']);
+  });
+
+  it('shows read-only Character and Relation cards in a popup', async () => {
+    await create([relation('r1')]);
+    const element: HTMLElement = fixture.nativeElement;
+    const popup = () => element.querySelector('app-graph-card-dialog');
+
+    component.showGraph.set(true);
+    fixture.detectChanges();
+    const graph = fixture.debugElement.query(By.directive(GraphComponent))
+      .componentInstance as GraphComponent;
+    graph.selectedNodeId.set('character-2');
+    fixture.detectChanges();
+    expect(popup()?.querySelector('app-character-entry-card')?.textContent).toContain('Bob');
+    expect(popup()?.querySelector('.domain-edit-button, .domain-delete-button')).toBeNull();
+
+    graph.closeCard();
+    graph.selectedEdgeId.set('r1');
+    fixture.detectChanges();
+    expect(popup()?.querySelector('app-relation-entry-card')?.textContent).toContain('parent of');
+    expect(popup()?.querySelector('.domain-edit-button, .domain-delete-button')).toBeNull();
   });
 
   it('rejects invalid endpoints and self-relations', async () => {

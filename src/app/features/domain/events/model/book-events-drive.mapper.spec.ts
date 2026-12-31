@@ -27,6 +27,16 @@ describe('BookEventDriveMapper secondaryCharacterIds', () => {
     expect(mapper.toRowValues(record)[3]).toBe('c-1|c-2|c-3');
   });
 
+  it('stores the followed events in one cell and reads the former single one', () => {
+    const raw = mapper.toRaw({ ...record, followsEventIds: ['e-0', 'e-9'] });
+
+    expect(raw.followsEventIds).toBe('e-0|e-9');
+    expect(mapper.toRecord(raw).followsEventIds).toEqual(['e-0', 'e-9']);
+    const legacy = { ...raw, followsEventIds: '', followsEventId: 'e-0' };
+    expect(mapper.toRecord(legacy).followsEventIds).toEqual(['e-0']);
+    expect(mapper.toRaw({ ...record, followsEventIds: [] }).followsEventId).toBe('');
+  });
+
   it('includes the page range in the serialized row', () => {
     expect(mapper.toRowValues({ ...record, page: '12-14' }).at(-1)).toBe('12-14');
   });

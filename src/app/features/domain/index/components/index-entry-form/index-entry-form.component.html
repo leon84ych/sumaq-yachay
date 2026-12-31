@@ -54,16 +54,7 @@
       }
     </div>
 
-    <div class="form-group">
-      <label for="index-page">{{ 'DOMAINS.INDEX.PAGE' | transloco }}</label>
-      <input
-        id="index-page"
-        type="text"
-        [ngModel]="form().newPage()"
-        (ngModelChange)="form().newPage.set($event)"
-        [placeholder]="'DOMAINS.INDEX.PAGE_PLACEHOLDER' | transloco"
-      />
-    </div>
+    <app-page-input #pageInput inputId="index-page" [(value)]="form().newPage" />
 
     <div class="form-group">
       <label for="index-tags">
@@ -83,7 +74,7 @@
         <button
           type="button"
           class="btn-submit"
-          [disabled]="form().isSavingLocal()"
+          [disabled]="form().isSavingLocal() || pageInput.invalid()"
           (click)="form().saveIndexEntry()"
         >
           {{ (form().editingId() ? 'COMMON.UPDATE' : 'COMMON.SAVE') | transloco }}

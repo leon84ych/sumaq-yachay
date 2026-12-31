@@ -56,7 +56,7 @@
             "id": "sample-index-02",
             "parentId": "",
             "name": "Paisaje andino, aprendizaje y desplazamiento",
-            "page": "2",
+            "page": "151",
             "tags": [
                 "#formación"
             ],
@@ -67,7 +67,7 @@
             "id": "sample-index-03",
             "parentId": "sample-index-01",
             "name": "Disciplina, jerarquía y experiencia adolescente",
-            "page": "3",
+            "page": "26",
             "tags": [
                 "#internado"
             ],
@@ -78,7 +78,7 @@
             "id": "sample-index-04",
             "parentId": "sample-index-03",
             "name": "Convivencia de distintas tradiciones culturales y lingüísticas",
-            "page": "4",
+            "page": "51",
             "tags": [
                 "#identidad-cultural"
             ],
@@ -89,7 +89,7 @@
             "id": "sample-index-05",
             "parentId": "sample-index-04",
             "name": "Sonido, memoria y conexión afectiva",
-            "page": "5",
+            "page": "76",
             "tags": [
                 "#zumbayllu"
             ],
@@ -100,7 +100,7 @@
             "id": "sample-index-06",
             "parentId": "sample-index-05",
             "name": "Desigualdad, conflicto y relaciones de poder",
-            "page": "6",
+            "page": "101",
             "tags": [
                 "#sociedad"
             ],
@@ -111,7 +111,7 @@
             "id": "sample-index-07",
             "parentId": "sample-index-02",
             "name": "Acción colectiva frente a la desigualdad",
-            "page": "7",
+            "page": "176",
             "tags": [
                 "#resistencia"
             ],
@@ -122,7 +122,7 @@
             "id": "sample-index-08",
             "parentId": "sample-index-07",
             "name": "Paisaje, movimiento y experiencia espiritual",
-            "page": "8",
+            "page": "201",
             "tags": [
                 "#naturaleza"
             ],
@@ -133,7 +133,7 @@
             "id": "sample-index-09",
             "parentId": "sample-index-08",
             "name": "Lenguaje, sensibilidad y formas de comprender el mundo",
-            "page": "9",
+            "page": "226",
             "tags": [
                 "#quechua"
             ],
@@ -144,7 +144,7 @@
             "id": "sample-index-10",
             "parentId": "sample-index-04",
             "name": "Identidad, memoria, conflicto cultural y comunidad",
-            "page": "10",
+            "page": "126",
             "tags": [
                 "#mundo-andino"
             ],

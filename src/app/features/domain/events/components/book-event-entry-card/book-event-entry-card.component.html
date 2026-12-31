@@ -36,6 +36,12 @@
         <strong>{{ 'DOMAINS.BOOK_EVENTS.PLACE' | transloco }}:</strong> {{ placeName() }}
       </p>
     }
+    @if (followsEventNames().length > 0) {
+      <p>
+        <strong>{{ 'DOMAINS.BOOK_EVENTS.FOLLOWS_EVENT' | transloco }}:</strong>
+        {{ followsEventNames().join(', ') }}
+      </p>
+    }
   </div>
 
   <p class="book-event-entry-card__description">{{ row().description }}</p>

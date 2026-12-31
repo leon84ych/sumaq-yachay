@@ -24,6 +24,7 @@
     "@angular/router": "^22.0.0",
     "@jsverse/transloco": "^8.4.0",
     "dexie": "^4.4.6",
+    "echarts": "^6.1.0",
     "html-to-image": "^1.11.13",
     "i18n-iso-countries": "^7.14.0",
     "leaflet": "^1.9.4",

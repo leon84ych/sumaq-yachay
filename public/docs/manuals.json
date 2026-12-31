@@ -5,6 +5,7 @@
     { "file": "Add_Catalog_Entry.md", "menu": "Add Catalog Entry" },
     { "file": "Search_Across_Catalog_Learn_and_Questions.md", "menu": "Search Across Catalog Learn and Questions" },
     { "file": "Add_Domain_to_Catalog.md", "menu": "Add Domain to Catalog" },
+    { "file": "Using_the_Domains.md", "menu": "Using the Domains" },
     { "file": "Storage.md", "menu": "Storage" },
     { "file": "How_the_Learn_Feed_Works.md", "menu": "How the Learn Feed Works" },
     { "file": "About_Me.md", "menu": "About Me" }
@@ -14,6 +15,7 @@
     { "file": "Configuracion.md", "menu": "Configuración" },
     { "file": "Anadir_Entrada_de_Catalogo.md", "menu": "Añadir Entrada de Catálogo" },
     { "file": "Anadir_Dominio_al_Catalogo.md", "menu": "Añadir Dominio al Catálogo" },
+    { "file": "Uso_de_los_Dominios.md", "menu": "Uso de los Dominios" },
     { "file": "Busqueda_en_Catalogo_Aprender_y_Preguntas.md", "menu": "Búsqueda en Catálogo Aprender y Preguntas" },
     { "file": "Almacenamiento.md", "menu": "Almacenamiento" },
     { "file": "Como_funciona_el_feed_de_Aprender.md", "menu": "Cómo funciona el feed de Aprender" },

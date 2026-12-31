@@ -550,6 +550,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
         { field: 'mainCharacterId', domain: 'CHARACTER' },
         { field: 'secondaryCharacterIds', domain: 'CHARACTER', multiple: true },
         { field: 'placeId', domain: 'PLACES' },
+        { field: 'followsEventIds', domain: 'BOOK_EVENTS', multiple: true },
       );
     } else if (
       this.domain === 'QUESTIONS' &&
