@@ -23,12 +23,24 @@ filtra las entradas antes de seleccionarlas.
    de que la entrada permanezca oculta durante todos esos días.
 4. Las entradas candidatas se mezclan y se intenta incluir distintos dominios en cada lote.
    No se garantiza un orden desde la entrada más antigua.
+5. Cuando todas las entradas que coinciden pertenecen a un solo libro, cada lote se muestra
+   ordenado por página, usando la primera página de un rango como 8-30. Las entradas sin página
+   van al final. Cada lote nuevo se ordena por separado, así que la numeración vuelve a empezar
+   más abajo en el feed. Los resultados de varios libros no siguen un orden concreto.
 
 Los resultados llegan en lotes de hasta 20, pero **el feed no se limita a 20 entradas en total**.
 Desplázate hacia el final para cargar más automáticamente; no hay un botón habitual para cargar más. Se muestra un mensaje si no hay
 resultados o se llega al final del feed. Si la carga falla, utiliza la opción para reintentar.
 Al cambiar la búsqueda comienza un feed nuevo, por lo que una entrada anterior puede volver a
 aparecer si coincide con la nueva búsqueda.
+
+## Filtrar por el índice
+
+Cuando todas las entradas que coinciden con la búsqueda pertenecen a un solo libro, aparece la
+lista del índice junto al buscador. Elige una entrada del índice para ver solo las entradas de
+sus páginas, incluidas las de sus subapartados. Las entradas sin número de página se ocultan
+mientras haya una entrada del índice seleccionada; elige la primera opción para volver a ver
+todo. El libro necesita un Índice con números de página.
 
 ## Qué ocurre al mostrar una entrada
 

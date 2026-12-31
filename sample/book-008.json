@@ -56,7 +56,7 @@
             "id": "sample-index-02",
             "parentId": "",
             "name": "Intimacy, distance, and emotional uncertainty",
-            "page": "2",
+            "page": "151",
             "tags": [
                 "#love"
             ],
@@ -67,7 +67,7 @@
             "id": "sample-index-03",
             "parentId": "sample-index-01",
             "name": "Urban wandering and intellectual experience",
-            "page": "3",
+            "page": "26",
             "tags": [
                 "#paris"
             ],
@@ -78,7 +78,7 @@
             "id": "sample-index-04",
             "parentId": "sample-index-03",
             "name": "Displacement and readjustment in Buenos Aires",
-            "page": "4",
+            "page": "51",
             "tags": [
                 "#return"
             ],
@@ -89,7 +89,7 @@
             "id": "sample-index-05",
             "parentId": "sample-index-04",
             "name": "Doubling, recognition, and unstable perception",
-            "page": "5",
+            "page": "76",
             "tags": [
                 "#identity"
             ],
@@ -100,7 +100,7 @@
             "id": "sample-index-06",
             "parentId": "sample-index-05",
             "name": "Alternative reading orders and fragmented structure",
-            "page": "6",
+            "page": "101",
             "tags": [
                 "#experimentation"
             ],
@@ -111,7 +111,7 @@
             "id": "sample-index-07",
             "parentId": "sample-index-02",
             "name": "Jazz, literature, philosophy, and conversation",
-            "page": "7",
+            "page": "176",
             "tags": [
                 "#art"
             ],
@@ -122,7 +122,7 @@
             "id": "sample-index-08",
             "parentId": "sample-index-07",
             "name": "Intellectual distance from experience",
-            "page": "8",
+            "page": "201",
             "tags": [
                 "#alienation"
             ],
@@ -133,7 +133,7 @@
             "id": "sample-index-09",
             "parentId": "sample-index-08",
             "name": "Experience contrasted with intellectual abstraction",
-            "page": "9",
+            "page": "226",
             "tags": [
                 "#intuition"
             ],
@@ -144,7 +144,7 @@
             "id": "sample-index-10",
             "parentId": "sample-index-04",
             "name": "Reader participation and nonlinear interpretation",
-            "page": "10",
+            "page": "126",
             "tags": [
                 "#reading"
             ],
