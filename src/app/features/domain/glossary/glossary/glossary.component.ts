@@ -22,6 +22,7 @@ import {
 } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { normalizeLanguageName } from '../../../../shared/language/language.service';
+import { ChapterFilterService } from '../../index/services/chapter-filter.service';
 import { GlossaryEntryCardComponent } from '../components/glossary-entry-card/glossary-entry-card.component';
 import { GlossaryEntryFormComponent } from '../components/glossary-entry-form/glossary-entry-form.component';
 import {
@@ -91,12 +92,14 @@ export class GlossaryComponent implements OnInit {
       this.invalidTagsDetected().length > 0,
   );
 
+  private readonly chapterFilter = inject(ChapterFilterService);
+
   readonly filteredRows = computed(() => {
     const query = this.searchTerm().trim();
     const bookName = this.bookName();
     const bookAuthor = this.bookAuthor();
 
-    return this.rows().filter(
+    return this.chapterFilter.limit(this.rows()).filter(
       (row) =>
         !query ||
         matchesStudySearch(

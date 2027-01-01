@@ -75,7 +75,7 @@ describe('PassagesComponent', () => {
       providers: [
         { provide: PassageDataService, useValue: dataService },
         { provide: PassageWriteSyncService, useValue: writeSync },
-        { provide: GlobalMessageService, useValue: { showError } },
+        { provide: GlobalMessageService, useValue: { showError, message: () => null } },
         {
           provide: LocalDBService,
           useValue: {

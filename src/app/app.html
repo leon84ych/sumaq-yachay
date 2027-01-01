@@ -4,11 +4,13 @@
   <!-- Global Top Navbar -->
   <header class="app-navbar">
     <div class="nav-container">
-      <a routerLink="/documentation" class="nav-brand" [attr.aria-label]="'DOCUMENTATION.TITLE' | transloco">
+      <a
+        routerLink="/documentation"
+        class="nav-brand"
+        [attr.aria-label]="'DOCUMENTATION.TITLE' | transloco"
+      >
         <div class="brand-symbol">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-          </svg>
+          <img ngSrc="icons/logo_drive_2026.png" width="48" height="48" alt="" priority />
         </div>
         <div class="brand-titles">
           <span class="brand-app-name">{{ 'NAV.BRAND_NAME' | transloco }}</span>
@@ -18,29 +20,47 @@
 
       <div class="nav-right">
         <nav class="nav-links">
-          <a routerLink="/catalog" routerLinkActive="active" class="nav-link"
-            [attr.aria-label]="'NAV.BOOK' | transloco">
+          <a
+            routerLink="/catalog"
+            routerLinkActive="active"
+            class="nav-link"
+            [attr.aria-label]="'NAV.BOOK' | transloco"
+          >
             <svg class="nav-link-icon" viewBox="0 0 20 20" fill="currentColor">
               <path
-                d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z" />
+                d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"
+              />
             </svg>
             <span class="nav-link-label">{{ 'NAV.BOOK' | transloco }}</span>
           </a>
           <!-- Learn -->
-          <a routerLink="/learn" routerLinkActive="active" class="nav-link" [attr.aria-label]="'NAV.LEARN' | transloco">
+          <a
+            routerLink="/learn"
+            routerLinkActive="active"
+            class="nav-link"
+            [attr.aria-label]="'NAV.LEARN' | transloco"
+          >
             <svg class="nav-link-icon" viewBox="0 0 20 20" fill="currentColor">
               <path
-                d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
+                d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"
+              />
             </svg>
             <span class="nav-link-label">{{ 'NAV.LEARN' | transloco }}</span>
           </a>
 
           <!-- Quiz -->
-          <a routerLink="/quiz" routerLinkActive="active" class="nav-link" [attr.aria-label]="'NAV.QUIZ' | transloco">
+          <a
+            routerLink="/quiz"
+            routerLinkActive="active"
+            class="nav-link"
+            [attr.aria-label]="'NAV.QUIZ' | transloco"
+          >
             <svg class="nav-link-icon" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd"
+              <path
+                fill-rule="evenodd"
                 d="M6.267 3.455a.75.75 0 00-.708.522L3.547 10.22A2.25 2.25 0 005.695 13H13a2.25 2.25 0 002.245-1.92l1.153-6.73a.75.75 0 00-.98-.828l-3.13 1.157a.75.75 0 01-.636-.046l-4.14-2.31a.75.75 0 00-.245-.068zM4.75 14a.75.75 0 000 1.5h10.5a.75.75 0 000-1.5H4.75z"
-                clip-rule="evenodd" />
+                clip-rule="evenodd"
+              />
             </svg>
             <span class="nav-link-label">{{ 'NAV.QUIZ' | transloco }}</span>
           </a>
@@ -49,14 +69,13 @@
         <app-login></app-login>
         <app-sync></app-sync>
         <app-fullscreen-toggle></app-fullscreen-toggle>
-        <app-settings-panel ></app-settings-panel>
+        <app-settings-panel></app-settings-panel>
       </div>
     </div>
 
     @if (globalMessageService.message(); as message) {
       <app-global-message />
     }
-
   </header>
 
   <!-- Main View Router Outlet -->

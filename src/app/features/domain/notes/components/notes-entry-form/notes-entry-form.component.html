@@ -132,16 +132,7 @@
         'DOMAINS.NOTES.CHARACTERS_LEFT' | transloco: { count: form().charactersRemaining() }
       }}</small>
     </div>
-    <div class="form-group">
-      <label for="note-page">{{ 'DOMAINS.PAGE' | transloco }}</label>
-      <input
-        id="note-page"
-        type="text"
-        name="note-page"
-        [ngModel]="form().newPage()"
-        (ngModelChange)="form().newPage.set($event)"
-      />
-    </div>
+    <app-page-input #pageInput inputId="note-page" [(value)]="form().newPage" />
     <div class="form-group">
       <label for="note-tags">{{ 'DOMAINS.NOTES.TAGS' | transloco }}</label>
       <app-tag-picker
@@ -161,7 +152,7 @@
     </div>
     <div class="form-actions">
       @if (form().permissionService.validatePermission(form().role(), 'CREATE_ROW')) {
-        <button type="submit" [disabled]="form().isSaving()">
+        <button type="submit" [disabled]="form().isSaving() || pageInput.invalid()">
           {{ (form().editingId() ? 'COMMON.UPDATE' : 'COMMON.SAVE') | transloco }}
         </button>
       }

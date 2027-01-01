@@ -27,6 +27,7 @@ export class BookEventEntryCardComponent {
   readonly mainCharacterName = input('');
   readonly secondaryCharacterNames = input<string[]>([]);
   readonly placeName = input('');
+  readonly followsEventNames = input<string[]>([]);
   readonly bookName = input('');
   readonly bookAuthor = input('');
   readonly showActions = input(true);

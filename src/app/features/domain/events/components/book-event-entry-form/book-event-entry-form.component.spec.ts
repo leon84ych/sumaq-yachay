@@ -21,6 +21,8 @@ describe('BookEventEntryFormComponent', () => {
       newMainCharacterId: signal(''),
       places: signal([]),
       newPlaceId: signal(''),
+      newFollowsEventIds: signal<string[]>([]),
+      followableEvents: signal([]),
       newDateTimeStart: signal(''),
       newDateTimeEnd: signal(''),
       newDateLabel: signal(''),

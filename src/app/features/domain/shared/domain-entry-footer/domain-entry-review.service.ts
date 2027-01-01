@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Injector, inject } from '@angular/core';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { LOCAL_SAMPLE_DOMAIN_TABLES } from '../../../../core/services/storage/local-sample-data';
 import { ConfigService } from '../../../../core/services/config/config.service';
@@ -7,6 +7,8 @@ import { normalizeFeedInterval } from '../model/feed-interval';
 import { AllDomainWriteSyncService } from '../domain-repository/all-domain-write-sync.service';
 import { Domain } from '../model/domain-shared-model';
 import { isFeedDomain } from '../../../catalog/book-detail/models/domain-sheet-config';
+import { PassageWriteSyncService } from '../domain-repository/domain-write-sync.service';
+import { PassageRecord } from '../../passages/model/passages-model';
 
 export type DomainEntryReviewDomain = Exclude<DomainName, 'INDEX' | 'QUESTIONS'>;
 export type DomainEntryReviewOutcome = 'forgotten' | 'recalled';
@@ -21,6 +23,7 @@ export class DomainEntryReviewService {
   private readonly localDBService = inject(LocalDBService);
   private readonly configService = inject(ConfigService);
   private readonly sync = inject(AllDomainWriteSyncService);
+  private readonly injector = inject(Injector);
 
   async incrementReviewCount(
     entry: DomainEntryReviewData,
@@ -57,11 +60,12 @@ export class DomainEntryReviewService {
         throw new Error(`Could not update ${outcome} count for feed record ${recordId}.`);
       }
       if (!this.configService.isLocalSampleDataEnabled()) {
-        void this.sync.save(
-          entry.domain,
-          { ...entry.record, ...changes } as unknown as Domain,
-          true,
-        ).catch(error =>
+        const record = { ...entry.record, ...changes };
+        const queued =
+          entry.domain === 'PASSAGES'
+            ? this.injector.get(PassageWriteSyncService).save(record as unknown as PassageRecord, true)
+            : this.sync.save(entry.domain, record as unknown as Domain, true);
+        void queued.catch((error) =>
           console.warn(`Could not queue review sync for ${entry.domain}/${recordId}:`, error),
         );
       }

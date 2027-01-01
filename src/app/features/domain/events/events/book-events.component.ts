@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   OnInit,
   computed,
   effect,
@@ -8,6 +9,7 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -23,17 +25,48 @@ import {
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
 import { CharacterRecord } from '../../characters/model/characters-model';
 import { PlaceRecord } from '../../places/model/places-model';
+import { DomainToolbarActionsService } from '../../../catalog/book-detail/components/domain-toolbar/domain-toolbar-actions.service';
+import { GraphCardDialogComponent } from '../../shared/graph/graph-card-dialog.component';
+import { MapComponent } from '../../shared/map/map.component';
+import { chartControlActions } from '../../shared/graph/graph-toolbar-actions';
+import { ChapterFilterService } from '../../index/services/chapter-filter.service';
 import { BookEventEntryCardComponent } from '../components/book-event-entry-card/book-event-entry-card.component';
 import { BookEventEntryFormComponent } from '../components/book-event-entry-form/book-event-entry-form.component';
 import {
+  BookEventChartComponent,
+  ChartOrientation,
+} from '../components/book-event-chart/book-event-chart.component';
+import { BookEventTimelineComponent } from '../components/book-event-timeline/book-event-timeline.component';
+import { PlaceEntryCardComponent } from '../../places/components/place-entry-card/place-entry-card.component';
+import {
   BOOK_EVENT_DEFAULT_COLOR,
   EventRecord,
+  originEventIds,
 } from '../model/event-model';
 import { BookEventDataService } from '../services/book-events.service';
 
+type EventsView = 'list' | 'chart' | 'timeline' | 'map';
+
+const VIEW_OPTIONS: readonly { value: EventsView; label: string }[] = [
+  { value: 'list', label: 'DOMAINS.BOOK_EVENTS.VIEW_LIST' },
+  { value: 'chart', label: 'DOMAINS.BOOK_EVENTS.CHART' },
+  { value: 'timeline', label: 'DOMAINS.BOOK_EVENTS.TIMELINE' },
+  { value: 'map', label: 'DOMAINS.BOOK_EVENTS.MAP' },
+];
+
 @Component({
   selector: 'app-domain-book-events',
-  imports: [FormsModule, TranslocoPipe, BookEventEntryFormComponent, BookEventEntryCardComponent],
+  imports: [
+    FormsModule,
+    TranslocoPipe,
+    BookEventEntryFormComponent,
+    BookEventEntryCardComponent,
+    BookEventChartComponent,
+    BookEventTimelineComponent,
+    MapComponent,
+    PlaceEntryCardComponent,
+    GraphCardDialogComponent,
+  ],
   templateUrl: './book-events.component.html',
   styleUrl: './book-events.component.css',
 })
@@ -56,6 +89,8 @@ export class BookEventsComponent implements OnInit {
   readonly newMainCharacterId = signal('');
   readonly newSecondaryCharacterIds = signal<string[]>([]);
   readonly newPlaceId = signal('');
+  readonly newFollowsEventIds = signal<string[]>([]);
+  private readonly timelineView = viewChild(BookEventTimelineComponent);
   readonly newDateTimeStart = signal('');
   readonly newDateTimeEnd = signal('');
   readonly newDateLabel = signal('');
@@ -74,6 +109,34 @@ export class BookEventsComponent implements OnInit {
   private readonly dataService = inject(BookEventDataService);
   private readonly globalMessageService = inject(GlobalMessageService);
   private readonly transloco = inject(TranslocoService);
+  private readonly toolbarActions = inject(DomainToolbarActionsService);
+
+  readonly view = signal<EventsView>('list');
+  readonly chartOrientation = signal<ChartOrientation>('vertical');
+  readonly selectedEventId = signal<string | null>(null);
+  readonly selectedEvent = computed(() =>
+    this.rows().find((event) => event.id === this.selectedEventId()),
+  );
+  /** Which of the two cards the popup of a map pin shows. */
+  readonly popupCard = signal<'event' | 'place'>('event');
+  /** The place offered next to the event card, which only the map popup does. */
+  readonly popupPlace = computed(() =>
+    this.view() === 'map'
+      ? this.places().find((place) => place.id === this.selectedEvent()?.placeId)
+      : undefined,
+  );
+  readonly mapLocations = computed(() =>
+    this.filteredRows().map((event) => ({
+      id: event.id,
+      name: event.event,
+      color: event.color,
+      coordinates: this.places().find((place) => place.id === event.placeId)?.coordinates,
+    })),
+  );
+  readonly selectedPlaceId = signal<string | null>(null);
+  readonly selectedPlace = computed(() =>
+    this.places().find((place) => place.id === this.selectedPlaceId()),
+  );
 
   readonly invalidTagsDetected = computed(() => {
     const allowed = this.allowedTags();
@@ -101,26 +164,49 @@ export class BookEventsComponent implements OnInit {
     () => !Number.isFinite(this.newEventOrder()) || this.newEventOrder() < 1,
   );
 
+  readonly hasCompleteDates = computed(
+    () =>
+      this.rows().length > 0 &&
+      this.rows().every((row) => this.parseDate(row.dateTimeStart) !== null),
+  );
+
   readonly orderedRows = computed(() => {
-    const rows = [...this.rows()];
-    const hasCompleteDates =
-      rows.length > 0 && rows.every((row) => this.parseDate(row.dateTimeStart) !== null);
-    return rows.sort((left, right) =>
+    const hasCompleteDates = this.hasCompleteDates();
+    return [...this.rows()].sort((left, right) =>
       hasCompleteDates
         ? this.parseDate(left.dateTimeStart)! - this.parseDate(right.dateTimeStart)!
         : left.eventOrder - right.eventOrder,
     );
   });
 
+  /** Events the edited one can follow: all but itself and those that come from it. */
+  readonly followableEvents = computed(() => {
+    const editingId = this.editingId();
+    const events = this.orderedRows();
+    if (!editingId) return events;
+    const excluded = new Set([this.sync.original(editingId)?.id ?? editingId]);
+    let size = 0;
+    while (size !== excluded.size) {
+      size = excluded.size;
+      for (const event of events) {
+        if (originEventIds(event).some((id) => excluded.has(id))) excluded.add(event.id);
+      }
+    }
+    return events.filter((event) => !excluded.has(event.id));
+  });
+
+  private readonly chapterFilter = inject(ChapterFilterService);
+
   readonly filteredRows = computed(() => {
     const query = this.searchTerm().trim();
+    const rows = this.chapterFilter.limit(this.orderedRows());
     if (!query) {
-      return this.orderedRows();
+      return rows;
     }
 
     const bookName = this.bookName();
     const bookAuthor = this.bookAuthor();
-    return this.orderedRows().filter((row) =>
+    return rows.filter((row) =>
       matchesStudySearch(
         query,
         [
@@ -151,6 +237,32 @@ export class BookEventsComponent implements OnInit {
   });
 
   constructor() {
+    effect(() => {
+      const view = this.view();
+      const timelineView = this.timelineView();
+      this.toolbarActions.register('BOOK_EVENTS', [
+        ...(view === 'timeline'
+          ? chartControlActions(timelineView, { resettable: false })
+          : []),
+        {
+          label: 'DOMAINS.BOOK_EVENTS.VIEW',
+          select: {
+            value: view,
+            options: VIEW_OPTIONS,
+            change: (value) => this.view.set(value as EventsView),
+          },
+        },
+      ]);
+    });
+    inject(DestroyRef).onDestroy(() => this.toolbarActions.unregister('BOOK_EVENTS'));
+
+    // Entries are only created in the standard view.
+    effect(() => {
+      if (this.isAddingEntry()) {
+        this.view.set('list');
+      }
+    });
+
     effect(() => {
       const formOpen = this.isAddingEntry() || this.editingId() !== null;
       if (!formOpen) {
@@ -216,6 +328,7 @@ export class BookEventsComponent implements OnInit {
         this.newSecondaryCharacterIds,
       );
       this.sync.observeRelated('PLACES', this.places, [this.newPlaceId]);
+      this.sync.observeRelated('BOOK_EVENTS', this.rows, [], this.newFollowsEventIds);
       this.optionsLoadState.set('ready');
     } catch {
       this.optionsLoadState.set('error');
@@ -224,6 +337,12 @@ export class BookEventsComponent implements OnInit {
 
   characterName(id: string): string {
     return this.characters().find((character) => character.id === id)?.name ?? id;
+  }
+
+  originEventNames(event: EventRecord): string[] {
+    return originEventIds(event).flatMap(
+      (id) => this.rows().find((row) => row.id === id)?.event ?? [],
+    );
   }
 
   secondaryCharacterNames(ids: string[]): string[] {
@@ -236,6 +355,12 @@ export class BookEventsComponent implements OnInit {
 
   toggleSecondaryCharacter(id: string, selected: boolean): void {
     this.newSecondaryCharacterIds.update((ids) =>
+      selected ? (ids.includes(id) ? ids : [...ids, id]) : ids.filter((item) => item !== id),
+    );
+  }
+
+  toggleFollowedEvent(id: string, selected: boolean): void {
+    this.newFollowsEventIds.update((ids) =>
       selected ? (ids.includes(id) ? ids : [...ids, id]) : ids.filter((item) => item !== id),
     );
   }
@@ -266,6 +391,7 @@ export class BookEventsComponent implements OnInit {
     this.newMainCharacterId.set(record.mainCharacterId);
     this.newSecondaryCharacterIds.set([...record.secondaryCharacterIds]);
     this.newPlaceId.set(record.placeId ?? '');
+    this.newFollowsEventIds.set(originEventIds(record));
     this.newDateTimeStart.set(this.toLocalDateTime(record.dateTimeStart));
     this.newDateTimeEnd.set(this.toLocalDateTime(record.dateTimeEnd));
     this.newDateLabel.set(record.dateLabel ?? '');
@@ -284,6 +410,7 @@ export class BookEventsComponent implements OnInit {
     this.newMainCharacterId.set('');
     this.newSecondaryCharacterIds.set([]);
     this.newPlaceId.set('');
+    this.newFollowsEventIds.set([]);
     this.newDateTimeStart.set('');
     this.newDateTimeEnd.set('');
     this.newDateLabel.set('');
@@ -325,6 +452,10 @@ export class BookEventsComponent implements OnInit {
       mainCharacterId: this.newMainCharacterId(),
       secondaryCharacterIds: [...new Set(this.newSecondaryCharacterIds())],
       placeId: this.newPlaceId().trim() || undefined,
+      // A link to a deleted event would hold back the Drive write forever.
+      followsEventIds: this.followableEvents()
+        .map(({ id }) => id)
+        .filter((id) => this.newFollowsEventIds().includes(id)),
       dateTimeStart: this.toIsoDateTime(this.newDateTimeStart()) || undefined,
       dateTimeEnd: this.toIsoDateTime(this.newDateTimeEnd()) || undefined,
       dateLabel: this.newDateLabel().trim() || undefined,

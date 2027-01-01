@@ -22,6 +22,7 @@ import {
   parseTagsFromArray,
 } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
+import { ChapterFilterService } from '../../index/services/chapter-filter.service';
 import { ConceptEntryCardComponent } from '../components/concept-entry-card/concept-entry-card.component';
 import { ConceptEntryFormComponent } from '../components/concept-entry-form/concept-entry-form.component';
 import { CONCEPT_DEFINITION_MAX_LENGTH, ConceptRecord } from '../model/concepts-model';
@@ -98,12 +99,14 @@ export class ConceptsComponent implements OnInit {
       this.invalidTagsDetected().length > 0,
   );
 
+  private readonly chapterFilter = inject(ChapterFilterService);
+
   readonly filteredRows = computed(() => {
     const query = this.searchTerm().trim();
     const bookName = this.bookName();
     const bookAuthor = this.bookAuthor();
 
-    return this.rows().filter(
+    return this.chapterFilter.limit(this.rows()).filter(
       (row) =>
         !query ||
         matchesStudySearch(
@@ -141,6 +144,7 @@ export class ConceptsComponent implements OnInit {
       this.bookAuthor.set(book?.author ?? '');
       this.bookRow.set(book?.row ?? null);
       await this.refreshAllowedTags();
+      if (this.destroyRef.destroyed) return;
       const subscription = this.categoryService.watch(
         this.bookId(),
         (categories) => this.availableCategories.set(categories),

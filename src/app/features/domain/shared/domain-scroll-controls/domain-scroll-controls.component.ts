@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, output, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
@@ -9,6 +9,9 @@ import { TranslocoPipe } from '@jsverse/transloco';
   styleUrl: './domain-scroll-controls.component.css',
 })
 export class DomainScrollControlsComponent {
+  readonly canAdd = input(false);
+  readonly addEntry = output<void>();
+  /** Whether the page is tall enough to need the scroll arrows. */
   readonly visible = signal(false);
   private readonly document = inject(DOCUMENT);
   private readonly view = this.document.defaultView;

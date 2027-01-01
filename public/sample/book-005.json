@@ -56,7 +56,7 @@
             "id": "sample-index-02",
             "parentId": "",
             "name": "Spiritual authority and moral conflict",
-            "page": "2",
+            "page": "61",
             "tags": [
                 "#faith"
             ],
@@ -67,7 +67,7 @@
             "id": "sample-index-03",
             "parentId": "sample-index-01",
             "name": "Passion, rivalry, and destructive impulses",
-            "page": "3",
+            "page": "11",
             "tags": [
                 "#desire"
             ],
@@ -78,7 +78,7 @@
             "id": "sample-index-04",
             "parentId": "sample-index-01",
             "name": "Innocence, justice, and the problem of evil",
-            "page": "4",
+            "page": "31",
             "tags": [
                 "#suffering"
             ],
@@ -89,7 +89,7 @@
             "id": "sample-index-05",
             "parentId": "sample-index-02",
             "name": "Liberty, authority, and human responsibility",
-            "page": "5",
+            "page": "71",
             "tags": [
                 "#freedom"
             ],
@@ -100,7 +100,7 @@
             "id": "sample-index-06",
             "parentId": "sample-index-02",
             "name": "Compassion, faith, and responsibility for others",
-            "page": "6",
+            "page": "81",
             "tags": [
                 "#responsibility"
             ],
@@ -111,7 +111,7 @@
             "id": "sample-index-07",
             "parentId": "sample-index-01",
             "name": "Moral guilt and legal accusation",
-            "page": "7",
+            "page": "51",
             "tags": [
                 "#guilt"
             ],
@@ -122,7 +122,7 @@
             "id": "sample-index-08",
             "parentId": "sample-index-02",
             "name": "Rational doubt and moral consequence",
-            "page": "8",
+            "page": "91",
             "tags": [
                 "#reason"
             ],
@@ -133,7 +133,7 @@
             "id": "sample-index-09",
             "parentId": "sample-index-03",
             "name": "Evidence, judgment, and interpretation",
-            "page": "9",
+            "page": "21",
             "tags": [
                 "#justice"
             ],
@@ -144,7 +144,7 @@
             "id": "sample-index-10",
             "parentId": "sample-index-04",
             "name": "Community, compassion, and moral continuity",
-            "page": "10",
+            "page": "41",
             "tags": [
                 "#memory"
             ],

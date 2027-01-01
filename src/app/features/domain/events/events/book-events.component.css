@@ -19,6 +19,41 @@
   gap: 0.75rem;
 }
 
+.popup-card-switch {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+.popup-card-switch button {
+  min-width: 7rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.popup-card-switch button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.popup-card-switch button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.popup-card-switch button[aria-pressed='true'] {
+  background: var(--primary-light);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.popup-card-switch button:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
 .empty-state {
   padding: 2rem;
   color: var(--text-muted);

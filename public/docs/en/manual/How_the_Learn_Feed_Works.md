@@ -23,12 +23,23 @@ before they are selected.
    that many days have passed.
 4. The candidates are shuffled, with an effort to include different domains in each batch.
    There is no guaranteed order by oldest entry.
+5. When every matching entry belongs to one book, each batch is then shown in page order, using
+   the first page of a range such as 8-30. Entries without a page go last. Each new batch is
+   ordered on its own, so page numbers start over further down the feed. Results from several
+   books have no particular order.
 
 Results arrive in batches of up to 20, but **the feed is not limited to 20 entries overall**.
 Scroll toward the end to load more automatically; there is
 no normal load-more button. A message appears when there are no results or the feed is exhausted.
 If loading fails, use the displayed retry action. Changing the search starts a new feed, so an
 entry from the previous results can appear again if it matches the new search.
+
+## Filtering by the index
+
+When every entry matching your search belongs to one book, an index list appears next to the
+search box. Choose an index entry to show only the entries on its pages, including its
+sub-entries. Entries without a page number are hidden while an index entry is selected; choose
+the first option to see everything again. The book needs an Index with page numbers.
 
 ## What happens when an entry is shown
 

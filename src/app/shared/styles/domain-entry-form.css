@@ -22,6 +22,14 @@
   gap: 0.25rem;
 }
 
+.note-form app-page-input label {
+  font-weight: 600;
+}
+
+.add-entry-form.note-form app-page-input input {
+  padding: 0.65rem;
+}
+
 .required {
   color: var(--error);
   font-weight: 700;

@@ -170,16 +170,7 @@
       />
     </div>
     <div class="question-form-row">
-      <div class="form-group">
-        <label for="question-page">{{ 'DOMAINS.PAGE' | transloco }}</label>
-        <input
-          id="question-page"
-          type="text"
-          [ngModel]="form().newPage()"
-          (ngModelChange)="form().newPage.set($event)"
-          name="page"
-        />
-      </div>
+      <app-page-input #pageInput inputId="question-page" [(value)]="form().newPage" />
       <div class="form-group">
         <label for="question-difficulty">{{ 'DOMAINS.QUESTIONS.DIFFICULTY' | transloco }}</label>
         <select
@@ -222,7 +213,7 @@
     </div>
     <div class="form-actions">
       @if (form().permissionService.validatePermission(form().role(), 'CREATE_ROW')) {
-        <button type="submit" class="btn-submit" [disabled]="form().isSaving()">
+        <button type="submit" class="btn-submit" [disabled]="form().isSaving() || pageInput.invalid()">
           {{ (form().editingId() ? 'COMMON.UPDATE' : 'COMMON.SAVE') | transloco }}
         </button>
       }

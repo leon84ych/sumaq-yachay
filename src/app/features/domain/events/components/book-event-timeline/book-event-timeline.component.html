@@ -1,0 +1,13 @@
+@if (loadFailed()) {
+  <p class="empty-state" role="alert">{{ 'DOMAINS.BOOK_EVENTS.TIMELINE_ERROR' | transloco }}</p>
+}
+
+<p class="hint">{{ 'DOMAINS.BOOK_EVENTS.TIMELINE_HINT' | transloco }}</p>
+
+<div
+  #canvas
+  class="canvas"
+  role="img"
+  [attr.aria-label]="'DOMAINS.BOOK_EVENTS.TIMELINE_LABEL' | transloco"
+  [style.height.px]="height()"
+></div>

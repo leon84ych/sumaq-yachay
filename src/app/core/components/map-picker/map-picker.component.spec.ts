@@ -50,6 +50,27 @@ describe('MapPickerComponent', () => {
     fixture.destroy();
   });
 
+  it('lists the items of a shared spot in one pin, each selectable on its own', () => {
+    const fixture = TestBed.createComponent(MapPickerComponent);
+    const selected = vi.fn();
+    fixture.componentInstance.markerSelected.subscribe(selected);
+    fixture.componentRef.setInput('interactive', false);
+    fixture.componentRef.setInput('markers', [
+      { id: 'a', lat: 1, lng: 2, title: 'First', color: '#ff0000' },
+      { id: 'b', lat: 1, lng: 2, title: 'Second', color: '#0000ff' },
+    ]);
+    fixture.detectChanges();
+
+    const map = fixture.nativeElement as HTMLElement;
+    const entries = map.querySelectorAll<HTMLButtonElement>('.leaflet-tooltip button');
+    expect(map.querySelectorAll('.leaflet-marker-icon')).toHaveLength(1);
+    expect([...entries].map((entry) => entry.textContent)).toEqual(['First', 'Second']);
+
+    entries[1].click();
+    expect(selected.mock.calls).toEqual([['b']]);
+    fixture.destroy();
+  });
+
   it('updates the map size when its container changes and disconnects on destroy', () => {
     let notifyResize = () => {};
     const observe = vi.fn();

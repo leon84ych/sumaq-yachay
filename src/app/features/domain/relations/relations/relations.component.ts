@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   OnInit,
   computed,
   effect,
@@ -8,6 +9,7 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -21,7 +23,12 @@ import {
   parseTagsFromArray,
 } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
+import { ChapterFilterService } from '../../index/services/chapter-filter.service';
+import { CharacterEntryCardComponent } from '../../characters/components/character-entry-card/character-entry-card.component';
 import { CharacterRecord } from '../../characters/model/characters-model';
+import { DomainToolbarActionsService } from '../../../catalog/book-detail/components/domain-toolbar/domain-toolbar-actions.service';
+import { graphToolbarActions } from '../../shared/graph/graph-toolbar-actions';
+import { GraphComponent } from '../../shared/graph/graph.component';
 import { RelationEntryCardComponent } from '../components/relation-entry-card/relation-entry-card.component';
 import { RelationEntryFormComponent } from '../components/relation-entry-form/relation-entry-form.component';
 import {
@@ -33,7 +40,14 @@ import { RelationDataService } from '../services/relations.service';
 
 @Component({
   selector: 'app-domain-relations',
-  imports: [FormsModule, TranslocoPipe, RelationEntryFormComponent, RelationEntryCardComponent],
+  imports: [
+    FormsModule,
+    TranslocoPipe,
+    RelationEntryFormComponent,
+    RelationEntryCardComponent,
+    GraphComponent,
+    CharacterEntryCardComponent,
+  ],
   templateUrl: './relations.component.html',
   styleUrl: './relations.component.css',
 })
@@ -69,6 +83,10 @@ export class RelationsComponent implements OnInit {
   private readonly relationDataService = inject(RelationDataService);
   private readonly globalMessageService = inject(GlobalMessageService);
   private readonly transloco = inject(TranslocoService);
+  private readonly toolbarActions = inject(DomainToolbarActionsService);
+
+  readonly showGraph = signal(false);
+  private readonly graphView = viewChild(GraphComponent);
 
   readonly invalidTagsDetected = computed(() => {
     const allowed = this.allowedTags();
@@ -103,12 +121,14 @@ export class RelationsComponent implements OnInit {
     );
   });
 
+  private readonly chapterFilter = inject(ChapterFilterService);
+
   readonly filteredRows = computed(() => {
     const query = this.searchTerm().trim();
     const bookName = this.bookName();
     const bookAuthor = this.bookAuthor();
 
-    return this.rows().filter(
+    return this.chapterFilter.limit(this.rows()).filter(
       (relation) =>
         !query ||
         matchesStudySearch(
@@ -142,11 +162,34 @@ export class RelationsComponent implements OnInit {
   readonly sourceCharacterName = (id: string): string => this.characterName(id);
   readonly targetCharacterName = (id: string): string => this.characterName(id);
 
+  readonly graphEdges = computed(() =>
+    this.filteredRows().map((relation) => ({
+      id: relation.id,
+      sourceId: relation.sourceCharacterId,
+      targetId: relation.targetCharacterId,
+      title: relation.relationType,
+      directed: relation.directed,
+    })),
+  );
+
   constructor() {
+    effect(() => {
+      this.toolbarActions.register(
+        'RELATIONS',
+        graphToolbarActions(this.showGraph(), this.graphView(), () => this.toggleGraph()),
+      );
+    });
+    inject(DestroyRef).onDestroy(() => this.toolbarActions.unregister('RELATIONS'));
+
+    // Entries are only created in the standard view.
+    effect(() => {
+      if (this.isAddingEntry()) this.showGraph.set(false);
+    });
+
     effect(() => {
       const formOpen = this.isAddingEntry() || this.editingId() !== null;
       if (!formOpen) {
-        if (this.optionsLoadState() === 'error') {
+        if (this.optionsLoadState() === 'error' && !this.showGraph()) {
           this.optionsLoadState.set('idle');
         }
         return;
@@ -184,8 +227,24 @@ export class RelationsComponent implements OnInit {
     }
   }
 
+  toggleGraph(): void {
+    this.showGraph.update((visible) => !visible);
+    const state = this.optionsLoadState();
+    if (this.showGraph() && state !== 'ready' && state !== 'loading') {
+      void this.loadCharacterOptions();
+    }
+  }
+
+  findCharacter(id: string): CharacterRecord | undefined {
+    return this.characters().find((character) => character.id === id);
+  }
+
+  findRelation(id: string): RelationRecord | undefined {
+    return this.rows().find((relation) => relation.id === id);
+  }
+
   characterName(id: string): string {
-    return this.characters().find((character) => character.id === id)?.name ?? id;
+    return this.findCharacter(id)?.name ?? id;
   }
 
   async deleteEntry(id: string): Promise<void> {

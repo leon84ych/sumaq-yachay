@@ -15,7 +15,52 @@
       </p>
     }
   }
-  @if (rows().length === 0) {
+  @if (showGraph()) {
+    @if (optionsLoadState() === 'ready') {
+      <app-graph
+        [arrangementKey]="bookId()"
+        [nodes]="characters()"
+        [edges]="graphEdges()"
+        [nodeCard]="characterCard"
+        [edgeCard]="relationCard"
+        messagesKey="DOMAINS.RELATIONS"
+        exportName="relations"
+        [connectedOnly]="!!searchTerm().trim()"
+        [bookTitle]="bookName()"
+        [bookAuthor]="bookAuthor()"
+      />
+      <ng-template #characterCard let-id>
+        @if (findCharacter(id); as character) {
+          <app-character-entry-card
+            [row]="character"
+            [bookName]="bookName()"
+            [bookAuthor]="bookAuthor()"
+            [showActions]="false"
+          />
+        }
+      </ng-template>
+      <ng-template #relationCard let-id>
+        @if (findRelation(id); as relation) {
+          <app-relation-entry-card
+            [row]="relation"
+            [sourceCharacterName]="characterName(relation.sourceCharacterId)"
+            [targetCharacterName]="characterName(relation.targetCharacterId)"
+            [bookName]="bookName()"
+            [bookAuthor]="bookAuthor()"
+            [showActions]="false"
+          />
+        }
+      </ng-template>
+    } @else if (optionsLoadState() === 'error') {
+      <p class="empty-state" role="alert">
+        {{ 'DOMAINS.RELATIONS.LOADING_OPTIONS_ERROR' | transloco }}
+      </p>
+    } @else {
+      <p class="empty-state" role="status">
+        {{ 'DOMAINS.RELATIONS.LOADING_OPTIONS' | transloco }}
+      </p>
+    }
+  } @else if (rows().length === 0) {
     <p class="empty-state">{{ 'COMMON.NO_ENTRIES' | transloco }}</p>
   } @else {
     @if (filteredRows().length === 0) {
