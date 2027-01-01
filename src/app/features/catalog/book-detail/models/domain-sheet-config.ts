@@ -162,6 +162,8 @@ export const DOMAIN_DEFINITIONS: Record<DomainName, DomainDefinition> = {
       'syncStatus',
       'created',
       'updated',
+      // Added last so existing sheets keep their column order.
+      'followsEventIds',
     ],
   },
   RELATIONS: {

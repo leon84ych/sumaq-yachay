@@ -93,7 +93,7 @@ describe('NotesComponent', () => {
             delete: vi.fn().mockResolvedValue('deleted'),
           },
         },
-        { provide: GlobalMessageService, useValue: { showError } },
+        { provide: GlobalMessageService, useValue: { showError, message: () => null } },
         {
           provide: LocalDBService,
           useValue: {

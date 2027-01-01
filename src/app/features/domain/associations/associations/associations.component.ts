@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   OnInit,
   computed,
   effect,
@@ -8,6 +9,7 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -21,7 +23,12 @@ import {
   parseTagsFromArray,
 } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
+import { DomainToolbarActionsService } from '../../../catalog/book-detail/components/domain-toolbar/domain-toolbar-actions.service';
+import { ConceptEntryCardComponent } from '../../concepts/components/concept-entry-card/concept-entry-card.component';
 import { ConceptRecord } from '../../concepts/model/concepts-model';
+import { ChapterFilterService } from '../../index/services/chapter-filter.service';
+import { graphToolbarActions } from '../../shared/graph/graph-toolbar-actions';
+import { GraphComponent } from '../../shared/graph/graph.component';
 import { AssociationEntryCardComponent } from '../components/association-entry-card/association-entry-card.component';
 import { AssociationEntryFormComponent } from '../components/association-entry-form/association-entry-form.component';
 import {
@@ -31,6 +38,18 @@ import {
 } from '../model/associations-model';
 import { AssociationDataService } from '../services/associations.service';
 
+/** Concepts have no color of their own, so these tell their nodes apart. */
+const CONCEPT_COLORS = [
+  '#3b82f6',
+  '#d97706',
+  '#16a34a',
+  '#db2777',
+  '#8b5cf6',
+  '#0891b2',
+  '#dc2626',
+  '#65a30d',
+];
+
 @Component({
   selector: 'app-domain-associations',
   imports: [
@@ -38,6 +57,8 @@ import { AssociationDataService } from '../services/associations.service';
     TranslocoPipe,
     AssociationEntryFormComponent,
     AssociationEntryCardComponent,
+    GraphComponent,
+    ConceptEntryCardComponent,
   ],
   templateUrl: './associations.component.html',
   styleUrl: './associations.component.css',
@@ -74,6 +95,10 @@ export class AssociationsComponent implements OnInit {
   private readonly associationDataService = inject(AssociationDataService);
   private readonly globalMessageService = inject(GlobalMessageService);
   private readonly transloco = inject(TranslocoService);
+  private readonly toolbarActions = inject(DomainToolbarActionsService);
+
+  readonly showGraph = signal(false);
+  private readonly graphView = viewChild(GraphComponent);
 
   readonly invalidTagsDetected = computed(() => {
     const allowed = this.allowedTags();
@@ -107,12 +132,14 @@ export class AssociationsComponent implements OnInit {
     );
   });
 
+  private readonly chapterFilter = inject(ChapterFilterService);
+
   readonly filteredRows = computed(() => {
     const query = this.searchTerm().trim();
     const bookName = this.bookName();
     const bookAuthor = this.bookAuthor();
 
-    return this.rows().filter(
+    return this.chapterFilter.limit(this.rows()).filter(
       (association) =>
         !query ||
         matchesStudySearch(
@@ -142,11 +169,41 @@ export class AssociationsComponent implements OnInit {
     );
   });
 
+  readonly graphNodes = computed(() =>
+    this.concepts().map((concept, index) => ({
+      id: concept.id,
+      name: concept.term,
+      color: CONCEPT_COLORS[index % CONCEPT_COLORS.length],
+    })),
+  );
+  readonly graphEdges = computed(() =>
+    this.filteredRows().map((association) => ({
+      id: association.id,
+      sourceId: association.sourceConceptId,
+      targetId: association.targetConceptId,
+      title: association.relationType,
+      directed: association.directed,
+    })),
+  );
+
   constructor() {
+    effect(() => {
+      this.toolbarActions.register(
+        'ASSOCIATIONS',
+        graphToolbarActions(this.showGraph(), this.graphView(), () => this.toggleGraph()),
+      );
+    });
+    inject(DestroyRef).onDestroy(() => this.toolbarActions.unregister('ASSOCIATIONS'));
+
+    // Entries are only created in the standard view.
+    effect(() => {
+      if (this.isAddingEntry()) this.showGraph.set(false);
+    });
+
     effect(() => {
       const formOpen = this.isAddingEntry() || this.editingId() !== null;
       if (!formOpen) {
-        if (this.optionsLoadState() === 'error') {
+        if (this.optionsLoadState() === 'error' && !this.showGraph()) {
           this.optionsLoadState.set('idle');
         }
         return;
@@ -184,8 +241,21 @@ export class AssociationsComponent implements OnInit {
     }
   }
 
+  toggleGraph(): void {
+    this.showGraph.update((visible) => !visible);
+    if (this.showGraph()) void this.loadConceptOptions();
+  }
+
+  findConcept(id: string): ConceptRecord | undefined {
+    return this.concepts().find((concept) => concept.id === id);
+  }
+
+  findAssociation(id: string): AssociationRecord | undefined {
+    return this.rows().find((association) => association.id === id);
+  }
+
   conceptName(id: string): string {
-    return this.concepts().find((concept) => concept.id === id)?.term ?? id;
+    return this.findConcept(id)?.term ?? id;
   }
 
   async deleteEntry(id: string): Promise<void> {

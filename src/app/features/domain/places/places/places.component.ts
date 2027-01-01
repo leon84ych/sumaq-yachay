@@ -22,9 +22,11 @@ import {
   parseTagsFromArray,
 } from '../../../../shared/tag-picker/tag-picker.mapper';
 import { matchesStudySearch } from '../../../../shared/utils/study-search';
+import { GraphCardDialogComponent } from '../../shared/graph/graph-card-dialog.component';
+import { ChapterFilterService } from '../../index/services/chapter-filter.service';
 import { PlaceEntryCardComponent } from '../components/place-entry-card/place-entry-card.component';
 import { PlaceEntryFormComponent } from '../components/place-entry-form/place-entry-form.component';
-import { PlacesMapComponent } from '../components/places-map/places-map.component';
+import { MapComponent } from '../../shared/map/map.component';
 import {
   PLACE_DEFAULT_COLOR,
   PLACE_DESCRIPTION_MAX_LENGTH,
@@ -44,7 +46,8 @@ import { DomainToolbarActionsService } from '../../../catalog/book-detail/compon
     TranslocoPipe,
     PlaceEntryFormComponent,
     PlaceEntryCardComponent,
-    PlacesMapComponent,
+    MapComponent,
+    GraphCardDialogComponent,
   ],
   templateUrl: './places.component.html',
   styleUrl: './places.component.css',
@@ -66,6 +69,10 @@ export class PlacesComponent implements OnInit {
   readonly placeNatures = PLACE_NATURES;
   readonly searchTerm = inject(StudySearchService).query;
   readonly showMap = signal(false);
+  readonly selectedPlaceId = signal<string | null>(null);
+  readonly selectedPlace = computed(() =>
+    this.rows().find((place) => place.id === this.selectedPlaceId()),
+  );
   readonly newTags = signal<string[]>([]);
   readonly editingId = signal<string | null>(null);
   readonly submitted = signal(false);
@@ -106,12 +113,14 @@ export class PlacesComponent implements OnInit {
       this.invalidTagsDetected().length > 0,
   );
 
+  private readonly chapterFilter = inject(ChapterFilterService);
+
   readonly filteredRows = computed(() => {
     const query = this.searchTerm().trim();
     const bookName = this.bookName();
     const bookAuthor = this.bookAuthor();
 
-    return this.rows().filter(
+    return this.chapterFilter.limit(this.rows()).filter(
       (row) =>
         !query ||
         matchesStudySearch(

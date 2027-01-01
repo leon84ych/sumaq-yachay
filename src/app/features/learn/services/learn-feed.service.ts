@@ -13,6 +13,7 @@ import {
 } from '../../domain/shared/model/feed-interval';
 import { matchesStudySearch, parseStudySearch } from '../../../shared/utils/study-search';
 import { parseTagsFromArray } from '../../../shared/tag-picker/tag-picker.mapper';
+import { Chapter, pageOverlapsRanges } from '../../domain/index/model/chapter-pages';
 
 export type LearnFeedDomain = Exclude<DomainName, 'INDEX' | 'QUESTIONS'>;
 
@@ -27,6 +28,13 @@ export interface LearnFeedEntry {
   tags: string[];
   accentColor?: string;
   sourceRow: Record<string, unknown>;
+}
+
+export interface LearnFeedFilter {
+  /** Applies only while its book is the single one matching the query. */
+  chapter?: Chapter | null;
+  /** Receives every book matching the query, regardless of the chapter. */
+  matchedBookIds?: Set<string>;
 }
 
 const BATCH_SIZE = 20;
@@ -70,6 +78,12 @@ export function selectLearnFeedBatch(
   }
   const dueBatch = selectDistinctDomainBatch(dueEntries, batchSize);
   return [...dueBatch, ...selectDistinctDomainBatch(notDueEntries, batchSize - dueBatch.length)];
+}
+
+/** The first number of values such as `8-30` or `p. 12, 40`; entries without one go last. */
+function firstPage(entry: LearnFeedEntry): number {
+  const page = /\d+/.exec(String(entry.sourceRow['page'] ?? ''));
+  return page ? Number(page[0]) : Number.MAX_SAFE_INTEGER;
 }
 
 function selectDistinctDomainBatch(
@@ -155,6 +169,7 @@ export class LearnFeedService {
     excludedIds: ReadonlySet<string>,
     batchSize = BATCH_SIZE,
     query = '',
+    filter: LearnFeedFilter = {},
   ): Promise<LearnFeedEntry[]> {
     if (this.configService.isLocalSampleDataEnabled())
       await this.localDBService.seedLocalSampleData();
@@ -197,6 +212,7 @@ export class LearnFeedService {
     }
     const candidates: LearnFeedEntry[] = [];
     const search = parseStudySearch(query);
+    const matchedBookIds = filter.matchedBookIds ?? new Set<string>();
 
     for (const [domain, rows] of domainRows) {
       for (const sourceRow of rows as unknown as Record<string, unknown>[]) {
@@ -230,19 +246,34 @@ export class LearnFeedService {
           contributor: entry?.sourceRow['contributor'],
         });
 
-        if (entry && !excludedIds.has(entry.id) && matchesQuery) {
-          candidates.push(entry);
+        if (entry && matchesQuery) {
+          matchedBookIds.add(bookRecord.id);
+          if (!excludedIds.has(entry.id)) {
+            candidates.push(entry);
+          }
         }
       }
     }
 
-    this.shuffle(candidates);
-    return selectLearnFeedBatch(
-      candidates,
+    const { chapter } = filter;
+    const chapterCandidates =
+      chapter && matchedBookIds.size === 1 && matchedBookIds.has(chapter.record.bookId)
+        ? candidates.filter((entry) =>
+            pageOverlapsRanges(entry.sourceRow['page'] as string | undefined, chapter.ranges),
+          )
+        : candidates;
+
+    this.shuffle(chapterCandidates);
+    const batch = selectLearnFeedBatch(
+      chapterCandidates,
       batchSize,
       new Date(),
       this.configService.getFeedMaxIntervalDays(),
     );
+    // Sorting after selection keeps the pick random; only a single book has comparable pages.
+    return matchedBookIds.size === 1
+      ? batch.sort((left, right) => firstPage(left) - firstPage(right))
+      : batch;
   }
 
   async disabledBookNamesForQuery(query: string): Promise<string[]> {

@@ -4,15 +4,44 @@
   padding: 2rem 1.5rem 4rem;
 }
 
-.learn-search {
+.learn-filters {
   position: sticky;
   z-index: 90;
   top: 4.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
   width: min(100%, var(--domain-view-width));
   padding-block: 0.4rem;
   background: var(--background);
-  scroll-margin-top: 5rem;
   margin: 0 auto 1.5rem;
+}
+
+.learn-search {
+  flex: 1 1 16rem;
+  width: auto;
+  margin: 0;
+  padding-block: 0.4rem;
+  background: var(--background);
+  scroll-margin-top: 5rem;
+}
+
+.learn-help-toggle {
+  flex-basis: 100%;
+}
+
+.learn-help {
+  flex-basis: 100%;
+  max-height: max(10rem, calc(100dvh - 15rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: 1.5;
+}
+
+.learn-help:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
 }
 
 .learn-feed {

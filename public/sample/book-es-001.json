@@ -48,7 +48,7 @@
       "id": "sample-index-02",
       "parentId": "",
       "name": "Herencia, nombres y patrones generacionales",
-      "page": "2",
+            "page": "176",
       "tags": ["#familia"],
       "contributor": "leon84ych",
       "syncStatus": "pending"
@@ -57,7 +57,7 @@
       "id": "sample-index-03",
       "parentId": "sample-index-01",
       "name": "Recuerdo, olvido y preservación del pasado",
-      "page": "3",
+            "page": "26",
       "tags": ["#memoria"],
       "contributor": "leon84ych",
       "syncStatus": "pending"
@@ -66,7 +66,7 @@
       "id": "sample-index-04",
       "parentId": "sample-index-03",
       "name": "Aislamiento emocional dentro de la familia",
-      "page": "4",
+            "page": "51",
       "tags": ["#soledad"],
       "contributor": "leon84ych",
       "syncStatus": "pending"
@@ -75,7 +75,7 @@
       "id": "sample-index-05",
       "parentId": "sample-index-04",
       "name": "Conductas y destinos que reaparecen entre generaciones",
-      "page": "5",
+            "page": "76",
       "tags": ["#ciclos"],
       "contributor": "leon84ych",
       "syncStatus": "pending"
@@ -84,7 +84,7 @@
       "id": "sample-index-06",
       "parentId": "sample-index-02",
       "name": "Conflicto político, violencia y transformación",
-      "page": "6",
+            "page": "201",
       "tags": ["#guerra"],
       "contributor": "leon84ych",
       "syncStatus": "pending"
@@ -93,7 +93,7 @@
       "id": "sample-index-07",
       "parentId": "sample-index-05",
       "name": "Tecnología, comercio e influencia exterior",
-      "page": "7",
+            "page": "101",
       "tags": ["#modernización"],
       "contributor": "leon84ych",
       "syncStatus": "pending"
@@ -102,7 +102,7 @@
       "id": "sample-index-08",
       "parentId": "sample-index-06",
       "name": "Convivencia de lo cotidiano y lo extraordinario",
-      "page": "8",
+            "page": "226",
       "tags": ["#realismo-mágico"],
       "contributor": "leon84ych",
       "syncStatus": "pending"
@@ -111,7 +111,7 @@
       "id": "sample-index-09",
       "parentId": "sample-index-03",
       "name": "Predeterminación, interpretación y repetición",
-      "page": "9",
+            "page": "126",
       "tags": ["#destino"],
       "contributor": "leon84ych",
       "syncStatus": "pending"
@@ -120,7 +120,7 @@
       "id": "sample-index-10",
       "parentId": "sample-index-01",
       "name": "Convergencia entre pasado, presente y destino",
-      "page": "10",
+            "page": "151",
       "tags": ["#tiempo"],
       "contributor": "leon84ych",
       "syncStatus": "pending"

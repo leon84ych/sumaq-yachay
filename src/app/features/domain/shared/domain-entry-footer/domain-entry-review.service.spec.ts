@@ -5,15 +5,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { DomainEntryReviewService } from './domain-entry-review.service';
 import { AllDomainWriteSyncService } from '../domain-repository/all-domain-write-sync.service';
+import { PassageWriteSyncService } from '../domain-repository/domain-write-sync.service';
 
 describe('DomainEntryReviewService', () => {
   let updateRecord: ReturnType<typeof vi.fn>;
   let saveRecord: ReturnType<typeof vi.fn>;
+  let savePassage: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     TestBed.resetTestingModule();
     updateRecord = vi.fn().mockResolvedValue(1);
     saveRecord = vi.fn(async (_domain, record) => record);
+    savePassage = vi.fn(async (record) => record);
     TestBed.configureTestingModule({
       providers: [
         DomainEntryReviewService,
@@ -26,8 +29,21 @@ describe('DomainEntryReviewService', () => {
           },
         },
         { provide: AllDomainWriteSyncService, useValue: { save: saveRecord } },
+        { provide: PassageWriteSyncService, useValue: { save: savePassage } },
       ],
     });
+  });
+
+  it('queues passage reviews through the passage synchronization service', async () => {
+    const record: Record<string, unknown> = { id: 'entry-1', bookId: 'book-1' };
+
+    await TestBed.inject(DomainEntryReviewService).incrementReviewCount(
+      { domain: 'PASSAGES', record },
+      'recalled',
+    );
+
+    expect(savePassage).toHaveBeenCalledWith(expect.objectContaining({ recalled: 1 }), true);
+    expect(saveRecord).not.toHaveBeenCalled();
   });
 
   it('starts a missing outcome count at one and persists it', async () => {

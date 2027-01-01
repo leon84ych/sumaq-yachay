@@ -44,6 +44,8 @@ export class DomainViewResolverComponent {
 
   readonly isAddingEntry = input<boolean>(false);
   readonly closeEntry = output<void>();
+  readonly canAddEntry = input(false);
+  readonly addEntry = output<void>();
 
   readonly viewKind = computed(() => {
     const current = this.domain();

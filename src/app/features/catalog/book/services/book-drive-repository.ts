@@ -95,8 +95,10 @@ export class BookDriveRepository implements BookRepositoryInterface<BookRecord> 
     }
   }
 
-  getBookItem(id: string): Promise<unknown> {
-    throw new Error('Method not implemented.');
+  async getBookItem(id: string): Promise<BookRecord> {
+    // Drive finds the catalog entry by id, so no row is needed.
+    const response = await this.api.getBookItem(0, id);
+    return this.mapper.toRecord(response.data);
   }
 
   /**

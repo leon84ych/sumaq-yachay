@@ -23,6 +23,7 @@ import { DomainWriteView } from '../../shared/domain-repository/domain-write-vie
 import { createDomainId } from '../../shared/model/domain-shared-model';
 import { NOTE_TYPES, NoteRecord, NOTES_TEXT_MAX_LENGTH, NoteType } from '../model/notes-model';
 import { NoteDataService } from '../services/notes.service';
+import { ChapterFilterService } from '../../index/services/chapter-filter.service';
 import { NotesEntryCardComponent } from '../components/notes-entry-card/notes-entry-card.component';
 import { NotesEntryFormComponent } from '../components/notes-entry-form/notes-entry-form.component';
 
@@ -95,9 +96,11 @@ export class NotesComponent implements OnInit {
       (tag) => !this.allowedTags().has(normalizeTagsFromArray([tag])[0]),
     ),
   );
+  private readonly chapterFilter = inject(ChapterFilterService);
+
   readonly filteredRows = computed(() => {
     const query = this.searchTerm().trim();
-    return this.rows().filter(
+    return this.chapterFilter.limit(this.rows()).filter(
       (row) =>
         !query ||
         matchesStudySearch(

@@ -114,15 +114,7 @@
         (ngModelChange)="form().newColor.set($event)"
       />
     </div>
-    <div class="form-group">
-      <label for="character-page">{{ 'DOMAINS.PAGE' | transloco }}</label>
-      <input
-        id="character-page"
-        type="text"
-        [ngModel]="form().newPage()"
-        (ngModelChange)="form().newPage.set($event)"
-      />
-    </div>
+    <app-page-input #pageInput inputId="character-page" [(value)]="form().newPage" />
     <div class="form-group">
       <label for="character-tags">{{ 'DOMAINS.CHARACTERS.TAGS' | transloco }}</label>
       <app-tag-picker
@@ -151,7 +143,7 @@
         <button
           type="button"
           class="btn-submit"
-          [disabled]="form().isSaving()"
+          [disabled]="form().isSaving() || pageInput.invalid()"
           (click)="form().saveCharacter()"
         >
           {{ (form().editingId() ? 'COMMON.UPDATE' : 'COMMON.SAVE') | transloco }}

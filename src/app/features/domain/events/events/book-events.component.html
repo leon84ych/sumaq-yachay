@@ -21,6 +21,31 @@
   } @else {
     @if (filteredRows().length === 0) {
       <p class="empty-state">{{ 'DOMAINS.BOOK_EVENTS.NO_MATCHES' | transloco }}</p>
+    } @else if (view() === 'chart') {
+      <app-book-event-chart
+        [events]="filteredRows()"
+        [characters]="characters()"
+        [places]="places()"
+        [orderedByDate]="hasCompleteDates()"
+        [(orientation)]="chartOrientation"
+        (eventSelected)="selectedEventId.set($event)"
+        (placeSelected)="selectedPlaceId.set($event)"
+      />
+    } @else if (view() === 'timeline') {
+      <app-book-event-timeline
+        [events]="filteredRows()"
+        [places]="places()"
+        [orderedByDate]="hasCompleteDates()"
+        [bookTitle]="bookName()"
+        [bookAuthor]="bookAuthor()"
+        (eventSelected)="selectedEventId.set($event)"
+        (placeSelected)="selectedPlaceId.set($event)"
+      />
+    } @else if (view() === 'map') {
+      <app-domain-map
+        [places]="mapLocations()"
+        (locationSelected)="popupCard.set('event'); selectedEventId.set($event)"
+      />
     } @else {
       <div class="book-events-grid">
         @for (event of filteredRows(); track event.id) {
@@ -32,6 +57,7 @@
             [mainCharacterName]="characterName(event.mainCharacterId)"
             [secondaryCharacterNames]="secondaryCharacterNames(event.secondaryCharacterIds)"
             [placeName]="event.placeId ? placeName(event.placeId) : ''"
+            [followsEventNames]="originEventNames(event)"
             [bookName]="bookName()"
             [bookAuthor]="bookAuthor()"
             [showContext]="true"
@@ -41,5 +67,64 @@
         }
       </div>
     }
+  }
+
+  @if (selectedEvent(); as event) {
+    <app-graph-card-dialog
+      [label]="popupPlace() && popupCard() === 'place' ? popupPlace()!.name : event.event"
+      (closed)="selectedEventId.set(null)"
+    >
+      @if (popupPlace() && popupCard() === 'place') {
+        <app-place-entry-card
+          [row]="popupPlace()!"
+          [bookName]="bookName()"
+          [bookAuthor]="bookAuthor()"
+          [showActions]="false"
+        />
+      } @else {
+        <app-book-event-entry-card
+          [row]="event"
+          [mainCharacterName]="characterName(event.mainCharacterId)"
+          [secondaryCharacterNames]="secondaryCharacterNames(event.secondaryCharacterIds)"
+          [placeName]="event.placeId ? placeName(event.placeId) : ''"
+          [followsEventNames]="originEventNames(event)"
+          [bookName]="bookName()"
+          [bookAuthor]="bookAuthor()"
+          [showActions]="false"
+        />
+      }
+      @if (popupPlace()) {
+        <div
+          class="popup-card-switch"
+          role="group"
+          [attr.aria-label]="'DOMAINS.BOOK_EVENTS.CARD_SWITCH' | transloco"
+        >
+          <button
+            type="button"
+            [attr.aria-pressed]="popupCard() === 'event'"
+            (click)="popupCard.set('event')"
+          >
+            {{ 'DOMAINS.BOOK_EVENTS.EVENT' | transloco }}
+          </button>
+          <button
+            type="button"
+            [attr.aria-pressed]="popupCard() === 'place'"
+            (click)="popupCard.set('place')"
+          >
+            {{ 'DOMAINS.BOOK_EVENTS.PLACE' | transloco }}
+          </button>
+        </div>
+      }
+    </app-graph-card-dialog>
+  }
+  @if (selectedPlace(); as place) {
+    <app-graph-card-dialog [label]="place.name" (closed)="selectedPlaceId.set(null)">
+      <app-place-entry-card
+        [row]="place"
+        [bookName]="bookName()"
+        [bookAuthor]="bookAuthor()"
+        [showActions]="false"
+      />
+    </app-graph-card-dialog>
   }
 </section>

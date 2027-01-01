@@ -74,6 +74,28 @@
     </div>
 
     <div class="form-group">
+      <span id="book-event-follows-label">{{
+        'DOMAINS.BOOK_EVENTS.FOLLOWS_EVENT' | transloco
+      }}</span>
+      <div class="secondary-character-list" role="group" aria-labelledby="book-event-follows-label">
+        @for (event of form().followableEvents(); track event.id) {
+          <label
+            class="secondary-character-option"
+            [class.is-selected]="form().newFollowsEventIds().includes(event.id)"
+          >
+            <input
+              #eventCheckbox
+              type="checkbox"
+              [checked]="form().newFollowsEventIds().includes(event.id)"
+              (change)="form().toggleFollowedEvent(event.id, eventCheckbox.checked)"
+            />
+            <span>{{ event.event }}</span>
+          </label>
+        }
+      </div>
+    </div>
+
+    <div class="form-group">
       <label for="book-event-start">{{ 'DOMAINS.BOOK_EVENTS.DATE_TIME_START' | transloco }}</label>
       <input
         id="book-event-start"
@@ -177,15 +199,7 @@
       />
     </div>
 
-    <div class="form-group">
-      <label for="book-event-page">{{ 'DOMAINS.PAGE' | transloco }}</label>
-      <input
-        id="book-event-page"
-        type="text"
-        [ngModel]="form().newPage()"
-        (ngModelChange)="form().newPage.set($event)"
-      />
-    </div>
+    <app-page-input #pageInput inputId="book-event-page" [(value)]="form().newPage" />
 
     <div class="form-group">
       <label for="book-event-tags">{{ 'DOMAINS.BOOK_EVENTS.TAGS' | transloco }}</label>
@@ -198,7 +212,16 @@
         (valueChange)="form().newTags.set($event)"
       />
       @if (form().invalidTagsDetected().length > 0) {
-        <p class="tag-validation-error">{{ form().invalidTagsDetected().join(', ') }}</p>
+        <div class="tag-validation-error" role="alert">
+          <p>
+            {{ 'DOMAINS.TAG_VALIDATION.REJECTED_PREFIX' | transloco }}
+            <strong>{{ 'DOMAINS.DOMAINS.INDEX' | transloco }}</strong>
+            {{ 'DOMAINS.TAG_VALIDATION.REJECTED_SUFFIX' | transloco }}
+            @for (tag of form().invalidTagsDetected(); track tag) {
+              <span class="tag-validation-error__badge">{{ tag }}</span>
+            }
+          </p>
+        </div>
       }
     </div>
 
@@ -207,7 +230,7 @@
         <button
           type="button"
           class="btn-submit"
-          [disabled]="form().isSaving()"
+          [disabled]="form().isSaving() || pageInput.invalid()"
           (click)="form().saveEvent()"
         >
           {{ (form().editingId() ? 'COMMON.UPDATE' : 'COMMON.SAVE') | transloco }}

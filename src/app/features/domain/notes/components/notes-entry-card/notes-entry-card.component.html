@@ -45,8 +45,17 @@
     }"
     [contributor]="row().contributor"
     [page]="row().page"
-    [showDelete]="!pendingDeletion() && permissionService.validatePermission(role(), 'DELETE_ROW')"
-    [showEdit]="!pendingDeletion() && permissionService.validatePermission(role(), 'CREATE_ROW')"
+    [reviewData]="showFeedReview() ? { domain: 'NOTES', record: row() } : null"
+    [showDelete]="
+      showActions() &&
+      !pendingDeletion() &&
+      permissionService.validatePermission(role(), 'DELETE_ROW')
+    "
+    [showEdit]="
+      showActions() &&
+      !pendingDeletion() &&
+      permissionService.validatePermission(role(), 'CREATE_ROW')
+    "
     [exportData]="{
       id: row().id,
       domain: 'NOTES',

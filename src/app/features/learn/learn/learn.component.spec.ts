@@ -4,7 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StudySearchService } from '../../../core/services/search/study-search.service';
 import { ConfigService } from '../../../core/services/config/config.service';
 import { Learn } from './learn.component';
-import { LearnFeedService } from '../services/learn-feed.service';
+import { LearnFeedEntry, LearnFeedService } from '../services/learn-feed.service';
+import { Chapter } from '../../domain/index/model/chapter-pages';
+import { NotesEntryCardComponent } from '../../domain/notes/components/notes-entry-card/notes-entry-card.component';
 
 class MockIntersectionObserver implements IntersectionObserver {
   static latest: MockIntersectionObserver | undefined;
@@ -86,6 +88,66 @@ describe('Learn', () => {
 
     expect(fixture.componentInstance.entries()).toEqual([sampleEntry]);
     fixture.destroy();
+  });
+
+  it('still shows loaded entries when recording them as shown fails', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    loadRandomBatch.mockResolvedValue([{ id: 'entry-1' }]);
+    markAsShown.mockRejectedValue(new Error('update failed'));
+    const fixture = TestBed.createComponent(Learn);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+
+    expect(fixture.componentInstance.entries()).toEqual([{ id: 'entry-1' }]);
+    expect(fixture.componentInstance.errorMessage()).toBeNull();
+    fixture.destroy();
+  });
+
+  it('offers the chapter filter for a single matching book and reloads with the chapter', async () => {
+    vi.useFakeTimers();
+    let books = ['book-1'];
+    loadRandomBatch.mockImplementation(async (_ids, _size, _query, filter) => {
+      books.forEach((book) => filter.matchedBookIds.add(book));
+      return [];
+    });
+    const fixture = TestBed.createComponent(Learn);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+    const component = fixture.componentInstance;
+    expect(component.singleBookIds()).toEqual(['book-1']);
+
+    const chapter = { record: { id: 'one', bookId: 'book-1' } } as unknown as Chapter;
+    component.chapterFilter.chapter.set(chapter);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+    expect(loadRandomBatch).toHaveBeenCalledTimes(2);
+    expect(loadRandomBatch.mock.lastCall?.[3].chapter).toBe(chapter);
+
+    books = ['book-1', 'book-2'];
+    component.onSearchInput('book');
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+    expect(component.singleBookIds()).toEqual([]);
+
+    // Removing the select clears its chapter; the feed is already unfiltered.
+    component.chapterFilter.chapter.set(null);
+    fixture.detectChanges();
+    await vi.advanceTimersByTimeAsync(250);
+    expect(loadRandomBatch).toHaveBeenCalledTimes(3);
+    fixture.destroy();
+  });
+
+  it('renders notes with the card that offers the reader', () => {
+    const component = TestBed.createComponent(Learn).componentInstance;
+    const entry = { domain: 'NOTES', sourceRow: { id: 'note-1' } } as unknown as LearnFeedEntry;
+
+    expect(component.componentFor(entry)).toBe(NotesEntryCardComponent);
+    expect(component.componentInputs(entry)).toMatchObject({
+      row: entry.sourceRow,
+      showActions: false,
+      showFeedReview: true,
+    });
   });
 
   it('loads the next batch when the feed sentinel enters the viewport', async () => {

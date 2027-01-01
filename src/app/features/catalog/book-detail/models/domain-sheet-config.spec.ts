@@ -97,6 +97,7 @@ describe('domain sheet configuration', () => {
       'syncStatus',
       'created',
       'updated',
+      'followsEventIds',
     ]);
     expect(DOMAIN_DEFINITIONS.RELATIONS.headers).toEqual([
       'id',

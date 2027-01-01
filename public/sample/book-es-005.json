@@ -56,7 +56,7 @@
             "id": "sample-index-02",
             "parentId": "",
             "name": "Contexto, interpretación y relación entre autor y texto",
-            "page": "2",
+            "page": "176",
             "tags": [
                 "#autoría"
             ],
@@ -67,7 +67,7 @@
             "id": "sample-index-03",
             "parentId": "sample-index-01",
             "name": "Conocimiento, lenguaje y totalidad",
-            "page": "3",
+            "page": "26",
             "tags": [
                 "#infinito"
             ],
@@ -78,7 +78,7 @@
             "id": "sample-index-04",
             "parentId": "sample-index-03",
             "name": "Posibilidades simultáneas y caminos divergentes",
-            "page": "4",
+            "page": "51",
             "tags": [
                 "#tiempo"
             ],
@@ -89,7 +89,7 @@
             "id": "sample-index-05",
             "parentId": "sample-index-04",
             "name": "Creación, sueño y existencia",
-            "page": "5",
+            "page": "76",
             "tags": [
                 "#identidad"
             ],
@@ -100,7 +100,7 @@
             "id": "sample-index-06",
             "parentId": "sample-index-02",
             "name": "Recuerdo absoluto, percepción y abstracción",
-            "page": "6",
+            "page": "201",
             "tags": [
                 "#memoria"
             ],
@@ -111,7 +111,7 @@
             "id": "sample-index-07",
             "parentId": "sample-index-05",
             "name": "Destino, orden y sistemas de incertidumbre",
-            "page": "7",
+            "page": "101",
             "tags": [
                 "#azar"
             ],
@@ -122,7 +122,7 @@
             "id": "sample-index-08",
             "parentId": "sample-index-06",
             "name": "Patrones, razonamiento y exceso de significado",
-            "page": "8",
+            "page": "226",
             "tags": [
                 "#interpretación"
             ],
@@ -133,7 +133,7 @@
             "id": "sample-index-09",
             "parentId": "sample-index-03",
             "name": "Repetición, representación y construcción del pasado",
-            "page": "9",
+            "page": "126",
             "tags": [
                 "#historia"
             ],
@@ -144,7 +144,7 @@
             "id": "sample-index-10",
             "parentId": "sample-index-01",
             "name": "Conocimiento, elecciones y estructuras potencialmente infinitas",
-            "page": "10",
+            "page": "151",
             "tags": [
                 "#laberinto"
             ],

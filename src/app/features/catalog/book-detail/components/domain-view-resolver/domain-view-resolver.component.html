@@ -160,7 +160,7 @@
   }
 }
 
-<app-domain-scroll-controls />
+<app-domain-scroll-controls [canAdd]="canAddEntry()" (addEntry)="addEntry.emit()" />
 <!-- 
 @if (sheet(); as currentSheet) {
   @if (viewKind() !== 'INDEX' && domainDataService.canLoadMore(currentSheet.name)) {

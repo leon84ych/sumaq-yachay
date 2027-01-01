@@ -239,4 +239,4 @@ export const db = new SumaqYachayDB();
 ### Order Rationale:
 1. **Phase 1 (Low Complexity, High Immediate Value):** Start with **Definitions** and **Quotes**. These rely on flat arrays with simple search/filter logic and validate the data rendering pipeline quickly.
 2. **Phase 2 (Medium Complexity):** Implement **Process Sequences**, **Timelines**, and **Comparison Matrices**. These require sorting (e.g., step order, dates) and tabular alignments.
-3. **Phase 3 (High Complexity):** Implement **Relational Graphs** (requires D3.js or Cytoscape.js) and **Mind Maps** (requires hierarchical tree parsing). Building these last ensures the data fetching and IndexedDB engines are fully stable.
+3. **Phase 3 (High Complexity):** Implement **Relational Graphs** (ECharts `graph` series) and **Mind Maps** (requires hierarchical tree parsing). Building these last ensures the data fetching and IndexedDB engines are fully stable.

@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import {
   afterNextRender,
   Component,
+  computed,
   ElementRef,
   inject,
   OnDestroy,
@@ -10,6 +11,7 @@ import {
 } from '@angular/core';
 import { input, output } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { GlobalMessageService } from '../../../../core/services/global-message.service';
 
 @Component({
   selector: 'app-domain-entry-form-overlay',
@@ -24,6 +26,13 @@ export class DomainEntryFormOverlayComponent implements OnDestroy {
   readonly isExpanded = signal(false);
 
   @ViewChild('dialog') private dialog?: ElementRef<HTMLDialogElement>;
+
+  private readonly globalMessage = inject(GlobalMessageService).message;
+  // The app banner sits behind a modal dialog, so errors are repeated inside it.
+  readonly errorText = computed(() => {
+    const message = this.globalMessage();
+    return message?.type === 'error' ? message.text : null;
+  });
 
   private readonly document = inject(DOCUMENT);
   private readonly transloco = inject(TranslocoService);

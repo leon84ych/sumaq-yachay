@@ -55,14 +55,18 @@
   <app-domain-toolbar
     [domainName]="domainName"
     [recordCount]="domainRecordCounts()[domainName] ?? 0"
-    [canAdd]="permissionService.validatePermission(role(), 'CREATE_ROW') && !isAddingEntry()"
+    [canAdd]="canAddEntry()"
     [canDelete]="permissionService.validatePermission(role(), 'DELETE_DOMAIN') && !isDeletingDomain()"
     (addEntry)="toggleAddingEntry()"
     (deleteDomain)="deleteDomain(domainName)"
-  />
+  >
+    @if (domainName !== 'INDEX') {
+    <app-index-select-list [bookId]="item()?.id ?? ''" />
+    }
+  </app-domain-toolbar>
   }
   <app-domain-view-resolver [domain]="activeDomain()" [bookId]="item()?.id ?? ''" [isAddingEntry]="isAddingEntry()"
-    (closeEntry)="closeEntry()" />
+    (closeEntry)="closeEntry()" [canAddEntry]="canAddEntry()" (addEntry)="toggleAddingEntry()" />
   }
   @else if (domainDataService.isLoading()) {
   <p class="state-message" role="status" aria-live="polite">

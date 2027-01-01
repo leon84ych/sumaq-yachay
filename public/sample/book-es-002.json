@@ -56,7 +56,7 @@
             "id": "sample-index-02",
             "parentId": "",
             "name": "Intimidad, distancia e incertidumbre emocional",
-            "page": "2",
+            "page": "151",
             "tags": [
                 "#amor"
             ],
@@ -67,7 +67,7 @@
             "id": "sample-index-03",
             "parentId": "sample-index-01",
             "name": "Recorrido urbano y experiencia intelectual",
-            "page": "3",
+            "page": "26",
             "tags": [
                 "#parís"
             ],
@@ -78,7 +78,7 @@
             "id": "sample-index-04",
             "parentId": "sample-index-03",
             "name": "Desplazamiento y readaptación en Buenos Aires",
-            "page": "4",
+            "page": "51",
             "tags": [
                 "#regreso"
             ],
@@ -89,7 +89,7 @@
             "id": "sample-index-05",
             "parentId": "sample-index-04",
             "name": "Duplicidad, reconocimiento y percepción inestable",
-            "page": "5",
+            "page": "76",
             "tags": [
                 "#identidad"
             ],
@@ -100,7 +100,7 @@
             "id": "sample-index-06",
             "parentId": "sample-index-05",
             "name": "Órdenes alternativos de lectura y estructura fragmentaria",
-            "page": "6",
+            "page": "101",
             "tags": [
                 "#experimentación"
             ],
@@ -111,7 +111,7 @@
             "id": "sample-index-07",
             "parentId": "sample-index-02",
             "name": "Jazz, literatura, filosofía y conversación",
-            "page": "7",
+            "page": "176",
             "tags": [
                 "#arte"
             ],
@@ -122,7 +122,7 @@
             "id": "sample-index-08",
             "parentId": "sample-index-07",
             "name": "Distancia intelectual frente a la experiencia",
-            "page": "8",
+            "page": "201",
             "tags": [
                 "#alienación"
             ],
@@ -133,7 +133,7 @@
             "id": "sample-index-09",
             "parentId": "sample-index-08",
             "name": "La experiencia frente a la abstracción intelectual",
-            "page": "9",
+            "page": "226",
             "tags": [
                 "#intuición"
             ],
@@ -144,7 +144,7 @@
             "id": "sample-index-10",
             "parentId": "sample-index-04",
             "name": "Participación del lector e interpretación no lineal",
-            "page": "10",
+            "page": "126",
             "tags": [
                 "#lectura"
             ],

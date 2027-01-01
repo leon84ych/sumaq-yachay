@@ -1,0 +1,33 @@
+<label class="visually-hidden" for="index-select-list">
+  {{ 'DOMAINS.INDEX.SELECT_LABEL' | transloco }}
+</label>
+<select
+  id="index-select-list"
+  [disabled]="!options().length"
+  [attr.aria-describedby]="missingPages() ? 'index-select-warning' : null"
+  (change)="selectedId.set($any($event.target).value)"
+>
+  <option value="" [selected]="!selectedId()">
+    {{ 'DOMAINS.INDEX.SELECT_ALL' | transloco }}
+  </option>
+  @for (option of options(); track option.id) {
+    <option [value]="option.id" [selected]="option.id === selectedId()">
+      {{ option.indent }}{{ option.name }}
+      @if (option.pages) {
+        ·
+        {{
+          (/[-,+]/.test(option.pages) ? 'DOMAINS.PAGE_SHORT_PLURAL' : 'DOMAINS.PAGE_SHORT')
+            | transloco
+        }}
+        {{ option.pages }}
+      }
+    </option>
+  }
+</select>
+<div role="status">
+  @if (missingPages()) {
+    <p id="index-select-warning" class="warning">
+      {{ 'DOMAINS.INDEX.SELECT_NO_PAGES' | transloco }}
+    </p>
+  }
+</div>

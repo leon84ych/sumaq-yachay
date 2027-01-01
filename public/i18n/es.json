@@ -228,7 +228,19 @@
     "EXPORT_ERROR": "No se pudo exportar esta entrada de aprendizaje.",
     "MARK_FORGOTTEN": "Repasar luego",
     "MARK_RECALLED": "¡Lo sabía!",
-    "REVIEW_ERROR": "No se pudo actualizar esta entrada de aprendizaje."
+    "REVIEW_ERROR": "No se pudo actualizar esta entrada de aprendizaje.",
+    "HELP": {
+      "TITLE": "Ayuda del feed de Aprender",
+      "INTRO": "Aprender mezcla entradas de los libros que marcaste como Estudiando, para que las repases de a pocas. Para más detalles, abre Cómo funciona el feed de Aprender en Documentación.",
+      "SEARCH_TITLE": "Cómo buscar",
+      "SEARCH": "Escribe cualquier texto para encontrarlo en el nombre del libro, el autor, la entrada o una etiqueta. No importan las mayúsculas ni las tildes.\nUsa comillas para exigir varias frases a la vez: \"guerra\" \"memoria\".\nUsa book:\"Título exacto\", author:\"Nombre exacto\" o contributor:\"Nombre exacto\" para una coincidencia exacta.\nUsa #etiqueta para exigir una etiqueta. Si pones varias, deben estar todas.\nEscribe el nombre de un dominio, como citas, notas o eventos, para buscar ese tipo de entrada.\nSelecciona un libro, autor, colaborador o etiqueta en una tarjeta para añadirlo a la búsqueda. Borra el buscador para empezar de nuevo.",
+      "INDEX_TITLE": "Lista del índice",
+      "INDEX": "Aparece junto al buscador cuando todas las coincidencias son de un solo libro, por ejemplo al buscar book:\"Título exacto\".\nElige una entrada del índice para ver solo las entradas de sus páginas, incluidas las de sus subapartados. Elige Todos los capítulos para volver a ver todo.\nLas entradas sin número de página se ocultan mientras haya una entrada del índice seleccionada.\nEl libro necesita un Índice con números de página. Sin Índice la lista está deshabilitada, y una entrada del índice sin páginas no filtra nada.",
+      "SELECTION_TITLE": "Cómo se seleccionan las entradas",
+      "SELECTION": "Pueden aparecer conceptos, citas, pasajes, personajes, lugares, eventos, relaciones, asociaciones, entradas del glosario y notas. Las entradas de Índice y las preguntas no.\nPrimero van las pendientes de repaso: las que nunca se mostraron o cuyo intervalo ya pasó. Las demás completan el espacio restante.\nLa selección es aleatoria e intenta mezclar distintos dominios.\nLas entradas llegan en lotes de hasta 20. Desplázate hacia abajo para cargar más.\nCuando todas las coincidencias son de un solo libro, cada lote se ordena por su primera página, con las entradas sin página al final.\nCambiar la búsqueda o la entrada del índice inicia un feed nuevo.",
+      "REVIEW_TITLE": "Botones de repaso",
+      "REVIEW": "Repasar luego (reloj) reduce el intervalo a la mitad, así la entrada vuelve antes.\n¡Lo sabía! (marca) duplica el intervalo, así vuelve más tarde.\nSi no eliges ninguno, el intervalo se duplica cuando una entrada pendiente se vuelve a mostrar.\nTu progreso de estudio se guarda solo en este navegador."
+    }
   },
   "NAV": {
     "BRAND_NAME": "Sumaq Yachay",
@@ -487,9 +499,73 @@
       "DELETE": "Eliminar dominio",
       "SHOW_INFO": "Mostrar ayuda",
       "HIDE_INFO": "Ocultar ayuda",
-      "RELATIONS_PREREQUISITE": "Añade personajes primero. Las relaciones requieren un personaje de origen y uno de destino.",
-      "ASSOCIATIONS_PREREQUISITE": "Añade conceptos primero. Las asociaciones requieren un concepto de origen y uno de destino.",
-      "EVENTS_PREREQUISITE": "Añade personajes y lugares primero cuando un evento necesite esas referencias."
+      "HELP_BEFORE": "Antes de comenzar",
+      "HELP_USE": "Cómo usarlo",
+      "HELP_VIEWS": "Vistas y opciones",
+      "HELP_COMMON": "Disponible en todos los dominios"
+    },
+    "DOMAIN_HELP": {
+      "COMMON": "Añade una entrada con + Entrada o con el botón flotante +.\nBusca en los registros o selecciona una etiqueta de una tarjeta para filtrar por ella.\nUsa la lista Capítulo para mostrar solo las páginas de una entrada del Índice (en todos los dominios excepto Índice).\nUsa los botones de una tarjeta para editar, eliminar, crear una pregunta o descargarla como imagen. Los botones dependen del dominio y de tus permisos.",
+      "INDEX": {
+        "BEFORE": "No requiere nada. Empieza aquí: las etiquetas que usan los demás dominios deben definirse en el Índice.",
+        "USE": "Escribe un nombre y al menos una etiqueta.\nUsa el botón + de un nodo para añadir un hijo o elige su nodo principal en el formulario.\nAñade páginas o rangos, como 8 o 6-12, para usar el nodo como filtro de capítulo.",
+        "VIEWS": "Árbol de capítulos, secciones y temas."
+      },
+      "CHARACTER": {
+        "BEFORE": "Define en el Índice las etiquetas que necesites. Añade los personajes antes que las relaciones y los eventos.",
+        "USE": "Registra el nombre, tipo de rol, rol, naturaleza y descripción.\nElige un color para reconocer al personaje en el grafo de relaciones.",
+        "VIEWS": "Lista de tarjetas de personajes. Consulta sus vínculos en Relaciones."
+      },
+      "RELATIONS": {
+        "BEFORE": "Añade personajes primero. Las relaciones requieren un personaje de origen y uno de destino.",
+        "USE": "Elige los dos personajes y el tipo de relación, y explícala.\nMárcala como direccional cuando vaya del origen al destino.\nElige un color y la página.",
+        "VIEWS": "Lista: una tarjeta por relación.\nGrafo: selecciona un personaje o una línea para ver su tarjeta y arrastra los personajes para ordenarlos; la disposición se guarda en este dispositivo.\nHerramientas del grafo: zoom, ajustar, restablecer la disposición y exportar como PNG o JPEG. Usa la leyenda para mostrar u ocultar personajes.\nTeclado: las flechas mueven, Intro abre y Espacio muestra u oculta un personaje."
+      },
+      "CONCEPTS": {
+        "BEFORE": "Define en el Índice las etiquetas que necesites. Añade los conceptos antes que las asociaciones.",
+        "USE": "Escribe el término y su definición.\nElige una categoría ya usada en este libro o añade una nueva.",
+        "VIEWS": "Lista de tarjetas de conceptos. Consulta sus vínculos en Asociaciones."
+      },
+      "ASSOCIATIONS": {
+        "BEFORE": "Añade conceptos primero. Las asociaciones requieren un concepto de origen y uno de destino.",
+        "USE": "Elige los dos conceptos y el tipo de relación, y explícala.\nMárcala como direccional cuando vaya del origen al destino.\nElige un color y la página.",
+        "VIEWS": "Lista: una tarjeta por asociación.\nGrafo: selecciona un concepto o una línea para ver su tarjeta y arrastra los conceptos para ordenarlos; la disposición se guarda en este dispositivo.\nHerramientas del grafo: zoom, ajustar, restablecer la disposición y exportar como PNG o JPEG. Usa la leyenda para mostrar u ocultar conceptos.\nTeclado: las flechas mueven, Intro abre y Espacio muestra u oculta un concepto."
+      },
+      "PLACES": {
+        "BEFORE": "Define en el Índice las etiquetas que necesites. Se necesitan coordenadas para mostrar un lugar en el mapa.",
+        "USE": "Registra el nombre, tipo, naturaleza y descripción.\nEscribe las coordenadas como latitud,longitud, por ejemplo 53.3280,-6.2220, y elige el color del mapa.",
+        "VIEWS": "Vista de lista: tarjetas de lugares.\nVer mapa: selecciona un marcador para ver la tarjeta del lugar. Los lugares con las mismas coordenadas comparten un marcador que muestra cada nombre."
+      },
+      "BOOK_EVENTS": {
+        "BEFORE": "Añade personajes primero: cada evento necesita un personaje principal. Los lugares son opcionales, pero el mapa solo muestra eventos cuyo lugar tiene coordenadas.",
+        "USE": "Escribe el título, la descripción, el personaje principal y el orden; varios eventos pueden tener el mismo orden.\nSi quieres, añade otros personajes, un lugar, un color y fechas.\nUsa Sigue a los eventos para vincular un evento con uno o varios anteriores.\nLos eventos se ordenan por fecha de inicio cuando todos la tienen; si no, por orden.",
+        "VIEWS": "Elige con la lista Vista.\nLista: tarjetas de eventos.\nGráfico: eventos por lugar, en vertical u horizontal; selecciona un evento o lugar para ver su tarjeta.\nLínea de tiempo: eventos según el tiempo y el lugar; zoom, ajustar y exportar como PNG o JPEG.\nMapa: selecciona un evento y alterna abajo entre las tarjetas Evento y Lugar."
+      },
+      "QUOTES": {
+        "BEFORE": "Define en el Índice las etiquetas que necesites.",
+        "USE": "Escribe la cita y la página, con un título opcional y tu análisis.",
+        "VIEWS": "Lista de tarjetas de citas."
+      },
+      "PASSAGES": {
+        "BEFORE": "Define en el Índice las etiquetas que necesites.",
+        "USE": "Escribe un título, el texto del fragmento y su página.",
+        "VIEWS": "Lista de tarjetas de fragmentos.\nLeer fragmento: abre un lector donde puedes cambiar el tamaño, la fuente, el justificado y el tema, y copiar el texto."
+      },
+      "GLOSARY": {
+        "BEFORE": "Define en el Índice las etiquetas que necesites. Cada término necesita un idioma; por defecto se usa el del libro.",
+        "USE": "Escribe el término y su definición.\nSi quieres, añade la categoría gramatical, etimología, sinónimos, antónimos y una frase de contexto.",
+        "VIEWS": "Lista de tarjetas del glosario."
+      },
+      "NOTES": {
+        "BEFORE": "Define en el Índice las etiquetas que necesites.",
+        "USE": "Escribe un título, tipo y texto. Se admite Markdown.\nUsa los tipos Idea, Crítica o Suposición, o añade los tuyos, y elige el color del tipo.",
+        "VIEWS": "Lista de tarjetas de notas.\nLeer nota: abre un lector donde puedes ajustar el texto y copiar la nota."
+      },
+      "QUESTIONS": {
+        "BEFORE": "Define en el Índice las etiquetas que necesites. Para practicar, activa el estudio en el libro.",
+        "USE": "Añade una pregunta con su respuesta, tipo y dificultad, o créala desde una tarjeta de otro dominio.\nEn las de opción múltiple, añade las opciones y marca la correcta.",
+        "VIEWS": "Lista de tarjetas de preguntas. Practícalas y revisa tu historial en Quiz."
+      }
     },
     "DOMAIN_DESCRIPTIONS": {
       "INDEX": "Crea un esquema navegable de capítulos, secciones y temas. Usa etiquetas para encontrar material relacionado en todo el libro.",
@@ -535,6 +611,8 @@
       "UNSAVED_CHANGES": "¿Descartar los cambios sin guardar? Elige Cancelar para seguir editando o Aceptar para cerrar y perder los cambios."
     },
     "PAGE": "Página",
+          "PAGE_PLACEHOLDER": "ej., 8 o 6-12",
+          "PAGE_INVALID": "Escribe una página como 8, o un rango como 6-12 que no termine antes de empezar.",
     "PAGE_SHORT": "pág.",
     "PAGE_SHORT_PLURAL": "pág.",
     "SYNC": {
@@ -565,7 +643,9 @@
       "PARENT_HINT": "Elige un nodo principal para anidar este elemento. El máximo configurado es {{level}} niveles.",
       "PARENT_INVALID": "Elige otro nodo principal; este cambio crearía un ciclo o superaría el límite de anidación.",
       "PAGE": "Página",
-      "PAGE_PLACEHOLDER": "ej., 12 o 12-18",
+      "SELECT_LABEL": "Capítulo",
+      "SELECT_ALL": "Todos los capítulos",
+      "SELECT_NO_PAGES": "Esta entrada no tiene páginas. Añade un rango de páginas para usarla.",
       "ADD_CHILD": "Añadir hijo",
       "ADD_CHILD_LABEL": "Añadir un hijo a {{name}}",
       "CONFIRM_DELETE_NODE": "¿Eliminar este nodo y todos los {{count}} nodo(s) seleccionados, incluidos sus descendientes? Esta acción no se puede deshacer.",
@@ -636,6 +716,7 @@
       "SELECT_CHARACTER": "Selecciona el personaje principal",
       "PLACE": "Lugar",
       "NO_PLACE": "Sin un lugar específico",
+      "FOLLOWS_EVENT": "Continúa de los eventos",
       "DATE_TIME_START": "Fecha y hora de inicio",
       "DATE_TIME_END": "Fecha y hora de finalización",
       "DATE_LABEL": "Fecha u hora narrativa",
@@ -651,7 +732,21 @@
       "PAGE": "Página",
       "TAGS": "Etiquetas",
       "SEARCH": "Buscar eventos por título, descripción, personaje, lugar o etiqueta...",
-      "NO_MATCHES": "Ningún evento coincide con la búsqueda."
+      "NO_MATCHES": "Ningún evento coincide con la búsqueda.",
+      "CHART": "Tabla",
+      "VIEW": "Vista",
+      "VIEW_LIST": "Lista",
+      "MAP": "Mapa",
+      "CARD_SWITCH": "Ficha mostrada",
+      "CHART_ORIENTATION": "Orientación de la tabla",
+      "CHART_VERTICAL": "Vertical",
+      "CHART_HORIZONTAL": "Horizontal",
+      "CHART_POSITION": "Orden",
+      "TIMELINE": "Línea de tiempo",
+      "TIMELINE_LABEL": "Línea de tiempo de eventos por momento y lugar",
+      "TIMELINE_HINT": "Selecciona un evento o el nombre de un lugar para ver su ficha.",
+      "TIMELINE_ITEMS": "Lista de eventos y lugares",
+      "TIMELINE_ERROR": "No se pudo cargar la línea de tiempo."
     },
     "RELATIONS": {
       "LOADING_OPTIONS": "Cargando todos los personajes...",
@@ -662,6 +757,10 @@
       "TARGET_CHARACTER": "Personaje relacionado",
       "TARGET_CHARACTER_REQUIRED": "Selecciona un personaje relacionado.",
       "DISTINCT_CHARACTERS_REQUIRED": "Selecciona dos personajes diferentes.",
+      "GRAPH_LABEL": "Grafo de relaciones entre personajes. Usa las flechas para moverte entre personajes y relaciones, Enter para abrir uno y Espacio para mostrar u ocultar un personaje.",
+      "GRAPH_EMPTY": "No hay personajes para mostrar.",
+      "GRAPH_NO_EDGES": "Todavía no hay relaciones para mostrar.",
+      "GRAPH_OMITTED": "Relaciones no mostradas porque falta un personaje: {{ count }}",
       "SELECT_CHARACTER": "Selecciona un personaje",
       "TYPE": "Tipo de relación",
       "TYPE_REQUIRED": "El tipo de relación es obligatorio.",
@@ -679,7 +778,24 @@
       "NO_MATCHES": "Ninguna relación coincide con la búsqueda.",
       "NO_CHARACTERS": "Agrega personajes al libro antes de crear relaciones."
     },
+    "GRAPH": {
+      "VIEW": "Grafo",
+      "VIEW_LIST": "Lista",
+      "HIDDEN": "oculto",
+      "ZOOM_IN": "Acercar",
+      "ZOOM_OUT": "Alejar",
+      "FIT": "Ajustar",
+      "RESET": "Restablecer diseño",
+      "EXPORT": "Exportar imagen",
+      "EXPORT_PNG": "Imagen PNG",
+      "EXPORT_JPEG": "Imagen JPEG",
+      "LOAD_ERROR": "No se pudo cargar el grafo."
+    },
     "ASSOCIATIONS": {
+      "GRAPH_LABEL": "Grafo de relaciones entre conceptos. Usa las flechas para moverte entre conceptos y relaciones, Enter para abrir uno y Espacio para mostrar u ocultar un concepto.",
+      "GRAPH_EMPTY": "No hay conceptos para mostrar.",
+      "GRAPH_NO_EDGES": "Todavía no hay relaciones para mostrar.",
+      "GRAPH_OMITTED": "Relaciones no mostradas porque falta un concepto: {{ count }}",
       "LOADING_OPTIONS": "Cargando todos los conceptos...",
       "LOADING_OPTIONS_ERROR": "No se pudieron cargar todos los conceptos.",
       "NEW_ENTRY_TITLE": "Agregar relación entre conceptos",
@@ -977,6 +1093,7 @@
     "YES": "Sí",
     "NO": "No",
     "PAGE_SCROLL": "Controles de desplazamiento",
+    "ADD_ENTRY": "Agregar entrada",
     "SCROLL_TOP": "Ir al inicio",
     "SCROLL_BOTTOM": "Ir al final",
     "PREVIEW": "Vista previa",

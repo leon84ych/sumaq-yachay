@@ -145,6 +145,7 @@
     "YES": "Yes",
     "NO": "No",
     "PAGE_SCROLL": "Page scroll controls",
+    "ADD_ENTRY": "Add entry",
     "SCROLL_TOP": "Scroll to top",
     "SCROLL_BOTTOM": "Scroll to bottom",
     "PREVIEW": "Preview",
@@ -265,7 +266,19 @@
     "EXPORT_ERROR": "Could not export this learning entry.",
     "MARK_FORGOTTEN": "Remember later",
     "MARK_RECALLED": "I knew!",
-    "REVIEW_ERROR": "Could not update this learning entry."
+    "REVIEW_ERROR": "Could not update this learning entry.",
+    "HELP": {
+      "TITLE": "Learn feed help",
+      "INTRO": "Learn mixes entries from the books you marked as Studying, so you can review them a few at a time. For more detail, open How the Learn Feed Works in Documentation.",
+      "SEARCH_TITLE": "How to search",
+      "SEARCH": "Type any text to find it in a book name, author, entry or tag. Capitals and accents are ignored.\nUse quotes to require several phrases at once: \"war\" \"memory\".\nUse book:\"Exact title\", author:\"Exact name\" or contributor:\"Exact name\" to match one exactly.\nUse #tag to require a tag. Several tags must all be present.\nType a domain name, such as quotes, notes or events, to find that kind of entry.\nSelect a book, author, contributor or tag on a card to add it to the search. Clear the box to start over.",
+      "INDEX_TITLE": "Index list",
+      "INDEX": "It appears next to the search box when every match belongs to one book, for example after searching book:\"Exact title\".\nChoose an index entry to see only the entries on its pages, including its sub-entries. Choose All chapters to see everything again.\nEntries without a page number are hidden while an index entry is selected.\nThe book needs an Index with page numbers. Without an Index the list is disabled, and an index entry without pages filters nothing.",
+      "SELECTION_TITLE": "How entries are selected",
+      "SELECTION": "Concepts, quotes, passages, characters, places, events, relations, associations, glossary entries and notes can appear. Index entries and questions do not.\nDue entries come first: those never shown, or whose review interval has passed. Others fill the remaining space.\nThe pick is random and tries to mix different domains.\nEntries arrive in batches of up to 20. Scroll down to load more.\nWhen every match belongs to one book, each batch is ordered by its first page, with entries without a page last.\nChanging the search or the index entry starts a new feed.",
+      "REVIEW_TITLE": "Review buttons",
+      "REVIEW": "Remember later (clock) halves the interval, so the entry comes back sooner.\nI knew! (checkmark) doubles the interval, so it comes back later.\nIf you choose neither, the interval doubles when a due entry is shown again.\nYour study progress is saved only in this browser."
+    }
   },
   "NAV": {
     "BRAND_NAME": "Sumaq Yachay",
@@ -524,9 +537,73 @@
       "DELETE": "Delete Domain",
       "SHOW_INFO": "Show help",
       "HIDE_INFO": "Hide help",
-      "RELATIONS_PREREQUISITE": "Add Characters first. Relations require a source and target character.",
-      "ASSOCIATIONS_PREREQUISITE": "Add Concepts first. Associations require a source and target concept.",
-      "EVENTS_PREREQUISITE": "Add Characters and Places first when an event needs those references."
+      "HELP_BEFORE": "Before you start",
+      "HELP_USE": "How to use it",
+      "HELP_VIEWS": "Views and options",
+      "HELP_COMMON": "Available in every domain"
+    },
+    "DOMAIN_HELP": {
+      "COMMON": "Add an entry with + Entry, or with the floating + button.\nSearch the records, or select a tag on a card to filter by it.\nUse the Chapter list to show only the pages of one Index entry (all domains except Index).\nUse the buttons on a card to edit, delete, create a question, or download it as an image. The buttons shown depend on the domain and your permissions.",
+      "INDEX": {
+        "BEFORE": "Nothing is required. Start here: the tags used in other domains must be defined in the Index.",
+        "USE": "Enter a name and at least one tag.\nUse the + button on a node to add a child, or choose its parent in the form.\nAdd page numbers or ranges, such as 8 or 6-12, so the node can be used as a chapter filter.",
+        "VIEWS": "Outline tree of chapters, sections and themes."
+      },
+      "CHARACTER": {
+        "BEFORE": "Define the tags you need in the Index. Add characters before Relations and Events.",
+        "USE": "Record the name, role type, role, nature and description.\nChoose a color to recognize the character in the relationship graph.",
+        "VIEWS": "List of character cards. See the connections between characters in Relations."
+      },
+      "RELATIONS": {
+        "BEFORE": "Add Characters first. Relations require a source and target character.",
+        "USE": "Choose both characters and the relationship type, then explain it.\nMark it as directional when it goes from the source to the target.\nChoose a color and page.",
+        "VIEWS": "List: one card per relationship.\nGraph: select a character or a line to see its card, and drag characters to arrange them; the arrangement is saved on this device.\nGraph tools: zoom, fit, reset layout and export as PNG or JPEG. Use the legend to show or hide characters.\nKeyboard: arrows move, Enter opens, Space shows or hides a character."
+      },
+      "CONCEPTS": {
+        "BEFORE": "Define the tags you need in the Index. Add concepts before Associations.",
+        "USE": "Enter the term and its definition.\nPick a category already used in this book, or add a new one.",
+        "VIEWS": "List of concept cards. See the connections between concepts in Associations."
+      },
+      "ASSOCIATIONS": {
+        "BEFORE": "Add Concepts first. Associations require a source and target concept.",
+        "USE": "Choose both concepts and the relation type, then explain it.\nMark it as directional when it goes from the source to the target.\nChoose a color and page.",
+        "VIEWS": "List: one card per association.\nGraph: select a concept or a line to see its card, and drag concepts to arrange them; the arrangement is saved on this device.\nGraph tools: zoom, fit, reset layout and export as PNG or JPEG. Use the legend to show or hide concepts.\nKeyboard: arrows move, Enter opens, Space shows or hides a concept."
+      },
+      "PLACES": {
+        "BEFORE": "Define the tags you need in the Index. Coordinates are needed to show a place on the map.",
+        "USE": "Record the name, type, nature and description.\nEnter coordinates as latitude,longitude, such as 53.3280,-6.2220, and choose a map color.",
+        "VIEWS": "List View: place cards.\nView Map: select a pin to see the place card. Places with the same coordinates share a pin that lists each name."
+      },
+      "BOOK_EVENTS": {
+        "BEFORE": "Add Characters first: every event needs a main character. Places are optional, but the map only shows events whose place has coordinates.",
+        "USE": "Enter the title, description, main character and event order; events can share the same order.\nOptionally add other characters, a place, a color and dates.\nUse Follows events to link an event to one or more earlier events.\nEvents are ordered by start date when all have one; otherwise by event order.",
+        "VIEWS": "Choose with the View list.\nList: event cards.\nChart: events by place, vertical or horizontal; select an event or place to see its card.\nTimeline: events over time and places; zoom, fit and export as PNG or JPEG.\nMap: select an event, then switch between the Event and Place cards at the bottom."
+      },
+      "QUOTES": {
+        "BEFORE": "Define the tags you need in the Index.",
+        "USE": "Enter the quote and page, with an optional title and your analysis.",
+        "VIEWS": "List of quote cards."
+      },
+      "PASSAGES": {
+        "BEFORE": "Define the tags you need in the Index.",
+        "USE": "Enter a title, the passage text and its page.",
+        "VIEWS": "List of passage cards.\nRead passage: opens a reader where you can change the text size, font, justification and theme, and copy the text."
+      },
+      "GLOSARY": {
+        "BEFORE": "Define the tags you need in the Index. Each term needs a language; the book's language is used by default.",
+        "USE": "Enter the term and definition.\nOptionally add the part of speech, etymology, synonyms, antonyms and a context sentence.",
+        "VIEWS": "List of glossary cards."
+      },
+      "NOTES": {
+        "BEFORE": "Define the tags you need in the Index.",
+        "USE": "Enter a title, type and text. Markdown is supported.\nUse the Idea, Critic or Guess types, or add your own, and choose the type color.",
+        "VIEWS": "List of note cards.\nRead note: opens a reader where you can adjust the text and copy the note."
+      },
+      "QUESTIONS": {
+        "BEFORE": "Define the tags you need in the Index. To practice, enable Studying on the book.",
+        "USE": "Add a question with its answer, type and difficulty, or create one from a card in another domain.\nFor multiple choice, add the options and mark the correct one.",
+        "VIEWS": "List of question cards. Practice them and review your history in Quiz."
+      }
     },
     "DOMAIN_DESCRIPTIONS": {
       "INDEX": "Build a navigable outline of chapters, sections, and themes. Use tags to find related material across the book.",
@@ -572,6 +649,8 @@
       "UNSAVED_CHANGES": "Discard unsaved changes? Choose Cancel to keep editing, or OK to close and lose the changes."
     },
     "PAGE": "Page",
+          "PAGE_PLACEHOLDER": "e.g. 8 or 6-12",
+          "PAGE_INVALID": "Enter a page such as 8, or a range such as 6-12 that does not end before it starts.",
     "PAGE_SHORT": "p.",
     "PAGE_SHORT_PLURAL": "pp.",
     "SYNC": {
@@ -602,7 +681,9 @@
       "PARENT_HINT": "Choose a parent to nest this node. The configured maximum is {{level}} levels.",
       "PARENT_INVALID": "Choose a different parent; this move would create a cycle or exceed the nesting limit.",
       "PAGE": "Page",
-      "PAGE_PLACEHOLDER": "e.g. 12 or 12-18",
+      "SELECT_LABEL": "Chapter",
+      "SELECT_ALL": "All chapters",
+      "SELECT_NO_PAGES": "This entry has no pages. Add a page range to use it.",
       "ADD_CHILD": "Add child",
       "ADD_CHILD_LABEL": "Add a child to {{name}}",
       "CONFIRM_DELETE_NODE": "Delete this node and all {{count}} selected node(s), including descendants? This cannot be undone.",
@@ -673,6 +754,7 @@
       "SELECT_CHARACTER": "Select the main character",
       "PLACE": "Place",
       "NO_PLACE": "No specific place",
+      "FOLLOWS_EVENT": "Follows events",
       "DATE_TIME_START": "Start date and time",
       "DATE_TIME_END": "End date and time",
       "DATE_LABEL": "Narrative date or time",
@@ -688,7 +770,21 @@
       "PAGE": "Page",
       "TAGS": "Tags",
       "SEARCH": "Search events by title, description, character, place, or tag...",
-      "NO_MATCHES": "No events match your search."
+      "NO_MATCHES": "No events match your search.",
+      "CHART": "Chart",
+      "VIEW": "View",
+      "VIEW_LIST": "List",
+      "MAP": "Map",
+      "CARD_SWITCH": "Card shown",
+      "CHART_ORIENTATION": "Chart orientation",
+      "CHART_VERTICAL": "Vertical",
+      "CHART_HORIZONTAL": "Horizontal",
+      "CHART_POSITION": "Order",
+      "TIMELINE": "Timeline",
+      "TIMELINE_LABEL": "Timeline of events by time and place",
+      "TIMELINE_HINT": "Select an event or a place name to see its card.",
+      "TIMELINE_ITEMS": "Events and places list",
+      "TIMELINE_ERROR": "The timeline could not be loaded."
     },
     "RELATIONS": {
       "LOADING_OPTIONS": "Loading all characters...",
@@ -699,6 +795,10 @@
       "TARGET_CHARACTER": "Related character",
       "TARGET_CHARACTER_REQUIRED": "Choose a related character.",
       "DISTINCT_CHARACTERS_REQUIRED": "Choose two different characters.",
+      "GRAPH_LABEL": "Character relationship graph. Use the arrow keys to move between characters and relationships, Enter to open one and Space to show or hide a character.",
+      "GRAPH_EMPTY": "There are no characters to show.",
+      "GRAPH_NO_EDGES": "There are no relationships to show yet.",
+      "GRAPH_OMITTED": "Relationships not shown because a character is missing: {{ count }}",
       "SELECT_CHARACTER": "Select a character",
       "TYPE": "Relationship type",
       "TYPE_REQUIRED": "Relationship type is required.",
@@ -716,7 +816,24 @@
       "NO_MATCHES": "No character relations match your search.",
       "NO_CHARACTERS": "Add characters to this book before creating relations."
     },
+    "GRAPH": {
+      "VIEW": "Graph",
+      "VIEW_LIST": "List",
+      "HIDDEN": "hidden",
+      "ZOOM_IN": "Zoom in",
+      "ZOOM_OUT": "Zoom out",
+      "FIT": "Fit",
+      "RESET": "Reset layout",
+      "EXPORT": "Export image",
+      "EXPORT_PNG": "PNG image",
+      "EXPORT_JPEG": "JPEG image",
+      "LOAD_ERROR": "Could not load the graph."
+    },
     "ASSOCIATIONS": {
+      "GRAPH_LABEL": "Concept relationship graph. Use the arrow keys to move between concepts and relationships, Enter to open one and Space to show or hide a concept.",
+      "GRAPH_EMPTY": "There are no concepts to show.",
+      "GRAPH_NO_EDGES": "There are no relationships to show yet.",
+      "GRAPH_OMITTED": "Relationships not shown because a concept is missing: {{ count }}",
       "LOADING_OPTIONS": "Loading all concepts...",
       "LOADING_OPTIONS_ERROR": "Could not load all concepts.",
       "NEW_ENTRY_TITLE": "Add Concept Relation",

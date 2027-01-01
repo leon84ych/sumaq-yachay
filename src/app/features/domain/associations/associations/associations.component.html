@@ -15,7 +15,53 @@
       </p>
     }
   }
-  @if (rows().length === 0) {
+  @if (showGraph()) {
+    @if (optionsLoadState() === 'ready') {
+      <app-graph
+        [arrangementKey]="bookId() + ':ASSOCIATIONS'"
+        [nodes]="graphNodes()"
+        [edges]="graphEdges()"
+        [nodeCard]="conceptCard"
+        [edgeCard]="associationCard"
+        messagesKey="DOMAINS.ASSOCIATIONS"
+        exportName="associations"
+        [connectedOnly]="!!searchTerm().trim()"
+        [bookTitle]="bookName()"
+        [bookAuthor]="bookAuthor()"
+      />
+      <ng-template #conceptCard let-id>
+        @if (findConcept(id); as concept) {
+          <app-concept-entry-card
+            [row]="concept"
+            [bookName]="bookName()"
+            [bookAuthor]="bookAuthor()"
+            [showActions]="false"
+            [showContext]="true"
+          />
+        }
+      </ng-template>
+      <ng-template #associationCard let-id>
+        @if (findAssociation(id); as association) {
+          <app-association-entry-card
+            [row]="association"
+            [sourceConceptName]="conceptName(association.sourceConceptId)"
+            [targetConceptName]="conceptName(association.targetConceptId)"
+            [bookName]="bookName()"
+            [bookAuthor]="bookAuthor()"
+            [showActions]="false"
+          />
+        }
+      </ng-template>
+    } @else if (optionsLoadState() === 'error') {
+      <p class="empty-state" role="alert">
+        {{ 'DOMAINS.ASSOCIATIONS.LOADING_OPTIONS_ERROR' | transloco }}
+      </p>
+    } @else {
+      <p class="empty-state" role="status">
+        {{ 'DOMAINS.ASSOCIATIONS.LOADING_OPTIONS' | transloco }}
+      </p>
+    }
+  } @else if (rows().length === 0) {
     <p class="empty-state">{{ 'COMMON.NO_ENTRIES' | transloco }}</p>
   } @else {
     @if (filteredRows().length === 0) {

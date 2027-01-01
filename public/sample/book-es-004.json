@@ -56,7 +56,7 @@
             "id": "sample-index-02",
             "parentId": "",
             "name": "Crisis personal y desilusión política",
-            "page": "2",
+            "page": "151",
             "tags": [
                 "#desencanto"
             ],
@@ -67,7 +67,7 @@
             "id": "sample-index-03",
             "parentId": "sample-index-01",
             "name": "Conflicto generacional, privilegio y autoridad",
-            "page": "3",
+            "page": "26",
             "tags": [
                 "#familia"
             ],
@@ -78,7 +78,7 @@
             "id": "sample-index-04",
             "parentId": "sample-index-01",
             "name": "Control político, vigilancia y obediencia",
-            "page": "4",
+            "page": "101",
             "tags": [
                 "#autoritarismo"
             ],
@@ -89,7 +89,7 @@
             "id": "sample-index-05",
             "parentId": "sample-index-03",
             "name": "Intereses privados y estructuras de poder",
-            "page": "5",
+            "page": "51",
             "tags": [
                 "#corrupción"
             ],
@@ -100,7 +100,7 @@
             "id": "sample-index-06",
             "parentId": "sample-index-02",
             "name": "Dependencia, clase social y subordinación",
-            "page": "6",
+            "page": "176",
             "tags": [
                 "#desigualdad"
             ],
@@ -111,7 +111,7 @@
             "id": "sample-index-07",
             "parentId": "sample-index-04",
             "name": "Jerarquías sociales y tensiones urbanas",
-            "page": "7",
+            "page": "126",
             "tags": [
                 "#sociedad"
             ],
@@ -122,7 +122,7 @@
             "id": "sample-index-08",
             "parentId": "sample-index-02",
             "name": "Múltiples voces y tiempos narrativos",
-            "page": "8",
+            "page": "226",
             "tags": [
                 "#perspectiva"
             ],
@@ -133,7 +133,7 @@
             "id": "sample-index-09",
             "parentId": "sample-index-03",
             "name": "Superposición temporal y causalidad",
-            "page": "9",
+            "page": "76",
             "tags": [
                 "#tiempo"
             ],
@@ -144,7 +144,7 @@
             "id": "sample-index-10",
             "parentId": "sample-index-06",
             "name": "Individuo, sociedad y deterioro institucional",
-            "page": "10",
+            "page": "201",
             "tags": [
                 "#responsabilidad"
             ],

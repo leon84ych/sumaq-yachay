@@ -62,23 +62,27 @@
   @if (helpOpen()) {
     <div id="domain-help" class="domain-empty-help">
       <p>{{ 'BOOK_DETAIL.DOMAIN_DESCRIPTIONS.' + domainName() | transloco }}</p>
-      @if (domainName() === 'RELATIONS') {
-        <p class="domain-prerequisite">
-          {{ 'BOOK_DETAIL.DOMAIN_TOOLBAR.RELATIONS_PREREQUISITE' | transloco }}
-        </p>
-      } @else if (domainName() === 'ASSOCIATIONS') {
-        <p class="domain-prerequisite">
-          {{ 'BOOK_DETAIL.DOMAIN_TOOLBAR.ASSOCIATIONS_PREREQUISITE' | transloco }}
-        </p>
-      } @else if (domainName() === 'BOOK_EVENTS') {
-        <p class="domain-prerequisite">
-          {{ 'BOOK_DETAIL.DOMAIN_TOOLBAR.EVENTS_PREREQUISITE' | transloco }}
-        </p>
+      <h3>{{ 'BOOK_DETAIL.DOMAIN_TOOLBAR.HELP_BEFORE' | transloco }}</h3>
+      <p class="domain-prerequisite">
+        {{ 'BOOK_DETAIL.DOMAIN_HELP.' + domainName() + '.BEFORE' | transloco }}
+      </p>
+      @for (section of helpSections(); track section.title) {
+        <h3>{{ section.title | transloco }}</h3>
+        <ul>
+          @for (item of (section.key | transloco).split('\n'); track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
       }
     </div>
   }
 
   <div class="domain-toolbar-actions">
+    @if (canAdd()) {
+        <button type="button" class="btn-primary add-entry-btn" (click)="addEntry.emit()">
+          + {{ 'DOMAINS.INDEX.ADD_ENTRY' | transloco }}
+        </button>
+      }
     @if (canDelete()) {
       <button type="button" class="delete-domain-btn" (click)="deleteDomain.emit()">
         <svg
@@ -97,21 +101,85 @@
         {{ 'BOOK_DETAIL.DOMAIN_TOOLBAR.DELETE' | transloco }}
       </button>
     }
-    @if (domainAction(); as action) {
-      <button
-        type="button"
-        class="btn-primary domain-custom-action"
-        [disabled]="action.disabled"
-        [attr.aria-pressed]="action.pressed"
-        (click)="action.run()"
-      >
-        {{ action.label | transloco }}
-      </button>
+    @if (iconActions().length) {
+      <div class="domain-icon-actions">
+        @for (action of iconActions(); track $index) {
+          <div
+            class="domain-action-menu"
+            (focusout)="closeMenuOnFocusLeave($event)"
+            (keydown.escape)="closeMenu(trigger)"
+          >
+            <button
+              #trigger
+              type="button"
+              class="domain-icon-action"
+              [disabled]="action.disabled"
+              [attr.aria-pressed]="action.pressed"
+              [attr.aria-expanded]="action.options ? openMenu() === action.label : null"
+              [attr.aria-label]="action.label | transloco"
+              [title]="action.label | transloco"
+              (click)="action.options ? toggleMenu(action.label) : action.run?.()"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path [attr.d]="action.icon" />
+              </svg>
+            </button>
+            @if (action.options && openMenu() === action.label) {
+              <div
+                class="domain-action-options"
+                role="group"
+                [attr.aria-label]="action.label | transloco"
+              >
+                @for (option of action.options; track option.label) {
+                  <button type="button" (click)="closeMenu(trigger); option.run()">
+                    {{ option.label | transloco }}
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
     }
-    @if (canAdd()) {
-      <button type="button" class="btn-primary add-entry-btn" (click)="addEntry.emit()">
-        + {{ 'DOMAINS.INDEX.ADD_ENTRY' | transloco }}
-      </button>
-    }
+    <div class="domain-toolbar-end">
+      @for (action of textActions(); track $index) {
+        @if (action.select; as select) {
+          <label class="domain-select-action">
+            <span>{{ action.label | transloco }}</span>
+            <select
+              [disabled]="action.disabled"
+              (change)="select.change($any($event.target).value)"
+            >
+              @for (option of select.options; track option.value) {
+                <option [value]="option.value" [selected]="option.value === select.value">
+                  {{ option.label | transloco }}
+                </option>
+              }
+            </select>
+          </label>
+        } @else {
+          <button
+            type="button"
+            class="btn-primary domain-custom-action"
+            [disabled]="action.disabled"
+            [attr.aria-pressed]="action.pressed"
+            (click)="action.run?.()"
+          >
+            {{ action.label | transloco }}
+          </button>
+        }
+      }
+      <ng-content />
+    </div>
   </div>
 </section>

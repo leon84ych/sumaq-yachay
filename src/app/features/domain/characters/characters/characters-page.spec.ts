@@ -43,7 +43,7 @@ describe('CharactersComponent page', () => {
           watchWrites: () => ({ unsubscribe: vi.fn() }),
           save,
         } },
-        { provide: GlobalMessageService, useValue: { showError: vi.fn() } },
+        { provide: GlobalMessageService, useValue: { showError: vi.fn(), message: () => null } },
         { provide: LocalDBService, useValue: {
           indexedDB: { tags: { where: () => ({ equals: () => ({ toArray: async () => [] }) }) } },
         } },

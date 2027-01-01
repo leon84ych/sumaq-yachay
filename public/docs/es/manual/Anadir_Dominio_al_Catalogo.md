@@ -21,6 +21,8 @@ Antes de elegir un tipo, puedes cerrar el selector con el botón de cancelar. Si
 
 ## Elegir el dominio adecuado
 
+Consulta **Uso de los Dominios** para saber qué necesita cada dominio y qué vistas ofrece.
+
 | Dominio | Contenido habitual |
 | --- | --- |
 | Índice | Capítulos, temas, subtemas y taxonomía de etiquetas |

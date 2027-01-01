@@ -87,7 +87,7 @@ describe('GlossaryComponent', () => {
           },
         },
 
-        { provide: GlobalMessageService, useValue: { showError } },
+        { provide: GlobalMessageService, useValue: { showError, message: () => null } },
         {
           provide: LanguageService,
           useValue: { languages: signal(['English', 'Japanese', 'Japonés', 'Quechua']) },

@@ -23,6 +23,8 @@ export class DomainWriteView<T extends Domain> {
   ) {}
 
   observe(): void {
+    // Callers await data first; registering on a destroyed view throws NG0911.
+    if (this.destroyRef.destroyed) return;
     const bookId = this.bookId();
     const records = this.sync.watchRecords<T>(this.domain, bookId, (rows) => {
       if (this.bookId() === bookId) {
@@ -58,7 +60,7 @@ export class DomainWriteView<T extends Domain> {
     selections: WritableSignal<string>[],
     multiple?: WritableSignal<string[]>,
   ): void {
-    if (this.relatedDomains.has(domain)) return;
+    if (this.destroyRef.destroyed || this.relatedDomains.has(domain)) return;
     this.relatedDomains.add(domain);
     const bookId = this.bookId();
     const subscription = this.sync.watchRecords<R>(domain, bookId, (records) => {

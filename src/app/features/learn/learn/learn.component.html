@@ -1,17 +1,72 @@
 <main class="learn-page">
-  <label class="domain-search learn-search">
-    <span class="visually-hidden">{{ 'LEARN.SEARCH' | transloco }}</span>
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="8.75" cy="8.75" r="5.75" />
-      <path d="m13 13 4 4" />
-    </svg>
-    <input
-      type="search"
-      [value]="searchQuery()"
-      [placeholder]="'LEARN.SEARCH' | transloco"
-      (input)="onSearchInput($any($event.target).value)"
-    />
-  </label>
+  <div class="learn-filters">
+    <label class="domain-search learn-search">
+      <span class="visually-hidden">{{ 'LEARN.SEARCH' | transloco }}</span>
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="8.75" cy="8.75" r="5.75" />
+        <path d="m13 13 4 4" />
+      </svg>
+      <input
+        type="search"
+        [value]="searchQuery()"
+        [placeholder]="'LEARN.SEARCH' | transloco"
+        (input)="onSearchInput($any($event.target).value)"
+      />
+    </label>
+    @for (bookId of singleBookIds(); track bookId) {
+      <app-index-select-list [bookId]="bookId" />
+    }
+    <div class="learn-help-toggle">
+      <button
+        type="button"
+        class="domain-info-btn"
+        [attr.aria-expanded]="helpOpen()"
+        aria-controls="learn-help"
+        (click)="helpOpen.update((open) => !open)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5M12 8h.01" />
+        </svg>
+        {{
+          (helpOpen()
+            ? 'BOOK_DETAIL.DOMAIN_TOOLBAR.HIDE_INFO'
+            : 'BOOK_DETAIL.DOMAIN_TOOLBAR.SHOW_INFO'
+          ) | transloco
+        }}
+      </button>
+    </div>
+    @if (helpOpen()) {
+      <!-- Focusable so the keyboard can scroll it. -->
+      <div
+        id="learn-help"
+        class="domain-empty-help learn-help"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="'LEARN.HELP.TITLE' | transloco"
+      >
+        <p>{{ 'LEARN.HELP.INTRO' | transloco }}</p>
+        @for (section of helpSections; track section) {
+          <h3>{{ 'LEARN.HELP.' + section + '_TITLE' | transloco }}</h3>
+          <ul>
+            @for (item of ('LEARN.HELP.' + section | transloco).split('\n'); track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  </div>
 
   @if (errorMessage(); as error) {
     <div class="learn-error" role="alert">
@@ -36,12 +91,18 @@
     <section class="learn-empty" aria-live="polite">
       <h2>
         {{
-          (searchQuery().trim() ? 'LEARN.NO_SEARCH_RESULTS_TITLE' : 'LEARN.EMPTY_TITLE') | transloco
+          (searchQuery().trim() || chapterFilter.chapter()
+            ? 'LEARN.NO_SEARCH_RESULTS_TITLE'
+            : 'LEARN.EMPTY_TITLE'
+          ) | transloco
         }}
       </h2>
       <p>
         {{
-          (searchQuery().trim() ? 'LEARN.NO_SEARCH_RESULTS' : 'LEARN.EMPTY_DESCRIPTION') | transloco
+          (searchQuery().trim() || chapterFilter.chapter()
+            ? 'LEARN.NO_SEARCH_RESULTS'
+            : 'LEARN.EMPTY_DESCRIPTION'
+          ) | transloco
         }}
       </p>
     </section>
