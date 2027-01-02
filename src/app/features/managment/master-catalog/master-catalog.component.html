@@ -1,0 +1,104 @@
+<section class="backend-feature" [attr.aria-busy]="loading() || busy() || saving() || copying()">
+  <h1>{{ 'MASTER.TITLE' | transloco }}</h1>
+  <p>{{ 'MASTER.DESCRIPTION' | transloco }}</p>
+
+  @if (copying()) {
+    <p role="status">{{ 'MASTER.COPYING' | transloco }}</p>
+  }
+  @if (message(); as notice) {
+    <p role="status">
+      {{ notice.messageKey | transloco }}
+      @if (notice.bookId) {
+        <a class="copy-link" [routerLink]="['/catalog', notice.bookId]">
+          {{ 'MASTER.OPEN_COPY' | transloco }}
+        </a>
+      }
+    </p>
+  }
+  @if (actionError()) {
+    <p class="error action-error" role="alert">{{ actionError() | transloco }}</p>
+  }
+  @if (needsSignIn()) {
+    <button type="button" class="sign-in" (click)="signIn()">
+      {{ 'MASTER.SIGN_IN' | transloco }}
+    </button>
+  }
+
+  <!-- Kept in the DOM so filters and focus targets survive the view and edit screens. -->
+  <div [hidden]="screen() !== 'list'">
+    <app-master-book-search
+      [filters]="query().filters"
+      [canReview]="canReview()"
+      [fieldErrors]="listFieldErrors()"
+      [loading]="loading()"
+      (filtersChange)="applyFilters($event)"
+    />
+
+    @if (canReview()) {
+      <button type="button" class="create" (click)="create()">
+        {{ 'MASTER.CREATE' | transloco }}
+      </button>
+    }
+
+    @if (loading()) {
+      <p role="status">{{ 'BACKEND_ACCESS.LOADING' | transloco }}</p>
+    }
+    @if (listError()) {
+      <p class="error" role="alert">{{ listError() | transloco }}</p>
+      <button type="button" class="retry" (click)="reload()">
+        {{ 'MASTER.RETRY' | transloco }}
+      </button>
+    }
+    @if (results(); as result) {
+      @if (result.rows.length) {
+        <app-master-book-results
+          [books]="result.rows"
+          [canReview]="canReview()"
+          [copying]="copying()"
+          [busy]="busy()"
+          (view)="view($event)"
+          (edit)="edit($event)"
+          (copy)="copy($event)"
+        />
+      } @else if (!loading()) {
+        <p role="status">{{ 'MASTER.EMPTY' | transloco }}</p>
+      }
+      <app-pagination
+        [currentPage]="query().page"
+        [totalPages]="result.totalPages"
+        [totalItems]="result.totalItems"
+        [pageSize]="query().pageSize"
+        [pageSizeOptions]="pageSizes"
+        [disabled]="loading()"
+        (pageChange)="changePage($event)"
+        (pageSizeChange)="changePageSize($event)"
+      />
+    }
+  </div>
+
+  @if (screen() === 'view' && selected(); as book) {
+    <app-master-book-view
+      [book]="book"
+      [canReview]="canReview()"
+      [canRemoveApproval]="canRemoveApproval()"
+      [copying]="copying()"
+      [busy]="busy()"
+      (closed)="closeView()"
+      (copy)="copy($event)"
+      (edit)="edit($event)"
+      (approve)="approve($event)"
+      (removeApproval)="removeApproval($event)"
+    />
+  }
+  @if (screen() === 'edit') {
+    <app-master-book-edit
+      [book]="editing()"
+      [saving]="saving()"
+      [error]="formError()"
+      [fieldErrors]="fieldErrors()"
+      (save)="save($event)"
+      (cancel)="closeEditor()"
+      (openExisting)="openExisting($event)"
+    />
+  }
+</section>

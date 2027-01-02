@@ -9,5 +9,5 @@ import { ProfileResponse } from '../../../../core/infrastructure/be-api/be-profi
   styleUrl: './user-search-result.component.css',
 })
 export class UserSearchResultComponent {
-  readonly user = input.required<ProfileResponse>();
+  readonly user = input.required<ProfileResponse & { username: string }>();
 }

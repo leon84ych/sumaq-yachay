@@ -28,7 +28,7 @@ export class BookEventRepository extends LocalDomainRepositoryAbstract<EventReco
         bookId: raw.bookId || (ownerBook?.id ?? ''),
         itemRow: raw.itemRow || index + 1,
       });
-      return { ...record, bookRow };
+      return this.withRemoteVersion({ ...record, bookRow }, raw);
     });
     const persistable = records.filter((record) => record.bookId);
 

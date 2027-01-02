@@ -1,0 +1,69 @@
+<div class="table-scroll" role="region" tabindex="0" aria-labelledby="books-caption">
+  <table>
+    <caption id="books-caption">
+      {{
+        'MASTER.BOOK_LIST' | transloco
+      }}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'MASTER.FIELDS.name' | transloco }}</th>
+        <th scope="col">{{ 'MASTER.FIELDS.author' | transloco }}</th>
+        <th scope="col">{{ 'MASTER.FIELDS.publisher' | transloco }}</th>
+        <th scope="col">{{ 'MASTER.FIELDS.year' | transloco }}</th>
+        <th scope="col">{{ 'MASTER.FIELDS.isbn' | transloco }}</th>
+        <th scope="col">{{ 'MASTER.USERS' | transloco }}</th>
+        @if (canReview()) {
+          <th scope="col">{{ 'MASTER.APPROVAL' | transloco }}</th>
+        }
+        <th scope="col">{{ 'MASTER.ACTIONS' | transloco }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (book of books(); track book.id) {
+        <tr>
+          <th scope="row">{{ book.name }}</th>
+          <td>{{ book.author }}</td>
+          <td>{{ book.publisher || '—' }}</td>
+          <td>{{ book.year || '—' }}</td>
+          <td>{{ book.isbn }}</td>
+          <td>{{ book.userCount }}</td>
+          @if (canReview()) {
+            <td>
+              <span class="badge" [class.pending]="!book.reviewerId">
+                {{ (book.reviewerId ? 'MASTER.APPROVED' : 'MASTER.PENDING') | transloco }}
+              </span>
+            </td>
+          }
+          <td>
+            <div class="actions">
+              <app-icon-action-button
+                class="view"
+                icon="view"
+                [ariaLabel]="'MASTER.VIEW_BOOK' | transloco: { title: book.name }"
+                [disabled]="busy()"
+                (triggered)="view.emit(book)"
+              />
+              @if (canReview()) {
+                <app-icon-action-button
+                  class="update"
+                  icon="edit"
+                  [ariaLabel]="'MASTER.EDIT_BOOK' | transloco: { title: book.name }"
+                  [disabled]="busy()"
+                  (triggered)="edit.emit(book)"
+                />
+              }
+              <app-icon-action-button
+                class="copy"
+                icon="copy"
+                [ariaLabel]="'MASTER.COPY_BOOK' | transloco: { title: book.name }"
+                [disabled]="copying()"
+                (triggered)="copy.emit(book)"
+              />
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

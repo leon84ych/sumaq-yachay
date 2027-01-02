@@ -5,6 +5,12 @@ import { DomainRepositoryInterface } from '../../../../core/infrastructure/domai
 import { PaginatedPersistenceResponse } from '../../../../core/infrastructure/persistence-models';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { Domain } from '../model/domain-shared-model';
+import { USE_BACKEND_DOMAIN_API } from '../../../../core/infrastructure/be-api/be-domain-mode';
+import {
+  backendDomainVersionKey,
+  copyBackendVersion,
+  getBackendVersion,
+} from '../../../../core/infrastructure/be-api/be-domain-version';
 
 interface DomainWriteGateway<TRecord> {
   addDomainItem(record: TRecord): Promise<TRecord>;
@@ -17,9 +23,35 @@ export abstract class LocalDomainRepositoryAbstract<
 > implements DomainRepositoryInterface<TRecord> {
   protected readonly configService = inject(ConfigService);
   protected readonly localDBService = inject(LocalDBService);
+  protected readonly usesBackendDomains = inject(USE_BACKEND_DOMAIN_API);
 
   protected abstract get localTable(): Table<TRecord, [string, string]>;
   protected abstract get writeGateway(): DomainWriteGateway<TRecord>;
+
+  protected withRemoteVersion(record: TRecord, raw: object): TRecord {
+    return copyBackendVersion(record, raw);
+  }
+
+  protected async commitBackendVersions(records: TRecord[]): Promise<void> {
+    const database = this.localDBService.indexedDB;
+    for (const record of records) {
+      const version = getBackendVersion(record);
+      if (!version) continue;
+      const key = backendDomainVersionKey(version.bookId, version.domain, version.id);
+      const pending = await database.pendingDomainWrites.get([version.domain, version.bookId, version.id]);
+      if (pending) continue;
+      const feedPending = await database.pendingBackendFeedWrites
+        .where('[bookId+domain+entryId]').equals([version.bookId, version.domain, version.id]).count();
+      const previous = await database.metadata.get(key);
+      await database.metadata.put({
+        key,
+        contentVersion: version.contentVersion,
+        feedVersion: feedPending && previous?.feedVersion !== undefined
+          ? previous.feedVersion
+          : version.feedVersion,
+      });
+    }
+  }
 
   abstract getDomain(
     bookRow: number,
@@ -89,7 +121,10 @@ export abstract class LocalDomainRepositoryAbstract<
     if (!bookId) return records;
     const database = this.localDBService.indexedDB;
     let merged: TRecord[] = [];
-    await database.transaction('rw', this.localTable, async () => {
+    const tables = this.usesBackendDomains
+      ? [this.localTable, database.pendingBackendFeedWrites, database.pendingDomainWrites, database.metadata]
+      : [this.localTable];
+    await database.transaction('rw', tables, async () => {
       const local = await this.localTable.where('bookId').equals(bookId).toArray();
       const protectedRecords = local.filter(
         (record) =>
@@ -104,7 +139,23 @@ export abstract class LocalDomainRepositoryAbstract<
         (record) => !protectedIds.has(record.id) && !deleted.has(record.id),
       );
       await this.preserveLocalFeedState(remote);
+      if (this.usesBackendDomains) {
+        for (const record of remote) {
+          const pendingFeed = await database.pendingBackendFeedWrites
+            .where('[bookId+entryId]')
+            .equals([record.bookId, record.id])
+            .count();
+          const stored = local.find((item) => item.id === record.id);
+          if (pendingFeed && stored) {
+            for (const key of ['affinity', 'forgotten', 'recalled', 'interval', 'easeFactor', 'complexity', 'lastSeen', 'lastReview']) {
+              if (key in stored) Object.assign(record, { [key]: stored[key] });
+              else delete record[key];
+            }
+          }
+        }
+      }
       await this.localTable.bulkPut(remote);
+      if (this.usesBackendDomains) await this.commitBackendVersions(remote);
       merged = [...remote, ...protectedRecords];
     });
     return merged;

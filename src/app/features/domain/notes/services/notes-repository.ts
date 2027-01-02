@@ -24,10 +24,10 @@ export class NoteRepository extends LocalDomainRepositoryAbstract<NoteRecord> {
   ): Promise<NoteRecord[]> {
     const snapshot = await this.snapshotForRefresh(bookRow);
     const raws: NoteRaw[] = await this.driveRepository.getDomain(bookRow, total, onPage);
-    const records = raws.map((raw) => ({
+    const records = raws.map((raw) => this.withRemoteVersion({
       ...this.mapper.toRecord({ ...raw, bookId: raw.bookId || snapshot.book?.id || '' }),
       bookRow,
-    }));
+    }, raw));
     return this.mergeRemoteRecords(records.filter((record) => record.bookId), snapshot);
   }
 }

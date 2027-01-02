@@ -1,0 +1,26 @@
+/* Results table of the management screens: docs/architecture/management-module.md */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border, #b6c1c4);
+  border-radius: 0.5rem;
+  background: var(--surface, #fff);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+caption {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 700;
+}
+th,
+td {
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--border, #b6c1c4);
+  text-align: left;
+  vertical-align: middle;
+}
+td .actions {
+  flex-wrap: nowrap;
+}

@@ -2,6 +2,7 @@
 
 import 'fake-indexeddb/auto';
 import { signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import Dexie from 'dexie';
@@ -13,6 +14,7 @@ import { GoogleAuthService } from '../../../authentication/services/google-auth-
 import { IndexRecord } from '../../index/model/index-model';
 import { IndexDriveRepository } from '../../index/services/index-drive-repository';
 import { DomainWriteSyncService } from './domain-write-sync.service';
+import { USE_BACKEND_DOMAIN_API } from '../../../../core/infrastructure/be-api/be-domain-mode';
 
 describe('DomainWriteSyncService', () => {
   const databaseName = 'domain-write-sync-spec';
@@ -43,6 +45,7 @@ describe('DomainWriteSyncService', () => {
   function configure(): void {
     TestBed.configureTestingModule({
       providers: [
+        { provide: USE_BACKEND_DOMAIN_API, useValue: false },
         { provide: LocalDBService, useValue: { indexedDB: database } },
         {
           provide: ConfigService,
@@ -81,6 +84,36 @@ describe('DomainWriteSyncService', () => {
     TestBed.resetTestingModule();
     database.close();
     await Dexie.delete(databaseName);
+  });
+
+  it('uses the backend session without a Drive token or sheet-row lookup', async () => {
+    TestBed.overrideProvider(USE_BACKEND_DOMAIN_API, { useValue: true });
+    gateway.addDomainItem.mockResolvedValue({ ...record, syncStatus: 'synced' });
+    gateway.deleteDomainItem.mockResolvedValue(undefined);
+    const service = TestBed.inject(DomainWriteSyncService);
+    await service.saveIndex(record, false);
+    await vi.waitFor(async () => expect(await database.pendingDomainWrites.count()).toBe(0));
+    expect(gateway.addDomainItem).toHaveBeenCalledOnce();
+    const saved = await database.indexes.get(['book', 'temporary']);
+    await service.deleteIndex(saved!);
+    await vi.waitFor(async () => expect(await database.indexes.get(['book', 'temporary'])).toBeUndefined());
+    expect(gateway.deleteDomainItem).toHaveBeenCalledOnce();
+    expect(gateway.getDomain).not.toHaveBeenCalled();
+  });
+
+  it('retains a stale backend edit without automatically retrying it', async () => {
+    TestBed.overrideProvider(USE_BACKEND_DOMAIN_API, { useValue: true });
+    gateway.updateDomainItem.mockRejectedValue(new HttpErrorResponse({ status: 412 }));
+    await database.indexes.put({ ...record, syncStatus: 'synced' });
+    const service = TestBed.inject(DomainWriteSyncService);
+    await service.saveIndex({ ...record, name: 'Local edit' }, true);
+    await vi.waitFor(async () =>
+      expect(await service.getIndexWrite(record)).toMatchObject({ state: 'uncertain' }),
+    );
+    expect(await database.indexes.get(['book', 'temporary'])).toMatchObject({
+      name: 'Local edit', syncStatus: 'pending',
+    });
+    expect(gateway.updateDomainItem).toHaveBeenCalledOnce();
   });
 
   it('saves locally and automatically sends a queued create when authentication returns', async () => {

@@ -232,6 +232,9 @@ describe('BookService', () => {
         data: {
           id: 'server-book-id',
           row: 12,
+          externalId: 'temporary-book-id',
+          version: 1,
+          score: 8,
           updatedAt: '2026-01-01T00:00:00.000Z',
         },
       }),
@@ -266,6 +269,9 @@ describe('BookService', () => {
       expect.objectContaining({
         id: 'server-book-id',
         row: 12,
+        externalId: 'temporary-book-id',
+        version: 1,
+        score: 8,
         syncStatus: 'synced',
       }),
     ]);

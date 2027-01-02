@@ -4,8 +4,11 @@
   } @else if (pictureUrl()) {
     <img class="profile-picture" [src]="pictureUrl()" [alt]="username()" />
   } @else {
-    <div class="avatar-fallback" role="img"
-      [attr.aria-label]="username() || ('PROFILE.TITLE' | transloco)">
+    <div
+      class="avatar-fallback"
+      role="img"
+      [attr.aria-label]="username() || ('PROFILE.TITLE' | transloco)"
+    >
       {{ username().charAt(0).toUpperCase() || '?' }}
     </div>
   }
@@ -15,21 +18,36 @@
       <label class="btn-secondary" for="profile-picture">
         {{ 'PROFILE.PICTURE.SELECT' | transloco }}
       </label>
-      <input id="profile-picture" class="visually-hidden" type="file"
-        accept="image/jpeg,image/png,image/webp" [disabled]="pictureLoading()"
-        (change)="pictureSelected.emit($event)" />
+      <input
+        id="profile-picture"
+        class="visually-hidden"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        [disabled]="pictureLoading()"
+        (change)="pictureSelected.emit($event)"
+      />
       @if (pictureUrl() && !previewUrl()) {
-        <button type="button" class="btn-danger" [disabled]="pictureLoading()"
-          (click)="removePicture.emit()">
+        <button
+          type="button"
+          class="btn-danger"
+          [disabled]="pictureLoading()"
+          (click)="removePicture.emit()"
+        >
           {{ 'PROFILE.PICTURE.REMOVE' | transloco }}
         </button>
       }
     </div>
     @if (previewUrl() && crop(); as selectedCrop) {
-      <app-profile-picture-editor [source]="previewUrl()" [width]="pictureWidth()"
-        [height]="pictureHeight()" [crop]="selectedCrop" [busy]="pictureLoading()"
-        (cropChange)="cropChange.emit($event)" (upload)="uploadPicture.emit()"
-        (cancel)="cancelPicture.emit()" />
+      <app-profile-picture-editor
+        [source]="previewUrl()"
+        [width]="pictureWidth()"
+        [height]="pictureHeight()"
+        [crop]="selectedCrop"
+        [busy]="pictureLoading()"
+        (cropChange)="cropChange.emit($event)"
+        (upload)="uploadPicture.emit()"
+        (cancel)="cancelPicture.emit()"
+      />
     }
   }
   @if (pictureError()) {
@@ -56,43 +74,6 @@
     @if (location()) {
       <p class="location">{{ location() }}</p>
     }
-    @if (socialLinks().length) {
-      <nav class="social-links" [attr.aria-label]="'PROFILE.SOCIAL_LINKS' | transloco">
-        <ul>
-          @for (link of socialLinks(); track link.platform) {
-            <li>
-              <a [href]="link.url" target="_blank" rel="noopener noreferrer"
-                [attr.aria-label]="link.label + (link.username ? ': @' + link.username : '')">
-                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  @switch (link.platform) {
-                    @case ('instagram') {
-                      <rect x="3" y="3" width="18" height="18" rx="5"
-                        fill="none" stroke="currentColor" stroke-width="2" />
-                      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
-                      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
-                    }
-                    @case ('facebook') {
-                      <text x="12" y="22" text-anchor="middle" fill="currentColor"
-                        font-family="Arial, sans-serif" font-weight="bold" font-size="24">f</text>
-                    }
-                    @case ('x') {
-                      <path d="M4 3l16 18M19 3L5 21" fill="none" stroke="currentColor" stroke-width="2.5" />
-                    }
-                    @case ('threads') {
-                      <text x="12" y="19" text-anchor="middle" fill="currentColor"
-                        font-family="Arial, sans-serif" font-weight="bold" font-size="20">&#64;</text>
-                    }
-                  }
-                </svg>
-                @if (link.username) {
-                  <span class="social-username">{{ '@' + link.username }}</span>
-                }
-              </a>
-            </li>
-          }
-        </ul>
-      </nav>
-    }
   }
 </aside>
 
@@ -114,11 +95,26 @@
     }
     @if (isOwnProfile()) {
       <dl class="profile-details">
-        <div><dt>{{ 'PROFILE.VISIBILITY' | transloco }}</dt><dd>{{ 'PROFILE.VISIBILITY_' + profile().visibility | transloco }}</dd></div>
-        <div><dt>{{ 'PROFILE.CITY' | transloco }}</dt><dd>{{ profile().city || '-' }}</dd></div>
-        <div><dt>{{ 'PROFILE.COUNTRY' | transloco }}</dt><dd>{{ profile().countryCode || '-' }}</dd></div>
-        <div><dt>{{ 'PROFILE.BIRTH_DATE' | transloco }}</dt><dd>{{ profile().birthDate || '-' }}</dd></div>
-        <div><dt>{{ 'PROFILE.SHOW_AGE' | transloco }}</dt><dd>{{ (profile().showAge ? 'PROFILE.YES' : 'PROFILE.NO') | transloco }}</dd></div>
+        <div>
+          <dt>{{ 'PROFILE.VISIBILITY' | transloco }}</dt>
+          <dd>{{ 'PROFILE.VISIBILITY_' + profile().visibility | transloco }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'PROFILE.CITY' | transloco }}</dt>
+          <dd>{{ profile().city || '-' }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'PROFILE.COUNTRY' | transloco }}</dt>
+          <dd>{{ profile().countryCode || '-' }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'PROFILE.BIRTH_DATE' | transloco }}</dt>
+          <dd>{{ profile().birthDate || '-' }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'PROFILE.SHOW_AGE' | transloco }}</dt>
+          <dd>{{ (profile().showAge ? 'PROFILE.YES' : 'PROFILE.NO') | transloco }}</dd>
+        </div>
       </dl>
     }
   </div>

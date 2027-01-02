@@ -9,6 +9,8 @@ import { Domain } from '../model/domain-shared-model';
 import { isFeedDomain } from '../../../catalog/book-detail/models/domain-sheet-config';
 import { PassageWriteSyncService } from '../domain-repository/domain-write-sync.service';
 import { PassageRecord } from '../../passages/model/passages-model';
+import { BeFeedSyncService } from '../../../../core/infrastructure/be-api/be-feed-sync.service';
+import { USE_BACKEND_DOMAIN_API } from '../../../../core/infrastructure/be-api/be-domain-mode';
 
 export type DomainEntryReviewDomain = Exclude<DomainName, 'INDEX' | 'QUESTIONS'>;
 export type DomainEntryReviewOutcome = 'forgotten' | 'recalled';
@@ -24,6 +26,7 @@ export class DomainEntryReviewService {
   private readonly configService = inject(ConfigService);
   private readonly sync = inject(AllDomainWriteSyncService);
   private readonly injector = inject(Injector);
+  private readonly usesBackend = inject(USE_BACKEND_DOMAIN_API);
 
   async incrementReviewCount(
     entry: DomainEntryReviewData,
@@ -52,7 +55,9 @@ export class DomainEntryReviewService {
         : Math.min(maximumInterval, currentInterval * 2);
     const lastReview = new Date();
     const changes = { [outcome]: nextCount, interval: nextInterval, lastReview };
-    if (isFeedDomain(entry.domain)) {
+    if (this.usesBackend && !this.configService.isLocalSampleDataEnabled()) {
+      await this.injector.get(BeFeedSyncService).update(entry.domain, tableName, bookId, recordId, changes);
+    } else if (isFeedDomain(entry.domain)) {
       const updated = await this.localDBService.indexedDB
         .table(tableName)
         .update([bookId, recordId], changes);

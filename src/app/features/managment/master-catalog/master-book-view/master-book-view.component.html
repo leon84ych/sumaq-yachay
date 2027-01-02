@@ -1,0 +1,90 @@
+<section class="panel" aria-labelledby="master-view-title">
+  <div class="summary">
+    <app-master-book-cover [url]="book().coverUrl" [title]="book().name" />
+    <div class="summary-body">
+      <h2 id="master-view-title" #heading tabindex="-1">{{ book().name }}</h2>
+      @if (canReview()) {
+        <span class="badge" [class.pending]="!book().reviewerId">
+          {{ (book().reviewerId ? 'MASTER.APPROVED' : 'MASTER.PENDING') | transloco }}
+        </span>
+      }
+    </div>
+  </div>
+
+  <h3>{{ 'MASTER.FIELDS.description' | transloco }}</h3>
+  <p class="description">{{ book().description || '—' }}</p>
+
+  <dl class="metadata">
+    @for (field of fields(); track field.key) {
+      <dt>{{ 'MASTER.FIELDS.' + field.key | transloco }}</dt>
+      <dd>{{ field.value }}</dd>
+    }
+    <dt>{{ 'MASTER.USERS' | transloco }}</dt>
+    <dd>{{ book().userCount }}</dd>
+    <dt>{{ 'MASTER.CREATED_AT' | transloco }}</dt>
+    <dd>{{ (book().createdAt | date: 'medium') || '—' }}</dd>
+    <dt>{{ 'MASTER.UPDATED_AT' | transloco }}</dt>
+    <dd>{{ (book().updatedAt | date: 'medium') || '—' }}</dd>
+    <dt>{{ 'MASTER.VERSION' | transloco }}</dt>
+    <dd>{{ book().version }}</dd>
+    @if (canReview()) {
+      <dt>{{ 'MASTER.CONTRIBUTOR' | transloco }}</dt>
+      <dd class="contributor">
+        {{ book().contributorUsername || ('MASTER.UNKNOWN_USER' | transloco) }}
+      </dd>
+      @if (book().reviewerId) {
+        <dt>{{ 'MASTER.REVIEWER' | transloco }}</dt>
+        <dd class="reviewer">
+          {{ book().reviewerUsername || ('MASTER.UNKNOWN_USER' | transloco) }}
+        </dd>
+      }
+    }
+  </dl>
+
+  <div class="actions">
+    <button type="button" class="copy" [disabled]="copying()" (click)="copy.emit(book())">
+      {{ 'MASTER.COPY' | transloco }}
+    </button>
+    @if (canReview()) {
+      <button type="button" class="edit" [disabled]="busy()" (click)="edit.emit(book())">
+        {{ 'MASTER.EDIT' | transloco }}
+      </button>
+      @if (!book().reviewerId) {
+        <button type="button" class="approve" [disabled]="busy()" (click)="approve.emit(book())">
+          {{ 'MASTER.APPROVE' | transloco }}
+        </button>
+      }
+    }
+    @if (canRemoveApproval()) {
+      <button type="button" class="remove-approval" [disabled]="busy()" (click)="requestRemoval()">
+        {{ 'MASTER.REMOVE_APPROVAL' | transloco }}
+      </button>
+    }
+    <button type="button" class="back" (click)="closed.emit()">
+      {{ 'COMMON.BACK' | transloco }}
+    </button>
+  </div>
+</section>
+
+@if (confirming()) {
+  <dialog
+    #dialog
+    role="alertdialog"
+    aria-labelledby="master-confirm-title"
+    aria-describedby="master-confirm-text"
+    (cancel)="cancelRemoval($event)"
+  >
+    <h2 id="master-confirm-title">{{ 'MASTER.REMOVE_APPROVAL' | transloco }}</h2>
+    <p id="master-confirm-text">
+      {{ 'MASTER.REMOVE_APPROVAL_CONFIRM' | transloco: { title: book().name } }}
+    </p>
+    <div class="actions">
+      <button type="button" class="cancel" autofocus (click)="cancelRemoval()">
+        {{ 'COMMON.CANCEL' | transloco }}
+      </button>
+      <button type="button" class="confirm" (click)="confirmRemoval()">
+        {{ 'MASTER.REMOVE_APPROVAL' | transloco }}
+      </button>
+    </div>
+  </dialog>
+}

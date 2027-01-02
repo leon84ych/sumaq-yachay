@@ -86,11 +86,11 @@ export class BookFormModalComponent {
     {
       id: ['', [Validators.required, Validators.maxLength(100), this.uniqueCatalogIdValidator]],
       isbn: ['', Validators.maxLength(32)],
-      name: ['', [Validators.required, Validators.maxLength(100)]],
+      name: ['', [Validators.required, Validators.maxLength(255)]],
       subtitle: [''],
-      themaMainSubject: ['', Validators.required],
-      themaAdditionalSubjects: [[] as string[]],
-      themaQualifiers: [[] as string[]],
+      themaMainSubject: [''],
+      themaAdditionalSubjects: [[] as string[], Validators.maxLength(20)],
+      themaQualifiers: [[] as string[], Validators.maxLength(20)],
       author: ['', Validators.required],
       publisher: [''],
       language: ['', Validators.required],
@@ -196,13 +196,14 @@ export class BookFormModalComponent {
 
     const formValue = this.form.getRawValue();
     const mainSubject = formValue.themaMainSubject!.trim().toUpperCase();
-    const additionalSubjects = (formValue.themaAdditionalSubjects ?? [])
-      .map((code) => code.toUpperCase())
-      .slice(0, 2);
+    const additionalSubjects = (formValue.themaAdditionalSubjects ?? []).map((code) =>
+      code.toUpperCase(),
+    );
     const qualifiers = (formValue.themaQualifiers ?? []).map((code) => code.toUpperCase());
     if (
-      this.themaService.state() !== 'ready' ||
-      !this.themaService.isValidSubject(mainSubject) ||
+      ((mainSubject || additionalSubjects.length || qualifiers.length) &&
+        this.themaService.state() !== 'ready') ||
+      (mainSubject && !this.themaService.isValidSubject(mainSubject)) ||
       additionalSubjects.some((code) => !this.themaService.isValidSubject(code)) ||
       qualifiers.some((code) => !this.themaService.isValidQualifier(code))
     ) {
@@ -216,6 +217,9 @@ export class BookFormModalComponent {
     // 3. Construct payload aligning perfectly with the updated Omit contract
     const payload: Omit<BookRecord, 'updatedAt' | 'syncStatus'> = {
       id: nextId || (existing ? existing.id : 'cat-' + Date.now().toString(36)),
+      externalId: existing?.externalId,
+      version: existing?.version,
+      score: existing?.score,
       isbn: formValue.isbn?.trim() ?? '',
       name: formValue.name!,
       subtitle: formValue.subtitle?.trim() || '',
@@ -375,7 +379,7 @@ export class BookFormModalComponent {
   selectSecondary(code: string): void {
     const existing = this.form.controls.themaAdditionalSubjects.value ?? [];
     if (code === this.form.controls.themaMainSubject.value || existing.includes(code)) return;
-    if (existing.length >= 2) return;
+    if (existing.length >= 20) return;
     this.form.controls.themaAdditionalSubjects.setValue([...existing, code]);
     this.form.controls.themaAdditionalSubjects.markAsDirty();
   }
@@ -428,10 +432,12 @@ export class BookFormModalComponent {
     }
     const themaData = thema as Record<string, unknown>;
     const mainSubject = this.readString(themaData['mainSubject']).toUpperCase();
-    const additionalSubjects = this.readStringArray(themaData['additionalSubjects']).slice(0, 2);
+    const additionalSubjects = this.readStringArray(themaData['additionalSubjects']);
     const qualifiers = this.readStringArray(themaData['qualifiers']);
     if (
       themaData['version'] !== THEMA_VERSION ||
+      additionalSubjects.length > 20 ||
+      qualifiers.length > 20 ||
       (mainSubject && !this.themaService.isValidSubject(mainSubject)) ||
       additionalSubjects.some((code) => !this.themaService.isValidSubject(code)) ||
       qualifiers.some((code) => !this.themaService.isValidQualifier(code))

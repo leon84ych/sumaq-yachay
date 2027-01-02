@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { Observable, catchError, firstValueFrom, map, throwError } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { BeAuthApiService } from './be-auth-api.service';
 import { BeCsrfService } from './be-csrf.service';
@@ -33,14 +33,25 @@ export class BeFeatureApiService {
           headers: method === 'GET' ? undefined : this.csrf.headers(),
         }),
       );
-      if (!response || response.status !== 'success' || !('data' in response)) {
-        throw new Error('Invalid backend response.');
-      }
-      return response.data;
+      return this.unwrap(response);
     } catch (error) {
       this.handleError(error);
       throw error;
     }
+  }
+
+  /** Cancellable GET: unsubscribing aborts the request. */
+  get$<T>(path: string, params?: HttpParams): Observable<T> {
+    if (!this.baseUrl) return throwError(() => new Error('Backend is not configured.'));
+    return this.http
+      .get<ApiEnvelope<T>>(`${this.baseUrl}${path}`, { params, withCredentials: true })
+      .pipe(
+        map((response) => this.unwrap(response)),
+        catchError((error: unknown) => {
+          this.handleError(error);
+          return throwError(() => error);
+        }),
+      );
   }
 
   async requestNoContent(
@@ -66,14 +77,16 @@ export class BeFeatureApiService {
     }
   }
 
+  private unwrap<T>(response: ApiEnvelope<T> | null): T {
+    if (!response || response.status !== 'success' || !('data' in response)) {
+      throw new Error('Invalid backend response.');
+    }
+    return response.data;
+  }
+
   private handleError(error: unknown): void {
     if (error instanceof HttpErrorResponse && error.status === 401) {
       this.auth.clearSession();
-    } else if (error instanceof HttpErrorResponse && error.status === 403) {
-      this.auth.clearSession();
-      void this.auth.refreshSession().catch((refreshError: unknown) =>
-        console.error('Failed to refresh backend permissions:', refreshError),
-      );
     }
   }
 }

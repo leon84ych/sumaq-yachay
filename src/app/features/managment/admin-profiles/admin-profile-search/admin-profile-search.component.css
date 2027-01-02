@@ -1,0 +1,15 @@
+.danger {
+  color: var(--error, #a01616);
+  border: 1px solid currentColor;
+}
+dialog {
+  max-width: min(32rem, 90vw);
+  padding: 1.5rem;
+  border: 1px solid var(--border, #b6c1c4);
+  border-radius: 0.5rem;
+  background: var(--surface, #fff);
+  color: var(--text, #222);
+}
+dialog::backdrop {
+  background: #0008;
+}

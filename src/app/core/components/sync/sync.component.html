@@ -40,7 +40,7 @@
     </div>
     @if (unsyncedItems().length) {
       <ul>
-        @for (item of unsyncedItems(); track item.bookId + ':' + item.id) {
+        @for (item of unsyncedItems(); track item.bookId + ':' + item.domain + ':' + item.id) {
           <li>
             <a
               [routerLink]="itemLink(item)"

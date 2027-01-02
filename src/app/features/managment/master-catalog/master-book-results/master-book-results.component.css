@@ -1,0 +1,7 @@
+th[scope='row'] {
+  min-width: 12rem;
+  overflow-wrap: anywhere;
+}
+td {
+  overflow-wrap: break-word;
+}

@@ -193,13 +193,12 @@
 
       <div class="form-group form-wide">
         <label for="thema-main-subject">
-          {{ 'BOOK.THEMA.MAIN_SUBJECT' | transloco }} <span class="required">*</span>
+          {{ 'BOOK.THEMA.MAIN_SUBJECT' | transloco }}
         </label>
         <app-thema-selector
           inputId="thema-main-subject"
           type="subject"
           [multiple]="false"
-          [required]="true"
           [value]="
             form.controls.themaMainSubject.value ? [form.controls.themaMainSubject.value] : []
           "
@@ -227,6 +226,9 @@
           (valueChange)="form.controls.themaAdditionalSubjects.setValue($event)"
         />
         <span class="field-hint">{{ 'BOOK.THEMA.ADDITIONAL_SUBJECTS_HINT' | transloco }}</span>
+        @if (form.controls.themaAdditionalSubjects.hasError('maxlength')) {
+          <span class="field-error">{{ 'BOOK.THEMA.MAX_CODES_ERROR' | transloco }}</span>
+        }
         @if ((form.controls.themaAdditionalSubjects.value?.length ?? 0) > 3) {
           <span class="field-hint">{{ 'BOOK.THEMA.TOO_MANY_SUBJECTS' | transloco }}</span>
         }
@@ -241,6 +243,9 @@
           (valueChange)="form.controls.themaQualifiers.setValue($event)"
         />
         <span class="field-hint">{{ 'BOOK.THEMA.QUALIFIERS_HINT' | transloco }}</span>
+        @if (form.controls.themaQualifiers.hasError('maxlength')) {
+          <span class="field-error">{{ 'BOOK.THEMA.MAX_CODES_ERROR' | transloco }}</span>
+        }
       </div>
 
       @if (suggestions().length) {
@@ -267,7 +272,7 @@
                 <button
                   type="button"
                   class="btn-link"
-                  [disabled]="(form.controls.themaAdditionalSubjects.value?.length ?? 0) >= 2"
+                  [disabled]="(form.controls.themaAdditionalSubjects.value?.length ?? 0) >= 20"
                   (click)="selectSecondary(suggestion.code)"
                 >
                   {{ 'BOOK.MODAL.ADD_SECONDARY' | transloco }}

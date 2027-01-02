@@ -10,10 +10,6 @@ export type ProfileForm = FormGroup<{
   profession: FormControl<string>;
   birthDate: FormControl<string>;
   showAge: FormControl<boolean>;
-  instagram: FormControl<string>;
-  facebook: FormControl<string>;
-  x: FormControl<string>;
-  threads: FormControl<string>;
   countryCode: FormControl<string>;
   city: FormControl<string>;
   visibility: FormControl<ProfileVisibility>;

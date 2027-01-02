@@ -31,16 +31,19 @@ export class IndexRepository extends LocalDomainRepositoryAbstract<IndexRecord> 
       : [];
     const initialById = new Map(initialRecords.map((record) => [record.id, JSON.stringify(record)]));
     const domain: IndexRaw[] = await this.driveRepository.getDomain(bookRow, total, onPage);
-    const domainRecords = domain.map((item) => ({
+    const domainRecords = domain.map((item) => this.withRemoteVersion({
       ...this.mapper.toRecord({ ...item, bookId: item.bookId || book?.id || '' }),
       bookRow,
-    })).filter((record) => record.bookId && record.name);
+    }, item)).filter((record) => record.bookId && record.name);
 
     const bookId = book?.id ?? domainRecords[0]?.bookId;
     if (!bookId) return domainRecords;
 
     let mergedRecords: IndexRecord[] = [];
-    await database.transaction('rw', database.indexes, async () => {
+    const tables = this.usesBackendDomains
+      ? [database.indexes, database.metadata, database.pendingDomainWrites, database.pendingBackendFeedWrites]
+      : [database.indexes];
+    await database.transaction('rw', tables, async () => {
       const localRecords = await database.indexes.where('bookId').equals(bookId).toArray();
       const protectedRecords = localRecords.filter(
         (record) => record.syncStatus === 'pending' || record.syncStatus === 'error' ||
@@ -57,8 +60,11 @@ export class IndexRepository extends LocalDomainRepositoryAbstract<IndexRecord> 
         .filter((record) => record.syncStatus === 'synced' && !protectedIds.has(record.id) && !remoteIds.has(record.id))
         .map((record) => [record.bookId, record.id] as [string, string]);
 
-      await Promise.all(removedIds.map((key) => database.indexes.delete(key)));
+      if (!this.usesBackendDomains) {
+        await Promise.all(removedIds.map((key) => database.indexes.delete(key)));
+      }
       if (remoteRecords.length > 0) await database.indexes.bulkPut(remoteRecords);
+      if (this.usesBackendDomains) await this.commitBackendVersions(remoteRecords);
       mergedRecords = [...remoteRecords, ...protectedRecords].sort((left, right) => left.itemRow - right.itemRow);
     });
 

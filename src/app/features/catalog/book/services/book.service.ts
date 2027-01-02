@@ -490,6 +490,9 @@ export class BookService {
         ...item,
         id: createResponse.data?.id ?? item.id,
         row: createResponse.data?.row ?? item.row,
+        externalId: createResponse.data?.externalId ?? item.externalId,
+        version: createResponse.data?.version ?? item.version,
+        score: createResponse.data?.score ?? item.score,
         syncStatus: 'synced',
         updatedAt: createResponse.data?.updatedAt ?? item.updatedAt,
       };

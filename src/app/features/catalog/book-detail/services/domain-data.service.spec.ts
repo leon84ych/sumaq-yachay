@@ -12,6 +12,8 @@ import { IndexRepository } from '../../../domain/index/services/index-repository
 import { DomainDataService } from './domain-data.service';
 import { GlobalMessageService } from '../../../../core/services/global-message.service';
 import { BackgroundRetrievalService } from '../../../../core/services/sync/background-retrieval.service';
+import { USE_BACKEND_DOMAIN_API } from '../../../../core/infrastructure/be-api/be-domain-mode';
+import { BookEntryCountService } from '../../book/services/book-entry-count.service';
 
 describe('DomainDataService', () => {
   let sampleMode: boolean;
@@ -35,6 +37,8 @@ describe('DomainDataService', () => {
     loadTags = vi.fn().mockResolvedValue(undefined);
     TestBed.configureTestingModule({
       providers: [
+        { provide: USE_BACKEND_DOMAIN_API, useValue: false },
+        { provide: BookEntryCountService, useValue: { recalculate: vi.fn().mockResolvedValue(2) } },
         { provide: ConfigService, useValue: { isLocalSampleDataEnabled: () => sampleMode } },
         { provide: BookDriveRepository, useValue: { getBookInfo } },
         { provide: IndexRepository, useValue: { getDomain: getIndex } },
@@ -54,10 +58,27 @@ describe('DomainDataService', () => {
     const service = TestBed.inject(DomainDataService);
     await service.loadForCatalog(1);
     expect(service.bookInfo()?.id).toBe('book-1');
-    expect(service.domainsInfo()).toEqual([{ id: 'INDEX', index: 0, count: 2 }]);
+    expect(service.domainsInfo()).toEqual([
+      { id: 'INDEX', index: 0, count: 2 },
+      { id: 'NOTES', index: 10, count: 0 },
+    ]);
     expect(loadTags).toHaveBeenCalledWith(1);
     expect(getBookInfo).not.toHaveBeenCalled();
     expect(getIndex).not.toHaveBeenCalled();
+  });
+
+  it('fetches backend domains regardless of cached counts and hides empty domains', async () => {
+    sampleMode = false;
+    TestBed.overrideProvider(USE_BACKEND_DOMAIN_API, { useValue: true });
+    const service = TestBed.inject(DomainDataService);
+    const getDomain = vi.fn().mockResolvedValue([]);
+    Reflect.set(service, 'injector', { get: () => ({ getDomain }) });
+
+    await service.loadForCatalog(1);
+    await vi.waitFor(() => expect(getDomain).toHaveBeenCalledTimes(12));
+    await vi.waitFor(() => expect(service.domainsInfo()).toEqual([{ id: 'INDEX', index: 0, count: 2 }]));
+    expect(getBookInfo).not.toHaveBeenCalled();
+    expect(getDomain).toHaveBeenCalledWith(1, null);
   });
 
   it('shows local domains immediately and refreshes remote metadata in the background', async () => {

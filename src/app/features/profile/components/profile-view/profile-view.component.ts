@@ -5,13 +5,6 @@ import { ImageCrop } from '../../../../shared/image/image-processing.service';
 import { calculateAge } from '../../model/profile-date';
 import { ProfilePictureEditorComponent } from '../profile-picture-editor/profile-picture-editor.component';
 
-export interface ProfileSocialLink {
-  platform: 'instagram' | 'facebook' | 'x' | 'threads';
-  label: string;
-  username: string;
-  url: string;
-}
-
 @Component({
   selector: 'app-profile-view',
   imports: [TranslocoPipe, ProfilePictureEditorComponent],
@@ -23,16 +16,13 @@ export class ProfileViewComponent {
   readonly profile = input.required<ProfileResponse>();
   readonly username = input.required<string>();
   readonly location = input.required<string>();
-  readonly socialLinks = input.required<ProfileSocialLink[]>();
   readonly isOwnProfile = input.required<boolean>();
   readonly isPrivateProfile = computed(
     () => !this.isOwnProfile() && this.profile().visibility !== 'PUBLIC',
   );
   readonly age = computed(() => {
     const profile = this.profile();
-    return profile.showAge === true && profile.birthDate
-      ? calculateAge(profile.birthDate)
-      : null;
+    return profile.showAge === true && profile.birthDate ? calculateAge(profile.birthDate) : null;
   });
   readonly editing = input.required<boolean>();
   readonly pictureUrl = input.required<string>();

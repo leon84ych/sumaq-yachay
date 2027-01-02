@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { PermissionService } from '../../../core/services/permission/permission.service';
 import { environment } from '../../../../environments/environment';
@@ -59,6 +59,26 @@ export class GoogleAuthService {
   private accessTokenExpiresAt = 0;
   private requestMode: 'interactive' | 'restore' | null = null;
   private restorationAttempted = false;
+  private hadBackendSession = false;
+
+  constructor() {
+    effect(() => {
+      if (!this.usesBackendLogin) return;
+      const session = this.backendAuth.session();
+      if (session) {
+        this.hadBackendSession = true;
+      } else if (this.hadBackendSession) {
+        this.hadBackendSession = false;
+        this.clearToken();
+        void this.localDB
+          .clearAllTables()
+          .catch((error: unknown) =>
+            console.error('Failed to clear local data after backend session expiry:', error),
+          );
+        void this.router.navigateByUrl('/catalog');
+      }
+    });
+  }
 
   // Keep idToken as the public compatibility name; it now contains an in-memory OAuth access token.
   readonly idToken = signal<string | null>(null);

@@ -143,6 +143,9 @@ export type BookRawValues = [
  */
 export interface BookRecord {
   id: string; // Permanent unique catalog ID; cannot be changed
+  externalId?: string;
+  version?: number;
+  score?: number;
   isbn: string; // ISBN of the book
   thema: BookThema; // Thema 1.7 classification
   name: string; // Human-readable title

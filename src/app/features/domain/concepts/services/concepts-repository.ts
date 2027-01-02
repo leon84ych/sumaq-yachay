@@ -25,10 +25,10 @@ export class ConceptRepository extends LocalDomainRepositoryAbstract<ConceptReco
     const ownerBook = snapshot.book;
 
     // Rows from Drive may omit the owning book; the fetch argument is the source of truth.
-    const records = raws.map((raw) => ({
+    const records = raws.map((raw) => this.withRemoteVersion({
       ...this.mapper.toRecord({ ...raw, bookId: raw.bookId || (ownerBook?.id ?? '') }),
       bookRow,
-    }));
+    }, raw));
     const persistable = records.filter((record) => record.bookId);
 
     return this.mergeRemoteRecords(persistable, snapshot);

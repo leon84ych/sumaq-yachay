@@ -46,6 +46,18 @@ export interface PendingDomainWrite {
   deleteAfterCreate?: boolean;
 }
 
+export interface PendingBackendFeedWrite {
+  sequence?: number;
+  mutationId: string;
+  bookId: string;
+  domain: string;
+  entryId: string;
+  ownerEmail?: string;
+  feedState: Record<string, unknown>;
+  expectedFeedVersion?: number;
+  blocked?: string;
+}
+
 const STORES = {
   books: 'id, row, name, author, description, source, studying, syncStatus, updatedAt',
   indexes: '[bookId+id], bookId, id, row, book, author, *tags',
@@ -112,12 +124,15 @@ export class IndexedDB extends Dexie {
       targetId?: string;
       leaseOwner?: string;
       leaseExpiresAt?: number;
+      contentVersion?: number;
+      feedVersion?: number;
     },
     string
   >;
   languages!: Table<{ key: string; name: string }, string>;
   conceptCategories!: Table<{ bookId: string; key: string; name: string }, [string, string]>;
   pendingDomainWrites!: Table<PendingDomainWrite, [string, string, string]>;
+  pendingBackendFeedWrites!: Table<PendingBackendFeedWrite, number>;
   themaStandards!: Table<ThemaStandard, string>;
   bookLookupCache!: Table<BookLookupCacheEntry, string>;
   graphArrangements!: Table<GraphArrangement, string>;
@@ -126,6 +141,7 @@ export class IndexedDB extends Dexie {
     super(databaseName);
     this.version(1).stores(STORES);
     this.version(2).stores({ graphArrangements: 'bookId' });
+    this.version(3).stores({ pendingBackendFeedWrites: '++sequence, [bookId+domain+entryId], [bookId+entryId]' });
   }
 }
 

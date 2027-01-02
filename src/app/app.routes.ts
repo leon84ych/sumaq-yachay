@@ -58,14 +58,18 @@ export const routes: Routes = [
     path: 'master-catalog',
     canActivate: [backendSessionGuard],
     loadComponent: () =>
-      import('./features/master-catalog/master-catalog.component').then((m) => m.MasterCatalogComponent),
+      import('./features/managment/master-catalog/master-catalog.component').then(
+        (m) => m.MasterCatalogComponent,
+      ),
   },
   {
     path: 'admin/profiles',
     canActivate: [backendSessionGuard],
     data: { adminOnly: true },
     loadComponent: () =>
-      import('./features/admin-profiles/admin-profiles.component').then((m) => m.AdminProfilesComponent),
+      import('./features/managment/admin-profiles/admin-profiles.component').then(
+        (m) => m.AdminProfilesComponent,
+      ),
   },
   {
     path: 'users',
@@ -81,16 +85,6 @@ export const routes: Routes = [
   },
   {
     path: 'profile',
-    loadComponent: () =>
-      import('./features/profile/profile.component').then((m) => m.ProfileComponent),
-  },
-  {
-    path: 'up/:userId',
-    loadComponent: () =>
-      import('./features/profile/profile.component').then((m) => m.ProfileComponent),
-  },
-  {
-    path: 'profile/:userId',
     loadComponent: () =>
       import('./features/profile/profile.component').then((m) => m.ProfileComponent),
   },

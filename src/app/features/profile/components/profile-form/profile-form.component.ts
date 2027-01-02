@@ -2,9 +2,12 @@ import { Component, input, output } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CountrySelectorComponent } from '../../../../shared/country/country-selector.component';
-import colombianCities from '../../model/ColCities.json';
-import { localDateString } from '../../model/profile-date';
-import { AvailabilityState, BIO_MAX_LENGTH, PROFESSION_MAX_LENGTH, ProfileForm } from '../../model/profile-form.model';
+import {
+  AvailabilityState,
+  BIO_MAX_LENGTH,
+  PROFESSION_MAX_LENGTH,
+  ProfileForm,
+} from '../../model/profile-form.model';
 
 @Component({
   selector: 'app-profile-form',
@@ -21,8 +24,7 @@ export class ProfileFormComponent {
   readonly cancel = output<void>();
   readonly bioMaxLength = BIO_MAX_LENGTH;
   readonly professionMaxLength = PROFESSION_MAX_LENGTH;
-  readonly maxBirthDate = localDateString(new Date());
-  readonly colombianCities = colombianCities;
+  readonly maxBirthDate = new Date().toISOString().slice(0, 10);
 
   changeCountry(country: string): void {
     const controls = this.form().controls;

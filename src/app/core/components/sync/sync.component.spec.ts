@@ -10,6 +10,8 @@ import { SyncComponent } from './sync.component';
 import { BackgroundRetrievalService } from '../../services/sync/background-retrieval.service';
 import { ConfigService } from '../../services/config/config.service';
 import { signal } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { USE_BACKEND_DOMAIN_API } from '../../infrastructure/be-api/be-domain-mode';
 
 describe('SyncComponent', () => {
   const databaseName = 'sync-component-spec';
@@ -46,6 +48,7 @@ describe('SyncComponent', () => {
         }),
       ],
       providers: [
+        provideRouter([]),
         { provide: LocalDBService, useValue: { indexedDB: database } },
         {
           provide: ConfigService,
@@ -66,6 +69,22 @@ describe('SyncComponent', () => {
     expect(fixture.nativeElement.querySelector('.sync-indicator__ball').textContent.trim()).toBe(
       '✓',
     );
+  });
+
+  it('reports a blocked backend feed update even when the content is synced', async () => {
+    TestBed.overrideProvider(USE_BACKEND_DOMAIN_API, { useValue: true });
+    await database.pendingBackendFeedWrites.bulkAdd([
+      { mutationId: 'one', bookId: 'book-1', domain: 'CONCEPTS', entryId: 'entry-1',
+        ownerEmail: 'owner@example.com', feedState: {}, blocked: 'conflict' },
+      { mutationId: 'two', bookId: 'book-1', domain: 'CONCEPTS', entryId: 'entry-1',
+        ownerEmail: 'owner@example.com', feedState: {} },
+    ]);
+    const fixture = TestBed.createComponent(SyncComponent);
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(fixture.componentInstance.unsyncedCount()).toBe(1));
+    expect(fixture.componentInstance.unsyncedItems()).toEqual([
+      expect.objectContaining({ id: 'entry-1', domain: 'CONCEPTS', status: 'error' }),
+    ]);
   });
 
   it('counts pending and failed records across tables and updates after sync', async () => {

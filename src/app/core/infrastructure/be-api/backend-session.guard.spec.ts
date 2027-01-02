@@ -23,7 +23,12 @@ describe('backendSessionGuard', () => {
         provideRouter([
           { path: 'catalog', component: Page },
           { path: 'master', component: Page, canActivate: [backendSessionGuard] },
-          { path: 'admin', component: Page, canActivate: [backendSessionGuard], data: { adminOnly: true } },
+          {
+            path: 'admin',
+            component: Page,
+            canActivate: [backendSessionGuard],
+            data: { adminOnly: true },
+          },
         ]),
         { provide: BeAuthApiService, useValue: auth },
         { provide: GlobalMessageService, useValue: messages },
@@ -55,6 +60,23 @@ describe('backendSessionGuard', () => {
     auth.refreshSession.mockRejectedValueOnce(new HttpErrorResponse({ status: 0 }));
     await router.navigateByUrl('/master');
     expect(messages.showError).toHaveBeenLastCalledWith('BACKEND_ACCESS.ERROR');
+  });
+
+  it('blocks an Admin screen after the backend rejects the session with 401 or 403', async () => {
+    const { router, messages, auth } = setup('ADMIN');
+    await router.navigateByUrl('/admin');
+    expect(router.url).toBe('/admin');
+
+    await router.navigateByUrl('/catalog');
+    auth.refreshSession.mockResolvedValueOnce(null);
+    await router.navigateByUrl('/admin');
+    expect(router.url).toBe('/catalog');
+    expect(messages.showError).toHaveBeenLastCalledWith('BACKEND_ACCESS.AUTH');
+
+    auth.refreshSession.mockRejectedValueOnce(new HttpErrorResponse({ status: 403 }));
+    await router.navigateByUrl('/admin');
+    expect(router.url).toBe('/catalog');
+    expect(messages.showError).toHaveBeenLastCalledWith('BACKEND_ACCESS.FORBIDDEN');
   });
 
   it('does not use a local role when the backend is not configured', async () => {

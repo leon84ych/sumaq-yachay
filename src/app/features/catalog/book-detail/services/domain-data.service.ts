@@ -29,6 +29,7 @@ import { NoteRepository } from '../../../domain/notes/services/notes-repository'
 import type { Table } from 'dexie';
 import { liveQuery } from 'dexie';
 import { BookEntryCountService } from '../../book/services/book-entry-count.service';
+import { USE_BACKEND_DOMAIN_API } from '../../../../core/infrastructure/be-api/be-domain-mode';
 
 const DOMAIN_REPOSITORIES: Record<string, Type<LocalDomainRepositoryAbstract<Domain>>> = {
   INDEX: IndexRepository,
@@ -49,6 +50,7 @@ const DOMAIN_REPOSITORIES: Record<string, Type<LocalDomainRepositoryAbstract<Dom
   providedIn: 'root',
 })
 export class DomainDataService {
+  readonly usesBackend = inject(USE_BACKEND_DOMAIN_API);
   readonly isLoading = signal<boolean>(false);
   readonly isOverwriting = signal<boolean>(false);
 
@@ -129,7 +131,54 @@ export class DomainDataService {
     }
 
     if (this.configService.isLocalSampleDataEnabled() || requestId !== this.loadRequestId) return;
+    if (this.usesBackend) {
+      void this.refreshBackendDomains(row, localBook, requestId).catch((error: unknown) => {
+        if (requestId === this.loadRequestId) {
+          this.globalMessageService.showError(
+            error instanceof Error ? error.message : 'Failed to refresh backend domains.',
+          );
+        }
+      });
+      return;
+    }
     void this.refreshRemoteDomains(row, localBook, requestId);
+  }
+
+  private async refreshBackendDomains(
+    row: number,
+    book: BookRecord | undefined | null,
+    requestId: number,
+  ): Promise<void> {
+    if (!book) throw new Error(`Catalog row ${row} was not found locally.`);
+    const failed: string[] = [];
+    for (const [index, [domain, repositoryType]] of Object.entries(DOMAIN_REPOSITORIES).entries()) {
+      try {
+        await this.injector.get(repositoryType).getDomain(row, null);
+        if (requestId !== this.loadRequestId) return;
+        const count = await this.countLocalDomainRecords(book.id, domain);
+        this.setBackendDomainCount(domain, index, count);
+        if (domain === 'INDEX') await this.tagPickerService.loadBookTagsByRow(row);
+      } catch (error) {
+        console.error(`Failed to retrieve domain ${domain}:`, error);
+        failed.push(domain);
+      }
+    }
+    if (requestId !== this.loadRequestId) return;
+    if (failed.length) {
+      this.globalMessageService.showError(
+        this.transloco.translate('BOOK_DETAIL.BACKGROUND_RETRIEVAL.FAILED', {
+          domains: failed.join(', '),
+        }),
+      );
+    }
+    await this.entryCounts.recalculate(row);
+  }
+
+  setBackendDomainCount(domain: string, index: number, count: number): void {
+    this.domainsInfo.update((domains) => {
+      const others = domains.filter((item) => item.id !== domain);
+      return count > 0 ? [...others, { id: domain, index, count }] : others;
+    });
   }
 
   private async refreshRemoteDomains(
@@ -198,6 +247,10 @@ export class DomainDataService {
     this.isOverwriting.set(true);
     const requestId = this.loadRequestId;
     try {
+      if (this.usesBackend) {
+        await this.refreshBackendDomains(row, this.bookInfo(), requestId);
+        return;
+      }
       const domains = await this.fetchRemoteDomains(row);
       if (requestId === this.loadRequestId) this.applyRemoteDomains(domains, this.bookInfo(), row);
       const toDownload = domains.domains.filter(

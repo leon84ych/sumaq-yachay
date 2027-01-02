@@ -48,6 +48,12 @@ src/app/
 - Reactive forms preferred; Signal Forms (`@angular/forms/signals`) stable in v22+
 - `providedIn: 'root'` (or `@Service` decorator in v22+) for singleton services
 
+## Management Screens
+
+Screens under `src/app/features/managment/` MUST follow
+[the management module architecture](docs/architecture/management-module.md).
+Use the `management-module` agent (`.github/agents/management-module.agent.md`) to apply or audit it.
+
 ## Environment Configuration
 
 - `src/environments/environment.ts` controls the persistence adapter at startup.

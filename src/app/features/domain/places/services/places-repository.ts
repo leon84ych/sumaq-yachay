@@ -26,10 +26,10 @@ export class PlaceRepository extends LocalDomainRepositoryAbstract<PlaceRecord> 
     const raws: PlaceRaw[] = await this.driveRepository.getDomain(bookRow, total, onPage);
     const ownerBook = snapshot.book;
 
-    const records = raws.map((raw) => ({
+    const records = raws.map((raw) => this.withRemoteVersion({
       ...this.mapper.toRecord({ ...raw, bookId: raw.bookId || (ownerBook?.id ?? '') }),
       bookRow,
-    }));
+    }, raw));
     const persistable = records.filter((record) => record.bookId);
 
     return this.mergeRemoteRecords(persistable, snapshot);

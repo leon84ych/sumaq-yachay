@@ -11,6 +11,7 @@ import { QuestionRepository } from '../../domain/questions/services/questions-re
 import { LearnFeedService, type LearnFeedEntry } from './learn-feed.service';
 import { IndexRecord } from '../../domain/index/model/index-model';
 import { AllDomainWriteSyncService } from '../../domain/shared/domain-repository/all-domain-write-sync.service';
+import { USE_BACKEND_DOMAIN_API } from '../../../core/infrastructure/be-api/be-domain-mode';
 
 describe('LearnFeedService', () => {
   let quoteRows: Record<string, unknown>[];
@@ -68,6 +69,7 @@ describe('LearnFeedService', () => {
     const emptyTable = { toArray: vi.fn().mockResolvedValue([]) };
     TestBed.configureTestingModule({
       providers: [
+        { provide: USE_BACKEND_DOMAIN_API, useValue: false },
         LearnFeedService,
         { provide: AllDomainWriteSyncService, useValue: { save: saveDomain } },
         {

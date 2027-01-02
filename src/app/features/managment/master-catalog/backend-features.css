@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+.backend-feature {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  color: var(--text, #222);
+}
+.panel {
+  border: 1px solid var(--border, #b6c1c4);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  background: var(--surface, #fff);
+}
+.controls,
+.pagination,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+}
+.pagination {
+  align-items: center;
+  margin: 1rem 0;
+}
+.field {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.7rem 0;
+}
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+input,
+textarea,
+select {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border, #869497);
+  border-radius: 0.25rem;
+}
+button {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+.error {
+  color: var(--error, #a01616);
+}
+.metadata {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 0.8rem;
+}
+.metadata dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.4rem 1rem;
+}
+.field {
+  align-content: start;
+  min-width: 0;
+}
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.summary-body {
+  flex: 1 1 15rem;
+  min-width: 0;
+}
+.summary-body h2 {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge.pending {
+  border-style: dashed;
+}
+.description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

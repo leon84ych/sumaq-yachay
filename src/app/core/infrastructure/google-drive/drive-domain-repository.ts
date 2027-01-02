@@ -34,7 +34,7 @@ export abstract class DriveDomainRepository<
       const response = await this.getDomainPaginated(row, page, PERSISTENCE_PAGE_SIZE);
       records.push(...response.rows);
       if (response.rows.length > 0) onPage?.(response.rows.length);
-      if (response.rows.length === 0) break;
+      if (response.rows.length === 0 || page >= response.totalPages) break;
     }
     return records;
   }

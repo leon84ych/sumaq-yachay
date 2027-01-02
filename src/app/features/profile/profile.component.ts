@@ -1,13 +1,7 @@
 import { Component, computed, inject, OnDestroy, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import {
-  AbstractControl,
-  FormControl,
-  FormGroup,
-  ValidationErrors,
-  Validators,
-} from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Subject, Subscription, debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs';
 import { GlobalMessageService } from '../../core/services/global-message.service';
@@ -22,14 +16,16 @@ import {
   ProfileUpdateRequest,
   ProfileVisibility,
 } from '../../core/infrastructure/be-api/be-profile-api.service';
-import { AvailabilityState, BIO_MAX_LENGTH, PROFESSION_MAX_LENGTH, ProfileForm } from './model/profile-form.model';
-import colombianCities from './model/ColCities.json';
+import { backendFieldErrors } from '../../core/infrastructure/be-api/be-feature-error';
+import {
+  AvailabilityState,
+  BIO_MAX_LENGTH,
+  PROFESSION_MAX_LENGTH,
+  ProfileForm,
+} from './model/profile-form.model';
 import { calculateAge } from './model/profile-date';
 import { ProfileFormComponent } from './components/profile-form/profile-form.component';
-import {
-  ProfileSocialLink,
-  ProfileViewComponent,
-} from './components/profile-view/profile-view.component';
+import { ProfileViewComponent } from './components/profile-view/profile-view.component';
 
 @Component({
   selector: 'app-profile',
@@ -65,12 +61,7 @@ export class ProfileComponent implements OnDestroy {
   readonly form: ProfileForm = new FormGroup({
     username: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.minLength(3),
-        Validators.maxLength(30),
-        Validators.pattern(/^[A-Za-z0-9_.]+$/),
-      ],
+      validators: [Validators.pattern(/^$|^[A-Za-z0-9_.]{3,30}$/)],
     }),
     bio: new FormControl('', {
       nonNullable: true,
@@ -82,36 +73,24 @@ export class ProfileComponent implements OnDestroy {
     }),
     birthDate: new FormControl('', {
       nonNullable: true,
-      validators: [(control) => control.value && calculateAge(control.value) === null
-        ? { invalidBirthDate: true }
-        : null],
+      validators: [
+        (control) => {
+          const value = control.value;
+          if (!value) return null;
+          const todayUtc = new Date().toISOString().slice(0, 10);
+          return value <= todayUtc && calculateAge(value, new Date(`${todayUtc}T12:00:00`)) !== null
+            ? null
+            : { invalidBirthDate: true };
+        },
+      ],
     }),
     showAge: new FormControl(false, { nonNullable: true }),
-    instagram: new FormControl('', { nonNullable: true, validators: [this.socialValidator] }),
-    facebook: new FormControl('', { nonNullable: true, validators: [this.socialValidator] }),
-    x: new FormControl('', { nonNullable: true, validators: [this.socialValidator] }),
-    threads: new FormControl('', { nonNullable: true, validators: [this.socialValidator] }),
     countryCode: new FormControl('', {
       nonNullable: true,
       validators: [Validators.pattern(/^$|^[A-Z]{3}$/)],
     }),
-    city: new FormControl('', {
-      nonNullable: true,
-      validators: [(control) => this.validateCity(control)],
-    }),
+    city: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(255)] }),
     visibility: new FormControl<ProfileVisibility>('PUBLIC', { nonNullable: true }),
-  });
-
-  readonly socialLinks = computed(() => {
-    const profile = this.profile();
-    if (!profile) return [];
-    const accounts = profile.socialAccounts;
-    return [
-      this.socialLink('Facebook', 'facebook', accounts?.facebook),
-      this.socialLink('Instagram', 'instagram', accounts?.instagram),
-      this.socialLink('Threads', 'threads', accounts?.threads),
-      this.socialLink('X', 'x', accounts?.x),
-    ].filter((link): link is ProfileSocialLink => link !== null);
   });
 
   readonly location = computed(() => {
@@ -137,30 +116,31 @@ export class ProfileComponent implements OnDestroy {
   private pictureObjectUrl = '';
 
   constructor() {
-    this.availabilitySubscription = this.availabilityInput.pipe(
-      debounceTime(350),
-      distinctUntilChanged(),
-      switchMap((username) => this.api.usernameAvailability(username)),
-    ).subscribe({
-      next: (result) => {
-        const current = this.form.controls.username.value;
-        const normalizedCurrent = typeof current === 'string' ? current.toLowerCase() : '';
-        const savedUsername =
-          typeof this.lastSaved?.username === 'string'
-            ? this.lastSaved.username.toLowerCase()
-            : '';
-        this.availability.set(
-          result.available || savedUsername === normalizedCurrent
-            ? 'available'
-            : 'unavailable',
-        );
-      },
-      error: () => this.availability.set('idle'),
-    });
+    this.availabilitySubscription = this.availabilityInput
+      .pipe(
+        debounceTime(350),
+        distinctUntilChanged(),
+        switchMap((username) => this.api.usernameAvailability(username)),
+      )
+      .subscribe({
+        next: (result) => {
+          const current = this.form.controls.username.value;
+          const normalizedCurrent = typeof current === 'string' ? current.toLowerCase() : '';
+          const savedUsername =
+            typeof this.lastSaved?.username === 'string'
+              ? this.lastSaved.username.toLowerCase()
+              : '';
+          this.availability.set(
+            result.available || savedUsername === normalizedCurrent ? 'available' : 'unavailable',
+          );
+        },
+        error: () => this.availability.set('idle'),
+      });
 
     this.form.controls.username.valueChanges.subscribe((value) => {
       const normalized = typeof value === 'string' ? value.toLowerCase() : '';
-      if (value !== normalized) this.form.controls.username.setValue(normalized, { emitEvent: false });
+      if (value !== normalized)
+        this.form.controls.username.setValue(normalized, { emitEvent: false });
       this.checkAvailability(normalized);
     });
 
@@ -168,10 +148,12 @@ export class ProfileComponent implements OnDestroy {
       this.form.controls.city.updateValueAndValidity({ onlySelf: true });
     });
 
-    this.routeSubscription = this.route.paramMap.pipe(
-      map((params) => ({ userId: params.get('userId'), username: params.get('username') })),
-      distinctUntilChanged((a, b) => a.userId === b.userId && a.username === b.username),
-    ).subscribe(({ userId, username }) => void this.load(userId, username));
+    this.routeSubscription = this.route.paramMap
+      .pipe(
+        map((params) => params.get('username')),
+        distinctUntilChanged(),
+      )
+      .subscribe((username) => void this.load(username));
   }
 
   ngOnDestroy(): void {
@@ -183,7 +165,6 @@ export class ProfileComponent implements OnDestroy {
   }
 
   async load(
-    userId: string | null = this.route.snapshot.paramMap.get('userId'),
     username: string | null = this.route.snapshot.paramMap.get('username'),
   ): Promise<void> {
     const version = ++this.loadVersion;
@@ -191,7 +172,7 @@ export class ProfileComponent implements OnDestroy {
     this.error.set(false);
     this.restricted.set(false);
     this.unauthenticated.set(false);
-    this.isOwnProfile.set(!userId && !username);
+    this.isOwnProfile.set(!username);
     this.profile.set(null);
     this.lastSaved = null;
     this.editing.set(false);
@@ -201,14 +182,12 @@ export class ProfileComponent implements OnDestroy {
     this.pictureLoading.set(false);
 
     try {
-      const profile = username
-        ? await this.api.getByUsername(username)
-        : userId ? await this.api.getByUserId(userId) : await this.api.getMe();
+      const profile = username ? await this.api.getByUsername(username) : await this.api.getMe();
       if (version !== this.loadVersion) return;
       this.profile.set(profile);
       this.lastSaved = profile;
-      if (!userId && !username) this.initializeForm(profile);
-      await this.loadPicture(profile, userId, version, username);
+      if (!username) this.initializeForm(profile);
+      await this.loadPicture(profile, version, username);
     } catch (error) {
       if (version === this.loadVersion) this.handleLoadError(error);
     } finally {
@@ -230,18 +209,11 @@ export class ProfileComponent implements OnDestroy {
     this.saveError.set('');
     const value = this.form.getRawValue();
     const request: ProfileUpdateRequest = {
-      username:
-        typeof value.username === 'string'
-          ? value.username.trim().toLowerCase().replace(/^@/, '')
-          : '',
+      ...(value.username.trim() ? { username: value.username.trim().toLowerCase() } : {}),
       bio: value.bio,
-      profession: value.profession,
+      profession: value.profession.trim() || null,
       birthDate: value.birthDate || null,
       showAge: value.showAge,
-      instagramUsername: this.normalizeSocial(value.instagram),
-      facebookUsername: this.normalizeSocial(value.facebook),
-      xUsername: this.normalizeSocial(value.x),
-      threadsUsername: this.normalizeSocial(value.threads),
       countryCode: value.countryCode || null,
       city: value.city,
       visibility: value.visibility,
@@ -252,7 +224,7 @@ export class ProfileComponent implements OnDestroy {
       this.lastSaved = profile;
       this.initializeForm(profile);
       this.editing.set(false);
-      await this.loadPicture(profile, null);
+      await this.loadPicture(profile);
     } catch (error) {
       this.handleSaveError(error);
     } finally {
@@ -322,7 +294,7 @@ export class ProfileComponent implements OnDestroy {
       this.profile.set(profile);
       this.lastSaved = profile;
       this.clearPreview();
-      await this.loadPicture(profile, null);
+      await this.loadPicture(profile);
     } catch (error) {
       if (error instanceof ImageProcessingError) {
         this.showImageProcessingError(error);
@@ -357,17 +329,12 @@ export class ProfileComponent implements OnDestroy {
   }
 
   private initializeForm(profile: ProfileResponse): void {
-    const accounts = profile.socialAccounts;
     this.form.reset({
       username: profile.username?.toLowerCase() ?? '',
       bio: profile.bio ?? '',
       profession: profile.profession ?? '',
       birthDate: profile.birthDate ?? '',
       showAge: profile.showAge === true,
-      instagram: this.socialAccountForEdit(accounts?.instagram),
-      facebook: this.socialAccountForEdit(accounts?.facebook),
-      x: this.socialAccountForEdit(accounts?.x),
-      threads: this.socialAccountForEdit(accounts?.threads),
       countryCode: profile.countryCode?.toUpperCase() ?? '',
       city: profile.city ?? '',
       visibility: profile.visibility ?? 'PUBLIC',
@@ -376,6 +343,10 @@ export class ProfileComponent implements OnDestroy {
   }
 
   private checkAvailability(username: string): void {
+    if (!username) {
+      this.availability.set('idle');
+      return;
+    }
     const reserved = ['admin', 'system', 'support', 'moderator'];
     if (
       username.length < 3 ||
@@ -387,9 +358,7 @@ export class ProfileComponent implements OnDestroy {
       return;
     }
     const savedUsername =
-      typeof this.lastSaved?.username === 'string'
-        ? this.lastSaved.username.toLowerCase()
-        : '';
+      typeof this.lastSaved?.username === 'string' ? this.lastSaved.username.toLowerCase() : '';
     if (savedUsername === username) {
       this.availability.set('available');
       return;
@@ -398,56 +367,8 @@ export class ProfileComponent implements OnDestroy {
     this.availabilityInput.next(username);
   }
 
-  private normalizeSocial(value: string): string {
-    return value.trim().replace(/^@/, '').replace(/^@+/, '').toLowerCase();
-  }
-
-  private validateCity(control: AbstractControl): ValidationErrors | null {
-    const city = control.value;
-    if (typeof city !== 'string') return { invalidCity: true };
-    if (!city) return null;
-    const country = control.parent?.get('countryCode')?.value;
-    if (country === 'COL') {
-      return colombianCities.includes(city) ? null : { invalidCity: true };
-    }
-    return country === (this.lastSaved?.countryCode?.toUpperCase() ?? '') &&
-      city === this.lastSaved?.city
-      ? null
-      : { invalidCity: true };
-  }
-
-  private socialValidator(control: AbstractControl): ValidationErrors | null {
-    const value = control.value.trim();
-    if (!value) return null;
-    return /^[A-Za-z0-9_.]{1,30}$/.test(value.replace(/^@/, ''))
-      ? null
-      : { invalidSocial: true };
-  }
-
-  private socialAccountForEdit(account: string | null | undefined): string {
-    const value = account?.trim() ?? '';
-    return /^@[A-Za-z0-9_.]{1,30}$/.test(value) ? value.slice(1) : value;
-  }
-
-  private socialLink(
-    label: string,
-    platform: ProfileSocialLink['platform'],
-    account: string | null | undefined,
-  ): ProfileSocialLink | null {
-    const username = this.socialAccountForEdit(account);
-    if (!/^[A-Za-z0-9_.]{1,30}$/.test(username)) return null;
-    const urls: Record<ProfileSocialLink['platform'], string> = {
-      instagram: `https://instagram.com/${encodeURIComponent(username)}`,
-      facebook: `https://facebook.com/${encodeURIComponent(username)}`,
-      x: `https://x.com/${encodeURIComponent(username)}`,
-      threads: `https://threads.com/@${encodeURIComponent(username)}`,
-    };
-    return { platform, label, username, url: urls[platform] };
-  }
-
   private async loadPicture(
     profile: ProfileResponse,
-    userId: string | null,
     version = this.loadVersion,
     username: string | null = null,
   ): Promise<void> {
@@ -456,11 +377,7 @@ export class ProfileComponent implements OnDestroy {
     if (!profile.profilePictureUrl) return;
     this.pictureLoading.set(true);
     try {
-      const url = username
-        ? this.api.getPictureUrlByUsername(username)
-        : userId
-        ? this.api.getPictureUrl(userId)
-        : profile.profilePictureUrl;
+      const url = username ? this.api.getPictureUrlByUsername(username) : profile.profilePictureUrl;
       const blob = await this.api.getPictureBlob(url);
       if (version !== this.loadVersion) return;
       this.pictureObjectUrl = URL.createObjectURL(blob);
@@ -474,9 +391,10 @@ export class ProfileComponent implements OnDestroy {
 
   private handleLoadError(error: unknown): void {
     if (error instanceof HttpErrorResponse) {
-      if (error.status === 401 && this.isOwnProfile()) this.unauthenticated.set(true);
-      else if (error.status === 403 || error.status === 404) this.restricted.set(true);
-      else this.error.set(true);
+      if (error.status === 401) this.unauthenticated.set(true);
+      else if (error.status === 403 || (error.status === 404 && !this.isOwnProfile())) {
+        this.restricted.set(true);
+      } else this.error.set(true);
     } else {
       this.error.set(true);
     }
@@ -485,19 +403,21 @@ export class ProfileComponent implements OnDestroy {
   private handleSaveError(error: unknown): void {
     if (error instanceof HttpErrorResponse) {
       if (error.status === 400) {
-        const payload = error.error;
-        const details =
-          payload && typeof payload === 'object' && 'data' in payload
-            ? (payload as { data?: unknown }).data
-            : payload;
-        if (details && typeof details === 'object') {
-          const errors: Record<string, string> = {};
-          for (const [key, value] of Object.entries(details as Record<string, unknown>)) {
-            if (typeof value === 'string') errors[key] = value;
-          }
-          this.fieldErrors.set(errors);
-        }
+        this.fieldErrors.set(
+          Object.fromEntries(
+            backendFieldErrors(error).map(({ field, message }) => [field, message]),
+          ),
+        );
         this.saveError.set('PROFILE.SAVE_VALIDATION_ERROR');
+      } else if (error.status === 401) {
+        this.unauthenticated.set(true);
+        this.editing.set(false);
+        this.saveError.set('PROFILE.UNAUTHENTICATED_MESSAGE');
+      } else if (error.status === 403) {
+        this.saveError.set('BACKEND_ACCESS.FORBIDDEN');
+      } else if (error.status === 404) {
+        this.restricted.set(true);
+        this.editing.set(false);
       } else if (
         error.status === 409 &&
         typeof error.error === 'object' &&
@@ -507,8 +427,16 @@ export class ProfileComponent implements OnDestroy {
       ) {
         this.availability.set('unavailable');
         this.saveError.set('PROFILE.USERNAME_UNAVAILABLE');
+      } else if (
+        error.status === 409 &&
+        typeof error.error === 'object' &&
+        error.error &&
+        'code' in error.error &&
+        (error.error as { code?: string }).code === 'VERSION_CONFLICT'
+      ) {
+        this.saveError.set('PROFILE.VERSION_CONFLICT');
       } else {
-        this.saveError.set(this.errorMessage(error, 'PROFILE.SAVE_ERROR'));
+        this.saveError.set('PROFILE.SAVE_ERROR');
       }
     } else {
       this.saveError.set('PROFILE.SAVE_ERROR');
@@ -517,6 +445,11 @@ export class ProfileComponent implements OnDestroy {
 
   private errorMessage(error: unknown, fallback: string): string {
     if (error instanceof HttpErrorResponse) {
+      if (error.status === 401) {
+        this.unauthenticated.set(true);
+        return 'PROFILE.UNAUTHENTICATED_MESSAGE';
+      }
+      if (error.status === 403) return 'BACKEND_ACCESS.FORBIDDEN';
       const payload = error.error;
       if (payload && typeof payload === 'object' && 'message' in payload) {
         const message = (payload as { message?: unknown }).message;

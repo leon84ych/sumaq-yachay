@@ -1,0 +1,196 @@
+<div [attr.aria-busy]="loading() || deactivating()">
+  @if (loading()) {
+    <p role="status">{{ 'BACKEND_ACCESS.LOADING' | transloco }}</p>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() | transloco }}</p>
+  }
+  @if (message()) {
+    <p role="status">{{ message() | transloco }}</p>
+  }
+
+  <form
+    class="panel"
+    [formGroup]="searchForm"
+    (ngSubmit)="search()"
+    novalidate
+    [attr.aria-label]="'ADMIN.FILTERS' | transloco"
+  >
+    <div class="form-grid">
+      <div class="field">
+        <label for="search-username">{{ 'PROFILE.USERNAME' | transloco }}</label>
+        <input id="search-username" formControlName="username" />
+      </div>
+      <div class="field">
+        <label for="search-email">{{ 'ADMIN.EMAIL' | transloco }}</label>
+        <input id="search-email" formControlName="email" />
+      </div>
+      <div class="field">
+        <label for="search-display-name">{{ 'ADMIN.DISPLAY_NAME' | transloco }}</label>
+        <input id="search-display-name" formControlName="displayName" />
+      </div>
+      <div class="field">
+        <label for="search-role">{{ 'ADMIN.ROLE' | transloco }}</label>
+        <select id="search-role" formControlName="role">
+          <option value="">—</option>
+          <option value="USER">USER</option>
+          <option value="LIBRARIAN">LIBRARIAN</option>
+          <option value="ADMIN">ADMIN</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="search-id">{{ 'ADMIN.ACCOUNT_ID' | transloco }}</label>
+        <input id="search-id" formControlName="id" />
+      </div>
+      <div class="field">
+        <label for="search-banned">{{ 'ADMIN.BANNED' | transloco }}</label>
+        <select id="search-banned" formControlName="banned">
+          <option value="">—</option>
+          <option value="true">{{ 'COMMON.YES' | transloco }}</option>
+          <option value="false">{{ 'COMMON.NO' | transloco }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="search-subscription">{{ 'ADMIN.SUBSCRIPTION_EXPIRES' | transloco }}</label>
+        <input id="search-subscription" type="date" formControlName="subscriptionExpiresOn" />
+      </div>
+      <div class="field">
+        <label for="search-provider">{{ 'ADMIN.PROVIDER' | transloco }}</label>
+        <input id="search-provider" formControlName="provider" />
+      </div>
+      <div class="field">
+        <label for="search-provider-subject">{{ 'ADMIN.PROVIDER_SUBJECT' | transloco }}</label>
+        <input id="search-provider-subject" formControlName="providerSubject" />
+      </div>
+    </div>
+    <div class="actions">
+      <button type="submit" class="search" [disabled]="loading()">
+        {{ 'USER_SEARCH.SEARCH' | transloco }}
+      </button>
+      <button type="button" class="clear" [disabled]="loading()" (click)="clear()">
+        {{ 'ADMIN.RESET' | transloco }}
+      </button>
+    </div>
+  </form>
+
+  @if (accountPage(); as result) {
+    @if (result.items.length) {
+      <div class="table-scroll" role="region" tabindex="0" aria-labelledby="accounts-caption">
+        <table>
+          <caption id="accounts-caption">
+            {{
+              'ADMIN.ACCOUNT_LIST' | transloco
+            }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'ADMIN.DISPLAY_NAME' | transloco }}</th>
+              <th scope="col">{{ 'ADMIN.EMAIL' | transloco }}</th>
+              <th scope="col">{{ 'PROFILE.USERNAME' | transloco }}</th>
+              <th scope="col">{{ 'ADMIN.ROLE' | transloco }}</th>
+              <th scope="col">{{ 'ADMIN.BANNED' | transloco }}</th>
+              <th scope="col">{{ 'ADMIN.DELETED' | transloco }}</th>
+              <th scope="col">{{ 'ADMIN.ACTIONS' | transloco }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (account of result.items; track account.id) {
+              <tr>
+                <th scope="row">{{ account.displayName || '—' }}</th>
+                <td>{{ account.email || '—' }}</td>
+                <td>{{ account.username || '—' }}</td>
+                <td>{{ account.role }}</td>
+                <td>{{ (account.banned ? 'COMMON.YES' : 'COMMON.NO') | transloco }}</td>
+                <td>{{ (account.deleted ? 'COMMON.YES' : 'COMMON.NO') | transloco }}</td>
+                <td>
+                  <div class="actions">
+                    <app-icon-action-button
+                      class="view"
+                      icon="view"
+                      [ariaLabel]="
+                        ('COMMON.VIEW' | transloco) + ' ' + (account.email || account.id)
+                      "
+                      [disabled]="loading() || deactivating()"
+                      (triggered)="viewRequested.emit(account.id)"
+                    />
+                    @if (!account.deleted) {
+                      <app-icon-action-button
+                        class="update"
+                        icon="edit"
+                        [ariaLabel]="
+                          ('ADMIN.UPDATE' | transloco) + ' ' + (account.email || account.id)
+                        "
+                        [disabled]="loading() || deactivating()"
+                        (triggered)="updateRequested.emit(account.id)"
+                      />
+                    }
+                    @if (canDeactivate(account)) {
+                      <app-icon-action-button
+                        class="delete"
+                        icon="delete"
+                        [ariaLabel]="
+                          ('ADMIN.DEACTIVATE' | transloco) + ' ' + (account.email || account.id)
+                        "
+                        [disabled]="loading() || deactivating()"
+                        (triggered)="requestDeactivation(account)"
+                      />
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p>{{ 'ADMIN.EMPTY' | transloco }}</p>
+    }
+    <app-pagination
+      [currentPage]="result.currentPage"
+      [totalPages]="result.totalPages"
+      [totalItems]="result.totalItems"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[50, 100, 200]"
+      [disabled]="loading()"
+      (pageChange)="load($event)"
+      (pageSizeChange)="setPageSize($event)"
+    />
+  }
+</div>
+
+@if (pendingDeactivation(); as account) {
+  <dialog
+    #deactivationDialog
+    role="alertdialog"
+    aria-labelledby="account-deactivate-title"
+    aria-describedby="account-deactivate-description"
+    (cancel)="cancelDeactivation($event)"
+  >
+    <h2 id="account-deactivate-title">{{ 'ADMIN.CONFIRM_TITLE' | transloco }}</h2>
+    <p id="account-deactivate-description">
+      {{ 'ADMIN.DEACTIVATE_CONFIRM' | transloco: { account: account.email || account.id } }}
+    </p>
+    @if (deactivationError()) {
+      <p class="error" role="alert">{{ deactivationError() | transloco }}</p>
+    }
+    <div class="actions">
+      <button
+        type="button"
+        class="cancel"
+        autofocus
+        [disabled]="deactivating()"
+        (click)="cancelDeactivation()"
+      >
+        {{ 'COMMON.CANCEL' | transloco }}
+      </button>
+      <button
+        type="button"
+        class="confirm danger"
+        [disabled]="deactivating()"
+        (click)="confirmDeactivation()"
+      >
+        {{ 'ADMIN.CONFIRM' | transloco }}
+      </button>
+    </div>
+  </dialog>
+}

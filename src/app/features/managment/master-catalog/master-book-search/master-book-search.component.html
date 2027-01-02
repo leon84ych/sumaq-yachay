@@ -1,0 +1,90 @@
+<form
+  class="panel"
+  role="search"
+  [formGroup]="form"
+  [attr.aria-label]="'MASTER.SEARCH' | transloco"
+  (ngSubmit)="search()"
+  novalidate
+>
+  <div class="form-grid">
+    @for (key of primary; track key) {
+      <div class="field">
+        <label [for]="'master-filter-' + key">
+          {{ (key === 'search' ? 'MASTER.SEARCH' : 'MASTER.FIELDS.' + key) | transloco }}
+        </label>
+        <input
+          [id]="'master-filter-' + key"
+          [type]="key === 'search' ? 'search' : 'text'"
+          [formControlName]="key"
+          [attr.aria-invalid]="serverError(key) ? 'true' : null"
+          [attr.aria-describedby]="serverError(key) ? 'master-filter-error-' + key : null"
+        />
+        @if (serverError(key)) {
+          <span class="error" [id]="'master-filter-error-' + key">{{ serverError(key) }}</span>
+        }
+      </div>
+    }
+    <div class="field">
+      <label for="master-filter-subject">{{ 'MASTER.SUBJECT' | transloco }}</label>
+      <app-thema-selector
+        inputId="master-filter-subject"
+        type="subject"
+        [multiple]="false"
+        [value]="form.controls.subject.value ? [form.controls.subject.value] : []"
+        (valueChange)="setSubject($event)"
+      />
+      @if (serverError('subject')) {
+        <span class="error">{{ serverError('subject') }}</span>
+      }
+    </div>
+  </div>
+
+  <details class="advanced-search">
+    <summary>{{ 'MASTER.ADVANCED_SEARCH' | transloco }}</summary>
+    <div class="form-grid">
+      @for (key of others(); track key) {
+        <div class="field">
+          <label [for]="'master-filter-' + key">{{ 'MASTER.FIELDS.' + key | transloco }}</label>
+          <input
+            [id]="'master-filter-' + key"
+            type="text"
+            [formControlName]="key"
+            [attr.inputmode]="
+              key === 'year' || key === 'firstPublishedYear' || key === 'pages' ? 'numeric' : null
+            "
+            [attr.aria-invalid]="invalidNumber(key) || serverError(key) ? 'true' : null"
+            [attr.aria-describedby]="
+              invalidNumber(key) || serverError(key) ? 'master-filter-error-' + key : null
+            "
+          />
+          @if (invalidNumber(key)) {
+            <span class="error" [id]="'master-filter-error-' + key">
+              {{ 'MASTER.NUMBER_INVALID' | transloco }}
+            </span>
+          } @else if (serverError(key)) {
+            <span class="error" [id]="'master-filter-error-' + key">{{ serverError(key) }}</span>
+          }
+        </div>
+      }
+      @if (canReview()) {
+        <div class="field">
+          <label for="master-filter-approved">{{ 'MASTER.REVIEW_FILTER' | transloco }}</label>
+          <select id="master-filter-approved" formControlName="approved">
+            <option value="">{{ 'MASTER.ANY' | transloco }}</option>
+            <option value="true">{{ 'MASTER.APPROVED' | transloco }}</option>
+            <option value="false">{{ 'MASTER.PENDING' | transloco }}</option>
+          </select>
+        </div>
+      }
+    </div>
+  </details>
+
+  <div class="actions">
+    <button type="submit" class="search" [disabled]="loading()">
+      {{ 'USER_SEARCH.SEARCH' | transloco }}
+    </button>
+    <button type="button" class="clear" [disabled]="loading()" (click)="reset()">
+      {{ 'ADMIN.RESET' | transloco }}
+    </button>
+  </div>
+</form>

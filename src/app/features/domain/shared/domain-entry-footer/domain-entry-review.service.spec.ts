@@ -6,6 +6,7 @@ import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { DomainEntryReviewService } from './domain-entry-review.service';
 import { AllDomainWriteSyncService } from '../domain-repository/all-domain-write-sync.service';
 import { PassageWriteSyncService } from '../domain-repository/domain-write-sync.service';
+import { USE_BACKEND_DOMAIN_API } from '../../../../core/infrastructure/be-api/be-domain-mode';
 
 describe('DomainEntryReviewService', () => {
   let updateRecord: ReturnType<typeof vi.fn>;
@@ -19,6 +20,7 @@ describe('DomainEntryReviewService', () => {
     savePassage = vi.fn(async (record) => record);
     TestBed.configureTestingModule({
       providers: [
+        { provide: USE_BACKEND_DOMAIN_API, useValue: false },
         DomainEntryReviewService,
         {
           provide: LocalDBService,

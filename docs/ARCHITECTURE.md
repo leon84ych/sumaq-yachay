@@ -5,10 +5,23 @@
 When `backendApiUrl` is configured, authenticated users can browse the shared
 catalog at `/master-catalog`. Shared-book copies are created by the backend and
 the returned personal book is added to the existing local catalog cache. Shared
-metadata editing is available to backend Librarians and Admins. The
-`/admin/profiles` route is restricted to Admins and only grants or revokes
-Librarian access. Permissions are verified by the backend on every request.
+metadata editing and approval review are available to backend Librarians and
+Admins. Catalog filters and page are kept in the URL. The
+`/admin/profiles` route is restricted to Admins and manages user accounts
+(search, view, update and deactivate). Permissions are verified by the backend
+on every request.
+The personal catalog backend adapter maps the Swagger `items`/`currentPage`
+response to the local pagination model and sends structured Thema data on writes.
 Direct Google Drive and local sample data do not provide these backend features.
+
+Backend domain entries are fetched in pages of 50 into IndexedDB; all domain
+searches use the local cache. Empty backend domains have no container: selecting
+a new domain opens its first-entry form, and whole-domain deletion is unavailable.
+Content writes use `contentVersion`, while Learn changes use a separate durable
+feed-state queue and `feedVersion`. Conflicts are retained locally and
+reported rather than automatically overwriting the server; conflict resolution
+is not yet available in the UI. A backend refresh merges cached entries and
+does not infer deletions from the absence of an entry in a paginated response.
 
 `sumaq-yachay` is a lightweight, client-heavy web application designed for personal knowledge management and learning. It leverages **Google Sheets** as a cloud-hosted content management system, supports either direct **Google Drive/Sheets API** access or a **Google Drive API** proxy, uses **Angular** for reactive user interfaces, and **IndexedDB** (via **Dexie.js**) for an offline-first local data layer.
 

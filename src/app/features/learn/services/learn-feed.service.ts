@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Injector, inject } from '@angular/core';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
 import {
   ConfigService,
@@ -14,6 +14,8 @@ import {
 import { matchesStudySearch, parseStudySearch } from '../../../shared/utils/study-search';
 import { parseTagsFromArray } from '../../../shared/tag-picker/tag-picker.mapper';
 import { Chapter, pageOverlapsRanges } from '../../domain/index/model/chapter-pages';
+import { BeFeedSyncService } from '../../../core/infrastructure/be-api/be-feed-sync.service';
+import { USE_BACKEND_DOMAIN_API } from '../../../core/infrastructure/be-api/be-domain-mode';
 
 export type LearnFeedDomain = Exclude<DomainName, 'INDEX' | 'QUESTIONS'>;
 
@@ -107,6 +109,8 @@ function selectDistinctDomainBatch(
 export class LearnFeedService {
   private readonly localDBService = inject(LocalDBService);
   private readonly configService = inject(ConfigService);
+  private readonly injector = inject(Injector);
+  private readonly usesBackend = inject(USE_BACKEND_DOMAIN_API);
 
   async markAsShown(entries: readonly LearnFeedEntry[]): Promise<void> {
     const updates = entries.map((entry) => {
@@ -154,6 +158,10 @@ export class LearnFeedService {
 
     await Promise.all(
       updatesWithSchedule.map(async ({ entry, key, tableName, changes }) => {
+        if (this.usesBackend && !this.configService.isLocalSampleDataEnabled()) {
+          await this.injector.get(BeFeedSyncService).update(entry.domain, tableName, key[0], key[1], changes);
+          return;
+        }
         const updated = await this.localDBService.indexedDB.table(tableName).update(key, changes);
         if (!updated) {
           throw new Error(`Could not record last seen for feed entry ${entry.id}.`);

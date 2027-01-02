@@ -24,7 +24,7 @@
     </div>
 
     <div class="detail-actions">
-      @if (permissionService.validatePermission(role(), 'CREATE_DOMAIN')) {
+      @if (permissionService.validatePermission(role(), domainDataService.usesBackend ? 'CREATE_ROW' : 'CREATE_DOMAIN')) {
       @if (isAddingDomain()) {
       <div class="detail-domain-selector">
         <select #domainSelect class="domain-select" [disabled]="isCreatingDomain()"
@@ -43,7 +43,7 @@
       </div>
       } @else if (availableDomains().length > 0) {
       <button type="button" class="btn-primary" (click)="isAddingDomain.set(true)">
-        + {{ 'BOOK_DETAIL.DOMAIN' | transloco }}
+        + {{ (domainDataService.usesBackend ? 'BOOK_DETAIL.DOMAIN_ENTRY' : 'BOOK_DETAIL.DOMAIN') | transloco }}
       </button>
       }
       }
@@ -56,7 +56,7 @@
     [domainName]="domainName"
     [recordCount]="domainRecordCounts()[domainName] ?? 0"
     [canAdd]="canAddEntry()"
-    [canDelete]="permissionService.validatePermission(role(), 'DELETE_DOMAIN') && !isDeletingDomain()"
+    [canDelete]="!domainDataService.usesBackend && permissionService.validatePermission(role(), 'DELETE_DOMAIN') && !isDeletingDomain()"
     (addEntry)="toggleAddingEntry()"
     (deleteDomain)="deleteDomain(domainName)"
   >

@@ -17,6 +17,7 @@ import { GoogleDriveDomainApiService } from './core/infrastructure/google-drive/
 import { BOOK_API, DOMAIN_API } from './core/infrastructure/persistence-api.port';
 import { environment } from '../environments/environment';
 import { BeBookApiService } from './core/infrastructure/be-api/be-book-api.service';
+import { BeDomainApiService } from './core/infrastructure/be-api/be-domain-api.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -32,7 +33,12 @@ export const appConfig: ApplicationConfig = {
         environment.backendApiUrl ? backend : drive,
       deps: [BeBookApiService, GoogleDriveBookApiService],
     },
-    { provide: DOMAIN_API, useClass: GoogleDriveDomainApiService },
+    {
+      provide: DOMAIN_API,
+      useFactory: (backend: BeDomainApiService, drive: GoogleDriveDomainApiService) =>
+        environment.backendApiUrl ? backend : drive,
+      deps: [BeDomainApiService, GoogleDriveDomainApiService],
+    },
     provideTransloco({
       config: {
         availableLangs: ['en', 'es'],

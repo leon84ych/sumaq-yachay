@@ -1,0 +1,196 @@
+<section class="panel" aria-labelledby="admin-view-title" [attr.aria-busy]="loading() || busy()">
+  <h2 id="admin-view-title" #heading tabindex="-1">{{ 'ADMIN.ACCOUNT_DETAILS' | transloco }}</h2>
+  @if (loading()) {
+    <p role="status">{{ 'BACKEND_ACCESS.LOADING' | transloco }}</p>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() | transloco }}</p>
+    <button type="button" [disabled]="loading() || busy()" (click)="load()">
+      {{ 'COMMON.RETRY' | transloco }}
+    </button>
+  }
+  @if (serverMessage()) {
+    <p class="error" role="alert">{{ serverMessage() }}</p>
+  }
+  @if (message()) {
+    <p role="status">{{ message() | transloco }}</p>
+  }
+  @for (fieldError of fieldErrors(); track fieldError.field) {
+    <p class="error" role="alert">{{ fieldError.field }}: {{ fieldError.message }}</p>
+  }
+
+  @if (account(); as account) {
+    <dl class="metadata">
+      <dt>{{ 'ADMIN.ACCOUNT_ID' | transloco }}</dt>
+      <dd>{{ account.id }}</dd>
+      <dt>{{ 'ADMIN.PROVIDER' | transloco }}</dt>
+      <dd>{{ account.provider || '—' }}</dd>
+      <dt>{{ 'ADMIN.PROVIDER_SUBJECT' | transloco }}</dt>
+      <dd>{{ account.providerSubject || '—' }}</dd>
+      <dt>{{ 'ADMIN.EMAIL' | transloco }}</dt>
+      <dd>{{ account.email || '—' }}</dd>
+      <dt>{{ 'ADMIN.DISPLAY_NAME' | transloco }}</dt>
+      <dd>{{ account.displayName || '—' }}</dd>
+      <dt>{{ 'ADMIN.ROLE' | transloco }}</dt>
+      <dd>{{ account.role }}</dd>
+      <dt>{{ 'ADMIN.BANNED' | transloco }}</dt>
+      <dd>{{ (account.banned ? 'COMMON.YES' : 'COMMON.NO') | transloco }}</dd>
+      <dt>{{ 'ADMIN.DELETED' | transloco }}</dt>
+      <dd>{{ (account.deleted ? 'COMMON.YES' : 'COMMON.NO') | transloco }}</dd>
+      <dt>{{ 'ADMIN.SUBSCRIPTION_EXPIRES' | transloco }}</dt>
+      <dd>{{ account.subscriptionExpiresOn || '—' }}</dd>
+      <dt>{{ 'PROFILE.USERNAME' | transloco }}</dt>
+      <dd>{{ account.username || '—' }}</dd>
+      <dt>{{ 'PROFILE.BIO' | transloco }}</dt>
+      <dd>{{ account.bio || '—' }}</dd>
+      <dt>{{ 'PROFILE.COUNTRY' | transloco }}</dt>
+      <dd>{{ account.countryCode || '—' }}</dd>
+      <dt>{{ 'PROFILE.CITY' | transloco }}</dt>
+      <dd>{{ account.city || '—' }}</dd>
+      <dt>{{ 'PROFILE.PROFESSION' | transloco }}</dt>
+      <dd>{{ account.profession || '—' }}</dd>
+      <dt>{{ 'PROFILE.BIRTH_DATE' | transloco }}</dt>
+      <dd>{{ account.birthDate || '—' }}</dd>
+      <dt>{{ 'PROFILE.SHOW_AGE' | transloco }}</dt>
+      <dd>{{ (account.showAge ? 'COMMON.YES' : 'COMMON.NO') | transloco }}</dd>
+      <dt>{{ 'PROFILE.VISIBILITY' | transloco }}</dt>
+      <dd>{{ account.visibility || '—' }}</dd>
+      <dt>{{ 'ADMIN.CREATED_AT' | transloco }}</dt>
+      <dd>{{ account.createdAt || '—' }}</dd>
+      <dt>{{ 'ADMIN.UPDATED_AT' | transloco }}</dt>
+      <dd>{{ account.updatedAt || '—' }}</dd>
+      <dt>{{ 'ADMIN.LAST_LOGIN_AT' | transloco }}</dt>
+      <dd>{{ account.lastLoginAt || '—' }}</dd>
+    </dl>
+
+    <div class="actions">
+      @if (!account.deleted) {
+        <button
+          type="button"
+          class="edit"
+          [disabled]="busy()"
+          (click)="editRequested.emit(account.id)"
+        >
+          {{ 'ADMIN.EDIT_PROFILE' | transloco }}
+        </button>
+      }
+      @if (canModerate(account) && !account.deleted) {
+        <button
+          type="button"
+          class="role"
+          [disabled]="busy()"
+          (click)="requestConfirmation('role')"
+        >
+          {{ (account.role === 'LIBRARIAN' ? 'ADMIN.REVOKE' : 'ADMIN.GRANT') | transloco }}
+        </button>
+        <button type="button" [disabled]="busy()" (click)="requestConfirmation('ban')">
+          {{ (account.banned ? 'ADMIN.UNBAN' : 'ADMIN.BAN') | transloco }}
+        </button>
+        <button
+          type="button"
+          class="danger"
+          [disabled]="busy()"
+          (click)="requestConfirmation('deactivate')"
+        >
+          {{ 'ADMIN.DEACTIVATE' | transloco }}
+        </button>
+      }
+    </div>
+
+    <form class="panel" (ngSubmit)="saveSubscription()" novalidate>
+      <h3>{{ 'ADMIN.SUBSCRIPTION' | transloco }}</h3>
+      <div class="field">
+        <label for="admin-subscription-date">{{ 'ADMIN.SUBSCRIPTION_EXPIRES' | transloco }}</label>
+        <input
+          id="admin-subscription-date"
+          type="date"
+          [formControl]="subscriptionDate"
+          [attr.aria-invalid]="
+            (subscriptionDate.invalid && subscriptionDate.touched) ||
+            serverFieldError('subscriptionExpiresOn')
+              ? true
+              : null
+          "
+          [attr.aria-describedby]="
+            serverFieldError('subscriptionExpiresOn')
+              ? 'admin-subscription-hint admin-subscription-server-error'
+              : 'admin-subscription-hint'
+          "
+        />
+        <span id="admin-subscription-hint">{{ 'ADMIN.SUBSCRIPTION_HELP' | transloco }}</span>
+        @if (serverFieldError('subscriptionExpiresOn')) {
+          <span id="admin-subscription-server-error" class="error">
+            {{ serverFieldError('subscriptionExpiresOn') }}
+          </span>
+        }
+      </div>
+      @if (subscriptionDate.invalid && subscriptionDate.touched) {
+        <p class="error" role="alert">{{ 'ADMIN.INVALID_SUBSCRIPTION_DATE' | transloco }}</p>
+      }
+      <div class="actions">
+        <button type="submit" [disabled]="busy() || subscriptionDate.invalid">
+          {{ 'ADMIN.SET_SUBSCRIPTION' | transloco }}
+        </button>
+        <button
+          type="button"
+          [disabled]="busy() || !account.subscriptionExpiresOn"
+          (click)="clearSubscription()"
+        >
+          {{ 'ADMIN.CLEAR_SUBSCRIPTION' | transloco }}
+        </button>
+      </div>
+    </form>
+  }
+
+  <div class="actions">
+    <button type="button" class="back" (click)="closed.emit()">
+      {{ 'ADMIN.BACK' | transloco }}
+    </button>
+  </div>
+</section>
+
+@if (confirmation(); as pending) {
+  <dialog
+    #dialog
+    role="alertdialog"
+    aria-labelledby="admin-confirm-title"
+    aria-describedby="admin-confirm-text"
+    (cancel)="cancelConfirmation($event)"
+  >
+    <h2 id="admin-confirm-title">{{ 'ADMIN.CONFIRM_TITLE' | transloco }}</h2>
+    <p id="admin-confirm-text">
+      {{
+        (pending.action === 'role'
+          ? pending.account.role === 'LIBRARIAN'
+            ? 'ADMIN.CONFIRM_REVOKE'
+            : 'ADMIN.CONFIRM_GRANT'
+          : pending.action === 'ban'
+            ? pending.account.banned
+              ? 'ADMIN.CONFIRM_UNBAN'
+              : 'ADMIN.CONFIRM_BAN'
+            : 'ADMIN.DEACTIVATE_CONFIRM'
+        ) | transloco: { account: pending.account.email || pending.account.id }
+      }}
+    </p>
+    <div class="actions">
+      <button
+        type="button"
+        class="cancel"
+        autofocus
+        [disabled]="busy()"
+        (click)="cancelConfirmation()"
+      >
+        {{ 'COMMON.CANCEL' | transloco }}
+      </button>
+      <button
+        type="button"
+        class="confirm"
+        [class.danger]="pending.action !== 'role'"
+        [disabled]="busy()"
+        (click)="confirm()"
+      >
+        {{ 'ADMIN.CONFIRM' | transloco }}
+      </button>
+    </div>
+  </dialog>
+}

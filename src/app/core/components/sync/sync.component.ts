@@ -5,6 +5,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { LocalDBService } from '../../../shared/local-db/local-db.service';
 import { BackgroundRetrievalService } from '../../services/sync/background-retrieval.service';
 import { ConfigService } from '../../services/config/config.service';
+import { USE_BACKEND_DOMAIN_API } from '../../infrastructure/be-api/be-domain-mode';
 
 interface UnsyncedItem {
   id: string;
@@ -39,6 +40,7 @@ const DOMAIN_BY_TABLE: Record<string, string> = {
 export class SyncComponent {
   private readonly database = inject(LocalDBService).indexedDB;
   private readonly config = inject(ConfigService);
+  private readonly usesBackend = inject(USE_BACKEND_DOMAIN_API);
   readonly isRechecking = signal(false);
   readonly unsyncedCount = signal(0);
   readonly unsyncedItems = signal<UnsyncedItem[]>([]);
@@ -132,8 +134,34 @@ export class SyncComponent {
         return { table: table.name, count, records };
       }),
     );
-    const count = results.reduce((total, result) => total + result.count, 0);
-    const items = results
+    const feedItems: UnsyncedItem[] = [];
+    if (this.usesBackend) {
+      const feedWrites = await this.database.pendingBackendFeedWrites.toArray();
+      const grouped = new Map<string, (typeof feedWrites)[number]>();
+      for (const write of feedWrites) {
+        const key = JSON.stringify([write.bookId, write.domain, write.entryId]);
+        const current = grouped.get(key);
+        if (!current || write.blocked) grouped.set(key, write);
+      }
+      for (const write of grouped.values()) {
+        const tableName = Object.entries(DOMAIN_BY_TABLE)
+          .find(([, domain]) => domain === write.domain)?.[0];
+        const row = tableName
+          ? await this.database.table<Record<string, unknown>, [string, string]>(tableName)
+              .get([write.bookId, write.entryId])
+          : undefined;
+        if (row?.['syncStatus'] === 'pending' || row?.['syncStatus'] === 'error') continue;
+        feedItems.push({
+          id: write.entryId,
+          bookId: write.bookId,
+          domain: write.domain,
+          title: row && tableName ? this.itemTitle(tableName, row) : write.entryId,
+          status: write.blocked ? 'error' : 'pending',
+        });
+      }
+    }
+    const count = results.reduce((total, result) => total + result.count, 0) + feedItems.length;
+    const items = [...results
       .flatMap(({ table, records }) =>
         records.map((record) => {
           const row = record as Record<string, unknown>;
@@ -145,7 +173,7 @@ export class SyncComponent {
             status: row['syncStatus'] as 'pending' | 'error',
           };
         }),
-      )
+      ), ...feedItems]
       .filter((item) => !!item.id)
       .slice(0, 5);
     return { count, items };

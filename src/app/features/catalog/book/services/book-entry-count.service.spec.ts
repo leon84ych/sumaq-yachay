@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { LocalDBService } from '../../../../shared/local-db/local-db.service';
 import { BookEntryCountService } from './book-entry-count.service';
 import { BookDriveRepository } from './book-drive-repository';
+import { USE_BACKEND_DOMAIN_API } from '../../../../core/infrastructure/be-api/be-domain-mode';
 
 describe('BookEntryCountService', () => {
   it('recalculates from all remote domains and persists the cached count', async () => {
@@ -48,6 +49,7 @@ describe('BookEntryCountService', () => {
     });
     TestBed.configureTestingModule({
       providers: [
+        { provide: USE_BACKEND_DOMAIN_API, useValue: false },
         { provide: LocalDBService, useValue: { indexedDB: { books: booksTable } } },
         { provide: BookDriveRepository, useValue: { getBookInfo, updateItem } },
       ],
@@ -97,6 +99,7 @@ describe('BookEntryCountService', () => {
     const updateItem = vi.fn().mockImplementation(async (item) => ({ data: item }));
     TestBed.configureTestingModule({
       providers: [
+        { provide: USE_BACKEND_DOMAIN_API, useValue: false },
         { provide: LocalDBService, useValue: { indexedDB: { books: booksTable } } },
         {
           provide: BookDriveRepository,
@@ -132,6 +135,7 @@ describe('BookEntryCountService', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
+        { provide: USE_BACKEND_DOMAIN_API, useValue: false },
         {
           provide: LocalDBService,
           useValue: {
@@ -160,6 +164,7 @@ describe('BookEntryCountService', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
+        { provide: USE_BACKEND_DOMAIN_API, useValue: false },
         {
           provide: LocalDBService,
           useValue: {
@@ -189,6 +194,31 @@ describe('BookEntryCountService', () => {
     });
 
     expect(await TestBed.inject(BookEntryCountService).recalculate(7)).toBe(9);
+    expect(updateItem).not.toHaveBeenCalled();
+  });
+
+  it('does not replace backend catalog counts based on an incomplete local domain cache', async () => {
+    const book = { id: 'book-1', row: 7, count: 12 };
+    const put = vi.fn();
+    const getBookInfo = vi.fn();
+    const updateItem = vi.fn();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: USE_BACKEND_DOMAIN_API, useValue: true },
+        { provide: LocalDBService, useValue: { indexedDB: { books: {
+          where: () => ({ equals: () => ({ first: async () => book }) }),
+          get: async () => book,
+          put,
+        } } } },
+        { provide: BookDriveRepository, useValue: { getBookInfo, updateItem } },
+      ],
+    });
+    const service = TestBed.inject(BookEntryCountService);
+    expect(await service.recalculate(7)).toBe(12);
+    expect(await service.applyCreateDelta('book-1')).toBe(13);
+    expect(put).toHaveBeenCalledWith(expect.objectContaining({ count: 13 }));
+    expect(getBookInfo).not.toHaveBeenCalled();
     expect(updateItem).not.toHaveBeenCalled();
   });
 });

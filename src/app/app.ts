@@ -16,6 +16,7 @@ import {
 import { AllDomainWriteSyncService } from './features/domain/shared/domain-repository/all-domain-write-sync.service';
 import { FullscreenToggleComponent } from './core/components/fullscreen-toggle/fullscreen-toggle.component';
 import { BeAuthApiService } from './core/infrastructure/be-api/be-auth-api.service';
+import { BeFeedSyncService } from './core/infrastructure/be-api/be-feed-sync.service';
 
 @Component({
   selector: 'app-root',
@@ -45,5 +46,6 @@ export class App {
     inject(DomainWriteSyncService);
     inject(PassageWriteSyncService);
     inject(AllDomainWriteSyncService);
+    if (this.backendAuth.enabled) inject(BeFeedSyncService);
   }
 }

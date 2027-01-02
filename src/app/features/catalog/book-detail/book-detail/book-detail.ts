@@ -74,10 +74,14 @@ export class BookDetail {
   readonly activeDomainName = signal<string | null>(null);
   readonly domainRecordCounts = signal<Record<string, number>>({});
   readonly isDeletingDomain = signal(false);
+  readonly draftDomainName = signal<string | null>(null);
 
   readonly activeDomain = computed(
     () =>
-      this.domainDataService.domainsInfo().find((s) => s.id === this.activeDomainName()) ?? null,
+      this.domainDataService.domainsInfo().find((s) => s.id === this.activeDomainName()) ??
+      (this.draftDomainName() === this.activeDomainName() && this.draftDomainName()
+        ? { id: this.draftDomainName()!, index: 0, count: 0 }
+        : null),
   );
 
   readonly isAddingEntry = signal<boolean>(false);
@@ -107,6 +111,11 @@ export class BookDetail {
         }
         const row = this.item()?.row;
         if (row && !this.openingQuestionDomain) {
+          if (this.domainDataService.usesBackend) {
+            this.draftDomainName.set('QUESTIONS');
+            this.activeDomainName.set('QUESTIONS');
+            return;
+          }
           this.openingQuestionDomain = true;
           void this.domainDataService
             .createDomain(row, 'QUESTIONS', [...getDefaultHeadersForDomain('QUESTIONS')])
@@ -166,6 +175,7 @@ export class BookDetail {
       const row = this.itemRow();
       if (row !== undefined && row !== null) {
         this.activeDomainName.set(null);
+        this.draftDomainName.set(null);
         void this.domainDataService.loadForCatalog(row);
       }
     });
@@ -188,19 +198,38 @@ export class BookDetail {
       const subscription = this.domainDataService.watchLocalDomainRecords(
         bookId,
         domainName,
-        (count) => this.domainRecordCounts.update((counts) => ({ ...counts, [domainName]: count })),
+        (count) => {
+          this.domainRecordCounts.update((counts) => ({ ...counts, [domainName]: count }));
+          if (this.domainDataService.usesBackend && domainName !== this.draftDomainName()) {
+            this.domainDataService.setBackendDomainCount(domainName, 0, count);
+            if (!count && !this.isAddingEntry() && this.activeDomainName() === domainName) {
+              this.activeDomainName.set(this.domainDataService.domainsNames()[0] ?? null);
+            }
+          }
+        },
       );
       onCleanup(() => subscription?.unsubscribe());
     });
   }
 
   selectTab(name: string): void {
+    if (this.draftDomainName() && name !== this.draftDomainName()) {
+      this.draftDomainName.set(null);
+      this.isAddingEntry.set(false);
+    }
     this.activeDomainName.set(name);
   }
 
   async closeEntry(): Promise<void> {
     this.isAddingEntry.set(false);
     await this.refreshActiveDomainCount();
+    const draft = this.draftDomainName();
+    if (draft) {
+      const count = this.domainRecordCounts()[draft] ?? 0;
+      this.domainDataService.setBackendDomainCount(draft, 0, count);
+      this.draftDomainName.set(null);
+      if (!count) this.activeDomainName.set(this.domainDataService.domainsNames()[0] ?? null);
+    }
   }
 
   private async refreshActiveDomainCount(): Promise<void> {
@@ -261,7 +290,10 @@ export class BookDetail {
   reloadFromServer(): void {
     const row = this.item()?.row;
     if (!row || this.isReloadDisabled()) return;
-    if (!window.confirm(this.transloco.translate('BOOK_DETAIL.RELOAD_FROM_SERVER.CONFIRM'))) return;
+    if (
+      !this.domainDataService.usesBackend &&
+      !window.confirm(this.transloco.translate('BOOK_DETAIL.RELOAD_FROM_SERVER.CONFIRM'))
+    ) return;
     void this.domainDataService.overwriteFromServer(row);
   }
 
@@ -271,13 +303,19 @@ export class BookDetail {
     }
 
     const bookRow = this.item()?.row;
-    if (!bookRow || bookRow < 2) {
+    if (!bookRow || bookRow < (this.domainDataService.usesBackend ? 1 : 2)) {
       this.globalMessageService.showError('No active book row is available for domain creation.');
       return;
     }
 
     this.isCreatingDomain.set(true);
     try {
+      if (this.domainDataService.usesBackend) {
+        this.draftDomainName.set(domainName);
+        this.activeDomainName.set(domainName);
+        this.isAddingEntry.set(true);
+        return;
+      }
       await this.domainDataService.createDomain(bookRow, domainName, [
         ...getDefaultHeadersForDomain(domainName),
       ]);

@@ -24,17 +24,34 @@
   } @else if (profile(); as current) {
     <div class="profile-layout">
       <app-profile-view
-        [profile]="current" [username]="displayUsername()" [location]="location()"
-        [socialLinks]="socialLinks()" [isOwnProfile]="isOwnProfile()" [editing]="editing()"
-        [pictureUrl]="pictureUrl()" [previewUrl]="previewUrl()" [pictureLoading]="pictureLoading()"
+        [profile]="current"
+        [username]="displayUsername()"
+        [location]="location()"
+        [isOwnProfile]="isOwnProfile()"
+        [editing]="editing()"
+        [pictureUrl]="pictureUrl()"
+        [previewUrl]="previewUrl()"
+        [pictureLoading]="pictureLoading()"
         [pictureWidth]="selectedImage()?.naturalWidth ?? 0"
-        [pictureHeight]="selectedImage()?.naturalHeight ?? 0" [crop]="pictureCrop()"
-        [pictureError]="pictureError()" (pictureSelected)="onPictureSelected($event)"
-        (cropChange)="pictureCrop.set($event)" (cancelPicture)="cancelPicture()"
-        (uploadPicture)="uploadPicture()" (removePicture)="removePicture()" (edit)="startEditing()" />
+        [pictureHeight]="selectedImage()?.naturalHeight ?? 0"
+        [crop]="pictureCrop()"
+        [pictureError]="pictureError()"
+        (pictureSelected)="onPictureSelected($event)"
+        (cropChange)="pictureCrop.set($event)"
+        (cancelPicture)="cancelPicture()"
+        (uploadPicture)="uploadPicture()"
+        (removePicture)="removePicture()"
+        (edit)="startEditing()"
+      />
       @if (isOwnProfile() && editing()) {
-        <app-profile-form [form]="form" [availability]="availability()" [saving]="saving()"
-          [saveError]="saveError()" (save)="save()" (cancel)="cancel()" />
+        <app-profile-form
+          [form]="form"
+          [availability]="availability()"
+          [saving]="saving()"
+          [saveError]="saveError()"
+          (save)="save()"
+          (cancel)="cancel()"
+        />
       }
     </div>
   }

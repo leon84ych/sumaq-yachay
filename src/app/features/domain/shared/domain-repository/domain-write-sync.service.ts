@@ -1,4 +1,5 @@
 import { DOCUMENT } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { DestroyRef, effect, inject, Injectable } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { ConfigService } from '../../../../core/services/config/config.service';
@@ -13,6 +14,7 @@ import { PassageRecord } from '../../passages/model/passages-model';
 import { Domain } from '../model/domain-shared-model';
 import { DomainName } from '../../../catalog/book-detail/models/domain-sheet-config';
 import { BOOK_ENTRY_COUNT_CHANGED_EVENT } from '../../../catalog/book/services/book-entry-count.events';
+import { USE_BACKEND_DOMAIN_API } from '../../../../core/infrastructure/be-api/be-domain-mode';
 
 const RETRY_DELAY = 30_000;
 const DOMAIN_TABLES: Record<DomainName, string> = {
@@ -43,6 +45,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
   };
   private readonly database = inject(LocalDBService).indexedDB;
   private readonly config = inject(ConfigService);
+  private readonly usesBackend = inject(USE_BACKEND_DOMAIN_API);
   private readonly auth = inject(GoogleAuthService);
   private readonly messages = inject(GlobalMessageService);
   private readonly transloco = inject(TranslocoService);
@@ -330,7 +333,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
     return (
       !this.destroyed &&
       !this.config.isLocalSampleDataEnabled() &&
-      !!this.auth.idToken() &&
+      (this.usesBackend ? !!this.auth.currentUser?.() : !!this.auth.idToken()) &&
       this.window?.navigator.onLine !== false
     );
   }
@@ -607,7 +610,7 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), this.config.getPersistenceTimeoutMs());
     try {
-      if (write.needsItemRow) {
+      if (write.needsItemRow && !this.usesBackend) {
         const rows = await this.withAbort(
           this.gateway.getDomain(record.bookRow),
           controller.signal,
@@ -798,8 +801,9 @@ export abstract class DomainWriteSyncWorker<T extends Domain> {
         return;
       }
       deletionSupersedesUpdate = write.operation === 'update' && current.operation === 'delete';
+      const conflict = this.usesBackend && error instanceof HttpErrorResponse && error.status === 412;
       const uncertain =
-        (write.operation === 'create' || write.operation === 'delete') && requestStarted;
+        conflict || ((write.operation === 'create' || write.operation === 'delete') && requestStarted);
       await queue.put({
         ...current,
         state: uncertain ? 'uncertain' : 'queued',

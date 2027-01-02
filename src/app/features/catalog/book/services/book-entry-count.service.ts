@@ -8,6 +8,7 @@ import {
   BOOK_ENTRY_COUNT_UPDATED_EVENT,
 } from './book-entry-count.events';
 import { QUIZ_HISTORY_DOMAIN } from '../../book-detail/models/domain-sheet-config';
+import { USE_BACKEND_DOMAIN_API } from '../../../../core/infrastructure/be-api/be-domain-mode';
 
 interface CountChangeDetail {
   bookId: string;
@@ -19,6 +20,7 @@ export class BookEntryCountService {
   private readonly database = inject(LocalDBService).indexedDB;
   private readonly books = inject(BookDriveRepository);
   private readonly document = inject(DOCUMENT);
+  private readonly usesBackend = inject(USE_BACKEND_DOMAIN_API);
   private readonly operations = new Map<string, Promise<number>>();
 
   constructor() {
@@ -37,6 +39,7 @@ export class BookEntryCountService {
 
   async recalculate(bookRow: number): Promise<number> {
     const book = await this.database.books.where('row').equals(bookRow).first();
+    if (this.usesBackend) return book?.count ?? 0;
     const key = book?.id ?? `row:${bookRow}`;
     return this.enqueue(key, async () => {
       return this.recalculateBook(bookRow, book);
@@ -75,10 +78,12 @@ export class BookEntryCountService {
     if (!book) return;
     const updated = { ...book, count };
     await this.database.books.put(updated);
-    const response = await this.books.updateItem(updated);
-    if (response.data && response.data.count !== count) {
-      await this.database.books.put({ ...updated, count: response.data.count ?? count });
-      count = response.data.count ?? count;
+    if (!this.usesBackend) {
+      const response = await this.books.updateItem(updated);
+      if (response.data && response.data.count !== count) {
+        await this.database.books.put({ ...updated, count: response.data.count ?? count });
+        count = response.data.count ?? count;
+      }
     }
     this.document.defaultView?.dispatchEvent(
       new CustomEvent(BOOK_ENTRY_COUNT_UPDATED_EVENT, {

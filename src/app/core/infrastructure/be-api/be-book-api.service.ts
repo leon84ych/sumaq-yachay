@@ -11,16 +11,56 @@ import {
   PERSISTENCE_PAGE_SIZE,
   SheetNamesApiResponse,
 } from '../persistence-api.port';
-import { BookRaw } from '../../../features/catalog/book/models/book-item.model';
+import { BookRaw, normalizeThema } from '../../../features/catalog/book/models/book-item.model';
 
 interface BackendCatalogPage {
-  rows?: BookRaw[];
-  page?: number;
-  pageSize?: number;
-  totalItems?: number;
-  totalRows?: number;
-  totalPages?: number;
+  items: BookRaw[];
+  currentPage: number;
+  totalItems: number;
+  totalPages: number;
 }
+
+interface BackendResponse<T> {
+  status: string;
+  data: T;
+}
+
+const BOOK_FIELDS = [
+  'id',
+  'externalId',
+  'isbn',
+  'name',
+  'subtitle',
+  'author',
+  'publisher',
+  'language',
+  'language2',
+  'year',
+  'firstPublishedYear',
+  'country',
+  'description',
+  'page',
+  'pages',
+  'startDate',
+  'endDate',
+  'source',
+  'rawCategories',
+  'workKey',
+  'coverUrl',
+  'studying',
+  'count',
+  'score',
+] as const;
+const OPTIONAL_FORMATTED_FIELDS = new Set([
+  'year',
+  'firstPublishedYear',
+  'country',
+  'startDate',
+  'endDate',
+  'coverUrl',
+  'score',
+]);
+const NUMBER_FIELDS = new Set(['year', 'firstPublishedYear', 'page', 'pages', 'count', 'score']);
 
 @Injectable({ providedIn: 'root' })
 export class BeBookApiService implements BookApiPort<BookRaw> {
@@ -43,30 +83,37 @@ export class BeBookApiService implements BookApiPort<BookRaw> {
     pageSize: number,
   ): Promise<ApiResponse<PaginatedApiResponse<BookRaw>>> {
     const response = await firstValueFrom(
-      this.http.get<ApiResponse<BackendCatalogPage> | BackendCatalogPage>(
-        `${this.baseUrl}/api/v1/catalog`,
-        {
-          withCredentials: true,
-          params: { page, pageSize },
-        },
-      ),
+      this.http.get<BackendResponse<BackendCatalogPage>>(`${this.baseUrl}/api/v1/catalog`, {
+        withCredentials: true,
+        params: { page, pageSize },
+      }),
     );
     const data = this.unwrap(response);
-    const rows = Array.isArray(data.rows) ? data.rows.map((row) => this.normalize(row)) : [];
-    const totalRows = Number(data.totalRows ?? data.totalItems ?? rows.length);
+    if (
+      !Array.isArray(data.items) ||
+      !Number.isInteger(data.currentPage) ||
+      data.currentPage < 1 ||
+      !Number.isInteger(data.totalItems) ||
+      data.totalItems < 0 ||
+      !Number.isInteger(data.totalPages) ||
+      data.totalPages < 0
+    ) {
+      throw new Error('Invalid backend catalog pagination response.');
+    }
+    const rows = data.items.map((row) => this.normalize(row));
     return this.success({
       sheetName: 'CATALOG',
-      page: Number(data.page ?? page),
-      pageSize: Number(data.pageSize ?? pageSize),
-      totalRows,
-      totalPages: Number(data.totalPages ?? Math.ceil(totalRows / Math.max(1, pageSize))),
+      page: data.currentPage,
+      pageSize,
+      totalRows: data.totalItems,
+      totalPages: data.totalPages,
       rows,
     });
   }
 
   async getBookItem(_row: number, id: string): Promise<ApiResponse<BookRaw>> {
     const response = await firstValueFrom(
-      this.http.get<ApiResponse<BookRaw> | BookRaw>(
+      this.http.get<BackendResponse<BookRaw>>(
         `${this.baseUrl}/api/v1/catalog/${encodeURIComponent(id)}`,
         { withCredentials: true },
       ),
@@ -85,7 +132,7 @@ export class BeBookApiService implements BookApiPort<BookRaw> {
       : `${this.baseUrl}/api/v1/catalog/${encodeURIComponent(id)}`;
     const request = this.serialize(rowData);
     const response = await firstValueFrom(
-      this.http.request<ApiResponse<BookRaw> | BookRaw>(creating ? 'POST' : 'PUT', url, {
+      this.http.request<BackendResponse<BookRaw>>(creating ? 'POST' : 'PUT', url, {
         body: request,
         withCredentials: true,
         headers: this.csrfHeaders(),
@@ -124,11 +171,31 @@ export class BeBookApiService implements BookApiPort<BookRaw> {
   }
 
   private serialize(rowData: Record<string, unknown>): Record<string, unknown> {
-    const thema = rowData['thema'];
-    return {
-      ...rowData,
-      thema: typeof thema === 'string' ? JSON.parse(thema) : thema,
-    };
+    const result: Record<string, unknown> = {};
+    for (const key of BOOK_FIELDS) {
+      const value = rowData[key];
+      if (
+        value === undefined ||
+        (OPTIONAL_FORMATTED_FIELDS.has(key) && (value === '' || value === null))
+      ) {
+        continue;
+      }
+      if (NUMBER_FIELDS.has(key)) {
+        if (
+          (typeof value !== 'string' && typeof value !== 'number') ||
+          (typeof value === 'string' && !value.trim())
+        ) {
+          throw new Error(`Invalid catalog number: ${key}`);
+        }
+        const number = Number(value);
+        if (!Number.isInteger(number)) throw new Error(`Invalid catalog number: ${key}`);
+        result[key] = number;
+      } else {
+        result[key] = value;
+      }
+    }
+    if (rowData['thema'] != null) result['thema'] = normalizeThema(rowData['thema']);
+    return result;
   }
 
   normalize(raw: BookRaw): BookRaw {
@@ -155,8 +222,11 @@ export class BeBookApiService implements BookApiPort<BookRaw> {
     };
   }
 
-  private unwrap<T extends object>(response: ApiResponse<T> | T): T {
-    return 'data' in response ? (response.data as T) : response;
+  private unwrap<T>(response: BackendResponse<T>): T {
+    if (!response || response.status !== 'success' || response.data == null) {
+      throw new Error('Invalid backend catalog response.');
+    }
+    return response.data;
   }
 
   private success<T>(data: T): ApiResponse<T> {

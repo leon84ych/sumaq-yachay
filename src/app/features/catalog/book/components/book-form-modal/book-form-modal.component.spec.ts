@@ -130,6 +130,61 @@ describe('Book ISBN handling', () => {
     );
   });
 
+  it('preserves backend metadata when editing a book', () => {
+    const fixture = TestBed.createComponent(BookFormModalComponent);
+    fixture.componentRef.setInput('editItem', {
+      ...book,
+      externalId: 'original-id',
+      version: 3,
+      score: 8,
+    });
+    fixture.detectChanges();
+    const save = vi.fn();
+    fixture.componentInstance.save.subscribe(save);
+    fixture.componentInstance.onSubmit();
+    expect(save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        item: expect.objectContaining({ externalId: 'original-id', version: 3, score: 8 }),
+      }),
+    );
+  });
+
+  it('saves an unclassified book and preserves more than two additional subjects', () => {
+    vi.spyOn(TestBed.inject(ThemaService), 'isValidSubject').mockReturnValue(true);
+    const fixture = TestBed.createComponent(BookFormModalComponent);
+    fixture.componentRef.setInput('editItem', {
+      ...book,
+      thema: {
+        version: '1.7',
+        mainSubject: '',
+        additionalSubjects: ['FBA', 'FBB', 'FBC'],
+        qualifiers: [],
+      },
+    });
+    fixture.detectChanges();
+    const save = vi.fn();
+    fixture.componentInstance.save.subscribe(save);
+    fixture.componentInstance.onSubmit();
+    expect(save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        item: expect.objectContaining({
+          thema: {
+            version: '1.7',
+            mainSubject: '',
+            additionalSubjects: ['FBA', 'FBB', 'FBC'],
+            qualifiers: [],
+          },
+        }),
+      }),
+    );
+    fixture.componentInstance.form.controls.themaAdditionalSubjects.setValue(
+      Array.from({ length: 21 }, (_, index) => `F${index}`),
+    );
+    expect(fixture.componentInstance.form.controls.themaAdditionalSubjects.invalid).toBe(true);
+    fixture.componentInstance.onSubmit();
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
   it('loads and saves reading dates and rejects an invalid range', () => {
     const fixture = TestBed.createComponent(BookFormModalComponent);
     fixture.componentRef.setInput('editItem', {
